@@ -38,7 +38,12 @@ function IssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
     <ul className="poc-canvas-issue-links sr-only">
       {issues.map((issue) => (
         <li key={issue.id}>
-          <a href={issue.url} target="_blank" rel="noopener noreferrer">
+          <a
+            href={issue.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={-1}
+          >
             {issue.title}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
