@@ -1,6 +1,380 @@
 {
   "themes": [
     {
+      "name": "Ruled & Radiant",
+      "description": "Swiss poster discipline meets monastic stillness — a single blazing column of type cuts through raw surface like a window in a heavy wall.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C1A17",
+          "--color-bg": "#F0EDE6",
+          "--color-link": "#A74516",
+          "--color-link-hover": "#9A3A0E",
+          "--color-border": "#1C1A17",
+          "--color-muted": "#6B6459",
+          "--color-sidebar-bg": "#E8E4DB",
+          "--color-nav-bg": "#F0EDE6",
+          "--color-nav-text": "#1C1A17",
+          "--color-card-bg": "#EAE6DF"
+        },
+        "dark": {
+          "--color-text": "#F0EDE6",
+          "--color-bg": "#1A1714",
+          "--color-link": "#E8723A",
+          "--color-link-hover": "#FF9060",
+          "--color-border": "#F0EDE6",
+          "--color-muted": "#92887F",
+          "--color-sidebar-bg": "#211E1A",
+          "--color-nav-bg": "#1A1714",
+          "--color-nav-text": "#F0EDE6",
+          "--color-card-bg": "#221F1B"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Oswald",
+          "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Literata",
+          "url": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap",
+          "category": "serif",
+          "stack": "'Literata', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "2",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.25rem"
+      },
+      "layout": {
+        "borderRadius": "0px",
+        "containerMaxWidth": "1150px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
+      },
+      "hero": {
+        "layout": "editorial"
+      },
+      "links": {
+        "style": "bracket"
+      },
+      "background": {
+        "texture": "grid"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "brutalist"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#F0EDE6",
+          "#C4511A"
+        ]
+      },
+      "font": {
+        "name": "Oswald",
+        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+        "category": "sans-serif",
+        "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "poster",
+        "name": "Graphic Poster",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-11-29",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Ruled & Radiant",
+              "subtitle": "2026-11-29"
+            },
+            "children": [
+              "s1",
+              "div1",
+              "s2",
+              "div2",
+              "s3",
+              "btn"
+            ]
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "condensed sans",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "outlined card",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "ht",
+              "mf",
+              "s3a",
+              "div2",
+              "s2b"
+            ]
+          },
+          "ht": {
+            "type": "TypeSample",
+            "props": {
+              "text": "A SINGLE BLAZING COLUMN",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "mf": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Swiss discipline holds the wall. One column of fire cuts through — not decoration, not gesture, but law. The grid is the cage. The type is the light escaping it.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "s3a": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hl",
+              "sh"
+            ]
+          },
+          "hl": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "editorial",
+              "label": "Editorial Hero"
+            },
+            "children": []
+          },
+          "sh": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#F0EDE6",
+                "#C4511A"
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "s2b": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "pal",
+              "meta"
+            ]
+          },
+          "pal": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1C1A17",
+                  "label": "Ink"
+                },
+                {
+                  "hex": "#F0EDE6",
+                  "label": "Stone"
+                },
+                {
+                  "hex": "#A74516",
+                  "label": "Ember"
+                },
+                {
+                  "hex": "#9A3A0E",
+                  "label": "Char"
+                },
+                {
+                  "hex": "#6B6459",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#EAE6DF",
+                  "label": "Card"
+                }
+              ]
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Split"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Editorial"
+                },
+                {
+                  "label": "Link",
+                  "value": "[bracket]"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0px"
+                },
+                {
+                  "label": "Texture",
+                  "value": "Grid"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Brutalist"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "tk",
+              "bs"
+            ]
+          },
+          "tk": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-text",
+                  "value": "#1C1A17"
+                },
+                {
+                  "name": "--color-link",
+                  "value": "#A74516"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#F0EDE6"
+                },
+                {
+                  "name": "--font-heading",
+                  "value": "Oswald"
+                },
+                {
+                  "name": "--font-body",
+                  "value": "Literata"
+                }
+              ]
+            },
+            "children": []
+          },
+          "bs": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Monastic stillness, raw surface, immovable structure.",
+              "variant": "body",
+              "weight": "400"
+            },
+            "children": []
+          },
+          "btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Ruled & Radiant",
+              "action": "apply-theme",
+              "date": "2026-11-29"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Fired & Flooded",
       "description": "Morning light on wet zellige — terracotta geometry, mineral blue, and bone-white surfaces arranged with the irregular confidence of hand-cut tile.",
       "colors": {
@@ -2194,395 +2568,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Wet Pavement Grid",
-      "description": "Memphis geometry filtered through rain-soaked city reflection — clashing primaries on a cool-tinted ground, sharp ruled lines, and dense typographic structure that hums with morning voltage.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A1A2C",
-          "--color-bg": "#EBF5FB",
-          "--color-link": "#CF006E",
-          "--color-link-hover": "#B3005E",
-          "--color-border": "#1A1A2C",
-          "--color-muted": "#566578",
-          "--color-sidebar-bg": "#D6EAF8",
-          "--color-nav-bg": "#EBF5FB",
-          "--color-nav-text": "#1A1A2C",
-          "--color-card-bg": "#F4FAFF"
-        },
-        "dark": {
-          "--color-text": "#E8F4FD",
-          "--color-bg": "#0A1628",
-          "--color-link": "#FF2D9B",
-          "--color-link-hover": "#FF69C0",
-          "--color-border": "#FF2D9B",
-          "--color-muted": "#7191AE",
-          "--color-sidebar-bg": "#0D1F36",
-          "--color-nav-bg": "#0A1628",
-          "--color-nav-text": "#E8F4FD",
-          "--color-card-bg": "#0F2340"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Space Grotesk",
-          "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "IBM Plex Mono",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
-          "category": "monospace",
-          "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.6",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.333",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "3rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "sidebar"
-      },
-      "hero": {
-        "layout": "rolodex"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "grayscale",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#EBF5FB",
-          "#D6EAF8"
-        ]
-      },
-      "font": {
-        "name": "Space Grotesk",
-        "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-        "category": "sans-serif",
-        "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "index",
-        "name": "System Index",
-        "dominantPrimitive": "grid"
-      },
-      "date": "2026-11-22",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Wet Pavement Grid",
-              "subtitle": "2026-11-22 — Daily UI Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "s1",
-              "div2",
-              "s2",
-              "div3",
-              "s3"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Memphis geometry. Rain-soaked asphalt. Primary colors bleeding into cold morning light — structured, loud, and humming with voltage.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "left-col",
-              "right-col"
-            ]
-          },
-          "left-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "heading",
-              "badge-row",
-              "palette"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "WET PAVEMENT GRID",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "sans-serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined cards",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EBF5FB",
-                  "label": "BG"
-                },
-                {
-                  "hex": "#1A1A2C",
-                  "label": "Text"
-                },
-                {
-                  "hex": "#CF006E",
-                  "label": "Link"
-                },
-                {
-                  "hex": "#D6EAF8",
-                  "label": "Sidebar"
-                },
-                {
-                  "hex": "#566578",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#F4FAFF",
-                  "label": "Card"
-                }
-              ]
-            },
-            "children": []
-          },
-          "right-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "stretch"
-            },
-            "children": [
-              "hero-prev",
-              "layout-prev"
-            ]
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex Hero"
-            },
-            "children": []
-          },
-          "layout-prev": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "sidebar"
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "meta",
-              "tokens"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Link style",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px — sharp"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                }
-              ]
-            },
-            "children": []
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--font-heading",
-                  "value": "Space Grotesk"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "IBM Plex Mono"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#CF006E"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#1A1A2C"
-                },
-                {
-                  "name": "--image-style",
-                  "value": "grayscale/colorize"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "caption",
-              "apply-btn"
-            ]
-          },
-          "caption": {
-            "type": "TypeSample",
-            "props": {
-              "text": "[ complementary · retro footer · grayscale→color imagery ]",
-              "variant": "caption",
-              "weight": "400"
-            },
-            "children": []
-          },
-          "apply-btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Theme",
-              "action": "apply-theme",
-              "date": "2026-11-22"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-11-28"
+  "currentDate": "2026-11-29"
 }
