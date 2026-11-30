@@ -1,6 +1,365 @@
 {
   "themes": [
     {
+      "name": "Wet Asphalt Reverie",
+      "description": "A scholarly evening journal where rain-soaked stillness meets warm candlelight — dense serif reading columns breathing inside generous margins.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#2A1F1A",
+          "--color-bg": "#F5EFE6",
+          "--color-link": "#AC421A",
+          "--color-link-hover": "#8C3313",
+          "--color-border": "#D8CCBC",
+          "--color-muted": "#6F6357",
+          "--color-sidebar-bg": "#EDE5D8",
+          "--color-nav-bg": "#F5EFE6",
+          "--color-nav-text": "#2A1F1A",
+          "--color-card-bg": "#EDE5D8"
+        },
+        "dark": {
+          "--color-text": "#E8DDD0",
+          "--color-bg": "#1C1410",
+          "--color-link": "#E8835A",
+          "--color-link-hover": "#F0A07A",
+          "--color-border": "#3A2C22",
+          "--color-muted": "#94867B",
+          "--color-sidebar-bg": "#231A14",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#E8DDD0",
+          "--color-card-bg": "#261D16"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Spectral",
+          "url": "https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'Spectral', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "Crimson Text",
+          "url": "https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Crimson Text', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.85",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "elevated",
+        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
+        "borderWidth": "0px",
+        "padding": "1.75rem"
+      },
+      "layout": {
+        "borderRadius": "4px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "2rem",
+        "gridStyle": "magazine"
+      },
+      "hero": {
+        "layout": "stacked-fan"
+      },
+      "links": {
+        "style": "animated-underline"
+      },
+      "background": {
+        "texture": "grain"
+      },
+      "images": {
+        "style": "muted",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "editorial"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#F5EFE6"
+        ]
+      },
+      "font": {
+        "name": "Spectral",
+        "url": "https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'Spectral', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "journal",
+        "name": "Editorial Journal",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-11-30",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Wet Asphalt Reverie",
+              "subtitle": "November 30, 2026 — Daily UI Theme"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "s1",
+              "palette",
+              "div2",
+              "s2",
+              "meta",
+              "div3",
+              "s3",
+              "cta"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Rain on the window. A candle burning low. The page holds its breath between paragraphs — this is a journal that earns its margins.",
+              "emphasis": "quiet"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "hs",
+              "brow",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "hs": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Wet Asphalt Reverie",
+              "variant": "heading",
+              "weight": "bold"
+            },
+            "children": []
+          },
+          "brow": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "elevated cards",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "editorial",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#F5EFE6",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#2A1F1A",
+                  "label": "Ink"
+                },
+                {
+                  "hex": "#AC421A",
+                  "label": "Ember Link"
+                },
+                {
+                  "hex": "#EDE5D8",
+                  "label": "Card Bg"
+                },
+                {
+                  "hex": "#6F6357",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#D8CCBC",
+                  "label": "Border"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "lg",
+              "align": "start"
+            },
+            "children": [
+              "hero-prev",
+              "shader-prev"
+            ]
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "stacked-fan",
+              "label": "Hero: Stacked Fan"
+            }
+          },
+          "shader-prev": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "grain",
+              "colors": [
+                "#F5EFE6",
+                "#EDE5D8",
+                "#D8CCBC"
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Magazine"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Stacked Fan"
+                },
+                {
+                  "label": "Heading Font",
+                  "value": "Spectral (serif)"
+                },
+                {
+                  "label": "Body Font",
+                  "value": "Crimson Text (serif)"
+                },
+                {
+                  "label": "Link Style",
+                  "value": "Animated Underline"
+                },
+                {
+                  "label": "Color Scheme",
+                  "value": "Split-Complementary"
+                },
+                {
+                  "label": "Image Style",
+                  "value": "Muted / Hover Colorize"
+                },
+                {
+                  "label": "Border Radius",
+                  "value": "4px"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "ts-body",
+              "ts-cap"
+            ]
+          },
+          "ts-body": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Dense serif columns breathing inside generous margins — a scholarly evening in print.",
+              "variant": "body"
+            },
+            "children": []
+          },
+          "ts-cap": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Rain-soaked stillness meets warm candlelight.",
+              "variant": "caption"
+            },
+            "children": []
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Wet Asphalt Reverie",
+              "action": "apply-theme",
+              "date": "2026-11-30"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Ruled & Radiant",
       "description": "Swiss poster discipline meets monastic stillness — a single blazing column of type cuts through raw surface like a window in a heavy wall.",
       "colors": {
@@ -2196,379 +2555,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Slab & Canopy",
-      "description": "A Niemeyer terrace frozen at peak afternoon — broad geometric shadow, equatorial color, and sculptural type with nowhere to hide.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1C2B1A",
-          "--color-bg": "#EDF4ED",
-          "--color-link": "#BA4219",
-          "--color-link-hover": "#A03410",
-          "--color-border": "#B8CCBA",
-          "--color-muted": "#556E56",
-          "--color-sidebar-bg": "#E2EDE2",
-          "--color-nav-bg": "#EDF4ED",
-          "--color-nav-text": "#1C2B1A",
-          "--color-card-bg": "#F5FAF5"
-        },
-        "dark": {
-          "--color-text": "#E8F2E0",
-          "--color-bg": "#0D1F22",
-          "--color-link": "#E8795A",
-          "--color-link-hover": "#F49A7E",
-          "--color-border": "#1E3A2F",
-          "--color-muted": "#6DA87A",
-          "--color-sidebar-bg": "#111d1f",
-          "--color-nav-bg": "#0D1F22",
-          "--color-nav-text": "#E8F2E0",
-          "--color-card-bg": "#132528"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Unbounded",
-          "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&display=swap",
-          "category": "display",
-          "stack": "'Unbounded', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Lora",
-          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Lora', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "800",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.03em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "filled",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "1.75rem"
-      },
-      "layout": {
-        "borderRadius": "12px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "standard"
-      },
-      "hero": {
-        "layout": "scattered"
-      },
-      "links": {
-        "style": "highlight"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "duotone",
-        "hover": "glow",
-        "opacity": "1",
-        "borderRadius": "12px"
-      },
-      "footer": {
-        "style": "boxed"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#EDF4ED",
-          "#C4451A"
-        ]
-      },
-      "font": {
-        "name": "Unbounded",
-        "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&display=swap",
-        "category": "display",
-        "stack": "'Unbounded', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "playground",
-        "name": "Color Playground",
-        "dominantPrimitive": "surface"
-      },
-      "date": "2026-11-23",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Slab & Canopy",
-              "subtitle": "2026-11-23 · Daily UI Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "div2",
-              "mid-stack",
-              "div3",
-              "bot-stack"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "A Niemeyer terrace frozen at peak afternoon — broad geometric shadow, equatorial color, and sculptural type with nowhere to hide.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EDF4ED",
-                  "label": "Canopy"
-                },
-                {
-                  "hex": "#1C2B1A",
-                  "label": "Slab"
-                },
-                {
-                  "hex": "#BA4219",
-                  "label": "Equator"
-                },
-                {
-                  "hex": "#556E56",
-                  "label": "Shadow"
-                },
-                {
-                  "hex": "#B8CCBA",
-                  "label": "Haze"
-                },
-                {
-                  "hex": "#F5FAF5",
-                  "label": "Poured"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "mid-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "left-col",
-              "right-col"
-            ]
-          },
-          "left-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "h1",
-              "ts1",
-              "badge-row"
-            ]
-          },
-          "h1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Broad Light. No Retreat.",
-              "variant": "heading",
-              "weight": "900"
-            },
-            "children": []
-          },
-          "ts1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Form follows the sun on a Niemeyer terrace — Lora grounds the body while Unbounded carves the sky.",
-              "variant": "body"
-            },
-            "children": []
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display · unbounded",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "split-complementary",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "right-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero-prev",
-              "shader-prev"
-            ]
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "scattered",
-              "label": "Scattered Hero"
-            },
-            "children": []
-          },
-          "shader-prev": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#EDF4ED",
-                "#C4451A"
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "bot-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "meta",
-              "tokens",
-              "action-btn"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Standard"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Scattered"
-                },
-                {
-                  "label": "Cards",
-                  "value": "Filled · 12px"
-                },
-                {
-                  "label": "Links",
-                  "value": "Highlight"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Boxed"
-                }
-              ]
-            },
-            "children": []
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#BA4219"
-                },
-                {
-                  "name": "--color-muted",
-                  "value": "#556E56"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#B8CCBA"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "12px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "action-btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Slab & Canopy",
-              "action": "apply-theme",
-              "date": "2026-11-23"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-11-29"
+  "currentDate": "2026-11-30"
 }
