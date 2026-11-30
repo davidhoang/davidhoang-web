@@ -109,6 +109,11 @@ describe('sitemapLastmod', () => {
       expect(fullMap.get(absoluteUrl('/about'))?.toISOString()).toBe('2025-01-03T00:00:00.000Z');
       expect(fullMap.get(absoluteUrl('/works'))?.toISOString()).toBe('2025-01-03T00:00:00.000Z');
 
+      write('src/data/projects.ts', 'Uncommitted content');
+      const dirtyMap = await readLastmods(full);
+      expect(dirtyMap.has(absoluteUrl('/works'))).toBe(false);
+      expect(dirtyMap.get(absoluteUrl('/about'))?.toISOString()).toBe('2025-01-03T00:00:00.000Z');
+
       const shallowMap = await readLastmods(shallow);
       expect(shallowMap.has(absoluteUrl('/about'))).toBe(false);
       expect(shallowMap.has(absoluteUrl('/works'))).toBe(false);

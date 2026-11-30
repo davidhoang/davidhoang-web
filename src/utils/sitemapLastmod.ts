@@ -116,6 +116,8 @@ function gitLastmodFromSources(relPaths: string[]): Date | undefined {
   if (!relPaths.every((path) => existsSync(join(process.cwd(), path)))) return undefined;
 
   try {
+    // Build steps can refresh data after checkout, such as the newsletter archive.
+    readGit(['--literal-pathspecs', 'diff', '--quiet', 'HEAD', '--', ...relPaths]);
     const dates = relPaths.map((path) => new Date(
       readGit(['--literal-pathspecs', 'log', '-1', '--format=%cI', '--', path]),
     ));
