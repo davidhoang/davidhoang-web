@@ -25,6 +25,14 @@ import {
   saveRecentSearch,
   type CommandPaletteSearchItem as SearchItem,
 } from '../utils/commandPaletteSearch';
+import {
+  applyPageInertLock,
+  capturePageInertLock,
+  clearModalDialogSurface,
+  releasePageInertLock,
+  setModalDialogSurface,
+  type PageInertLock,
+} from '../utils/pageInertLock';
 
 const SEARCH_INDEX_URL = '/search-index.json';
 
@@ -233,10 +241,12 @@ export function initCommandPalette() {
   const dropdown = nav?.querySelector<HTMLElement>('.cmd-palette-dropdown');
 
   const liveRegion = document.getElementById('cmdPaletteLive');
+  const mobileMenu = document.getElementById('mobileMenu');
 
   if (!nav || !input || !results || !desktopNav || !dropdown) return;
 
   let activeIndex = -1;
+  let pageInertLock: PageInertLock = [];
   let triggerElement: HTMLElement | null = null;
   let searchIndex: SearchItem[] = [];
   let indexLoadId = 0;
@@ -250,7 +260,17 @@ export function initCommandPalette() {
     widthAnimation?.cancel();
     nav!.classList.toggle('cmd-palette-active', isOpen);
     dropdown!.inert = !isOpen;
-    if (!isOpen) nav!.classList.remove('cmd-palette-has-results');
+    if (isOpen) {
+      setModalDialogSurface(dropdown!, { labelledBy: 'cmdPaletteInput' });
+      const exclude = mobileMenu ? [nav!, mobileMenu] : [nav!];
+      pageInertLock = capturePageInertLock(...exclude);
+      applyPageInertLock(pageInertLock);
+    } else {
+      clearModalDialogSurface(dropdown!);
+      releasePageInertLock(pageInertLock);
+      pageInertLock = [];
+      nav!.classList.remove('cmd-palette-has-results');
+    }
 
     const toWidth = nav!.offsetWidth;
     if (window.innerWidth <= 767 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -540,6 +560,12 @@ export function initCommandPalette() {
     }
   }
 
+  function handleBeforeSwap() {
+    if (nav!.classList.contains('cmd-palette-active')) {
+      close();
+    }
+  }
+
   // Global shortcuts (⌘K, arrow forwarding)
   function handleGlobalKeydown(e: KeyboardEvent) {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -570,11 +596,15 @@ export function initCommandPalette() {
   results.addEventListener('click', handleResultClick as EventListener);
   document.addEventListener('click', handleDocumentClick as EventListener);
   document.addEventListener('keydown', handleGlobalKeydown);
+  document.addEventListener('astro:before-swap', handleBeforeSwap);
 
   // --- Cleanup function for teardown ---
   _cleanup = () => {
     indexLoadId++;
     widthAnimation?.cancel();
+    if (nav.classList.contains('cmd-palette-active')) {
+      close();
+    }
     nav.removeEventListener('click', handleNavClick);
     desktopNav.removeEventListener('click', handleDesktopNavClick as EventListener);
     input.removeEventListener('input', handleInput);
@@ -582,5 +612,6 @@ export function initCommandPalette() {
     results.removeEventListener('click', handleResultClick as EventListener);
     document.removeEventListener('click', handleDocumentClick as EventListener);
     document.removeEventListener('keydown', handleGlobalKeydown);
+    document.removeEventListener('astro:before-swap', handleBeforeSwap);
   };
 }

@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const pageInertLock = readFileSync(join(process.cwd(), 'src/utils/pageInertLock.ts'), 'utf-8');
+const commandPalette = readFileSync(join(process.cwd(), 'src/scripts/command-palette.ts'), 'utf-8');
+const mobileMenu = readFileSync(join(process.cwd(), 'src/scripts/nav-mobile-menu.ts'), 'utf-8');
+
+describe('modal surfaces (PCD-276)', () => {
+  it('exposes dialog + page inert helpers', () => {
+    expect(pageInertLock).toMatch(/setModalDialogSurface/);
+    expect(pageInertLock).toMatch(/aria-modal/);
+    expect(pageInertLock).toMatch(/capturePageInertLock/);
+  });
+
+  it('wires command palette dialog semantics, background inert, and route teardown', () => {
+    expect(commandPalette).toMatch(/setModalDialogSurface\(dropdown!/);
+    expect(commandPalette).toMatch(/labelledBy: 'cmdPaletteInput'/);
+    expect(commandPalette).toMatch(/applyPageInertLock/);
+    expect(commandPalette).toMatch(/clearModalDialogSurface/);
+    expect(commandPalette).toMatch(/astro:before-swap/);
+  });
+
+  it('wires mobile menu dialog semantics and background inert', () => {
+    expect(mobileMenu).toMatch(/setModalDialogSurface\(mobileMenu\)/);
+    expect(mobileMenu).toMatch(/capturePageInertLock/);
+    expect(mobileMenu).toMatch(/clearModalDialogSurface\(mobileMenu\)/);
+    expect(mobileMenu).toMatch(/astro:before-swap/);
+  });
+});
