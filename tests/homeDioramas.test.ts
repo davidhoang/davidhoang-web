@@ -67,6 +67,14 @@ describe('web-ready clay homes', () => {
     );
     expect(pageSource).toMatch(/robots="noindex,\s*follow"/);
   });
+  it('defers /now home poster fetches until the stage is on-screen', () => {
+    const viewer = readFileSync(new URL('../src/components/homes/HomeViewer.tsx', import.meta.url), 'utf8');
+    expect(viewer).toMatch(/setPosterSrc/);
+    expect(viewer).not.toMatch(/className="home-viewer__poster[^"]*"[^>]*src=\{posterUrl\}/);
+    const nowPage = readFileSync(new URL('../src/pages/now.astro', import.meta.url), 'utf8');
+    expect(nowPage).toMatch(/posterUrl="\/images\/homes\//);
+  });
+
   it('retains Kai as a separate mesh with his vertex-painted tabby coat', () => {
     const { json } = readGlb('greco-court');
     const kai = json.nodes.find((node: { name: string }) => node.name === 'Kai');
