@@ -107,6 +107,9 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
           gapVw={2}
           cardWidthVw={22}
           enableLiquidBlobs={!reducedMotion}
+          lazyLoadCoverImages
+          coverIntrinsicWidth={600}
+          coverIntrinsicHeight={600}
           onItemClick={onItemClick}
           className="poc-infinite-grid !min-h-0 !h-full !bg-[var(--color-bg)]"
           cardClassName="poc-infinite-grid__card"

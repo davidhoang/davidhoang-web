@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useEffect, useCallback, forwardRef } from 'react';
+import React, { useRef, useEffect, useCallback, forwardRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface GridItem {
@@ -21,6 +21,69 @@ export interface LiquidGlassInfiniteGridProps extends React.HTMLAttributes<HTMLD
   onItemClick?: (item: GridItem) => void;
   cardClassName?: string;
   itemClassName?: string;
+  /** Defer cover fetches until cards are near the viewport (PoC subscribe canvas). */
+  lazyLoadCoverImages?: boolean;
+  coverIntrinsicWidth?: number;
+  coverIntrinsicHeight?: number;
+}
+
+type GridCoverImageProps = {
+  src: string;
+  alt: string;
+  className?: string;
+  lazy?: boolean;
+  width: number;
+  height: number;
+};
+
+function GridCoverImage({ src, alt, className, lazy = false, width, height }: GridCoverImageProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [resolvedSrc, setResolvedSrc] = useState<string | null>(lazy ? null : src);
+
+  useEffect(() => {
+    if (!lazy) {
+      setResolvedSrc(src);
+      return;
+    }
+
+    const host = hostRef.current;
+    if (!host) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setResolvedSrc(src);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setResolvedSrc(src);
+          observer.disconnect();
+        }
+      },
+      { root: null, rootMargin: '400px', threshold: 0 },
+    );
+
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [lazy, src]);
+
+  return (
+    <div ref={hostRef} className="h-full w-full">
+      <img
+        src={resolvedSrc ?? undefined}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={lazy ? 'lazy' : 'eager'}
+        decoding="async"
+        fetchPriority={lazy ? 'auto' : 'high'}
+        draggable={false}
+        referrerPolicy="no-referrer"
+        className={className}
+      />
+    </div>
+  );
 }
 
 export const DEFAULT_GRID_ITEMS: GridItem[] = [
@@ -78,10 +141,25 @@ export interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElemen
   item: GridItem;
   aspectRatio?: string;
   imageClassName?: string;
+  lazyLoadCoverImage?: boolean;
+  coverIntrinsicWidth?: number;
+  coverIntrinsicHeight?: number;
 }
 
 export const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
-  ({ item, className, imageClassName, aspectRatio = '1 / 1', ...props }, ref) => {
+  (
+    {
+      item,
+      className,
+      imageClassName,
+      aspectRatio = '1 / 1',
+      lazyLoadCoverImage = false,
+      coverIntrinsicWidth = 600,
+      coverIntrinsicHeight = 600,
+      ...props
+    },
+    ref,
+  ) => {
     return (
       <div
         ref={ref}
@@ -97,16 +175,15 @@ export const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
               style={{ aspectRatio }}
             >
               {item.imageUrl && (
-                <img
+                <GridCoverImage
                   src={item.imageUrl}
                   alt={item.title}
-                  fetchPriority="high"
-                  decoding="async"
-                  draggable={false}
-                  referrerPolicy="no-referrer"
+                  lazy={lazyLoadCoverImage}
+                  width={coverIntrinsicWidth}
+                  height={coverIntrinsicHeight}
                   className={cn(
                     'w-full h-full object-contain object-center select-none pointer-events-none transition-transform duration-200 ease-out group-hover:scale-105',
-                    imageClassName
+                    imageClassName,
                   )}
                 />
               )}
@@ -142,6 +219,9 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       className,
       cardClassName,
       itemClassName,
+      lazyLoadCoverImages = false,
+      coverIntrinsicWidth = 600,
+      coverIntrinsicHeight = 600,
       size: _size,
       ...props
     }: LiquidGlassInfiniteGridProps & { size?: string },
@@ -420,7 +500,13 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
                         }}
                         className={cn('select-none', itemClassName)}
                       >
-                        <LiquidGlassCard item={item} className={cardClassName} />
+                        <LiquidGlassCard
+                          item={item}
+                          className={cardClassName}
+                          lazyLoadCoverImage={lazyLoadCoverImages}
+                          coverIntrinsicWidth={coverIntrinsicWidth}
+                          coverIntrinsicHeight={coverIntrinsicHeight}
+                        />
                       </div>
                     ))}
                   </div>
