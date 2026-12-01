@@ -34,9 +34,19 @@ type GridCoverImageProps = {
   lazy?: boolean;
   width: number;
   height: number;
+  /** Clipping container for lazy load (infinite grid overflow-hidden section). */
+  intersectionRoot?: HTMLElement | null;
 };
 
-function GridCoverImage({ src, alt, className, lazy = false, width, height }: GridCoverImageProps) {
+function GridCoverImage({
+  src,
+  alt,
+  className,
+  lazy = false,
+  width,
+  height,
+  intersectionRoot,
+}: GridCoverImageProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [resolvedSrc, setResolvedSrc] = useState<string | null>(lazy ? null : src);
 
@@ -54,6 +64,9 @@ function GridCoverImage({ src, alt, className, lazy = false, width, height }: Gr
       return;
     }
 
+    const root = intersectionRoot ?? null;
+    if (!root) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -61,12 +74,12 @@ function GridCoverImage({ src, alt, className, lazy = false, width, height }: Gr
           observer.disconnect();
         }
       },
-      { root: null, rootMargin: '400px', threshold: 0 },
+      { root, rootMargin: '400px', threshold: 0 },
     );
 
     observer.observe(host);
     return () => observer.disconnect();
-  }, [lazy, src]);
+  }, [intersectionRoot, lazy, src]);
 
   return (
     <div ref={hostRef} className="h-full w-full">
@@ -144,6 +157,7 @@ interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   lazyLoadCoverImage?: boolean;
   coverIntrinsicWidth?: number;
   coverIntrinsicHeight?: number;
+  coverIntersectionRoot?: HTMLElement | null;
 }
 
 const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
@@ -156,6 +170,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
       lazyLoadCoverImage = false,
       coverIntrinsicWidth = 600,
       coverIntrinsicHeight = 600,
+      coverIntersectionRoot = null,
       ...props
     },
     ref,
@@ -179,6 +194,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
                   src={item.imageUrl}
                   alt={item.title}
                   lazy={lazyLoadCoverImage}
+                  intersectionRoot={coverIntersectionRoot}
                   width={coverIntrinsicWidth}
                   height={coverIntrinsicHeight}
                   className={cn(
@@ -228,6 +244,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
     ref
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const [coverIntersectionRoot, setCoverIntersectionRoot] = useState<HTMLElement | null>(null);
     const gridMatrixRef = useRef<HTMLDivElement>(null);
     const singleBlockRef = useRef<HTMLDivElement>(null);
 
@@ -242,6 +259,13 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
     const lastPointer = useRef({ x: 0, y: 0, time: 0 });
     const dragDistance = useRef(0);
     const isInitialized = useRef(false);
+
+    const assignContainerRef = useCallback((node: HTMLDivElement | null) => {
+      containerRef.current = node;
+      if (lazyLoadCoverImages) {
+        setCoverIntersectionRoot(node);
+      }
+    }, [lazyLoadCoverImages]);
 
     const measureAndCenter = useCallback(() => {
       const block = singleBlockRef.current;
@@ -432,7 +456,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
         `}</style>
 
         <section
-          ref={containerRef}
+          ref={assignContainerRef}
           tabIndex={0}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -504,6 +528,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
                           item={item}
                           className={cardClassName}
                           lazyLoadCoverImage={lazyLoadCoverImages}
+                          coverIntersectionRoot={coverIntersectionRoot}
                           coverIntrinsicWidth={coverIntrinsicWidth}
                           coverIntrinsicHeight={coverIntrinsicHeight}
                         />
