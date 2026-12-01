@@ -244,6 +244,21 @@ describe('legacy RSS path aliases (vercel.json)', () => {
     });
   });
 
+  it.each([
+    '/notes/rss.xml',
+    '/notes/feed.xml',
+    '/notes/rss',
+    '/notes/feed',
+  ] as const)('redirects %s to /rss/notes.xml', (source) => {
+    const redirect = vercel.redirects?.find(
+      (entry: { source?: string }) => entry.source === source,
+    );
+    expect(redirect).toMatchObject({
+      destination: '/rss/notes.xml',
+      statusCode: 301,
+    });
+  });
+
   it('redirects /rss/writing to /rss/writing.xml', () => {
     const redirect = vercel.redirects?.find(
       (entry: { source?: string }) => entry.source === '/rss/writing',
