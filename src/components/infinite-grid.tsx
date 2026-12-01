@@ -86,7 +86,7 @@ function GridCoverImage({ src, alt, className, lazy = false, width, height }: Gr
   );
 }
 
-export const DEFAULT_GRID_ITEMS: GridItem[] = [
+const DEFAULT_GRID_ITEMS: GridItem[] = [
   {
     id: 'a-01',
     title: 'A-01 OVER-EAR STUDIO',
@@ -137,7 +137,7 @@ export const DEFAULT_GRID_ITEMS: GridItem[] = [
   },
 ];
 
-export interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   item: GridItem;
   aspectRatio?: string;
   imageClassName?: string;
@@ -146,7 +146,7 @@ export interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElemen
   coverIntrinsicHeight?: number;
 }
 
-export const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
+const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
   (
     {
       item,
@@ -520,8 +520,3 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
   }
 );
 LiquidGlassInfiniteGrid.displayName = 'LiquidGlassInfiniteGrid';
-
-/** Docs / CLI alias — same as LiquidGlassInfiniteGrid. */
-export const InfiniteGrid = LiquidGlassInfiniteGrid;
-
-export default LiquidGlassInfiniteGrid;

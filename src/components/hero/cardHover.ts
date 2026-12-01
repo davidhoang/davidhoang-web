@@ -7,12 +7,6 @@ import type { MouseEvent } from 'react';
  */
 export const HERO_HOVER_EASE = [0.22, 1, 0.36, 1] as const;
 
-export const HERO_HOVER_TWEEN = {
-  type: 'tween' as const,
-  duration: 0.32,
-  ease: HERO_HOVER_EASE,
-};
-
 /** Absorbs Safari/iPad null `relatedTarget` and edge thrash before clearing hover. */
 export const HERO_HOVER_CLEAR_DELAY_MS = 120;
 

@@ -17,6 +17,8 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
   // On phones and with Save-Data on, the scene (three.js plus the model) loads
   // only when asked for; the poster stands in until then.
   const [requested, setRequested] = useState(true);
+  /** Posters are large; don't hit the network until the stage is on-screen (or the user opts into 3D). */
+  const [posterSrc, setPosterSrc] = useState<string | undefined>(undefined);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const [revision, setRevision] = useState(0);
@@ -33,6 +35,9 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
     const update = () => setActive(onscreen && document.visibilityState === 'visible');
     const io = new IntersectionObserver(([entry]) => {
       onscreen = entry.isIntersecting;
+      if (entry.isIntersecting) {
+        setPosterSrc((current) => current ?? posterUrl);
+      }
       update();
     }, { threshold: 0.05 });
     io.observe(stage);
@@ -41,17 +46,35 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
       io.disconnect();
       document.removeEventListener('visibilitychange', update);
     };
-  }, []);
+  }, [posterUrl]);
   const onReady = useCallback(() => setReady(true), []);
+  const requestScene = useCallback(() => {
+    setRequested(true);
+    setPosterSrc((current) => current ?? posterUrl);
+  }, [posterUrl]);
   const description = homeDescription(kind);
   const peekLabel = homePeekLabel(kind, view, name);
-  const fallback = <div className="home-viewer__fallback"><img src={posterUrl} alt={description} /><p className="text-caption">The 3D view is unavailable. Here’s the rendered miniature.</p></div>;
+  const fallback = posterSrc ? (
+    <div className="home-viewer__fallback">
+      <img src={posterSrc} alt={description} decoding="async" />
+      <p className="text-caption">The 3D view is unavailable. Here’s the rendered miniature.</p>
+    </div>
+  ) : (
+    <div className="home-viewer__fallback" role="status" aria-live="polite" />
+  );
   return <figure className="home-viewer" aria-labelledby={`${kind}-title`}>
     <div className="home-viewer__stage" ref={stageRef}>
       <SceneBoundary fallback={fallback}>
-        {!ready && <img className="home-viewer__poster loaded" src={posterUrl} alt={description} loading="lazy" decoding="async" />}
+        {!ready && posterSrc ? (
+          <img
+            className="home-viewer__poster loaded"
+            src={posterSrc}
+            alt={description}
+            decoding="async"
+          />
+        ) : null}
         {mounted && !requested && <div className="home-viewer__start">
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setRequested(true)}>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={requestScene}>
             Explore {name} in 3D
           </button>
         </div>}

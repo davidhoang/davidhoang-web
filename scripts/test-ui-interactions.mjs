@@ -42,6 +42,13 @@ try {
   await page.locator('#cmdPaletteResults .cmd-palette-item').first().waitFor();
   assert.ok(await focused('#cmdPaletteInput'));
   assert.equal(await page.locator('#cmdPaletteInput').getAttribute('aria-expanded'), 'true');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('role'), 'dialog');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('aria-modal'), 'true');
+  assert.equal(
+    await page.locator('.cmd-palette-dropdown').getAttribute('aria-labelledby'),
+    'cmdPaletteInput',
+  );
+  assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
   await page.locator('#cmdPaletteInput').fill('design');
   assert.ok(await visible('.cmd-palette-item') > 0);
   await page.keyboard.press('ArrowDown');
@@ -56,7 +63,10 @@ try {
   );
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#cmdPalette').evaluate((el) => el.closest('.site-nav')?.classList.contains('cmd-palette-active') ?? false), false);
-  check('Search keyboard entry, results, navigation, and Escape');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('role'), null);
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('aria-modal'), null);
+  assert.equal(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert), false);
+  check('Search keyboard entry, results, navigation, dialog semantics, inert background, and Escape');
 
   await page.locator('.desktop-nav a[href="/writing"]').click();
   await page.waitForURL('**/writing');
@@ -91,6 +101,9 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
+  assert.equal(await page.locator('#mobileMenu').getAttribute('role'), 'dialog');
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), 'true');
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-label'), 'Mobile menu');
   assert.ok(await page.locator('.content-filter-wrapper').evaluate(el => el.inert));
   assert.ok(await focused('#mobileMenu .mobile-menu__links > li:first-child > a'));
   await page.keyboard.press('Shift+Tab');
@@ -102,6 +115,8 @@ try {
   await page.keyboard.press('Escape');
   assert.ok(await focused('#menuButton'));
   assert.equal(await visible('#mobileMenu'), 0);
+  assert.equal(await page.locator('#mobileMenu').getAttribute('role'), null);
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), null);
   assert.equal(await page.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
