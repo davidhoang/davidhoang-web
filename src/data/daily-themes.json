@@ -1,6 +1,365 @@
 {
   "themes": [
     {
+      "name": "Slab & Canopy",
+      "description": "A Niemeyer terrace at night — generous architectural forms, deep shade, and a single pool of turquoise light cutting through the green dark.",
+      "colors": {
+        "colorScheme": "triadic",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C2B1E",
+          "--color-bg": "#E8F0E9",
+          "--color-link": "#007469",
+          "--color-link-hover": "#00695C",
+          "--color-border": "#B2C4B4",
+          "--color-muted": "#4F6952",
+          "--color-sidebar-bg": "#DDE8DE",
+          "--color-nav-bg": "#E8F0E9",
+          "--color-nav-text": "#1C2B1E",
+          "--color-card-bg": "#DCE9DD"
+        },
+        "dark": {
+          "--color-text": "#E4EDE5",
+          "--color-bg": "#0D1F22",
+          "--color-link": "#4DD0C4",
+          "--color-link-hover": "#80E8DF",
+          "--color-border": "#1E3D3A",
+          "--color-muted": "#6BA8A0",
+          "--color-sidebar-bg": "#111F22",
+          "--color-nav-bg": "#0D1F22",
+          "--color-nav-text": "#E4EDE5",
+          "--color-card-bg": "#132426"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Cormorant Garamond",
+          "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "DM Sans",
+          "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "filled",
+        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
+        "borderWidth": "0px",
+        "padding": "2rem"
+      },
+      "layout": {
+        "borderRadius": "20px",
+        "containerMaxWidth": "1200px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "2rem",
+        "gridStyle": "asymmetric"
+      },
+      "hero": {
+        "layout": "cinematic"
+      },
+      "links": {
+        "style": "color-only"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "vivid",
+        "hover": "glow",
+        "opacity": "1",
+        "borderRadius": "16px"
+      },
+      "footer": {
+        "style": "boxed"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#0D1F22",
+          "#132426"
+        ]
+      },
+      "font": {
+        "name": "Cormorant Garamond",
+        "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+        "category": "serif",
+        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "gallery",
+        "name": "Immersive Gallery",
+        "dominantPrimitive": "image"
+      },
+      "date": "2026-12-01",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Slab & Canopy",
+              "subtitle": "December 1, 2026"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "div2",
+              "mid",
+              "div3",
+              "bot"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "A Niemeyer terrace at night. Broad concrete arms, deep vegetal shade — and one turquoise pool of light that makes the whole darkness worth it.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1C2B1E",
+                  "label": "Canopy"
+                },
+                {
+                  "hex": "#E8F0E9",
+                  "label": "Terrace"
+                },
+                {
+                  "hex": "#007469",
+                  "label": "Pool"
+                },
+                {
+                  "hex": "#4F6952",
+                  "label": "Shade"
+                },
+                {
+                  "hex": "#DCE9DD",
+                  "label": "Card"
+                },
+                {
+                  "hex": "#B2C4B4",
+                  "label": "Border"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "left",
+              "right"
+            ]
+          },
+          "left": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "heading",
+              "badges",
+              "tokens"
+            ]
+          },
+          "heading": {
+            "type": "TypeSample",
+            "props": {
+              "text": "One pool of light",
+              "variant": "heading",
+              "weight": "600"
+            },
+            "children": []
+          },
+          "badges": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "triadic",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "radius",
+                  "value": "20px"
+                },
+                {
+                  "name": "card",
+                  "value": "filled"
+                },
+                {
+                  "name": "link",
+                  "value": "color-only"
+                },
+                {
+                  "name": "image",
+                  "value": "vivid / hover glow"
+                }
+              ]
+            },
+            "children": []
+          },
+          "right": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "hero",
+              "grid"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "cinematic",
+              "label": "Cinematic hero"
+            },
+            "children": []
+          },
+          "grid": {
+            "type": "LayoutPreview",
+            "props": {
+              "style": "asymmetric"
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "bot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "meta",
+              "cta"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "heading",
+                  "value": "Cormorant Garamond"
+                },
+                {
+                  "label": "body",
+                  "value": "DM Sans"
+                },
+                {
+                  "label": "grid",
+                  "value": "asymmetric"
+                },
+                {
+                  "label": "footer",
+                  "value": "boxed"
+                },
+                {
+                  "label": "shader",
+                  "value": "none"
+                }
+              ]
+            },
+            "children": []
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Slab & Canopy",
+              "action": "apply-theme",
+              "date": "2026-12-01"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Wet Asphalt Reverie",
       "description": "A scholarly evening journal where rain-soaked stillness meets warm candlelight — dense serif reading columns breathing inside generous margins.",
       "colors": {
@@ -2181,381 +2540,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Last Set Standing",
-      "description": "Dense typographic rhythm against oxblood and tarnished brass — a poster pulled off a smoky wall at closing time.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A0E0A",
-          "--color-bg": "#F5EDE0",
-          "--color-link": "#8B1A1A",
-          "--color-link-hover": "#B63629",
-          "--color-border": "#C4A97A",
-          "--color-muted": "#745D44",
-          "--color-sidebar-bg": "#EDE0CE",
-          "--color-nav-bg": "#F5EDE0",
-          "--color-nav-text": "#1A0E0A",
-          "--color-card-bg": "#EDE0CE"
-        },
-        "dark": {
-          "--color-text": "#F0E6D0",
-          "--color-bg": "#1C1410",
-          "--color-link": "#C9A84C",
-          "--color-link-hover": "#E8C96A",
-          "--color-border": "#5A3E28",
-          "--color-muted": "#987E66",
-          "--color-sidebar-bg": "#231810",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F0E6D0",
-          "--color-card-bg": "#231810"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bebas Neue",
-          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-          "category": "display",
-          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Source Serif 4",
-          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "2",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "flat",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1150px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "split"
-      },
-      "hero": {
-        "layout": "editorial"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "duotone",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "split"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#C9A84C",
-          "#8B1A1A"
-        ]
-      },
-      "font": {
-        "name": "Bebas Neue",
-        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-        "category": "display",
-        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "poster",
-        "name": "Graphic Poster",
-        "dominantPrimitive": "type"
-      },
-      "date": "2026-11-24",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Last Set Standing",
-              "subtitle": "Nov 24, 2026 — Daily UI Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "s1",
-              "palette",
-              "div2",
-              "s2",
-              "s3",
-              "div3",
-              "s4",
-              "apply"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Oxblood ink and tarnished brass. The poster still clings to the wall — set list smeared, smoke-thick air, last call already called. This is typographic survival.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "h1",
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "h1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "LAST SET STANDING",
-              "variant": "heading",
-              "weight": "900"
-            },
-            "children": []
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "flat card",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#1A0E0A",
-                  "label": "Char"
-                },
-                {
-                  "hex": "#8B1A1A",
-                  "label": "Oxblood"
-                },
-                {
-                  "hex": "#C0392B",
-                  "label": "Ember"
-                },
-                {
-                  "hex": "#C4A97A",
-                  "label": "Brass"
-                },
-                {
-                  "hex": "#F5EDE0",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#745D44",
-                  "label": "Muted"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero",
-              "meta"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "editorial",
-              "label": "Editorial Hero"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Split"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Editorial"
-                },
-                {
-                  "label": "Link style",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px — razor flat"
-                },
-                {
-                  "label": "Image",
-                  "value": "Duotone / hover colorize"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Split-complementary"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "lay",
-              "tok"
-            ]
-          },
-          "lay": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "split"
-            },
-            "children": []
-          },
-          "tok": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#8B1A1A"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#C4A97A"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EDE0"
-                },
-                {
-                  "name": "--font-heading",
-                  "value": "Bebas Neue"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "Source Serif 4"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "cap",
-              "b4"
-            ]
-          },
-          "cap": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Dense rhythm. No apologies. The wall keeps the memory when the crowd forgets.",
-              "variant": "caption"
-            },
-            "children": []
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "serif body",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "apply": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Last Set Standing",
-              "action": "apply-theme",
-              "date": "2026-11-24"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-11-30"
+  "currentDate": "2026-12-01"
 }
