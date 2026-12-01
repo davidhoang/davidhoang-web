@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useRef, useEffect, useCallback, forwardRef, useState } from 'react';
+import React, { useRef, useEffect, useCallback, forwardRef, useState, useMemo } from 'react';
 import { cn } from '@/lib/utils';
+import { createCoverLoadRegistry, type CoverLoadRegistry } from '@/utils/coverLoadRegistry';
 
 export interface GridItem {
   id: string | number;
@@ -36,7 +37,18 @@ type GridCoverImageProps = {
   height: number;
   /** Clipping container for lazy load (infinite grid overflow-hidden section). */
   intersectionRoot?: HTMLElement | null;
+  coverLoadRegistry?: CoverLoadRegistry | null;
 };
+
+function resolveLazyCoverSrc(
+  lazy: boolean,
+  src: string,
+  registry: CoverLoadRegistry | null | undefined,
+): string | null {
+  if (!lazy) return src;
+  if (registry?.isLoaded(src)) return src;
+  return null;
+}
 
 function GridCoverImage({
   src,
@@ -46,9 +58,12 @@ function GridCoverImage({
   width,
   height,
   intersectionRoot,
+  coverLoadRegistry,
 }: GridCoverImageProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [resolvedSrc, setResolvedSrc] = useState<string | null>(lazy ? null : src);
+  const [resolvedSrc, setResolvedSrc] = useState<string | null>(() =>
+    resolveLazyCoverSrc(lazy, src, coverLoadRegistry),
+  );
 
   useEffect(() => {
     if (!lazy) {
@@ -56,20 +71,37 @@ function GridCoverImage({
       return;
     }
 
-    const host = hostRef.current;
-    if (!host) return;
-
-    if (typeof IntersectionObserver === 'undefined') {
+    if (coverLoadRegistry?.isLoaded(src)) {
       setResolvedSrc(src);
       return;
     }
 
+    const unsubscribe = coverLoadRegistry?.subscribe(() => {
+      if (coverLoadRegistry.isLoaded(src)) {
+        setResolvedSrc(src);
+      }
+    });
+
+    const host = hostRef.current;
+    if (!host) {
+      return () => unsubscribe?.();
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      coverLoadRegistry?.markLoaded(src);
+      setResolvedSrc(src);
+      return () => unsubscribe?.();
+    }
+
     const root = intersectionRoot ?? null;
-    if (!root) return;
+    if (!root) {
+      return () => unsubscribe?.();
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
+          coverLoadRegistry?.markLoaded(src);
           setResolvedSrc(src);
           observer.disconnect();
         }
@@ -78,8 +110,11 @@ function GridCoverImage({
     );
 
     observer.observe(host);
-    return () => observer.disconnect();
-  }, [intersectionRoot, lazy, src]);
+    return () => {
+      unsubscribe?.();
+      observer.disconnect();
+    };
+  }, [coverLoadRegistry, intersectionRoot, lazy, src]);
 
   return (
     <div ref={hostRef} className="h-full w-full">
@@ -158,6 +193,7 @@ interface LiquidGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   coverIntrinsicWidth?: number;
   coverIntrinsicHeight?: number;
   coverIntersectionRoot?: HTMLElement | null;
+  coverLoadRegistry?: CoverLoadRegistry | null;
 }
 
 const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
@@ -171,6 +207,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
       coverIntrinsicWidth = 600,
       coverIntrinsicHeight = 600,
       coverIntersectionRoot = null,
+      coverLoadRegistry = null,
       ...props
     },
     ref,
@@ -195,6 +232,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
                   alt={item.title}
                   lazy={lazyLoadCoverImage}
                   intersectionRoot={coverIntersectionRoot}
+                  coverLoadRegistry={coverLoadRegistry}
                   width={coverIntrinsicWidth}
                   height={coverIntrinsicHeight}
                   className={cn(
@@ -245,6 +283,10 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [coverIntersectionRoot, setCoverIntersectionRoot] = useState<HTMLElement | null>(null);
+    const coverLoadRegistry = useMemo(
+      () => (lazyLoadCoverImages ? createCoverLoadRegistry() : null),
+      [lazyLoadCoverImages],
+    );
     const gridMatrixRef = useRef<HTMLDivElement>(null);
     const singleBlockRef = useRef<HTMLDivElement>(null);
 
@@ -529,6 +571,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
                           className={cardClassName}
                           lazyLoadCoverImage={lazyLoadCoverImages}
                           coverIntersectionRoot={coverIntersectionRoot}
+                          coverLoadRegistry={coverLoadRegistry}
                           coverIntrinsicWidth={coverIntrinsicWidth}
                           coverIntrinsicHeight={coverIntrinsicHeight}
                         />
