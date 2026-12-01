@@ -132,6 +132,11 @@ describe('built sitemap output (when dist/ exists)', () => {
       combined.indexOf('</url>', combined.indexOf(`<loc>${writingPost}</loc>`)) + 6,
     );
     expect(postBlock).toContain('<lastmod>');
+
+    const urlCount = locs.length;
+    const lastmodCount = lastmods.length;
+    expect(lastmodCount).toBeGreaterThanOrEqual(33);
+    expect(lastmodCount).toBeLessThanOrEqual(urlCount);
   });
 
   it('does not advertise excluded prototype routes when dist is present', () => {
