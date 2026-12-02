@@ -1,0 +1,17 @@
+---
+import { footerBrand } from '../data/navigation';
+import { accessibleNameWithVisibleLabel } from '../utils/accessibleName';
+
+const homeLabel = accessibleNameWithVisibleLabel('DH', 'David Hoang homepage');
+---
+
+<!--
+  Minimal contentinfo for routes that hide the full footer grid (immersive / focused layouts).
+  Preserves landmark semantics without the multi-column footer chrome.
+-->
+<footer class="site-footer site-footer--landmark-minimal" role="contentinfo" aria-label="Site footer">
+  <div class="container site-footer--landmark-minimal__inner">
+    <a href="/" class="footer-logo" aria-label={homeLabel}>DH</a>
+    <p class="footer-tagline">{footerBrand.tagline}</p>
+  </div>
+</footer>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import FooterLandmark from '../components/FooterLandmark.astro';
 import DailyThemeToggle from '../components/DailyThemeToggle.astro';
 import FontPreloader from '../components/FontPreloader.astro';
 import Analytics from '@vercel/analytics/astro';
@@ -698,7 +699,9 @@ const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.heig
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Outside .content-filter-wrapper so position:fixed is viewport-based (filter on wrapper breaks fixed descendants). -->
-    <Navigation />
+    <header class="site-header" role="banner">
+      <Navigation />
+    </header>
     <!-- Filter wrapper for mood/intensity effects -->
     <div class="content-filter-wrapper">
       <div class="shader-background-shell" transition:persist="shader-background"></div>
@@ -706,7 +709,7 @@ const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.heig
         <main id="main-content" class={containerClass} tabindex="-1">
           <slot />
         </main>
-        {!hideFooter && <Footer />}
+        {hideFooter ? <FooterLandmark /> : <Footer />}
       </div>
     </div>
     <div transition:persist="daily-theme-toggle">
