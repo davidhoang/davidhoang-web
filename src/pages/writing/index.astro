@@ -124,7 +124,7 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     </div>
   </header>
 
-  <div data-view-panel="editorial" id="writing-panel-editorial" role="tabpanel" aria-labelledby="writing-tab-editorial" tabindex="0">
+  <div data-view-panel="editorial" id="writing-panel-editorial" role="tabpanel" aria-labelledby="writing-tab-editorial">
     {featured && (
       <section class="writing-spotlight" aria-label="Featured essay">
         <a href={`/writing/${featured.post.id}`} class="writing-spotlight__link link-plain">
@@ -188,7 +188,7 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     )}
   </div>
 
-  <div data-view-panel="list" id="writing-panel-list" role="tabpanel" aria-labelledby="writing-tab-list" tabindex="0" hidden>
+  <div data-view-panel="list" id="writing-panel-list" role="tabpanel" aria-labelledby="writing-tab-list" hidden>
     <section class="writing-feed" aria-label="Essay list">
       <ul class="writing-feed__list">
         {postsWithMeta.map(({ post, listThumb }) => (
@@ -230,7 +230,7 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     </section>
   </div>
 
-  <div data-view-panel="graph" id="writing-panel-graph" role="tabpanel" aria-labelledby="writing-tab-graph" tabindex="0" hidden>
+  <div data-view-panel="graph" id="writing-panel-graph" role="tabpanel" aria-labelledby="writing-tab-graph" hidden>
     <WritingGraph graph={graph} />
   </div>
 </WritingLayout>
