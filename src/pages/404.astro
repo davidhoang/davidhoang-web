@@ -22,7 +22,7 @@ import MainLayout from '../layouts/MainLayout.astro';
       <a href="/featured">Featured</a>
     </nav>
     <button type="button" class="cmd-hint text-caption" data-open-command-palette>
-      Or press <kbd>⌘</kbd><kbd>K</kbd> to search
+      Or press <kbd class="cmd-hint__mod" data-modifier-key>⌘</kbd><kbd>K</kbd> to search
     </button>
   </div>
 
@@ -149,6 +149,12 @@ import MainLayout from '../layouts/MainLayout.astro';
       outline-offset: var(--focus-ring-offset);
     }
 
+    .cmd-hint__mod {
+      display: inline-block;
+      min-width: 2.1em;
+      text-align: center;
+    }
+
     kbd {
       display: inline-block;
       padding: calc(var(--spacing-xs) - 0.1rem) calc(var(--spacing-xs) + 0.15rem);
@@ -231,4 +237,11 @@ import MainLayout from '../layouts/MainLayout.astro';
       }
     }
   </style>
+
+  <script>
+    import { applyModifierKeyLabels } from '../utils/keyboardPlatform';
+
+    applyModifierKeyLabels();
+    document.addEventListener('astro:page-load', () => applyModifierKeyLabels());
+  </script>
 </MainLayout>
