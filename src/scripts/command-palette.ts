@@ -28,6 +28,7 @@ import {
 import {
   applyPageInertLock,
   capturePageInertLock,
+  modalChromeExclusions,
   clearModalDialogSurface,
   releasePageInertLock,
   setModalDialogSurface,
@@ -262,8 +263,9 @@ export function initCommandPalette() {
     dropdown!.inert = !isOpen;
     if (isOpen) {
       setModalDialogSurface(dropdown!, { labelledBy: 'cmdPaletteInput' });
-      const exclude = mobileMenu ? [nav!, mobileMenu] : [nav!];
-      pageInertLock = capturePageInertLock(...exclude);
+      pageInertLock = capturePageInertLock(
+        ...modalChromeExclusions(nav!, ...(mobileMenu ? [mobileMenu] : [])),
+      );
       applyPageInertLock(pageInertLock);
     } else {
       clearModalDialogSurface(dropdown!);

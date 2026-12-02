@@ -2,6 +2,7 @@ import { BREAKPOINT_PHONE_MAX } from '../utils/breakpoints';
 import {
   applyPageInertLock,
   capturePageInertLock,
+  modalChromeExclusions,
   releasePageInertLock,
   setModalDialogSurface,
   clearModalDialogSurface,
@@ -44,7 +45,9 @@ export function initMobileMenu(): (() => void) | undefined {
     hamburger?.classList.add('is-active');
 
     setModalDialogSurface(mobileMenu);
-    pageInertLock = capturePageInertLock(...(nav ? [nav, mobileMenu] : [mobileMenu]));
+    pageInertLock = capturePageInertLock(
+      ...modalChromeExclusions(...(nav ? [nav, mobileMenu] : [mobileMenu])),
+    );
     applyPageInertLock(pageInertLock);
 
     openFrame = requestAnimationFrame(() => {
