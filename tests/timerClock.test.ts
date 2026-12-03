@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { TimerClock } from '../src/utils/timerClock';
+import { TimerClock } from '../src/shims/timerClock';
 
 describe('TimerClock', () => {
   it('starts on first getDelta when autoStart is true', () => {

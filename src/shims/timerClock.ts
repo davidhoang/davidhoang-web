@@ -1,7 +1,8 @@
-import { Timer } from 'three';
+import { Timer } from 'three-core';
 
 /**
  * Drop-in replacement for {@link THREE.Clock} backed by {@link THREE.Timer}.
+ * Lives under shims (not utils) so site-wide chunks never pull three via the alias.
  * Matches the Clock API that @react-three/fiber still expects (r183 deprecation).
  */
 export class TimerClock {
@@ -16,9 +17,8 @@ export class TimerClock {
   constructor(autoStart = true) {
     this.autoStart = autoStart;
     this.timer = new Timer();
-    if (typeof document !== 'undefined') {
-      this.timer.connect(document);
-    }
+    // Intentionally omit timer.connect(document): legacy Clock had no visibility
+    // listener, and R3F never disposes its internal Clock on unmount.
   }
 
   start(): void {
