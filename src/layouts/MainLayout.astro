@@ -131,6 +131,8 @@ interface Props {
   ogVideoSize?: { width: number; height: number };
   hideFooter?: boolean;
   pageType?: 'home' | 'blog' | 'about';
+  /** When true, defer UI font preloads so a cover/hero image can be LCP. */
+  imageLedLcp?: boolean;
   /** When true, skip mood filter on .content-filter-wrapper so position:sticky works (filter breaks sticky/fixed descendants). */
   disableContentMoodFilter?: boolean;
   /** Value for `<meta name="robots">` (e.g. `noindex, nofollow` for utility routes). */
@@ -148,6 +150,7 @@ const {
   ogVideoSize,
   hideFooter = false,
   pageType,
+  imageLedLcp = false,
   disableContentMoodFilter = false,
   robots = DEFAULT_PAGE_ROBOTS,
   containerClass = 'container',
@@ -293,6 +296,7 @@ const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.heig
     <!-- Intelligent Font Preloading System -->
     <FontPreloader
       pageType={detectedPageType}
+      imageLedLcp={imageLedLcp}
       themeFontNames={Array.from(neededFontFamilies)}
       themeLatinPreloadPaths={uniqueThemeLatinPreloads}
     />
