@@ -4,6 +4,20 @@ export type PageInertLock = Array<{ element: HTMLElement; wasInert: boolean }>;
 const NON_INERTABLE_TAGS = new Set(['SCRIPT', 'STYLE', 'LINK']);
 
 /** Body direct children to mark inert while a modal is open (nav / dialog roots stay interactive). */
+/** Include banner wrapper so modal inert does not trap focus inside header (PCD-276). */
+export function modalChromeExclusions(...roots: HTMLElement[]): HTMLElement[] {
+  const excluded = new Set(roots);
+  for (const root of roots) {
+    const nav = root.classList.contains('site-nav')
+      ? root
+      : root.querySelector<HTMLElement>('.site-nav');
+    const header = (nav ?? root).closest<HTMLElement>('.site-header');
+    if (header) excluded.add(header);
+    if (nav) excluded.add(nav);
+  }
+  return [...excluded];
+}
+
 export function capturePageInertLock(...exclude: HTMLElement[]): PageInertLock {
   const excludeSet = new Set(exclude);
   return Array.from(document.body.children)
