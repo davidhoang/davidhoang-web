@@ -10,6 +10,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { remarkImagePath } from './src/plugins/remarkImagePath.mjs';
 import { syncPublicImages } from './scripts/lib/sync-public-images.mjs';
 import { themeApplyMapPlugin } from './scripts/lib/theme-apply-map-plugin.mjs';
+import { vercelRedirectsDevPlugin } from './scripts/lib/vercel-redirects-dev-plugin.mjs';
 import { isIndexedSitemapPage } from './src/data/searchIndexConfig.ts';
 import { resolveSitemapLastmod } from './src/utils/sitemapLastmod.ts';
 
@@ -179,6 +180,7 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
+      vercelRedirectsDevPlugin(),
       serveRootMarkdownRoutesPlugin(),
       copyAssetsPlugin(),
       themeApplyMapPlugin(),
