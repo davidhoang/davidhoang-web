@@ -1,6 +1,355 @@
 {
   "themes": [
     {
+      "name": "Harbour Scatter",
+      "description": "Baltic stillness meets southwestern warmth — terracotta and fogged linen scattered across the viewport like postcards left on a cold dock at first light.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#2C1F14",
+          "--color-bg": "#FAF3E8",
+          "--color-link": "#B43B17",
+          "--color-link-hover": "#9E2F0E",
+          "--color-border": "#D9C9B0",
+          "--color-muted": "#716454",
+          "--color-sidebar-bg": "#F5EBD9",
+          "--color-nav-bg": "#FAF3E8",
+          "--color-nav-text": "#2C1F14",
+          "--color-card-bg": "#F2E8D8"
+        },
+        "dark": {
+          "--color-text": "#EDE0CC",
+          "--color-bg": "#1C1410",
+          "--color-link": "#E8694A",
+          "--color-link-hover": "#F08060",
+          "--color-border": "#3A2C1E",
+          "--color-muted": "#948473",
+          "--color-sidebar-bg": "#231A12",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#EDE0CC",
+          "--color-card-bg": "#261D15"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Syne",
+          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Lora",
+          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Lora', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "filled",
+        "shadow": "none",
+        "borderWidth": "0px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "12px",
+        "containerMaxWidth": "1100px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "standard"
+      },
+      "hero": {
+        "layout": "scattered"
+      },
+      "links": {
+        "style": "highlight"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "vivid",
+        "hover": "zoom",
+        "opacity": "1",
+        "borderRadius": "12px"
+      },
+      "footer": {
+        "style": "boxed"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#FAF3E8",
+          "#C8411A"
+        ]
+      },
+      "font": {
+        "name": "Syne",
+        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+        "category": "sans-serif",
+        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "playground",
+        "name": "Color Playground",
+        "dominantPrimitive": "surface"
+      },
+      "date": "2026-12-03",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Harbour Scatter",
+              "subtitle": "2026-12-03 — Daily Theme"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "s1",
+              "s2",
+              "div2",
+              "meta",
+              "div3",
+              "s3",
+              "btn"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Baltic stillness. Southwestern fire. Terracotta postcards scattered across fogged linen — left on a cold dock before the world wakes.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#FAF3E8",
+                  "label": "Linen"
+                },
+                {
+                  "hex": "#F2E8D8",
+                  "label": "Card"
+                },
+                {
+                  "hex": "#B43B17",
+                  "label": "Terracotta"
+                },
+                {
+                  "hex": "#D9C9B0",
+                  "label": "Border"
+                },
+                {
+                  "hex": "#716454",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#2C1F14",
+                  "label": "Ink"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "ty1",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "ty1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Harbour Scatter",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "Syne",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "filled card",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "split-comp",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hero",
+              "shader"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "scattered",
+              "label": "Scattered Hero"
+            },
+            "children": []
+          },
+          "shader": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#FAF3E8",
+                "#C8411A"
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "Scattered"
+                },
+                {
+                  "label": "Grid",
+                  "value": "Standard"
+                },
+                {
+                  "label": "Link style",
+                  "value": "Highlight"
+                },
+                {
+                  "label": "Radius",
+                  "value": "12px"
+                },
+                {
+                  "label": "Body font",
+                  "value": "Lora (serif)"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Boxed"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "tok"
+            ]
+          },
+          "tok": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#B43B17"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#FAF3E8"
+                },
+                {
+                  "name": "--color-card-bg",
+                  "value": "#F2E8D8"
+                },
+                {
+                  "name": "--color-muted",
+                  "value": "#716454"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "12px"
+                }
+              ]
+            },
+            "children": []
+          },
+          "btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Harbour Scatter",
+              "action": "apply-theme",
+              "date": "2026-12-03"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Last Set Standing",
       "description": "The final number before closing: dense technical type crowded against generous dark air, tarnished brass burning against near-black, a system that reads like a printed program left on an empty stool.",
       "colors": {
@@ -2221,371 +2570,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Overexposed Vellichor",
-      "description": "Late-night gallery stillness filtered through faded instant film — bleached surfaces, deep shadow pools, and a single magenta pulse holding everything together.",
-      "colors": {
-        "colorScheme": "analogous",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A0F0A",
-          "--color-bg": "#F5EFE6",
-          "--color-link": "#C2185B",
-          "--color-link-hover": "#880E4F",
-          "--color-border": "#D4C5B5",
-          "--color-muted": "#716456",
-          "--color-sidebar-bg": "#EDE4D8",
-          "--color-nav-bg": "#F5EFE6",
-          "--color-nav-text": "#1A0F0A",
-          "--color-card-bg": "#EDE4D8"
-        },
-        "dark": {
-          "--color-text": "#F0E8DC",
-          "--color-bg": "#1C1410",
-          "--color-link": "#F06292",
-          "--color-link-hover": "#F48FB1",
-          "--color-border": "#3D2E24",
-          "--color-muted": "#948378",
-          "--color-sidebar-bg": "#251A14",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F0E8DC",
-          "--color-card-bg": "#251A14"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Fraunces",
-          "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
-          "category": "serif",
-          "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
-        },
-        "body": {
-          "name": "IBM Plex Sans",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "800",
-        "bodyWeight": "300",
-        "bodyLineHeight": "1.7",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.04em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "elevated",
-        "shadow": "0 24px 48px rgba(0,0,0,0.2)",
-        "borderWidth": "0px",
-        "padding": "2rem"
-      },
-      "layout": {
-        "borderRadius": "20px",
-        "containerMaxWidth": "1200px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "2rem",
-        "gridStyle": "asymmetric"
-      },
-      "hero": {
-        "layout": "cinematic"
-      },
-      "links": {
-        "style": "color-only"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "lift",
-        "opacity": "1",
-        "borderRadius": "16px"
-      },
-      "footer": {
-        "style": "gradient"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#F5EFE6",
-          "#C2185B"
-        ]
-      },
-      "font": {
-        "name": "Fraunces",
-        "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
-        "category": "serif",
-        "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
-      },
-      "artDirection": {
-        "recipe": "gallery",
-        "name": "Immersive Gallery",
-        "dominantPrimitive": "image"
-      },
-      "date": "2026-11-26",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Overexposed Vellichor",
-              "subtitle": "2026-11-26 · Daily UI Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "s1",
-              "s2",
-              "div2",
-              "meta",
-              "div3",
-              "tokens",
-              "badge-row",
-              "cta"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "A gallery closes at midnight. The overheads cut out. One magenta exit sign bleeds across bleached walls — and you remember everything you forgot to feel.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5EFE6",
-                  "label": "Bleach"
-                },
-                {
-                  "hex": "#EDE4D8",
-                  "label": "Faded Film"
-                },
-                {
-                  "hex": "#D4C5B5",
-                  "label": "Silver Grain"
-                },
-                {
-                  "hex": "#716456",
-                  "label": "Shadow Pool"
-                },
-                {
-                  "hex": "#C2185B",
-                  "label": "Magenta Pulse"
-                },
-                {
-                  "hex": "#1A0F0A",
-                  "label": "Deep Dark"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "heading-sample",
-              "hero-preview"
-            ]
-          },
-          "heading-sample": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Still Life, Overexposed",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "hero-preview": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "cinematic",
-              "label": "Cinematic Hero"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "body-sample",
-              "layout-preview"
-            ]
-          },
-          "body-sample": {
-            "type": "TypeSample",
-            "props": {
-              "text": "The instant photograph knows something the eye refuses — that light always costs something.",
-              "variant": "body",
-              "weight": "400"
-            },
-            "children": []
-          },
-          "layout-preview": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "asymmetric"
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Cinematic"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Asymmetric"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Link Style",
-                  "value": "Color-only · #C2185B"
-                },
-                {
-                  "label": "Contrast",
-                  "value": "High"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Gradient"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#C2185B"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EFE6"
-                },
-                {
-                  "name": "--color-card-bg",
-                  "value": "#EDE4D8"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "20px"
-                },
-                {
-                  "name": "--font-heading",
-                  "value": "Fraunces"
-                }
-              ]
-            },
-            "children": []
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "Serif Heading",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "Elevated Cards",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "Analogous",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "Late-Night Editorial",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "cta": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Overexposed Vellichor",
-              "action": "apply-theme",
-              "date": "2026-11-26"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-02"
+  "currentDate": "2026-12-03"
 }
