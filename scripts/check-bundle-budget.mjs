@@ -31,9 +31,9 @@ const namedChunkGzipCeilingsKiB = {
   TextureCardShaderDeferred: 3,
   client: 60, // react-dom client runtime
   'react-vendor': 60,
-  useMagneticTilt: 45, // framer-motion-heavy shared chunk
+  useMagneticTilt: 45, // motion-heavy shared chunk
   // Vite manualChunks from astro.config.mjs (catch vendor/island regressions)
-  'framer-motion': 55,
+  motion: 55,
   'paper-shaders': 40,
   'hero-components': 45,
   'shader-components': 20,

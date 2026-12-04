@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
-import { MotionConfig, useReducedMotion } from 'framer-motion';
+import { MotionConfig, useReducedMotion } from 'motion/react';
 import { useSharedInView } from '../hooks/useSharedInView';
 import { cards as fallbackCards, resolveLayout } from './hero/types';
 import type { Card, HeroLayout, LayoutProps } from './hero/types';

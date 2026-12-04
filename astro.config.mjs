@@ -36,9 +36,9 @@ const MANUAL_CHUNKS = [
       'src/components/generative-ui/zodClientConfig.ts',
     ],
   ],
-  ['framer-motion', ['node_modules/framer-motion/', 'node_modules/motion-dom/', 'node_modules/motion-utils/']],
+  ['motion', ['node_modules/motion/', 'node_modules/framer-motion/', 'node_modules/motion-dom/', 'node_modules/motion-utils/']],
   ['paper-shaders', ['node_modules/@paper-design/shaders-react/', 'node_modules/@paper-design/shaders/']],
-  // Navigation imports this on every page; keep it out of hero-components or framer-motion loads site-wide.
+  // Navigation imports this on every page; keep it out of hero-components or the motion chunk loads site-wide.
   ['viewport-capabilities', ['src/utils/viewport-capabilities.ts', 'src/utils/breakpoints.ts']],
   ['career-components', ['src/components/CareerOdysseyWrapper.tsx']],
   [
@@ -51,7 +51,7 @@ const MANUAL_CHUNKS = [
       'src/components/hero/HeroTitle.tsx',
       'src/components/hero/layouts/StackedFanLayout.tsx',
       // HeroImageShader stays out — heroImageShaderMount lazy-loads it and must not
-      // pull CardStackHero / framer-motion onto every page.
+      // pull CardStackHero / motion onto every page.
     ],
   ],
   [
