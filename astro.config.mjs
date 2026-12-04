@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import vercel from '@astrojs/vercel';
@@ -177,6 +178,14 @@ export default defineConfig({
     }),
   ],
   vite: {
+    resolve: {
+      alias: {
+        'three-core': fileURLToPath(
+          new URL('./node_modules/three/build/three.module.js', import.meta.url),
+        ),
+        three: fileURLToPath(new URL('./src/shims/three.ts', import.meta.url)),
+      },
+    },
     plugins: [
       tailwindcss(),
       serveRootMarkdownRoutesPlugin(),

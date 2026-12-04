@@ -57,6 +57,12 @@ describe('web-ready clay homes', () => {
     const scene = readFileSync(new URL('../src/components/diorama/DioramaScene.tsx', import.meta.url), 'utf8');
     expect(scene).not.toMatch(/useGLTF\.preload/);
   });
+  it('replaces deprecated THREE.Clock with TimerClock for three.js client bundles', () => {
+    const shim = readFileSync(new URL('../src/shims/three.ts', import.meta.url), 'utf8');
+    const astroConfig = readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8');
+    expect(shim).toMatch(/TimerClock as Clock/);
+    expect(astroConfig).toMatch(/src\/shims\/three\.ts/);
+  });
   it('keeps the placeholder Greco experiment unlisted next to the finished /now homes', () => {
     const palettePaths: string[] = commandPalettePages.map((page) => page.path);
     expect(palettePaths).not.toContain('/experiments/greco-diorama');
