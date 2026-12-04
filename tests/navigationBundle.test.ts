@@ -20,7 +20,7 @@ describe('Navigation bundle (PCD-143)', () => {
     expect(nav).not.toMatch(/CardStackHero|hero-components/);
   });
 
-  it('does not statically import hero-components or framer-motion in the nav entry chunk', () => {
+  it('does not statically import hero-components or motion in the nav entry chunk', () => {
     const astroDir = join(process.cwd(), 'dist/client/_astro');
     if (!existsSync(astroDir)) {
       return;
@@ -33,7 +33,7 @@ describe('Navigation bundle (PCD-143)', () => {
 
     const source = readFileSync(join(astroDir, navChunk!), 'utf8');
     expect(source).not.toMatch(/hero-components\./);
-    expect(source).not.toMatch(/framer-motion\./);
+    expect(source).not.toMatch(/motion\./);
     expect(source).toMatch(/viewport-capabilities\./);
   });
 });

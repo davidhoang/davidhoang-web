@@ -20,7 +20,7 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     expect(cardBase).not.toMatch(/HeroCardShaderPattern/);
   });
 
-  it('defers CardStackHero + framer-motion until after LCP and idle', () => {
+  it('defers CardStackHero + motion until after LCP and idle', () => {
     const lazy = readFileSync(join(process.cwd(), 'src/components/CardStackHeroLazy.tsx'), 'utf8');
     expect(lazy).toMatch(/afterLcpOrTimeout/);
     expect(lazy).toMatch(/scheduleIdleWork/);
@@ -34,7 +34,7 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     expect(config).toMatch(/'lcp-defer'/);
   });
 
-  it('keeps framer-motion out of the CardStackHeroLazy island entry chunk', () => {
+  it('keeps motion out of the CardStackHeroLazy island entry chunk', () => {
     const astroDir = join(process.cwd(), 'dist/client/_astro');
     if (!existsSync(astroDir)) return;
 
@@ -44,7 +44,7 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     expect(lazyChunk).toBeTruthy();
 
     const source = readFileSync(join(astroDir, lazyChunk!), 'utf8');
-    expect(source).not.toMatch(/from"\.\/framer-motion/);
+    expect(source).not.toMatch(/from"\.\/motion/);
     expect(source).not.toMatch(/from"\.\/hero-components/);
   });
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FocusEvent, type MouseEvent, type PointerEvent } from 'react';
-import type { Transition } from 'framer-motion';
+import type { Transition } from 'motion/react';
 import { handleCardHoverLeave } from './cardHover';
 import { motionPresets } from '../../utils/motion';
 

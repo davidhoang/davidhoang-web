@@ -3,16 +3,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('themes-explorer bundle (PCD-264)', () => {
-  it('defines themes-explorer manual chunk ahead of framer-motion', () => {
+  it('defines themes-explorer manual chunk ahead of motion', () => {
     const config = readFileSync(join(process.cwd(), 'astro.config.mjs'), 'utf8');
     expect(config).toMatch(/['"]themes-explorer['"]/);
     expect(config).toMatch(/node_modules\/@json-render\//);
     expect(config).not.toMatch(/ThemesExplorerMount\.tsx/);
 
     const themesIdx = config.indexOf("'themes-explorer'");
-    const framerIdx = config.indexOf("'framer-motion'");
+    const motionIdx = config.indexOf("'motion'");
     expect(themesIdx).toBeGreaterThan(-1);
-    expect(framerIdx).toBeGreaterThan(themesIdx);
+    expect(motionIdx).toBeGreaterThan(themesIdx);
   });
 
   it('loads /daily-themes through ThemesExplorerMount, not the heavy explorer entry', () => {

@@ -1,4 +1,4 @@
-import { motion, MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { useReducedMotionPreference as useReducedMotion } from '../hooks/useReducedMotionPreference';
 import { useSharedInView } from '../hooks/useSharedInView';

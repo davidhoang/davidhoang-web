@@ -1,4 +1,4 @@
-import type { Transition } from 'framer-motion';
+import type { Transition } from 'motion/react';
 
 /** JS counterparts to variables.css: seconds, with the same named easing curves. */
 const motionTiming = {

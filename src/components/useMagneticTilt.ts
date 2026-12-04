@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
 
 interface MagneticTiltOptions {
   /** Max tilt amplitude in degrees. Default 9. */
