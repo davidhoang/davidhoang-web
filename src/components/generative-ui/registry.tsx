@@ -474,7 +474,7 @@ export const { registry } = defineRegistry(themeCatalog, {
             ? {
                 border: '1px solid var(--color-link)',
                 color: 'var(--color-link)',
-                background: 'transparent',
+                background: 'var(--color-bg)',
               }
             : {
                 background: 'var(--color-link)',
