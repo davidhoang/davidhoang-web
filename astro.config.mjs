@@ -74,6 +74,8 @@ const MANUAL_CHUNKS = [
       'src/utils/heroImageShaderMount.ts',
     ],
   ],
+  // Experimental WebMCP — lazy-loaded from MainLayout; keep out of site-wide utils chunk.
+  ['webmcp', ['src/utils/webmcp.ts', 'src/scripts/webmcp.ts']],
   ['agent-experience', ['src/scripts/agent-experience.ts', 'src/utils/agentExperienceMetrics.ts']],
   ['utils', ['src/utils/', 'src/plugins/']],
 ];
