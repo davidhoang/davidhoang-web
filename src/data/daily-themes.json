@@ -1,6 +1,338 @@
 {
   "themes": [
     {
+      "name": "Phosphor & Vellum",
+      "description": "A print-disciplined editorial journal wearing Y2K optimism as a quiet undercurrent — acid-aqua ink on cool cream stock, with typographic precision doing all the heavy lifting.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#1A1F2E",
+          "--color-bg": "#EBF5FB",
+          "--color-link": "#00766E",
+          "--color-link-hover": "#007A6E",
+          "--color-border": "#B8D8E8",
+          "--color-muted": "#566E7B",
+          "--color-sidebar-bg": "#DFF0F7",
+          "--color-nav-bg": "#EBF5FB",
+          "--color-nav-text": "#1A1F2E",
+          "--color-card-bg": "#F4FAFE"
+        },
+        "dark": {
+          "--color-text": "#D6EEF8",
+          "--color-bg": "#0A1628",
+          "--color-link": "#00D4C8",
+          "--color-link-hover": "#00F0E0",
+          "--color-border": "#1E3A52",
+          "--color-muted": "#648DA6",
+          "--color-sidebar-bg": "#0D1F30",
+          "--color-nav-bg": "#0A1628",
+          "--color-nav-text": "#D6EEF8",
+          "--color-card-bg": "#0F2238"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Newsreader",
+          "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "Inter",
+          "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap",
+          "category": "sans-serif",
+          "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "600",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.03em",
+        "headingTransform": "none",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "flat",
+        "shadow": "none",
+        "borderWidth": "1px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "4px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.75rem",
+        "gridStyle": "magazine"
+      },
+      "hero": {
+        "layout": "stacked-fan"
+      },
+      "links": {
+        "style": "animated-underline"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "muted",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "editorial"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#EBF5FB",
+          "#00A99D"
+        ]
+      },
+      "font": {
+        "name": "Newsreader",
+        "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "journal",
+        "name": "Editorial Journal",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-05",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Phosphor & Vellum",
+              "subtitle": "December 5, 2026"
+            },
+            "children": [
+              "s-main"
+            ]
+          },
+          "s-main": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "palette",
+              "s-mid",
+              "divider",
+              "s-bottom",
+              "apply-btn"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Acid-aqua ink pressed into cool cream stock. Newsreader carries the argument; Inter holds the margins. Y2K optimism filed quietly under editorial discipline.",
+              "emphasis": "quiet"
+            }
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#EBF5FB",
+                  "label": "Vellum"
+                },
+                {
+                  "hex": "#1A1F2E",
+                  "label": "Pressroom"
+                },
+                {
+                  "hex": "#00766E",
+                  "label": "Phosphor"
+                },
+                {
+                  "hex": "#B8D8E8",
+                  "label": "Blueprint"
+                },
+                {
+                  "hex": "#DFF0F7",
+                  "label": "Sidebar"
+                },
+                {
+                  "hex": "#566E7B",
+                  "label": "Muted"
+                }
+              ]
+            }
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "heading-sample",
+              "meta"
+            ]
+          },
+          "heading-sample": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "h1",
+              "h2",
+              "badge-row"
+            ]
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Press & Precision",
+              "variant": "heading",
+              "weight": "700"
+            }
+          },
+          "h2": {
+            "type": "TypeSample",
+            "props": {
+              "text": "An editorial surface for ideas that hold.",
+              "variant": "body"
+            }
+          },
+          "badge-row": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "outlined"
+            }
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "magazine grid",
+              "variant": "filled"
+            }
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "flat card",
+              "variant": "outlined"
+            }
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "stacked-fan"
+                },
+                {
+                  "label": "Grid",
+                  "value": "magazine"
+                },
+                {
+                  "label": "Link",
+                  "value": "animated-underline"
+                },
+                {
+                  "label": "Shader",
+                  "value": "none"
+                },
+                {
+                  "label": "Scheme",
+                  "value": "split-complementary"
+                }
+              ]
+            }
+          },
+          "divider": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            }
+          },
+          "s-bottom": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "hero-prev",
+              "tokens"
+            ]
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "stacked-fan",
+              "label": "Hero: stacked-fan"
+            }
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#00766E"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#EBF5FB"
+                },
+                {
+                  "name": "--color-card-bg",
+                  "value": "#F4FAFE"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "4px"
+                }
+              ]
+            }
+          },
+          "apply-btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Phosphor & Vellum",
+              "action": "apply-theme",
+              "date": "2026-12-05"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "Overexposed Friday",
       "description": "A graphic poster burnt white-hot at the edges — chunky display type against a bleached ground, with faded magenta punch and chemical-orange accents.",
       "colors": {
@@ -2136,376 +2468,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Fired & Flooded",
-      "description": "Morning light on wet zellige — terracotta geometry, mineral blue, and bone-white surfaces arranged with the irregular confidence of hand-cut tile.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#2C1A0E",
-          "--color-bg": "#F5EFE6",
-          "--color-link": "#1B5E8A",
-          "--color-link-hover": "#B63E19",
-          "--color-border": "#C8A882",
-          "--color-muted": "#7E6046",
-          "--color-sidebar-bg": "#EDE4D8",
-          "--color-nav-bg": "#F5EFE6",
-          "--color-nav-text": "#2C1A0E",
-          "--color-card-bg": "#EDE4D8"
-        },
-        "dark": {
-          "--color-text": "#F0E8DC",
-          "--color-bg": "#1C1410",
-          "--color-link": "#5BAAD4",
-          "--color-link-hover": "#E8622A",
-          "--color-border": "#4A3322",
-          "--color-muted": "#988070",
-          "--color-sidebar-bg": "#251A13",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F0E8DC",
-          "--color-card-bg": "#251A13"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bricolage Grotesque",
-          "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap",
-          "category": "display",
-          "stack": "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Source Serif 4",
-          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.65",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "8px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "standard"
-      },
-      "hero": {
-        "layout": "scattered"
-      },
-      "links": {
-        "style": "highlight"
-      },
-      "background": {
-        "texture": "dots"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "zoom",
-        "opacity": "1",
-        "borderRadius": "8px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#F5EFE6",
-          "#1B5E8A"
-        ]
-      },
-      "font": {
-        "name": "Bricolage Grotesque",
-        "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap",
-        "category": "display",
-        "stack": "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "playground",
-        "name": "Color Playground",
-        "dominantPrimitive": "surface"
-      },
-      "date": "2026-11-28",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Fired & Flooded",
-              "subtitle": "Nov 28, 2026 — Split-Complementary · High Contrast"
-            },
-            "children": [
-              "manifesto",
-              "d1",
-              "s1",
-              "s2",
-              "d2",
-              "s3",
-              "action"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Morning light on wet zellige. Terracotta geometry meets mineral blue — the irregular confidence of hand-cut tile, translated into every outlined card and retro footer.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "d1": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "left",
-              "right"
-            ]
-          },
-          "left": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "h1",
-              "br",
-              "badges"
-            ]
-          },
-          "h1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Zellige Hour",
-              "variant": "heading",
-              "weight": "800"
-            },
-            "children": []
-          },
-          "br": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Hand-cut surfaces, mineral clarity, terracotta warmth bleeding into bone-white silence.",
-              "variant": "body"
-            },
-            "children": []
-          },
-          "badges": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "retro footer",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "right": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero",
-              "shader"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "scattered",
-              "label": "Scattered Hero"
-            },
-            "children": []
-          },
-          "shader": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "dot-grid",
-              "colors": [
-                "#F5EFE6",
-                "#1B5E8A",
-                "#C8A882"
-              ]
-            },
-            "children": []
-          },
-          "d2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "palette",
-              "meta"
-            ]
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5EFE6",
-                  "label": "Bone"
-                },
-                {
-                  "hex": "#EDE4D8",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#C8A882",
-                  "label": "Sand"
-                },
-                {
-                  "hex": "#B63E19",
-                  "label": "Terracotta"
-                },
-                {
-                  "hex": "#1B5E8A",
-                  "label": "Mineral"
-                },
-                {
-                  "hex": "#2C1A0E",
-                  "label": "Espresso"
-                }
-              ]
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Scattered"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Standard"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Dot Grid"
-                },
-                {
-                  "label": "Links",
-                  "value": "Highlight"
-                },
-                {
-                  "label": "Radius",
-                  "value": "8px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EFE6"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#1B5E8A"
-                },
-                {
-                  "name": "--color-link-hover",
-                  "value": "#B63E19"
-                },
-                {
-                  "name": "--font-heading",
-                  "value": "Bricolage Grotesque"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "Source Serif 4"
-                }
-              ]
-            },
-            "children": []
-          },
-          "action": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Fired & Flooded",
-              "action": "apply-theme",
-              "date": "2026-11-28"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-04"
+  "currentDate": "2026-12-05"
 }
