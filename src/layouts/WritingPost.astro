@@ -1,7 +1,7 @@
 ---
 import WritingLayout from './WritingLayout.astro';
 import BlogMeta from '../components/BlogMeta.astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import SidebarWriting from '../components/SidebarWriting.astro';
 import CommentsSection from '../components/CommentsSection.astro';
 import RelatedContentSection from '../components/RelatedContentSection.astro';
@@ -40,6 +40,14 @@ const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
 
 const coverImage = data.coverImage;
 const coverAsset = resolveAssetImage(coverImage);
+const imageLedLcp = Boolean(coverImage);
+const coverLcpPreload = coverAsset
+  ? await getImage({
+      src: coverAsset,
+      width: 1200,
+      format: 'webp',
+    })
+  : undefined;
 // The page passes the first in-body image as data.ogImage, so this is true only for image-free posts.
 const showDefaultCover = !coverImage && !data.ogImage;
 
@@ -77,11 +85,24 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 ]);
 ---
 
-<WritingLayout title={title} description={pageDescription} ogImage={ogImage} disableContentMoodFilter>
+<WritingLayout title={title} description={pageDescription} ogImage={ogImage} disableContentMoodFilter imageLedLcp={imageLedLcp}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   {markdownUrl && (
     <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href={markdownUrl} />
+  )}
+  {coverLcpPreload && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      href={coverLcpPreload.src}
+      type="image/webp"
+      fetchpriority="high"
+    />
+  )}
+  {coverImage && !coverLcpPreload && (
+    <link slot="head" rel="preload" as="image" href={coverImage} fetchpriority="high" />
   )}
   <BlogMeta slot="head" ogImage={ogImage} publishDate={publishDate} tags={tags} />
 

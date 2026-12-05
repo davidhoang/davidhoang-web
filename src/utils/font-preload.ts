@@ -52,12 +52,18 @@ const MAX_PRELOADS = 5;
 
 const HIGH_PRIORITY_FONT_FILES = ['ABCDiatypeVariable-latin.woff2'];
 
-/** fetchpriority for a preloaded woff2 — home/index routes defer to image LCP. */
+/** When the first viewport is a hero/cover image, keep font preloads off the LCP critical path. */
+export function isImageLedLcp(pageType: PageType, imageLedLcp?: boolean): boolean {
+  return pageType === 'home' || imageLedLcp === true;
+}
+
+/** fetchpriority for a preloaded woff2 — image-led routes defer to image LCP. */
 export function fontPreloadFetchPriority(
   pageType: PageType,
   fontPath: string,
+  imageLedLcp?: boolean,
 ): 'high' | undefined {
-  if (pageType === 'home') return undefined;
+  if (isImageLedLcp(pageType, imageLedLcp)) return undefined;
   const fileName = fontPath.split('/').pop() || '';
   return HIGH_PRIORITY_FONT_FILES.some((name) => fileName.includes(name)) ? 'high' : undefined;
 }
@@ -66,13 +72,15 @@ export function getCriticalFonts(
   pageType: PageType = 'home',
   themeFontNames: string[] = [],
   themeLatinPreloadPaths: string[] = [],
+  imageLedLcp?: boolean,
 ): string[] {
   const fonts: string[] = [];
-  // Home LCP is the hero image — do not preload Diatype (still loads via @font-face).
-  if (pageType !== 'home') {
+  const deferSiteUiFonts = isImageLedLcp(pageType, imageLedLcp);
+  // Image-led LCP — do not preload Diatype (still loads via @font-face).
+  if (!deferSiteUiFonts) {
     fonts.push(ABC_DIATYPE_LATIN);
   }
-  if (pageType === 'blog') {
+  if (pageType === 'blog' && !deferSiteUiFonts) {
     fonts.push(ABC_DIATYPE_MONO);
   }
 
