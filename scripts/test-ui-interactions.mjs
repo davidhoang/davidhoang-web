@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 
 // Run against an already-started local or preview server.
@@ -36,6 +37,46 @@ try {
   await page.getByRole('button', { name: 'Clear search', exact: true }).click();
   assert.ok(await focused('#notes-search'));
   check('Notes search, combined filters, counts, clear button, and empty-state recovery');
+
+  const themeToggle = page.locator('#daily-theme-toggle');
+  if ((await themeToggle.count()) > 0) {
+    const calendar = page.locator('#theme-calendar');
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
+    assert.equal(await calendar.evaluate((el) => el.inert), true);
+    assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'Close calendar' }).count(), 0);
+    await themeToggle.focus();
+    for (let i = 0; i < 24; i += 1) {
+      await page.keyboard.press('Tab');
+      assert.equal(
+        await page.evaluate(() => document.getElementById('theme-calendar')?.contains(document.activeElement) ?? false),
+        false,
+      );
+    }
+    const axeClosed = await new AxeBuilder({ page }).include('#theme-calendar').analyze();
+    assert.deepEqual(axeClosed.violations, []);
+    assert.equal(axeClosed.incomplete.length, 0);
+
+    await themeToggle.focus();
+    await page.keyboard.press('Enter');
+    await calendar.evaluate((el) => el.classList.contains('open')).then((open) => assert.ok(open));
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'false');
+    assert.equal(await calendar.evaluate((el) => el.inert), false);
+    assert.equal(await calendar.getAttribute('aria-modal'), 'true');
+    assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 1);
+    assert.ok(await focused('#close-calendar'));
+    await page.keyboard.press('Escape');
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
+    assert.ok(await focused('#daily-theme-toggle'));
+    await themeToggle.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#theme-calendar.open').waitFor();
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('#theme-calendar').evaluate((cal) => cal.contains(document.activeElement)));
+    await page.keyboard.press('Escape');
+    assert.ok(await focused('#daily-theme-toggle'));
+    check('Theme calendar inert/aria-hidden when closed; keyboard, focus trap, and Escape when open');
+  }
 
   assert.equal(await page.locator('.cmd-k-hint').count(), 0);
   await page.keyboard.press('Meta+k');
