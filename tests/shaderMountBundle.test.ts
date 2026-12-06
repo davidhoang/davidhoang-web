@@ -28,6 +28,23 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     expect(mainLayout).toMatch(/void\s+import\(['"]@vercel\/speed-insights['"]\)/);
   });
 
+  it('lazy-loads experimental WebMCP instead of static-importing the script', () => {
+    const mainLayout = readFileSync(join(process.cwd(), 'src/layouts/MainLayout.astro'), 'utf8');
+    expect(mainLayout).not.toMatch(
+      /import\s+\{\s*initWebMcp\s*\}\s+from\s+['"]\.\.\/scripts\/webmcp['"]/,
+    );
+    expect(mainLayout).toMatch(/void\s+import\(['"]\.\.\/scripts\/webmcp['"]\)/);
+  });
+
+  it('defines webmcp manual chunk ahead of utils', () => {
+    const config = readFileSync(join(process.cwd(), 'astro.config.mjs'), 'utf8');
+    expect(config).toMatch(/['"]webmcp['"]/);
+    const webmcpIdx = config.indexOf("'webmcp'");
+    const utilsIdx = config.indexOf("['utils'");
+    expect(webmcpIdx).toBeGreaterThan(-1);
+    expect(utilsIdx).toBeGreaterThan(webmcpIdx);
+  });
+
   it('defines shader-mount manual chunk ahead of utils', () => {
     const config = readFileSync(join(process.cwd(), 'astro.config.mjs'), 'utf8');
     expect(config).toMatch(/['"]shader-mount['"]/);
@@ -78,6 +95,21 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     const featured = readFileSync(join(process.cwd(), 'src/pages/featured.astro'), 'utf8');
     expect(featured).not.toMatch(/FeaturedSpeakingPreviewPanel client:load/);
     expect(featured).toMatch(/FeaturedSpeakingPreviewPanel client:idle/);
+  });
+
+  it('layout WebMCP bootstrap script does not static-import the webmcp chunk on /about', () => {
+    const astroDir = clientAstroDir();
+    if (!astroDir) return;
+
+    const layoutWebMcp = readdirSync(astroDir).find(
+      (name) =>
+        name.startsWith('MainLayout.astro_astro_type_script_index_5_lang.') && name.endsWith('.js'),
+    );
+    expect(layoutWebMcp).toBeTruthy();
+
+    const source = readFileSync(join(astroDir, layoutWebMcp!), 'utf8');
+    expect(source).toMatch(/import\([^)]*webmcp/);
+    expect(source).not.toMatch(/^import\{[^}]*\}from"\.\/webmcp/);
   });
 
   it('built /featured has no client:load islands', () => {

@@ -872,10 +872,18 @@ const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.heig
       bootAgentExperience();
       document.addEventListener('astro:page-load', bootAgentExperience);
     </script>
-    <!-- Progressive experimental WebMCP — no-ops unless the browser exposes modelContext -->
+    <!-- Progressive experimental WebMCP — lazy chunk; no-ops unless modelContext exists -->
     <script>
-      import { initWebMcp } from '../scripts/webmcp';
-      initWebMcp();
+      function bootWebMcp() {
+        void import('../scripts/webmcp')
+          .then(({ initWebMcp }) => initWebMcp())
+          .catch(() => {});
+      }
+      const scheduleWebMcp =
+        typeof requestIdleCallback === 'function'
+          ? (fn: () => void) => requestIdleCallback(fn, { timeout: 3000 })
+          : (fn: () => void) => window.setTimeout(fn, 1);
+      scheduleWebMcp(bootWebMcp);
     </script>
   </body>
 </html>
