@@ -26,6 +26,8 @@ describe('vercel.json redirect matcher (dev/preview parity)', () => {
     ['/blog', '/writing'],
     ['/speaking', '/featured'],
     ['/rss/tag/design', '/rss/tag/design.xml'],
+    ['/writing/mvc-is-decoupling.md', '/notes/mvc-is-decoupling.md'],
+    ['/writing/dynamic-interfaces.md', '/notes/dynamic-interfaces.md'],
   ] as const)('matches %s → %s with 301', (source, destination) => {
     const hit = matchVercelRedirect(source, routes);
     expect(hit).toEqual({ status: 301, location: destination });

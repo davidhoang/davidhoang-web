@@ -28,8 +28,16 @@ const LEGACY_REDIRECTS = [
     destination: '/notes/mvc-is-decoupling',
   },
   {
+    source: '/writing/mvc-is-decoupling.md',
+    destination: '/notes/mvc-is-decoupling.md',
+  },
+  {
     source: '/writing/dynamic-interfaces',
     destination: '/notes/dynamic-interfaces',
+  },
+  {
+    source: '/writing/dynamic-interfaces.md',
+    destination: '/notes/dynamic-interfaces.md',
   },
   { source: '/writing/tag', destination: '/writing' },
   { source: '/writing/tags', destination: '/writing' },
