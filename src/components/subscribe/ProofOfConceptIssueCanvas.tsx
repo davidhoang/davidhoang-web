@@ -1,10 +1,17 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import '@/styles/uselayouts-tailwind.css';
 import {
-  LiquidGlassInfiniteGrid,
-  type GridItem,
-} from '@/components/infinite-grid';
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+} from 'react';
+import '@/styles/uselayouts-tailwind.css';
+import type { GridItem, LiquidGlassInfiniteGridProps } from '@/components/infinite-grid';
+import { afterLcpOrTimeout, scheduleIdleWork } from '@/utils/deferUntilAfterLcp';
 import type { ProofOfConceptCanvasIssue } from '@/utils/proofOfConceptIssues';
+
+type InfiniteGridComponent = ComponentType<LiquidGlassInfiniteGridProps>;
 
 type Props = {
   issues: ProofOfConceptCanvasIssue[];
@@ -54,10 +61,45 @@ function IssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
 }
 
 export default function ProofOfConceptIssueCanvas({ issues }: Props) {
-  const [gridReady, setGridReady] = useState(false);
+  const [LiquidGlassInfiniteGrid, setLiquidGlassInfiniteGrid] =
+    useState<InfiniteGridComponent | null>(null);
 
   useEffect(() => {
-    setGridReady(true);
+    let cancelled = false;
+    let cancelLcpWait: (() => void) | undefined;
+    let cancelIdle: (() => void) | undefined;
+
+    const loadGrid = () => {
+      if (cancelled) return;
+      void import('@/components/infinite-grid').then((mod) => {
+        if (!cancelled) setLiquidGlassInfiniteGrid(() => mod.LiquidGlassInfiniteGrid);
+      });
+    };
+
+    const uiRegression =
+      typeof window !== 'undefined' && localStorage.getItem('dh-ui-regression') === '1';
+
+    if (uiRegression) {
+      loadGrid();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    cancelLcpWait = afterLcpOrTimeout(
+      () => {
+        if (cancelled) return;
+        cancelIdle = scheduleIdleWork(loadGrid);
+      },
+      0,
+      6000,
+    );
+
+    return () => {
+      cancelled = true;
+      cancelLcpWait?.();
+      cancelIdle?.();
+    };
   }, []);
 
   const reducedMotion = useSyncExternalStore(
@@ -95,10 +137,10 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
     );
   }
 
-  // Infinite grid repeats every issue 9× for panning; defer until after hydration.
+  // Infinite grid repeats issues in a 3×3 matrix; defer chunk + DOM until after LCP/idle.
   return (
     <div className="poc-canvas-shell relative h-full w-full">
-      {!gridReady ? (
+      {!LiquidGlassInfiniteGrid ? (
         <CanvasPlaceholder />
       ) : (
         <LiquidGlassInfiniteGrid
