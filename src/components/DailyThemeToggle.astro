@@ -10,7 +10,15 @@ const hasThemes = themes.length > 0;
 {hasThemes && (
   <div class="daily-theme-toggle">
     <!-- Calendar before FAB in DOM so the button paints on top (closed panel was stealing hits). -->
-    <div id="theme-calendar" class="theme-calendar" role="dialog" aria-modal="false" aria-label="Theme calendar">
+    <div
+      id="theme-calendar"
+      class="theme-calendar"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Theme calendar"
+      aria-hidden="true"
+      inert
+    >
       <div class="calendar-header">
         <span class="calendar-title">Daily themes</span>
         <a class="calendar-hub-link" href="/experiments">All experiments</a>
@@ -245,6 +253,8 @@ const hasThemes = themes.length > 0;
 
     cal.classList.toggle('open', open);
     cal.setAttribute('aria-modal', open ? 'true' : 'false');
+    cal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    cal.inert = !open;
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 
     if (open) {
