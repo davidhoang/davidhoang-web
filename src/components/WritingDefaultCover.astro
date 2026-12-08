@@ -14,10 +14,15 @@ interface Props {
   seed: string;
   /** Slow drift for large heroes; index thumbnails stay still */
   animated?: boolean;
+  /**
+   * CSS-only cover for listing surfaces (/writing index, tag grids). Skips the
+   * WebGL island so many thumbnails do not each hydrate Paper shaders.
+   */
+  staticOnly?: boolean;
   class?: string;
 }
 
-const { seed, animated = false, class: className } = Astro.props;
+const { seed, animated = false, staticOnly = false, class: className } = Astro.props;
 
 // Art is resolved at build time so the client ships no seeding code. The back
 // color is transparent: the tinted CSS background shows through the canvas.
@@ -30,5 +35,7 @@ const shader = {
 ---
 
 <div class:list={['writing-default-cover', className]} aria-hidden="true">
-  <TextureCardShader client:visible shader={shader} speed={animated ? 0.16 : 0} />
+  {!staticOnly && (
+    <TextureCardShader client:visible shader={shader} speed={animated ? 0.16 : 0} />
+  )}
 </div>

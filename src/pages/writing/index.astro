@@ -143,7 +143,11 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
                 height={featured.hero.height}
               />
             ) : (
-              <WritingDefaultCover seed={featured.post.id} class="writing-spotlight__image" />
+              <WritingDefaultCover
+                seed={featured.post.id}
+                class="writing-spotlight__image"
+                staticOnly
+              />
             )}
           </div>
           <div class="writing-spotlight__body">
@@ -181,7 +185,7 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
             linkClass="link-plain"
             writingTitleViewTransition
           >
-            {!hasImage && <WritingDefaultCover slot="media" seed={post.id} />}
+            {!hasImage && <WritingDefaultCover slot="media" seed={post.id} staticOnly />}
           </ContentIndexCard>
         ))}
       </section>
@@ -207,7 +211,7 @@ const writingBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
                     height={listThumb.height}
                   />
                 ) : (
-                  <WritingDefaultCover seed={post.id} />
+                  <WritingDefaultCover seed={post.id} staticOnly />
                 )}
               </div>
               <div class="writing-feed__content">
