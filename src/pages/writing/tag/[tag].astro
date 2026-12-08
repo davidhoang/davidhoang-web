@@ -117,7 +117,7 @@ const cards = await Promise.all(
         linkClass="link-plain"
         writingTitleViewTransition
       >
-        {!hasImage && <WritingDefaultCover slot="media" seed={post.id} />}
+        {!hasImage && <WritingDefaultCover slot="media" seed={post.id} staticOnly />}
       </ContentIndexCard>
     ))}
   </section>

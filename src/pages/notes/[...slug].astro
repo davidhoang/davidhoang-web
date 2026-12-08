@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
+import { getImage, Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
@@ -29,6 +30,7 @@ import {
   toIsoDate,
 } from '../../utils/structuredData';
 import { resolveContentOgImage } from '../../utils/ogImage';
+import { resolveAssetImage } from '../../utils/assetImages';
 
 const overviewMd = new MarkdownIt({ html: false, linkify: true, breaks: true });
 
@@ -93,6 +95,15 @@ const ogVideo = overviewYoutubeId
   ? youtubeOpenGraphEmbedUrl(overviewYoutubeId)
   : undefined;
 const coverImage = note.data.coverImage;
+const coverAsset = resolveAssetImage(coverImage);
+const imageLedLcp = Boolean(coverImage);
+const coverLcpPreload = coverAsset
+  ? await getImage({
+      src: coverAsset,
+      width: 1200,
+      format: 'webp',
+    })
+  : undefined;
 
 const ogImage = resolveContentOgImage({
   title: note.data.title,
@@ -131,29 +142,54 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 ]);
 ---
 
-<MainLayout title={note.data.title} description={pageDescription} ogImage={ogImage} ogVideo={ogVideo}>
+<MainLayout title={note.data.title} description={pageDescription} ogImage={ogImage} ogVideo={ogVideo} imageLedLcp={imageLedLcp}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(noteJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   {markdownUrl && (
     <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href={markdownUrl} />
   )}
+  {coverLcpPreload && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      href={coverLcpPreload.src}
+      type="image/webp"
+      fetchpriority="high"
+    />
+  )}
+  {coverImage && !coverLcpPreload && (
+    <link slot="head" rel="preload" as="image" href={coverImage} fetchpriority="high" />
+  )}
   <BlogMeta
     slot="head"
-    ogImage={ogImage}
     publishDate={note.data.pubDate}
     modifiedDate={note.data.updatedDate}
     tags={tags}
   />
   {coverImage && (
     <div class="note-hero">
-      <img
-        src={coverImage}
-        alt={note.data.title}
-        loading="eager"
-        decoding="async"
-        width="1200"
-        height="630"
-      />
+      {coverAsset ? (
+        <Image
+          src={coverAsset}
+          alt={note.data.title}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          widths={[640, 960, 1280, 1920]}
+          sizes="100vw"
+        />
+      ) : (
+        <img
+          src={coverImage}
+          alt={note.data.title}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          width="1200"
+          height="630"
+        />
+      )}
     </div>
   )}
   <article class:list={['note-article', { 'note-article--with-hero': !!coverImage }]}>

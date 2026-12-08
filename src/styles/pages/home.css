@@ -6,6 +6,8 @@
   margin-top: 40px;
   background: none;
   position: relative;
+  /* PCD-283: reserve stacked-fan hero height before CardStackHero hydrates (skeleton is shorter). */
+  min-height: clamp(480px, calc(52dvh + 4.25rem), 680px);
   /* Below .home-content-start so card bottoms tuck under that full-bleed surface */
   z-index: 0;
   overflow: visible;
@@ -328,6 +330,7 @@
     margin-top: 50px;
     --hero-background-offset: calc(var(--content-top-padding, 6rem) + 50px);
     --hero-cards-tuck: clamp(1.25rem, 5vw, 2rem);
+    min-height: clamp(600px, calc(48dvh + 26rem), 760px);
   }
 
   /* The first content section recreates container gutters via breakout padding. */

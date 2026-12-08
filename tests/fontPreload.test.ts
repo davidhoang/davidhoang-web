@@ -21,6 +21,12 @@ describe('fontPreloadFetchPriority', () => {
     ).toBe('high');
   });
 
+  it('does not high-priority preloads when cover/hero image is LCP', () => {
+    expect(
+      fontPreloadFetchPriority('blog', '/fonts/ABCDiatypeVariable-latin.woff2', true),
+    ).toBeUndefined();
+  });
+
   it('leaves theme subset preloads at default priority', () => {
     expect(
       fontPreloadFetchPriority('blog', '/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2'),
@@ -67,5 +73,11 @@ describe('getCriticalFonts', () => {
   it('preloads latin Diatype subset on about and blog routes', () => {
     expect(getCriticalFonts('about')).toContain('/fonts/ABCDiatypeVariable-latin.woff2');
     expect(getCriticalFonts('blog')).toContain('/fonts/ABCDiatypeVariable-latin.woff2');
+  });
+
+  it('skips Diatype and mono when a cover image leads LCP on blog routes', () => {
+    const blogCover = getCriticalFonts('blog', [], [], true);
+    expect(blogCover.some((f) => f.includes('Diatype'))).toBe(false);
+    expect(blogCover.some((f) => f.includes('Mono'))).toBe(false);
   });
 });

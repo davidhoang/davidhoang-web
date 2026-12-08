@@ -1,4 +1,13 @@
 import { BREAKPOINT_PHONE_MAX } from '../utils/breakpoints';
+import {
+  applyPageInertLock,
+  capturePageInertLock,
+  modalChromeExclusions,
+  releasePageInertLock,
+  setModalDialogSurface,
+  clearModalDialogSurface,
+  type PageInertLock,
+} from '../utils/pageInertLock';
 
 export function initMobileMenu(): (() => void) | undefined {
   const menuButtonEl = document.getElementById('menuButton');
@@ -14,7 +23,7 @@ export function initMobileMenu(): (() => void) | undefined {
   let scrollPosition = 0;
   let isOpen = false;
   let openFrame = 0;
-  let inertElements: Array<{ element: HTMLElement; wasInert: boolean }> = [];
+  let pageInertLock: PageInertLock = [];
 
   function isMobile(): boolean {
     return window.innerWidth <= BREAKPOINT_PHONE_MAX;
@@ -35,12 +44,11 @@ export function initMobileMenu(): (() => void) | undefined {
     menuButton.setAttribute('aria-label', 'Close menu');
     hamburger?.classList.add('is-active');
 
-    inertElements = Array.from(document.body.children)
-      .filter((element): element is HTMLElement =>
-        element instanceof HTMLElement && element !== nav && element !== mobileMenu &&
-        !['SCRIPT', 'STYLE', 'LINK'].includes(element.tagName))
-      .map((element) => ({ element, wasInert: element.inert }));
-    inertElements.forEach(({ element }) => { element.inert = true; });
+    setModalDialogSurface(mobileMenu);
+    pageInertLock = capturePageInertLock(
+      ...modalChromeExclusions(...(nav ? [nav, mobileMenu] : [mobileMenu])),
+    );
+    applyPageInertLock(pageInertLock);
 
     openFrame = requestAnimationFrame(() => {
       mobileMenu.classList.add('is-open');
@@ -64,8 +72,9 @@ export function initMobileMenu(): (() => void) | undefined {
     document.body.classList.remove('mobile-menu-open');
     nav?.classList.remove('mobile-menu-active');
 
-    inertElements.forEach(({ element, wasInert }) => { element.inert = wasInert; });
-    inertElements = [];
+    clearModalDialogSurface(mobileMenu);
+    releasePageInertLock(pageInertLock);
+    pageInertLock = [];
     // CSS visibility owns the exit transition; inert removes its links immediately,
     // including when reduced motion means no transitionend event will fire.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) mobileMenu.hidden = true;

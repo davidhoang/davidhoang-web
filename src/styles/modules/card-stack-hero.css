@@ -265,8 +265,33 @@
 }
 
 .hero-card:focus-visible {
-  outline: var(--hero-card-focus-outline, var(--focus-ring));
-  outline-offset: -4px;
+  outline: none;
+  box-shadow: var(--hero-card-shadow-rest);
+}
+
+/* Inset ring above artwork (inset box-shadow on the card is covered by children). */
+.hero-card:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 50;
+  box-shadow:
+    inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color),
+    inset 0 0 0 calc(var(--focus-ring-width) + 4px) var(--hero-card-focus-halo);
+}
+
+@media (forced-colors: active) {
+  .hero-card:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: var(--hero-card-shadow-rest);
+  }
+
+  .hero-card:focus-visible::after {
+    content: none;
+  }
 }
 
 .card-selected {

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import FooterLandmark from '../components/FooterLandmark.astro';
 import DailyThemeToggle from '../components/DailyThemeToggle.astro';
 import FontPreloader from '../components/FontPreloader.astro';
 import Analytics from '@vercel/analytics/astro';
@@ -15,7 +16,12 @@ import {
   SITE_DESCRIPTION,
 } from '../utils/structuredData';
 import { serializeDocumentTitle } from '../utils/documentTitle';
-import { buildOgImageUrl } from '../utils/ogImage';
+import {
+  buildOgImageUrl,
+  OG_GENERATED_IMAGE_SIZE,
+  resolveOgImageMimeType,
+  resolveStaticOgImageSize,
+} from '../utils/ogImage';
 import { resolveOpenGraphVideo } from '../utils/ogVideo';
 import { resolveLayoutPageKind, resolveOpenGraphType } from '../utils/pageMeta';
 import { resolveCriticalUIFontFamily } from '../utils/font-preload';
@@ -124,10 +130,14 @@ interface Props {
   ogImage?: string;
   /** Path or absolute URL for Open Graph video (MP4 for iMessage, or YouTube embed). */
   ogVideo?: string;
+  /** Pixel dimensions when the OG image is not the default 1200×630 card. */
+  ogImageSize?: { width: number; height: number };
   /** Pixel dimensions when they differ from the default 16:9 assumptions. */
   ogVideoSize?: { width: number; height: number };
   hideFooter?: boolean;
   pageType?: 'home' | 'blog' | 'about';
+  /** When true, defer UI font preloads so a cover/hero image can be LCP. */
+  imageLedLcp?: boolean;
   /** When true, skip mood filter on .content-filter-wrapper so position:sticky works (filter breaks sticky/fixed descendants). */
   disableContentMoodFilter?: boolean;
   /** Value for `<meta name="robots">` (e.g. `noindex, nofollow` for utility routes). */
@@ -140,10 +150,12 @@ const {
   title, 
   description = "The official website of David Hoang", 
   ogImage,
+  ogImageSize,
   ogVideo,
   ogVideoSize,
   hideFooter = false,
   pageType,
+  imageLedLcp = false,
   disableContentMoodFilter = false,
   robots = DEFAULT_PAGE_ROBOTS,
   containerClass = 'container',
@@ -194,6 +206,14 @@ const ogImageUrl = resolvedOgImage.startsWith('http')
 const ogVideoMeta = ogVideo
   ? resolveOpenGraphVideo(ogVideo, siteUrl, ogVideoSize)
   : undefined;
+
+const twitterCard = ogVideoMeta ? 'player' : 'summary_large_image';
+
+const staticOgDimensions = ogImageSize ?? resolveStaticOgImageSize(resolvedOgImage);
+const ogImageWidth = staticOgDimensions?.width ?? OG_GENERATED_IMAGE_SIZE.width;
+const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.height;
+const ogImageMimeType = resolveOgImageMimeType(ogImageUrl);
+const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefined;
 ---
 
 <!DOCTYPE html>
@@ -247,9 +267,15 @@ const ogVideoMeta = ogVideo
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:image:alt" content={pageTitle} />
+    {ogImageSecureUrl && ogImageMimeType && (
+      <>
+        <meta property="og:image:secure_url" content={ogImageSecureUrl} />
+        <meta property="og:image:type" content={ogImageMimeType} />
+      </>
+    )}
     {ogVideoMeta && (
       <>
         <meta property="og:video" content={ogVideoMeta.url} />
@@ -263,7 +289,7 @@ const ogVideoMeta = ogVideo
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:site" content="@davidhoang" />
     <meta name="twitter:creator" content="@davidhoang" />
     <meta name="twitter:url" content={canonicalURL} />
@@ -271,8 +297,18 @@ const ogVideoMeta = ogVideo
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={pageTitle} />
+    {ogVideoMeta?.type === 'text/html' && (
+      <>
+        <meta name="twitter:player" content={ogVideoMeta.url} />
+        <meta name="twitter:player:width" content={String(ogVideoMeta.width)} />
+        <meta name="twitter:player:height" content={String(ogVideoMeta.height)} />
+      </>
+    )}
     {ogVideoMeta?.type === 'video/mp4' && (
       <>
+        <meta name="twitter:player" content={ogVideoMeta.url} />
+        <meta name="twitter:player:width" content={String(ogVideoMeta.width)} />
+        <meta name="twitter:player:height" content={String(ogVideoMeta.height)} />
         <meta name="twitter:player:stream" content={ogVideoMeta.url} />
         <meta name="twitter:player:stream:content_type" content="video/mp4" />
       </>
@@ -285,6 +321,7 @@ const ogVideoMeta = ogVideo
     <!-- Intelligent Font Preloading System -->
     <FontPreloader
       pageType={detectedPageType}
+      imageLedLcp={imageLedLcp}
       themeFontNames={Array.from(neededFontFamilies)}
       themeLatinPreloadPaths={uniqueThemeLatinPreloads}
     />
@@ -691,7 +728,9 @@ const ogVideoMeta = ogVideo
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Outside .content-filter-wrapper so position:fixed is viewport-based (filter on wrapper breaks fixed descendants). -->
-    <Navigation />
+    <header class="site-header" role="banner">
+      <Navigation />
+    </header>
     <!-- Filter wrapper for mood/intensity effects -->
     <div class="content-filter-wrapper">
       <div class="shader-background-shell" transition:persist="shader-background"></div>
@@ -699,7 +738,7 @@ const ogVideoMeta = ogVideo
         <main id="main-content" class={containerClass} tabindex="-1">
           <slot />
         </main>
-        {!hideFooter && <Footer />}
+        {hideFooter ? <FooterLandmark /> : <Footer />}
       </div>
     </div>
     <div transition:persist="daily-theme-toggle">
@@ -858,10 +897,18 @@ const ogVideoMeta = ogVideo
       bootAgentExperience();
       document.addEventListener('astro:page-load', bootAgentExperience);
     </script>
-    <!-- Progressive experimental WebMCP — no-ops unless the browser exposes modelContext -->
+    <!-- Progressive experimental WebMCP — lazy chunk; no-ops unless modelContext exists -->
     <script>
-      import { initWebMcp } from '../scripts/webmcp';
-      initWebMcp();
+      function bootWebMcp() {
+        void import('../scripts/webmcp')
+          .then(({ initWebMcp }) => initWebMcp())
+          .catch(() => {});
+      }
+      const scheduleWebMcp =
+        typeof requestIdleCallback === 'function'
+          ? (fn: () => void) => requestIdleCallback(fn, { timeout: 3000 })
+          : (fn: () => void) => window.setTimeout(fn, 1);
+      scheduleWebMcp(bootWebMcp);
     </script>
   </body>
 </html>

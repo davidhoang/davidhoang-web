@@ -15,14 +15,14 @@ import MainLayout from '../layouts/MainLayout.astro';
       <span class="digit" style="--i:2">4</span>
     </div>
     <h1 class="text-heading">Page not found</h1>
-    <p class="message text-muted">The page you're looking for doesn't exist or has been moved.</p>
+    <p class="message">The page you're looking for doesn't exist or has been moved.</p>
     <nav class="suggestions" aria-label="Suggested pages">
       <a href="/notes">Notes</a>
       <a href="/works">Works</a>
       <a href="/featured">Featured</a>
     </nav>
     <button type="button" class="cmd-hint text-caption" data-open-command-palette>
-      Or press <kbd>⌘</kbd><kbd>K</kbd> to search
+      Or press <kbd class="cmd-hint__mod" data-modifier-key>⌘</kbd><kbd>K</kbd> to search
     </button>
   </div>
 
@@ -83,8 +83,10 @@ import MainLayout from '../layouts/MainLayout.astro';
       margin: 0 0 var(--spacing-xl);
       max-width: 36ch;
       line-height: 1.5;
-      opacity: 0;
-      animation: fadeUp var(--duration-slow) var(--ease-inertia) 0.45s forwards;
+      color: var(--color-muted);
+      opacity: 1;
+      visibility: hidden;
+      animation: messageReveal var(--duration-slow) var(--ease-inertia) 0.45s forwards;
     }
 
     .suggestions {
@@ -147,6 +149,19 @@ import MainLayout from '../layouts/MainLayout.astro';
       outline-offset: var(--focus-ring-offset);
     }
 
+    .cmd-hint__mod {
+      display: inline-block;
+      min-width: 2.1em;
+      text-align: center;
+    }
+
+    /* Modifier keys use muted copy on the button; kbd chips need body text for WCAG AA on daily dark themes. */
+    .cmd-hint kbd {
+      color: var(--color-text);
+      background: color-mix(in srgb, var(--color-text) 8%, transparent);
+      border-color: var(--color-border);
+    }
+
     kbd {
       display: inline-block;
       padding: calc(var(--spacing-xs) - 0.1rem) calc(var(--spacing-xs) + 0.15rem);
@@ -167,6 +182,18 @@ import MainLayout from '../layouts/MainLayout.astro';
       }
       to {
         opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Motion-only entrance — muted copy stays at opacity 1 for WCAG contrast (PCD-192). */
+    @keyframes messageReveal {
+      from {
+        visibility: visible;
+        transform: translateY(8px);
+      }
+      to {
+        visibility: visible;
         transform: translateY(0);
       }
     }
@@ -194,6 +221,9 @@ import MainLayout from '../layouts/MainLayout.astro';
         visibility: visible;
         transform: none;
       }
+      .message {
+        color: var(--color-muted);
+      }
       .digit {
         opacity: 0.12;
       }
@@ -214,4 +244,11 @@ import MainLayout from '../layouts/MainLayout.astro';
       }
     }
   </style>
+
+  <script>
+    import { applyModifierKeyLabels } from '../utils/keyboardPlatform';
+
+    applyModifierKeyLabels();
+    document.addEventListener('astro:page-load', () => applyModifierKeyLabels());
+  </script>
 </MainLayout>

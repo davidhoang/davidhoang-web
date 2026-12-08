@@ -27,10 +27,13 @@
   touch-action: none;
 }
 .home-viewer__stage canvas:active { cursor: grabbing; }
-.home-viewer__stage canvas:focus-visible {
+/* Ring on the stage so overflow:hidden does not clip the canvas outline (PCD-276). */
+.home-viewer__stage:has(canvas:focus-visible) {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-md);
+}
+.home-viewer__stage canvas:focus-visible {
+  outline: none;
 }
 .home-viewer__poster, .home-viewer__fallback img {
   display: block;

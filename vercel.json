@@ -7,13 +7,46 @@
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "statusCode": 301 },
     { "source": "/rss", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/rss/notes", "destination": "/rss/notes.xml", "statusCode": 301 },
+    { "source": "/rss/writing", "destination": "/rss/writing.xml", "statusCode": 301 },
+    {
+      "source": "/rss/tag/:tag((?!.*\\.xml$)[^/]+)",
+      "destination": "/rss/tag/:tag.xml",
+      "statusCode": 301
+    },
     { "source": "/feed", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/feed.xml", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/atom.xml", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/notes.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
+    { "source": "/notes/rss.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
+    { "source": "/notes/feed.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
+    { "source": "/notes/rss", "destination": "/rss/notes.xml", "statusCode": 301 },
+    { "source": "/notes/feed", "destination": "/rss/notes.xml", "statusCode": 301 },
     { "source": "/blog", "destination": "/writing", "statusCode": 301 },
     { "source": "/newsletter", "destination": "/subscribe", "statusCode": 301 },
     { "source": "/resume", "destination": "/cv", "statusCode": 301 },
+    { "source": "/odyssey", "destination": "/career-odyssey", "statusCode": 301 },
+    { "source": "/home", "destination": "/", "statusCode": 301 },
+    { "source": "/portfolio", "destination": "/works", "statusCode": 301 },
+    {
+      "source": "/writing/mvc-is-decoupling",
+      "destination": "/notes/mvc-is-decoupling",
+      "statusCode": 301
+    },
+    {
+      "source": "/writing/mvc-is-decoupling.md",
+      "destination": "/notes/mvc-is-decoupling.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/writing/dynamic-interfaces",
+      "destination": "/notes/dynamic-interfaces",
+      "statusCode": 301
+    },
+    {
+      "source": "/writing/dynamic-interfaces.md",
+      "destination": "/notes/dynamic-interfaces.md",
+      "statusCode": 301
+    },
     { "source": "/writing/tag", "destination": "/writing", "statusCode": 301 },
     { "source": "/writing/tags", "destination": "/writing", "statusCode": 301 },
     {
@@ -25,6 +58,7 @@
     { "source": "/fund", "destination": "/investing", "statusCode": 301 },
     { "source": "/poc-ventures.md", "destination": "/investing", "statusCode": 301 },
     { "source": "/bio", "destination": "/bio.md", "statusCode": 301 },
+    { "source": "/about.md", "destination": "/bio.md", "statusCode": 301 },
     { "source": "/design", "destination": "/design.md", "statusCode": 301 }
   ],
   "headers": [
@@ -72,6 +106,30 @@
     },
     {
       "source": "/llms.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/rss/(.*).xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/sitemap-(.*).xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]

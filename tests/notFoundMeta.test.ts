@@ -14,6 +14,14 @@ describe('404 page SEO', () => {
     expect(source).toMatch(/@keyframes cmdHintReveal/);
     expect(source).not.toMatch(/\.cmd-hint[\s\S]*?animation:\s*fadeUp/);
     expect(source).toMatch(/\.cmd-hint[\s\S]*?opacity:\s*1/);
+    expect(source).toMatch(/\.cmd-hint kbd[\s\S]*?color:\s*var\(--color-text\)/);
+  });
+
+  it('reveals the 404 message with transform-only motion so muted copy keeps full contrast', () => {
+    const source = readSource(join(process.cwd(), 'src/pages/404.astro'), 'utf8');
+    expect(source).toMatch(/@keyframes messageReveal/);
+    expect(source).toMatch(/\.message \{[\s\S]*?animation:\s*messageReveal/);
+    expect(source).toMatch(/\.message \{[\s\S]*?opacity:\s*1/);
   });
 
   it('emits noindex in built HTML when dist/ exists', () => {

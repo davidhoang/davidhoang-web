@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 
 // Run against an already-started local or preview server.
@@ -37,11 +38,58 @@ try {
   assert.ok(await focused('#notes-search'));
   check('Notes search, combined filters, counts, clear button, and empty-state recovery');
 
+  const themeToggle = page.locator('#daily-theme-toggle');
+  if ((await themeToggle.count()) > 0) {
+    const calendar = page.locator('#theme-calendar');
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
+    assert.equal(await calendar.evaluate((el) => el.inert), true);
+    assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'Close calendar' }).count(), 0);
+    await themeToggle.focus();
+    for (let i = 0; i < 24; i += 1) {
+      await page.keyboard.press('Tab');
+      assert.equal(
+        await page.evaluate(() => document.getElementById('theme-calendar')?.contains(document.activeElement) ?? false),
+        false,
+      );
+    }
+    const axeClosed = await new AxeBuilder({ page }).include('#theme-calendar').analyze();
+    assert.deepEqual(axeClosed.violations, []);
+    assert.equal(axeClosed.incomplete.length, 0);
+
+    await themeToggle.focus();
+    await page.keyboard.press('Enter');
+    await calendar.evaluate((el) => el.classList.contains('open')).then((open) => assert.ok(open));
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'false');
+    assert.equal(await calendar.evaluate((el) => el.inert), false);
+    assert.equal(await calendar.getAttribute('aria-modal'), 'true');
+    assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 1);
+    assert.ok(await focused('#close-calendar'));
+    await page.keyboard.press('Escape');
+    assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
+    assert.ok(await focused('#daily-theme-toggle'));
+    await themeToggle.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#theme-calendar.open').waitFor();
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('#theme-calendar').evaluate((cal) => cal.contains(document.activeElement)));
+    await page.keyboard.press('Escape');
+    assert.ok(await focused('#daily-theme-toggle'));
+    check('Theme calendar inert/aria-hidden when closed; keyboard, focus trap, and Escape when open');
+  }
+
   assert.equal(await page.locator('.cmd-k-hint').count(), 0);
   await page.keyboard.press('Meta+k');
   await page.locator('#cmdPaletteResults .cmd-palette-item').first().waitFor();
   assert.ok(await focused('#cmdPaletteInput'));
   assert.equal(await page.locator('#cmdPaletteInput').getAttribute('aria-expanded'), 'true');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('role'), 'dialog');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('aria-modal'), 'true');
+  assert.equal(
+    await page.locator('.cmd-palette-dropdown').getAttribute('aria-labelledby'),
+    'cmdPaletteInput',
+  );
+  assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
   await page.locator('#cmdPaletteInput').fill('design');
   assert.ok(await visible('.cmd-palette-item') > 0);
   await page.keyboard.press('ArrowDown');
@@ -56,7 +104,10 @@ try {
   );
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#cmdPalette').evaluate((el) => el.closest('.site-nav')?.classList.contains('cmd-palette-active') ?? false), false);
-  check('Search keyboard entry, results, navigation, and Escape');
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('role'), null);
+  assert.equal(await page.locator('.cmd-palette-dropdown').getAttribute('aria-modal'), null);
+  assert.equal(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert), false);
+  check('Search keyboard entry, results, navigation, dialog semantics, inert background, and Escape');
 
   await page.locator('.desktop-nav a[href="/writing"]').click();
   await page.waitForURL('**/writing');
@@ -91,6 +142,9 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
+  assert.equal(await page.locator('#mobileMenu').getAttribute('role'), 'dialog');
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), 'true');
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-label'), 'Mobile menu');
   assert.ok(await page.locator('.content-filter-wrapper').evaluate(el => el.inert));
   assert.ok(await focused('#mobileMenu .mobile-menu__links > li:first-child > a'));
   await page.keyboard.press('Shift+Tab');
@@ -102,6 +156,8 @@ try {
   await page.keyboard.press('Escape');
   assert.ok(await focused('#menuButton'));
   assert.equal(await visible('#mobileMenu'), 0);
+  assert.equal(await page.locator('#mobileMenu').getAttribute('role'), null);
+  assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), null);
   assert.equal(await page.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();

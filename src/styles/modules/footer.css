@@ -2,6 +2,19 @@
    Site Footer
    ============================================ */
 
+/* Banner wrapper: fixed .site-nav does not expand this block (zero layout impact). */
+.site-header {
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer--landmark-minimal__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
 .site-footer {
   opacity: 1;
   position: relative;
@@ -51,6 +64,20 @@
     transparent 100%
   );
   opacity: 0.65;
+}
+
+.site-footer.site-footer--landmark-minimal {
+  padding: var(--spacing-lg) 0 var(--spacing-xl);
+  min-height: 0;
+}
+
+.site-footer.site-footer--landmark-minimal::before,
+.site-footer.site-footer--landmark-minimal::after {
+  display: none;
+}
+
+.site-footer.site-footer--landmark-minimal .footer-tagline {
+  margin: 0;
 }
 
 .site-footer .container {

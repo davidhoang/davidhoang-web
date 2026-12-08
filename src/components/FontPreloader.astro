@@ -10,6 +10,8 @@ import { fontPreloadFetchPriority, getCriticalFonts } from '../utils/font-preloa
 
 interface Props {
   pageType?: 'home' | 'blog' | 'about';
+  /** Cover/hero image is LCP — skip high-priority and ABC preloads (like home). */
+  imageLedLcp?: boolean;
   /** Font family names from today's theme (heading + body) — used to preload
    * self-hosted latin subsets so theme typography paints without FOUT. */
   themeFontNames?: string[];
@@ -17,16 +19,16 @@ interface Props {
   themeLatinPreloadPaths?: string[];
 }
 
-const { pageType = 'home', themeFontNames = [], themeLatinPreloadPaths = [] } = Astro.props;
+const { pageType = 'home', imageLedLcp = false, themeFontNames = [], themeLatinPreloadPaths = [] } = Astro.props;
 
 // Get critical fonts for this page type
-const criticalFonts = getCriticalFonts(pageType, themeFontNames, themeLatinPreloadPaths);
+const criticalFonts = getCriticalFonts(pageType, themeFontNames, themeLatinPreloadPaths, imageLedLcp);
 
 ---
 
 <!-- Critical font preloads optimized for LCP -->
 {criticalFonts.map((font) => {
-  const fetchPriority = fontPreloadFetchPriority(pageType, font);
+  const fetchPriority = fontPreloadFetchPriority(pageType, font, imageLedLcp);
   
   return (
     <link 
