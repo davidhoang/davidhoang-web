@@ -16,7 +16,12 @@ import {
   SITE_DESCRIPTION,
 } from '../utils/structuredData';
 import { serializeDocumentTitle } from '../utils/documentTitle';
-import { buildOgImageUrl, OG_GENERATED_IMAGE_SIZE, resolveStaticOgImageSize } from '../utils/ogImage';
+import {
+  buildOgImageUrl,
+  OG_GENERATED_IMAGE_SIZE,
+  resolveOgImageMimeType,
+  resolveStaticOgImageSize,
+} from '../utils/ogImage';
 import { resolveOpenGraphVideo } from '../utils/ogVideo';
 import { resolveLayoutPageKind, resolveOpenGraphType } from '../utils/pageMeta';
 import { resolveCriticalUIFontFamily } from '../utils/font-preload';
@@ -205,6 +210,8 @@ const ogVideoMeta = ogVideo
 const staticOgDimensions = ogImageSize ?? resolveStaticOgImageSize(resolvedOgImage);
 const ogImageWidth = staticOgDimensions?.width ?? OG_GENERATED_IMAGE_SIZE.width;
 const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.height;
+const ogImageMimeType = resolveOgImageMimeType(ogImageUrl);
+const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefined;
 ---
 
 <!DOCTYPE html>
@@ -261,6 +268,12 @@ const ogImageHeight = staticOgDimensions?.height ?? OG_GENERATED_IMAGE_SIZE.heig
     <meta property="og:image:width" content={String(ogImageWidth)} />
     <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:image:alt" content={pageTitle} />
+    {ogImageSecureUrl && ogImageMimeType && (
+      <>
+        <meta property="og:image:secure_url" content={ogImageSecureUrl} />
+        <meta property="og:image:type" content={ogImageMimeType} />
+      </>
+    )}
     {ogVideoMeta && (
       <>
         <meta property="og:video" content={ogVideoMeta.url} />

@@ -104,7 +104,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   {coverImage && !coverLcpPreload && (
     <link slot="head" rel="preload" as="image" href={coverImage} fetchpriority="high" />
   )}
-  <BlogMeta slot="head" ogImage={ogImage} publishDate={publishDate} tags={tags} />
+  <BlogMeta slot="head" publishDate={publishDate} tags={tags} />
 
   <article class="writing-post" data-has-toc={tocHeadings.length > 0 ? '' : undefined} transition:animate={blogContent}>
     {coverImage && (
