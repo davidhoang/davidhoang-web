@@ -1,42 +1,389 @@
 {
   "themes": [
     {
-      "name": "Wet Pavement Grid",
-      "description": "Memphis geometry filtered through rain-soaked city reflection — clashing primaries on a cool-tinted ground, sharp ruled lines, and dense typographic structure that hums with morning voltage.",
+      "name": "Wet Geometry",
+      "description": "Rain-slicked surfaces rendered in disciplined restraint — deep charcoal ground, one shard of hot magenta, everything else held in careful stillness.",
       "colors": {
-        "colorScheme": "complementary",
+        "colorScheme": "split-complementary",
         "contrastMode": "high",
         "light": {
-          "--color-text": "#1A1A2C",
-          "--color-bg": "#EBF5FB",
-          "--color-link": "#CF006E",
-          "--color-link-hover": "#B3005E",
-          "--color-border": "#1A1A2C",
-          "--color-muted": "#566578",
-          "--color-sidebar-bg": "#D6EAF8",
-          "--color-nav-bg": "#EBF5FB",
-          "--color-nav-text": "#1A1A2C",
-          "--color-card-bg": "#F4FAFF"
+          "--color-text": "#1C1410",
+          "--color-bg": "#F5EDE4",
+          "--color-link": "#C10064",
+          "--color-link-hover": "#A8004F",
+          "--color-border": "#C8B8A8",
+          "--color-muted": "#716356",
+          "--color-sidebar-bg": "#EEE2D5",
+          "--color-nav-bg": "#F5EDE4",
+          "--color-nav-text": "#1C1410",
+          "--color-card-bg": "#EDE1D3"
         },
         "dark": {
-          "--color-text": "#E8F4FD",
-          "--color-bg": "#0A1628",
-          "--color-link": "#FF2D9B",
-          "--color-link-hover": "#FF69C0",
-          "--color-border": "#FF2D9B",
-          "--color-muted": "#7191AE",
-          "--color-sidebar-bg": "#0D1F36",
-          "--color-nav-bg": "#0A1628",
-          "--color-nav-text": "#E8F4FD",
-          "--color-card-bg": "#0F2340"
+          "--color-text": "#F0E8DF",
+          "--color-bg": "#1C1410",
+          "--color-link": "#FF2D87",
+          "--color-link-hover": "#FF6BB0",
+          "--color-border": "#3A2C22",
+          "--color-muted": "#948378",
+          "--color-sidebar-bg": "#231810",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#F0E8DF",
+          "--color-card-bg": "#261A12"
         }
       },
       "fonts": {
         "heading": {
-          "name": "Space Grotesk",
-          "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
+          "name": "Oswald",
+          "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
           "category": "sans-serif",
-          "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Karla",
+          "url": "https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700;800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.65",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "8px",
+        "containerMaxWidth": "1100px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "standard"
+      },
+      "hero": {
+        "layout": "scattered"
+      },
+      "links": {
+        "style": "highlight"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "glow",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "retro"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#1C1410",
+          "#D6006E",
+          "#F5EDE4"
+        ]
+      },
+      "font": {
+        "name": "Oswald",
+        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+        "category": "sans-serif",
+        "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "playground",
+        "name": "Color Playground",
+        "dominantPrimitive": "surface"
+      },
+      "date": "2026-12-08",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Wet Geometry",
+              "subtitle": "2026-12-08 · Daily UI Theme"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "s1",
+              "palette",
+              "div2",
+              "s2",
+              "meta",
+              "div3",
+              "s3",
+              "apply"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Rain hits the glass and stays. One blade of magenta cuts the fog — the rest holds its breath.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "h1",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Wet Geometry",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "sans-serif",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "outlined cards",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1C1410",
+                  "label": "Obsidian"
+                },
+                {
+                  "hex": "#C10064",
+                  "label": "Magenta"
+                },
+                {
+                  "hex": "#F5EDE4",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#716356",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#C8B8A8",
+                  "label": "Border"
+                },
+                {
+                  "hex": "#EDE1D3",
+                  "label": "Card"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hero",
+              "shader"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "scattered",
+              "label": "Hero: Scattered"
+            }
+          },
+          "shader": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#1C1410",
+                "#D6006E",
+                "#F5EDE4"
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "meta",
+              "tokens"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Standard"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Scattered"
+                },
+                {
+                  "label": "Links",
+                  "value": "Highlight"
+                },
+                {
+                  "label": "Images",
+                  "value": "Duotone / Hover Glow"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Retro"
+                },
+                {
+                  "label": "Radius",
+                  "value": "8px"
+                }
+              ]
+            },
+            "children": []
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#C10064"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#F5EDE4"
+                },
+                {
+                  "name": "--color-text",
+                  "value": "#1C1410"
+                },
+                {
+                  "name": "--color-muted",
+                  "value": "#716356"
+                }
+              ]
+            },
+            "children": []
+          },
+          "apply": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Wet Geometry",
+              "action": "apply-theme",
+              "date": "2026-12-08"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Ruled & Gilded",
+      "description": "Art Deco draftsmanship meets nocturnal glamour — precision rules, gold geometry, and deep shadow hold a structured information grid with ceremonial weight.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1A1208",
+          "--color-bg": "#F5EFE0",
+          "--color-link": "#836008",
+          "--color-link-hover": "#846008",
+          "--color-border": "#C9A84C",
+          "--color-muted": "#716349",
+          "--color-sidebar-bg": "#EDE4CE",
+          "--color-nav-bg": "#F5EFE0",
+          "--color-nav-text": "#1A1208",
+          "--color-card-bg": "#EDE4CE"
+        },
+        "dark": {
+          "--color-text": "#F0E6C8",
+          "--color-bg": "#1C1410",
+          "--color-link": "#D4A843",
+          "--color-link-hover": "#F0C860",
+          "--color-border": "#6B4F1A",
+          "--color-muted": "#958366",
+          "--color-sidebar-bg": "#231A0E",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#F0E6C8",
+          "--color-card-bg": "#231A0E"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Cormorant Garamond",
+          "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
         },
         "body": {
           "name": "IBM Plex Mono",
@@ -49,8 +396,8 @@
         "headingWeight": "700",
         "bodyWeight": "400",
         "bodyLineHeight": "1.6",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
+        "letterSpacing": "0.03em",
+        "headingLetterSpacing": "0.06em",
         "headingTransform": "uppercase",
         "scaleRatio": "1.333",
         "fontVariationSettings": "normal"
@@ -78,7 +425,7 @@
         "texture": "grid"
       },
       "images": {
-        "style": "grayscale",
+        "style": "muted",
         "hover": "colorize",
         "opacity": "0.9",
         "borderRadius": "0px"
@@ -89,45 +436,46 @@
       "shader": {
         "type": "none",
         "colors": [
-          "#EBF5FB",
-          "#D6EAF8"
+          "#C9A84C",
+          "#1C1410"
         ]
       },
       "font": {
-        "name": "Space Grotesk",
-        "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-        "category": "sans-serif",
-        "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        "name": "Cormorant Garamond",
+        "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+        "category": "serif",
+        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
       },
       "artDirection": {
         "recipe": "index",
         "name": "System Index",
         "dominantPrimitive": "grid"
       },
-      "date": "2026-11-22",
+      "date": "2026-12-07",
       "showcase": {
         "root": "card",
         "elements": {
           "card": {
             "type": "ThemeCard",
             "props": {
-              "title": "Wet Pavement Grid",
-              "subtitle": "2026-11-22 — Daily UI Theme"
+              "title": "Ruled & Gilded",
+              "subtitle": "2026-12-07 · Art Deco Nocturnal"
             },
             "children": [
               "manifesto",
               "div1",
+              "palette",
               "s1",
-              "div2",
               "s2",
-              "div3",
-              "s3"
+              "div2",
+              "s3",
+              "btn"
             ]
           },
           "manifesto": {
             "type": "ThemeManifesto",
             "props": {
-              "text": "Memphis geometry. Rain-soaked asphalt. Primary colors bleeding into cold morning light — structured, loud, and humming with voltage.",
+              "text": "Precision rules the night. Gold geometry incises the darkness — every border a ceremony, every grid line a decree.",
               "emphasis": "bold"
             },
             "children": []
@@ -135,7 +483,39 @@
           "div1": {
             "type": "Divider",
             "props": {
-              "style": "solid"
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#F5EFE0",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#EDE4CE",
+                  "label": "Vellum"
+                },
+                {
+                  "hex": "#C9A84C",
+                  "label": "Gold Rule"
+                },
+                {
+                  "hex": "#836008",
+                  "label": "Gilt Link"
+                },
+                {
+                  "hex": "#716349",
+                  "label": "Muted Brass"
+                },
+                {
+                  "hex": "#1A1208",
+                  "label": "Obsidian"
+                }
+              ]
             },
             "children": []
           },
@@ -144,52 +524,28 @@
             "props": {
               "direction": "horizontal",
               "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "left-col",
-              "right-col"
-            ]
-          },
-          "left-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
+              "align": "center"
             },
             "children": [
               "heading",
-              "badge-row",
-              "palette"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "WET PAVEMENT GRID",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
               "b1",
               "b2",
               "b3"
             ]
           },
+          "heading": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Ruled & Gilded",
+              "variant": "heading",
+              "weight": "600"
+            },
+            "children": []
+          },
           "b1": {
             "type": "Badge",
             "props": {
-              "text": "sans-serif",
+              "text": "serif",
               "variant": "outlined"
             },
             "children": []
@@ -197,8 +553,8 @@
           "b2": {
             "type": "Badge",
             "props": {
-              "text": "outlined cards",
-              "variant": "filled"
+              "text": "outlined",
+              "variant": "outlined"
             },
             "children": []
           },
@@ -210,51 +566,19 @@
             },
             "children": []
           },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EBF5FB",
-                  "label": "BG"
-                },
-                {
-                  "hex": "#1A1A2C",
-                  "label": "Text"
-                },
-                {
-                  "hex": "#CF006E",
-                  "label": "Link"
-                },
-                {
-                  "hex": "#D6EAF8",
-                  "label": "Sidebar"
-                },
-                {
-                  "hex": "#566578",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#F4FAFF",
-                  "label": "Card"
-                }
-              ]
-            },
-            "children": []
-          },
-          "right-col": {
+          "s2": {
             "type": "Stack",
             "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "stretch"
+              "direction": "horizontal",
+              "gap": "lg",
+              "align": "start"
             },
             "children": [
-              "hero-prev",
-              "layout-prev"
+              "hero",
+              "meta"
             ]
           },
-          "hero-prev": {
+          "hero": {
             "type": "HeroLayoutPreview",
             "props": {
               "layout": "rolodex",
@@ -262,40 +586,10 @@
             },
             "children": []
           },
-          "layout-prev": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "sidebar"
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "meta",
-              "tokens"
-            ]
-          },
           "meta": {
             "type": "ThemeMeta",
             "props": {
               "items": [
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
                 {
                   "label": "Grid",
                   "value": "Sidebar"
@@ -305,50 +599,26 @@
                   "value": "None"
                 },
                 {
-                  "label": "Link style",
+                  "label": "Texture",
+                  "value": "Grid"
+                },
+                {
+                  "label": "Links",
                   "value": "[bracket]"
                 },
                 {
                   "label": "Radius",
-                  "value": "0px — sharp"
+                  "value": "0px · sharp"
                 },
                 {
-                  "label": "Texture",
-                  "value": "Grid"
+                  "label": "Footer",
+                  "value": "Retro"
                 }
               ]
             },
             "children": []
           },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--font-heading",
-                  "value": "Space Grotesk"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "IBM Plex Mono"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#CF006E"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#1A1A2C"
-                },
-                {
-                  "name": "--image-style",
-                  "value": "grayscale/colorize"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
+          "div2": {
             "type": "Divider",
             "props": {
               "style": "solid"
@@ -363,25 +633,51 @@
               "align": "center"
             },
             "children": [
-              "caption",
-              "apply-btn"
+              "tokens",
+              "layout"
             ]
           },
-          "caption": {
-            "type": "TypeSample",
+          "tokens": {
+            "type": "TokenGrid",
             "props": {
-              "text": "[ complementary · retro footer · grayscale→color imagery ]",
-              "variant": "caption",
-              "weight": "400"
+              "tokens": [
+                {
+                  "name": "--color-border",
+                  "value": "#C9A84C"
+                },
+                {
+                  "name": "--color-link",
+                  "value": "#836008"
+                },
+                {
+                  "name": "--font-heading",
+                  "value": "Cormorant Garamond"
+                },
+                {
+                  "name": "--font-body",
+                  "value": "IBM Plex Mono"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "0px"
+                }
+              ]
             },
             "children": []
           },
-          "apply-btn": {
+          "layout": {
+            "type": "LayoutPreview",
+            "props": {
+              "style": "sidebar"
+            },
+            "children": []
+          },
+          "btn": {
             "type": "ThemeActionButton",
             "props": {
-              "label": "Apply Theme",
+              "label": "Apply Ruled & Gilded",
               "action": "apply-theme",
-              "date": "2026-11-22"
+              "date": "2026-12-07"
             },
             "children": []
           }
@@ -389,69 +685,69 @@
       }
     },
     {
-      "name": "Quarry & Aureole",
-      "description": "Raw structural weight meets a single blade of soft morning radiance — Swiss grid precision anchoring an ethereal image-first composition.",
+      "name": "Fired & Stilled",
+      "description": "A riad courtyard at evening — hand-cut tilework translated into an immersive gallery of mineral precision, terracotta warmth, and deep cypress shadow.",
       "colors": {
         "colorScheme": "analogous",
         "contrastMode": "standard",
         "light": {
-          "--color-text": "#2C2420",
-          "--color-bg": "#F5F0EA",
-          "--color-link": "#836008",
-          "--color-link-hover": "#8B6508",
-          "--color-border": "#D8CFBF",
-          "--color-muted": "#716659",
-          "--color-sidebar-bg": "#EDE7DE",
-          "--color-nav-bg": "#F5F0EA",
-          "--color-nav-text": "#2C2420",
-          "--color-card-bg": "#EDE7DE"
+          "--color-text": "#2C1F14",
+          "--color-bg": "#F5EDE0",
+          "--color-link": "#8B3A2A",
+          "--color-link-hover": "#6B2A1A",
+          "--color-border": "#D4C4B0",
+          "--color-muted": "#705F4D",
+          "--color-sidebar-bg": "#EDE2D3",
+          "--color-nav-bg": "#F5EDE0",
+          "--color-nav-text": "#2C1F14",
+          "--color-card-bg": "#EDE2D3"
         },
         "dark": {
-          "--color-text": "#E8E0D4",
-          "--color-bg": "#1C1710",
-          "--color-link": "#D4A843",
-          "--color-link-hover": "#F0C860",
-          "--color-border": "#3A3025",
-          "--color-muted": "#948A7D",
-          "--color-sidebar-bg": "#231E16",
-          "--color-nav-bg": "#1C1710",
-          "--color-nav-text": "#E8E0D4",
-          "--color-card-bg": "#261F16"
+          "--color-text": "#EDE2D3",
+          "--color-bg": "#1C1410",
+          "--color-link": "#C4714E",
+          "--color-link-hover": "#D4876A",
+          "--color-border": "#3A2A1E",
+          "--color-muted": "#9A877A",
+          "--color-sidebar-bg": "#231A14",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#EDE2D3",
+          "--color-card-bg": "#261C15"
         }
       },
       "fonts": {
         "heading": {
-          "name": "Cormorant Garamond",
-          "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+          "name": "Fraunces",
+          "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
           "category": "serif",
-          "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+          "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
         },
         "body": {
-          "name": "Inter",
-          "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap",
-          "category": "sans-serif",
-          "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "name": "Source Serif 4",
+          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
         }
       },
       "typography": {
-        "headingWeight": "700",
+        "headingWeight": "600",
         "bodyWeight": "400",
-        "bodyLineHeight": "1.7",
+        "bodyLineHeight": "1.75",
         "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.03em",
+        "headingLetterSpacing": "-0.02em",
         "headingTransform": "none",
         "scaleRatio": "1.618",
         "fontVariationSettings": "normal"
       },
       "cards": {
-        "style": "filled",
+        "style": "elevated",
         "shadow": "0 8px 32px rgba(0,0,0,0.12)",
         "borderWidth": "0px",
         "padding": "1.5rem"
       },
       "layout": {
-        "borderRadius": "16px",
-        "containerMaxWidth": "1200px",
+        "borderRadius": "20px",
+        "containerMaxWidth": "1140px",
         "sectionSpacing": "5rem",
         "contentPadding": "1.5rem",
         "gridStyle": "asymmetric"
@@ -467,40 +763,40 @@
       },
       "images": {
         "style": "vivid",
-        "hover": "zoom",
+        "hover": "lift",
         "opacity": "1",
         "borderRadius": "16px"
       },
       "footer": {
-        "style": "boxed"
+        "style": "gradient"
       },
       "shader": {
         "type": "none",
         "colors": [
-          "#F5F0EA",
-          "#D4A843"
+          "#F5EDE0",
+          "#D4C4B0"
         ]
       },
       "font": {
-        "name": "Cormorant Garamond",
-        "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
+        "name": "Fraunces",
+        "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
         "category": "serif",
-        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+        "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
       },
       "artDirection": {
         "recipe": "gallery",
         "name": "Immersive Gallery",
         "dominantPrimitive": "image"
       },
-      "date": "2026-11-21",
+      "date": "2026-12-06",
       "showcase": {
         "root": "card",
         "elements": {
           "card": {
             "type": "ThemeCard",
             "props": {
-              "title": "Quarry & Aureole",
-              "subtitle": "November 21, 2026"
+              "title": "Fired & Stilled",
+              "subtitle": "December 6, 2026"
             },
             "children": [
               "s-main"
@@ -515,10 +811,11 @@
             },
             "children": [
               "manifesto",
-              "s-badges",
-              "hero-prev",
               "palette",
+              "s-badges",
+              "h1",
               "s-mid",
+              "meta",
               "divider",
               "s-foot"
             ]
@@ -526,12 +823,413 @@
           "manifesto": {
             "type": "ThemeManifesto",
             "props": {
-              "text": "Raw stone. One blade of gold light. The grid holds everything — until the image breaks free.",
+              "text": "Riad geometry at dusk — where tilework becomes gallery, terracotta holds the last heat, and cypress shadow swallows the edge of day.",
               "emphasis": "bold"
-            },
-            "children": []
+            }
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#F5EDE0",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#EDE2D3",
+                  "label": "Plaster"
+                },
+                {
+                  "hex": "#D4C4B0",
+                  "label": "Mineral"
+                },
+                {
+                  "hex": "#8B3A2A",
+                  "label": "Terracotta"
+                },
+                {
+                  "hex": "#705F4D",
+                  "label": "Clay"
+                },
+                {
+                  "hex": "#2C1F14",
+                  "label": "Cypress"
+                }
+              ]
+            }
           },
           "s-badges": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "filled"
+            }
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "elevated cards",
+              "variant": "outlined"
+            }
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "analogous",
+              "variant": "outlined"
+            }
+          },
+          "b4": {
+            "type": "Badge",
+            "props": {
+              "text": "editorial warmth",
+              "variant": "filled"
+            }
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Mineral Precision, Terracotta Warmth",
+              "variant": "heading",
+              "weight": "bold"
+            }
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "hero",
+              "tokens"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "cinematic",
+              "label": "Cinematic Hero"
+            }
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "Radius",
+                  "value": "20px"
+                },
+                {
+                  "name": "Heading",
+                  "value": "Fraunces"
+                },
+                {
+                  "name": "Body",
+                  "value": "Source Serif 4"
+                },
+                {
+                  "name": "Grid",
+                  "value": "Asymmetric"
+                },
+                {
+                  "name": "Links",
+                  "value": "Color-only"
+                }
+              ]
+            }
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "Cinematic"
+                },
+                {
+                  "label": "Layout",
+                  "value": "Asymmetric grid"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None — still air"
+                },
+                {
+                  "label": "Image style",
+                  "value": "Vivid / hover lift"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Gradient fade"
+                }
+              ]
+            }
+          },
+          "divider": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            }
+          },
+          "s-foot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "caption",
+              "cta"
+            ]
+          },
+          "caption": {
+            "type": "TypeSample",
+            "props": {
+              "text": "A courtyard held in amber — every tile a decision, every shadow earned.",
+              "variant": "caption"
+            }
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Fired & Stilled",
+              "action": "apply-theme",
+              "date": "2026-12-06"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Phosphor & Vellum",
+      "description": "A print-disciplined editorial journal wearing Y2K optimism as a quiet undercurrent — acid-aqua ink on cool cream stock, with typographic precision doing all the heavy lifting.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#1A1F2E",
+          "--color-bg": "#EBF5FB",
+          "--color-link": "#00766E",
+          "--color-link-hover": "#007A6E",
+          "--color-border": "#B8D8E8",
+          "--color-muted": "#566E7B",
+          "--color-sidebar-bg": "#DFF0F7",
+          "--color-nav-bg": "#EBF5FB",
+          "--color-nav-text": "#1A1F2E",
+          "--color-card-bg": "#F4FAFE"
+        },
+        "dark": {
+          "--color-text": "#D6EEF8",
+          "--color-bg": "#0A1628",
+          "--color-link": "#00D4C8",
+          "--color-link-hover": "#00F0E0",
+          "--color-border": "#1E3A52",
+          "--color-muted": "#648DA6",
+          "--color-sidebar-bg": "#0D1F30",
+          "--color-nav-bg": "#0A1628",
+          "--color-nav-text": "#D6EEF8",
+          "--color-card-bg": "#0F2238"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Newsreader",
+          "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "Inter",
+          "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap",
+          "category": "sans-serif",
+          "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "600",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.03em",
+        "headingTransform": "none",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "flat",
+        "shadow": "none",
+        "borderWidth": "1px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "4px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.75rem",
+        "gridStyle": "magazine"
+      },
+      "hero": {
+        "layout": "stacked-fan"
+      },
+      "links": {
+        "style": "animated-underline"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "muted",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "editorial"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#EBF5FB",
+          "#00A99D"
+        ]
+      },
+      "font": {
+        "name": "Newsreader",
+        "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "journal",
+        "name": "Editorial Journal",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-05",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Phosphor & Vellum",
+              "subtitle": "December 5, 2026"
+            },
+            "children": [
+              "s-main"
+            ]
+          },
+          "s-main": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "palette",
+              "s-mid",
+              "divider",
+              "s-bottom",
+              "apply-btn"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Acid-aqua ink pressed into cool cream stock. Newsreader carries the argument; Inter holds the margins. Y2K optimism filed quietly under editorial discipline.",
+              "emphasis": "quiet"
+            }
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#EBF5FB",
+                  "label": "Vellum"
+                },
+                {
+                  "hex": "#1A1F2E",
+                  "label": "Pressroom"
+                },
+                {
+                  "hex": "#00766E",
+                  "label": "Phosphor"
+                },
+                {
+                  "hex": "#B8D8E8",
+                  "label": "Blueprint"
+                },
+                {
+                  "hex": "#DFF0F7",
+                  "label": "Sidebar"
+                },
+                {
+                  "hex": "#566E7B",
+                  "label": "Muted"
+                }
+              ]
+            }
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "heading-sample",
+              "meta"
+            ]
+          },
+          "heading-sample": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "h1",
+              "h2",
+              "badge-row"
+            ]
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Press & Precision",
+              "variant": "heading",
+              "weight": "700"
+            }
+          },
+          "h2": {
+            "type": "TypeSample",
+            "props": {
+              "text": "An editorial surface for ideas that hold.",
+              "variant": "body"
+            }
+          },
+          "badge-row": {
             "type": "Stack",
             "props": {
               "direction": "horizontal",
@@ -547,148 +1245,58 @@
           "b1": {
             "type": "Badge",
             "props": {
-              "text": "serif / sans",
-              "variant": "filled"
-            },
-            "children": []
+              "text": "serif",
+              "variant": "outlined"
+            }
           },
           "b2": {
             "type": "Badge",
             "props": {
-              "text": "editorial",
-              "variant": "outlined"
-            },
-            "children": []
+              "text": "magazine grid",
+              "variant": "filled"
+            }
           },
           "b3": {
             "type": "Badge",
             "props": {
-              "text": "image-first",
+              "text": "flat card",
               "variant": "outlined"
-            },
-            "children": []
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "cinematic",
-              "label": "Cinematic hero — full-bleed, asymmetric anchor"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5F0EA",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#EDE7DE",
-                  "label": "Quarry Dust"
-                },
-                {
-                  "hex": "#D8CFBF",
-                  "label": "Stone Veil"
-                },
-                {
-                  "hex": "#D4A843",
-                  "label": "Aureole"
-                },
-                {
-                  "hex": "#836008",
-                  "label": "Burnished"
-                },
-                {
-                  "hex": "#2C2420",
-                  "label": "Foundry"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s-mid": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "s-type",
-              "meta"
-            ]
-          },
-          "s-type": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "t-head",
-              "t-body"
-            ]
-          },
-          "t-head": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Stone holds the light it never shows.",
-              "variant": "heading",
-              "weight": "600"
-            },
-            "children": []
-          },
-          "t-body": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Swiss grid precision. A single aureole at dawn. Structure and softness, unresolved.",
-              "variant": "body"
-            },
-            "children": []
+            }
           },
           "meta": {
             "type": "ThemeMeta",
             "props": {
               "items": [
                 {
-                  "label": "Grid",
-                  "value": "Asymmetric"
-                },
-                {
                   "label": "Hero",
-                  "value": "Cinematic"
+                  "value": "stacked-fan"
                 },
                 {
-                  "label": "Scheme",
-                  "value": "Analogous"
+                  "label": "Grid",
+                  "value": "magazine"
                 },
                 {
-                  "label": "Cards",
-                  "value": "Filled / r16"
-                },
-                {
-                  "label": "Links",
-                  "value": "Color-only"
+                  "label": "Link",
+                  "value": "animated-underline"
                 },
                 {
                   "label": "Shader",
-                  "value": "None"
+                  "value": "none"
+                },
+                {
+                  "label": "Scheme",
+                  "value": "split-complementary"
                 }
               ]
-            },
-            "children": []
+            }
           },
           "divider": {
             "type": "Divider",
             "props": {
               "style": "dashed"
-            },
-            "children": []
+            }
           },
-          "s-foot": {
+          "s-bottom": {
             "type": "Stack",
             "props": {
               "direction": "horizontal",
@@ -696,159 +1304,164 @@
               "align": "center"
             },
             "children": [
-              "tokens",
-              "apply-btn"
+              "hero-prev",
+              "tokens"
             ]
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "stacked-fan",
+              "label": "Hero: stacked-fan"
+            }
           },
           "tokens": {
             "type": "TokenGrid",
             "props": {
               "tokens": [
                 {
-                  "name": "--color-bg",
-                  "value": "#F5F0EA"
-                },
-                {
                   "name": "--color-link",
-                  "value": "#836008"
+                  "value": "#00766E"
                 },
                 {
-                  "name": "--color-border",
-                  "value": "#D8CFBF"
+                  "name": "--color-bg",
+                  "value": "#EBF5FB"
+                },
+                {
+                  "name": "--color-card-bg",
+                  "value": "#F4FAFE"
                 },
                 {
                   "name": "--border-radius",
-                  "value": "16px"
+                  "value": "4px"
                 }
               ]
-            },
-            "children": []
+            }
           },
           "apply-btn": {
             "type": "ThemeActionButton",
             "props": {
-              "label": "Apply Quarry & Aureole",
+              "label": "Apply Phosphor & Vellum",
               "action": "apply-theme",
-              "date": "2026-11-21"
-            },
-            "children": []
+              "date": "2026-12-05"
+            }
           }
         }
       }
     },
     {
-      "name": "Fired & Resting",
-      "description": "A late-night riad courtyard rendered as editorial print — mineral blues and baked terracotta held in generous white, pattern dissolved into measured rhythm.",
+      "name": "Overexposed Friday",
+      "description": "A graphic poster burnt white-hot at the edges — chunky display type against a bleached ground, with faded magenta punch and chemical-orange accents.",
       "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "standard",
+        "colorScheme": "complementary",
+        "contrastMode": "high",
         "light": {
-          "--color-text": "#2C1F14",
-          "--color-bg": "#F5EFE6",
-          "--color-link": "#7B3D2E",
-          "--color-link-hover": "#A84C38",
-          "--color-border": "#D4C4B0",
-          "--color-muted": "#716456",
-          "--color-sidebar-bg": "#EDE4D8",
-          "--color-nav-bg": "#F5EFE6",
-          "--color-nav-text": "#2C1F14",
-          "--color-card-bg": "#F0E8DC"
+          "--color-text": "#1A1008",
+          "--color-bg": "#FDF6EC",
+          "--color-link": "#D4005A",
+          "--color-link-hover": "#C23400",
+          "--color-border": "#1A1008",
+          "--color-muted": "#726456",
+          "--color-sidebar-bg": "#F5EAD8",
+          "--color-nav-bg": "#FDF6EC",
+          "--color-nav-text": "#1A1008",
+          "--color-card-bg": "#F7EDD8"
         },
         "dark": {
-          "--color-text": "#EDE4D8",
-          "--color-bg": "#1C1410",
-          "--color-link": "#C4785A",
-          "--color-link-hover": "#E09070",
-          "--color-border": "#3A2C22",
-          "--color-muted": "#948378",
-          "--color-sidebar-bg": "#231A14",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#EDE4D8",
-          "--color-card-bg": "#261D16"
+          "--color-text": "#F5EDDA",
+          "--color-bg": "#1A0F0A",
+          "--color-link": "#F61A7D",
+          "--color-link-hover": "#FF6B35",
+          "--color-border": "#F5EDDA",
+          "--color-muted": "#928271",
+          "--color-sidebar-bg": "#231508",
+          "--color-nav-bg": "#1A0F0A",
+          "--color-nav-text": "#F5EDDA",
+          "--color-card-bg": "#231508"
         }
       },
       "fonts": {
         "heading": {
-          "name": "Newsreader",
-          "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
-          "category": "serif",
-          "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+          "name": "Anton",
+          "url": "https://fonts.googleapis.com/css2?family=Anton:wght@400&display=swap",
+          "category": "display",
+          "stack": "'Anton', 'Helvetica Neue', Arial, sans-serif"
         },
         "body": {
-          "name": "Crimson Text",
-          "url": "https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Crimson Text', Georgia, 'Times New Roman', serif"
+          "name": "IBM Plex Sans",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
         }
       },
       "typography": {
-        "headingWeight": "600",
+        "headingWeight": "900",
         "bodyWeight": "400",
-        "bodyLineHeight": "1.85",
+        "bodyLineHeight": "1.6",
         "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.414",
+        "headingLetterSpacing": "0.04em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
         "fontVariationSettings": "normal"
       },
       "cards": {
-        "style": "elevated",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "1.75rem"
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.25rem"
       },
       "layout": {
-        "borderRadius": "4px",
-        "containerMaxWidth": "1150px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "2rem",
-        "gridStyle": "magazine"
+        "borderRadius": "0px",
+        "containerMaxWidth": "1200px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
       },
       "hero": {
-        "layout": "stacked-fan"
+        "layout": "editorial"
       },
       "links": {
-        "style": "animated-underline"
+        "style": "bracket"
       },
       "background": {
-        "texture": "grain"
+        "texture": "none"
       },
       "images": {
-        "style": "muted",
+        "style": "duotone",
         "hover": "colorize",
         "opacity": "0.9",
-        "borderRadius": "4px"
+        "borderRadius": "0px"
       },
       "footer": {
-        "style": "editorial"
+        "style": "brutalist"
       },
       "shader": {
         "type": "none",
         "colors": [
-          "#F5EFE6",
-          "#7B3D2E"
+          "#FDF6EC",
+          "#D4005A"
         ]
       },
       "font": {
-        "name": "Newsreader",
-        "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
-        "category": "serif",
-        "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+        "name": "Anton",
+        "url": "https://fonts.googleapis.com/css2?family=Anton:wght@400&display=swap",
+        "category": "display",
+        "stack": "'Anton', 'Helvetica Neue', Arial, sans-serif"
       },
       "artDirection": {
-        "recipe": "journal",
-        "name": "Editorial Journal",
+        "recipe": "poster",
+        "name": "Graphic Poster",
         "dominantPrimitive": "type"
       },
-      "date": "2026-11-20",
+      "date": "2026-12-04",
       "showcase": {
         "root": "card",
         "elements": {
           "card": {
             "type": "ThemeCard",
             "props": {
-              "title": "Fired & Resting",
-              "subtitle": "November 20, 2026"
+              "title": "Overexposed Friday",
+              "subtitle": "2026-12-04"
             },
             "children": [
               "s1"
@@ -865,18 +1478,18 @@
               "manifesto",
               "palette",
               "s2",
-              "div1",
+              "meta",
+              "divider",
               "s3",
-              "div2",
-              "s4",
-              "cta"
+              "token",
+              "apply"
             ]
           },
           "manifesto": {
             "type": "ThemeManifesto",
             "props": {
-              "text": "Riad at two in the morning. Mineral blue climbing terracotta. The pattern knows when to stop.",
-              "emphasis": "quiet"
+              "text": "Burnt at the edges. Bleached to the bone. This is the poster that stayed too long under the enlarger lamp — faded magenta bleeding into chemical orange, Anton screaming at zero radius.",
+              "emphasis": "bold"
             },
             "children": []
           },
@@ -885,28 +1498,28 @@
             "props": {
               "colors": [
                 {
-                  "hex": "#F5EFE6",
-                  "label": "Parchment"
+                  "hex": "#FDF6EC",
+                  "label": "Bleach"
                 },
                 {
-                  "hex": "#2C1F14",
-                  "label": "Ember"
+                  "hex": "#1A1008",
+                  "label": "Burn"
                 },
                 {
-                  "hex": "#7B3D2E",
-                  "label": "Terracotta"
+                  "hex": "#D4005A",
+                  "label": "Magenta"
                 },
                 {
-                  "hex": "#A84C38",
-                  "label": "Fired"
+                  "hex": "#C23400",
+                  "label": "Chemical"
                 },
                 {
-                  "hex": "#D4C4B0",
-                  "label": "Mineral"
+                  "hex": "#F7EDD8",
+                  "label": "Card"
                 },
                 {
-                  "hex": "#716456",
-                  "label": "Dust"
+                  "hex": "#726456",
+                  "label": "Muted"
                 }
               ]
             },
@@ -916,35 +1529,85 @@
             "type": "Stack",
             "props": {
               "direction": "horizontal",
-              "gap": "md",
+              "gap": "sm",
               "align": "center"
             },
             "children": [
-              "heading-sample",
-              "hero-prev"
+              "h1",
+              "b1",
+              "b2",
+              "b3"
             ]
           },
-          "heading-sample": {
+          "h1": {
             "type": "TypeSample",
             "props": {
-              "text": "Late Warmth, Measured",
+              "text": "OVEREXPOSED",
               "variant": "heading",
-              "weight": "400"
+              "weight": "900"
             },
             "children": []
           },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
+          "b1": {
+            "type": "Badge",
             "props": {
-              "layout": "stacked-fan",
-              "label": "Stacked Fan"
+              "text": "Anton Display",
+              "variant": "filled"
             },
             "children": []
           },
-          "div1": {
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "High Contrast",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "Outlined Cards",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "Editorial"
+                },
+                {
+                  "label": "Grid",
+                  "value": "Split"
+                },
+                {
+                  "label": "Link Style",
+                  "value": "[bracket]"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0px — hard cut"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Brutalist"
+                }
+              ]
+            },
+            "children": []
+          },
+          "divider": {
             "type": "Divider",
             "props": {
-              "style": "dashed"
+              "style": "solid"
             },
             "children": []
           },
@@ -953,127 +1616,58 @@
             "props": {
               "direction": "horizontal",
               "gap": "md",
-              "align": "start"
+              "align": "stretch"
             },
             "children": [
-              "meta",
-              "grid-prev"
+              "hero",
+              "layout"
             ]
           },
-          "meta": {
-            "type": "ThemeMeta",
+          "hero": {
+            "type": "HeroLayoutPreview",
             "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Magazine"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Stacked Fan"
-                },
-                {
-                  "label": "Link",
-                  "value": "Animated Underline"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grain"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Split-Complementary"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Editorial"
-                }
-              ]
+              "layout": "editorial",
+              "label": "Editorial Hero"
             },
             "children": []
           },
-          "grid-prev": {
+          "layout": {
             "type": "LayoutPreview",
             "props": {
-              "style": "magazine"
+              "style": "split"
             },
             "children": []
           },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "tokens"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "Serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "Elevated Cards",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "Editorial",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "tokens": {
+          "token": {
             "type": "TokenGrid",
             "props": {
               "tokens": [
                 {
-                  "name": "--radius",
-                  "value": "4px"
+                  "name": "--color-link",
+                  "value": "#D4005A"
                 },
                 {
-                  "name": "--heading",
-                  "value": "Newsreader"
+                  "name": "--color-link-hover",
+                  "value": "#C23400"
                 },
                 {
-                  "name": "--body",
-                  "value": "Crimson Text"
+                  "name": "--color-border",
+                  "value": "#1A1008"
                 },
                 {
-                  "name": "--img",
-                  "value": "muted/colorize"
+                  "name": "--border-radius",
+                  "value": "0px"
                 }
               ]
             },
             "children": []
           },
-          "cta": {
+          "apply": {
             "type": "ThemeActionButton",
             "props": {
-              "label": "Apply Fired & Resting",
+              "label": "Apply Overexposed Friday",
               "action": "apply-theme",
-              "date": "2026-11-20"
+              "date": "2026-12-04"
             },
             "children": []
           }
@@ -1081,118 +1675,118 @@
       }
     },
     {
-      "name": "Gilt Frequency",
-      "description": "Art Deco glamour filtered through a late-night CRT glow — geometric gold type cutting across deep lacquered surfaces with the precision of a Chrysler Building spire.",
+      "name": "Harbour Scatter",
+      "description": "Baltic stillness meets southwestern warmth — terracotta and fogged linen scattered across the viewport like postcards left on a cold dock at first light.",
       "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
         "light": {
-          "--color-text": "#1A0A2E",
-          "--color-bg": "#F5EDD6",
-          "--color-link": "#7C5B07",
-          "--color-link-hover": "#8B6508",
-          "--color-border": "#1A0A2E",
-          "--color-muted": "#6B5A3E",
-          "--color-sidebar-bg": "#EDE0C4",
-          "--color-nav-bg": "#F5EDD6",
-          "--color-nav-text": "#1A0A2E",
-          "--color-card-bg": "#EDE0C4"
+          "--color-text": "#2C1F14",
+          "--color-bg": "#FAF3E8",
+          "--color-link": "#B43B17",
+          "--color-link-hover": "#9E2F0E",
+          "--color-border": "#D9C9B0",
+          "--color-muted": "#716454",
+          "--color-sidebar-bg": "#F5EBD9",
+          "--color-nav-bg": "#FAF3E8",
+          "--color-nav-text": "#2C1F14",
+          "--color-card-bg": "#F2E8D8"
         },
         "dark": {
-          "--color-text": "#F0D060",
-          "--color-bg": "#120820",
-          "--color-link": "#F0D060",
-          "--color-link-hover": "#FFE87A",
-          "--color-border": "#F0D060",
-          "--color-muted": "#918159",
-          "--color-sidebar-bg": "#1A0F2E",
-          "--color-nav-bg": "#120820",
-          "--color-nav-text": "#F0D060",
-          "--color-card-bg": "#1A0F2E"
+          "--color-text": "#EDE0CC",
+          "--color-bg": "#1C1410",
+          "--color-link": "#E8694A",
+          "--color-link-hover": "#F08060",
+          "--color-border": "#3A2C1E",
+          "--color-muted": "#948473",
+          "--color-sidebar-bg": "#231A12",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#EDE0CC",
+          "--color-card-bg": "#261D15"
         }
       },
       "fonts": {
         "heading": {
-          "name": "Bodoni Moda",
-          "url": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700;800;900&display=swap",
-          "category": "serif",
-          "stack": "'Bodoni Moda', Georgia, 'Times New Roman', serif"
+          "name": "Syne",
+          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
         },
         "body": {
-          "name": "IBM Plex Sans",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "name": "Lora",
+          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Lora', Georgia, 'Times New Roman', serif"
         }
       },
       "typography": {
-        "headingWeight": "900",
-        "bodyWeight": "300",
-        "bodyLineHeight": "1.6",
-        "letterSpacing": "0.02em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "2",
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.618",
         "fontVariationSettings": "normal"
       },
       "cards": {
-        "style": "outlined",
+        "style": "filled",
         "shadow": "none",
-        "borderWidth": "2px",
+        "borderWidth": "0px",
         "padding": "1.5rem"
       },
       "layout": {
-        "borderRadius": "0px",
+        "borderRadius": "12px",
         "containerMaxWidth": "1100px",
         "sectionSpacing": "4rem",
         "contentPadding": "1.5rem",
-        "gridStyle": "split"
+        "gridStyle": "standard"
       },
       "hero": {
-        "layout": "editorial"
+        "layout": "scattered"
       },
       "links": {
-        "style": "bracket"
+        "style": "highlight"
       },
       "background": {
-        "texture": "grid"
+        "texture": "none"
       },
       "images": {
-        "style": "duotone",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
+        "style": "vivid",
+        "hover": "zoom",
+        "opacity": "1",
+        "borderRadius": "12px"
       },
       "footer": {
-        "style": "brutalist"
+        "style": "boxed"
       },
       "shader": {
         "type": "none",
         "colors": [
-          "#120820",
-          "#F0D060"
+          "#FAF3E8",
+          "#C8411A"
         ]
       },
       "font": {
-        "name": "Bodoni Moda",
-        "url": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700;800;900&display=swap",
-        "category": "serif",
-        "stack": "'Bodoni Moda', Georgia, 'Times New Roman', serif"
+        "name": "Syne",
+        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+        "category": "sans-serif",
+        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       },
       "artDirection": {
-        "recipe": "poster",
-        "name": "Graphic Poster",
-        "dominantPrimitive": "type"
+        "recipe": "playground",
+        "name": "Color Playground",
+        "dominantPrimitive": "surface"
       },
-      "date": "2026-11-19",
+      "date": "2026-12-03",
       "showcase": {
         "root": "card",
         "elements": {
           "card": {
             "type": "ThemeCard",
             "props": {
-              "title": "Gilt Frequency",
-              "subtitle": "2026-11-19 · Art Deco × CRT Glamour"
+              "title": "Harbour Scatter",
+              "subtitle": "2026-12-03 — Daily Theme"
             },
             "children": [
               "manifesto",
@@ -1204,13 +1798,13 @@
               "meta",
               "div3",
               "s3",
-              "apply"
+              "btn"
             ]
           },
           "manifesto": {
             "type": "ThemeManifesto",
             "props": {
-              "text": "Geometric gold cuts across lacquered dark like a Chrysler spire splitting midnight static. High contrast. Zero apology.",
+              "text": "Baltic stillness. Southwestern fire. Terracotta postcards scattered across fogged linen — left on a cold dock before the world wakes.",
               "emphasis": "bold"
             },
             "children": []
@@ -1218,7 +1812,7 @@
           "div1": {
             "type": "Divider",
             "props": {
-              "style": "solid"
+              "style": "dashed"
             },
             "children": []
           },
@@ -1227,28 +1821,28 @@
             "props": {
               "colors": [
                 {
-                  "hex": "#1A0A2E",
-                  "label": "Lacquer"
+                  "hex": "#FAF3E8",
+                  "label": "Linen"
                 },
                 {
-                  "hex": "#F5EDD6",
-                  "label": "Parchment"
+                  "hex": "#F2E8D8",
+                  "label": "Card"
                 },
                 {
-                  "hex": "#7C5B07",
-                  "label": "Guild"
+                  "hex": "#B43B17",
+                  "label": "Terracotta"
                 },
                 {
-                  "hex": "#F0D060",
-                  "label": "Gilt"
+                  "hex": "#D9C9B0",
+                  "label": "Border"
                 },
                 {
-                  "hex": "#EDE0C4",
-                  "label": "Card BG"
-                },
-                {
-                  "hex": "#6B5A3E",
+                  "hex": "#716454",
                   "label": "Muted"
+                },
+                {
+                  "hex": "#2C1F14",
+                  "label": "Ink"
                 }
               ]
             },
@@ -1271,16 +1865,16 @@
           "ty1": {
             "type": "TypeSample",
             "props": {
-              "text": "GILT FREQUENCY",
+              "text": "Harbour Scatter",
               "variant": "heading",
-              "weight": "bold"
+              "weight": "700"
             },
             "children": []
           },
           "b1": {
             "type": "Badge",
             "props": {
-              "text": "serif",
+              "text": "Syne",
               "variant": "outlined"
             },
             "children": []
@@ -1288,16 +1882,16 @@
           "b2": {
             "type": "Badge",
             "props": {
-              "text": "outlined cards",
-              "variant": "outlined"
+              "text": "filled card",
+              "variant": "filled"
             },
             "children": []
           },
           "b3": {
             "type": "Badge",
             "props": {
-              "text": "high contrast",
-              "variant": "filled"
+              "text": "split-comp",
+              "variant": "outlined"
             },
             "children": []
           },
@@ -1316,8 +1910,8 @@
           "hero": {
             "type": "HeroLayoutPreview",
             "props": {
-              "layout": "editorial",
-              "label": "Editorial Hero"
+              "layout": "scattered",
+              "label": "Scattered Hero"
             },
             "children": []
           },
@@ -1326,8 +1920,8 @@
             "props": {
               "type": "none",
               "colors": [
-                "#120820",
-                "#F0D060"
+                "#FAF3E8",
+                "#C8411A"
               ]
             },
             "children": []
@@ -1335,7 +1929,7 @@
           "div2": {
             "type": "Divider",
             "props": {
-              "style": "dashed"
+              "style": "solid"
             },
             "children": []
           },
@@ -1344,28 +1938,28 @@
             "props": {
               "items": [
                 {
-                  "label": "Grid",
-                  "value": "Split"
-                },
-                {
                   "label": "Hero",
-                  "value": "Editorial"
+                  "value": "Scattered"
                 },
                 {
-                  "label": "Link Style",
-                  "value": "[bracket]"
+                  "label": "Grid",
+                  "value": "Standard"
                 },
                 {
-                  "label": "Border Radius",
-                  "value": "0px"
+                  "label": "Link style",
+                  "value": "Highlight"
                 },
                 {
-                  "label": "Texture",
-                  "value": "Grid"
+                  "label": "Radius",
+                  "value": "12px"
+                },
+                {
+                  "label": "Body font",
+                  "value": "Lora (serif)"
                 },
                 {
                   "label": "Footer",
-                  "value": "Brutalist"
+                  "value": "Boxed"
                 }
               ]
             },
@@ -1374,7 +1968,7 @@
           "div3": {
             "type": "Divider",
             "props": {
-              "style": "solid"
+              "style": "dotted"
             },
             "children": []
           },
@@ -1386,461 +1980,102 @@
               "align": "center"
             },
             "children": [
-              "tk",
-              "lp"
+              "tok"
             ]
           },
-          "tk": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-text",
-                  "value": "#1A0A2E"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EDD6"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#7C5B07"
-                },
-                {
-                  "name": "heading-font",
-                  "value": "Bodoni Moda"
-                },
-                {
-                  "name": "body-font",
-                  "value": "IBM Plex Sans"
-                }
-              ]
-            },
-            "children": []
-          },
-          "lp": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "split"
-            },
-            "children": []
-          },
-          "apply": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Gilt Frequency",
-              "action": "apply-theme",
-              "date": "2026-11-19"
-            },
-            "children": []
-          }
-        }
-      }
-    },
-    {
-      "name": "Spill & Sprawl",
-      "description": "A sun-drenched backyard tableau where faded magenta and lawn green collide on cream — energetic scattered cards breathing in generous open air.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#2A1A0E",
-          "--color-bg": "#FEF3E2",
-          "--color-link": "#C4175A",
-          "--color-link-hover": "#8B0E3D",
-          "--color-border": "#E8C99A",
-          "--color-muted": "#7F6345",
-          "--color-sidebar-bg": "#FDE8C8",
-          "--color-nav-bg": "#FEF3E2",
-          "--color-nav-text": "#2A1A0E",
-          "--color-card-bg": "#FFF8EE"
-        },
-        "dark": {
-          "--color-text": "#F5E8D0",
-          "--color-bg": "#1C1410",
-          "--color-link": "#F0527A",
-          "--color-link-hover": "#FF85A1",
-          "--color-border": "#4A3020",
-          "--color-muted": "#A3815E",
-          "--color-sidebar-bg": "#251A12",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F5E8D0",
-          "--color-card-bg": "#261C14"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bricolage Grotesque",
-          "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap",
-          "category": "display",
-          "stack": "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Figtree",
-          "url": "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap",
-          "category": "sans-serif",
-          "stack": "'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "800",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.03em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "filled",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "1.75rem"
-      },
-      "layout": {
-        "borderRadius": "12px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "1.75rem",
-        "gridStyle": "standard"
-      },
-      "hero": {
-        "layout": "scattered"
-      },
-      "links": {
-        "style": "highlight"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "zoom",
-        "opacity": "1",
-        "borderRadius": "8px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#FEF3E2",
-          "#C4175A"
-        ]
-      },
-      "font": {
-        "name": "Bricolage Grotesque",
-        "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap",
-        "category": "display",
-        "stack": "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "playground",
-        "name": "Color Playground",
-        "dominantPrimitive": "surface"
-      },
-      "date": "2026-11-18",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Spill & Sprawl",
-              "subtitle": "November 18, 2026"
-            },
-            "children": [
-              "s-outer"
-            ]
-          },
-          "s-outer": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "badge-row",
-              "palette",
-              "div1",
-              "s-mid",
-              "div2",
-              "s-bot",
-              "apply-btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Cards tossed across a cream afternoon. Magenta bleeds into lawn green — loud, loose, and gloriously uncontained.",
-              "emphasis": "bold"
-            }
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display",
-              "variant": "filled"
-            }
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "split-complementary",
-              "variant": "outlined"
-            }
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "scattered hero",
-              "variant": "filled"
-            }
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "outlined"
-            }
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#FEF3E2",
-                  "label": "Cream"
-                },
-                {
-                  "hex": "#C4175A",
-                  "label": "Magenta"
-                },
-                {
-                  "hex": "#2A1A0E",
-                  "label": "Espresso"
-                },
-                {
-                  "hex": "#E8C99A",
-                  "label": "Border"
-                },
-                {
-                  "hex": "#7F6345",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#FFF8EE",
-                  "label": "Card"
-                }
-              ]
-            }
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            }
-          },
-          "s-mid": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "s-type",
-              "hero-prev"
-            ]
-          },
-          "s-type": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "t1",
-              "t2"
-            ]
-          },
-          "t1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Spill & Sprawl",
-              "variant": "heading",
-              "weight": "800"
-            }
-          },
-          "t2": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Sun-drenched and sprawling across a cream afternoon.",
-              "variant": "body"
-            }
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "scattered",
-              "label": "Scattered Cards"
-            }
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            }
-          },
-          "s-bot": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "meta",
-              "tokens"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Heading",
-                  "value": "Bricolage Grotesque"
-                },
-                {
-                  "label": "Body",
-                  "value": "Figtree"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Standard"
-                },
-                {
-                  "label": "Links",
-                  "value": "Highlight"
-                },
-                {
-                  "label": "Radius",
-                  "value": "12px"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Retro"
-                }
-              ]
-            }
-          },
-          "tokens": {
+          "tok": {
             "type": "TokenGrid",
             "props": {
               "tokens": [
                 {
                   "name": "--color-link",
-                  "value": "#C4175A"
+                  "value": "#B43B17"
                 },
                 {
                   "name": "--color-bg",
-                  "value": "#FEF3E2"
-                },
-                {
-                  "name": "--color-text",
-                  "value": "#2A1A0E"
+                  "value": "#FAF3E8"
                 },
                 {
                   "name": "--color-card-bg",
-                  "value": "#FFF8EE"
+                  "value": "#F2E8D8"
+                },
+                {
+                  "name": "--color-muted",
+                  "value": "#716454"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "12px"
                 }
               ]
-            }
+            },
+            "children": []
           },
-          "apply-btn": {
+          "btn": {
             "type": "ThemeActionButton",
             "props": {
-              "label": "Apply Spill & Sprawl",
+              "label": "Apply Harbour Scatter",
               "action": "apply-theme",
-              "date": "2026-11-18"
-            }
+              "date": "2026-12-03"
+            },
+            "children": []
           }
         }
       }
     },
     {
-      "name": "Tin Shore",
-      "description": "A Baltic harbour index — fogged linen ground, cold grotesk structure, one unmistakable red accent cutting through disciplined mist.",
+      "name": "Last Set Standing",
+      "description": "The final number before closing: dense technical type crowded against generous dark air, tarnished brass burning against near-black, a system that reads like a printed program left on an empty stool.",
       "colors": {
         "colorScheme": "complementary",
         "contrastMode": "high",
         "light": {
-          "--color-text": "#1C2328",
-          "--color-bg": "#EEF0EC",
-          "--color-link": "#C41230",
-          "--color-link-hover": "#8F0D22",
-          "--color-border": "#9DAAB0",
-          "--color-muted": "#56666D",
-          "--color-sidebar-bg": "#e6e8e4",
-          "--color-nav-bg": "#EEF0EC",
-          "--color-nav-text": "#1C2328",
-          "--color-card-bg": "#eaece8"
+          "--color-text": "#1A1209",
+          "--color-bg": "#F5EFE0",
+          "--color-link": "#836008",
+          "--color-link-hover": "#8B5E0A",
+          "--color-border": "#C8B88A",
+          "--color-muted": "#6E6043",
+          "--color-sidebar-bg": "#EDE4CE",
+          "--color-nav-bg": "#F5EFE0",
+          "--color-nav-text": "#1A1209",
+          "--color-card-bg": "#EEE8D5"
         },
         "dark": {
-          "--color-text": "#DCE3E0",
-          "--color-bg": "#131A1D",
-          "--color-link": "#E65871",
-          "--color-link-hover": "#FF4D68",
-          "--color-border": "#2E3D44",
-          "--color-muted": "#7A8B92",
-          "--color-sidebar-bg": "#0F1619",
-          "--color-nav-bg": "#131A1D",
-          "--color-nav-text": "#DCE3E0",
-          "--color-card-bg": "#192025"
+          "--color-text": "#E8DFC4",
+          "--color-bg": "#120E08",
+          "--color-link": "#C9A227",
+          "--color-link-hover": "#E8C04A",
+          "--color-border": "#3A2E18",
+          "--color-muted": "#8F8268",
+          "--color-sidebar-bg": "#1C1710",
+          "--color-nav-bg": "#120E08",
+          "--color-nav-text": "#E8DFC4",
+          "--color-card-bg": "#1A1510"
         }
       },
       "fonts": {
         "heading": {
-          "name": "Syne",
-          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-          "category": "sans-serif",
-          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "name": "Bebas Neue",
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+          "category": "display",
+          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
         },
         "body": {
-          "name": "Inter",
-          "url": "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap",
-          "category": "sans-serif",
-          "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          "name": "Source Serif 4",
+          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
         }
       },
       "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.6",
+        "headingWeight": "400",
+        "bodyWeight": "300",
+        "bodyLineHeight": "1.9",
         "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.04em",
+        "headingLetterSpacing": "0.06em",
         "headingTransform": "uppercase",
-        "scaleRatio": "1.2",
+        "scaleRatio": "1.333",
         "fontVariationSettings": "normal"
       },
       "cards": {
@@ -1852,7 +2087,7 @@
       "layout": {
         "borderRadius": "0px",
         "containerMaxWidth": "1100px",
-        "sectionSpacing": "3rem",
+        "sectionSpacing": "4rem",
         "contentPadding": "1.5rem",
         "gridStyle": "sidebar"
       },
@@ -1868,176 +2103,56 @@
       "images": {
         "style": "grayscale",
         "hover": "colorize",
-        "opacity": "0.9",
+        "opacity": "0.88",
         "borderRadius": "0px"
       },
       "footer": {
-        "style": "minimal"
+        "style": "retro"
       },
       "shader": {
         "type": "none",
         "colors": [
-          "#EEF0EC",
-          "#9DAAB0"
+          "#120E08",
+          "#C9A227"
         ]
       },
       "font": {
-        "name": "Syne",
-        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-        "category": "sans-serif",
-        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        "name": "Bebas Neue",
+        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+        "category": "display",
+        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
       },
       "artDirection": {
         "recipe": "index",
         "name": "System Index",
         "dominantPrimitive": "grid"
       },
-      "date": "2026-11-17",
+      "date": "2026-12-02",
       "showcase": {
         "root": "card",
         "elements": {
           "card": {
             "type": "ThemeCard",
             "props": {
-              "title": "Tin Shore",
-              "subtitle": "2026-11-17 · Baltic Harbour Index"
+              "title": "Last Set Standing",
+              "subtitle": "2026-12-02"
             },
             "children": [
-              "manifesto",
+              "s1",
               "div1",
-              "palette",
+              "s2",
               "div2",
-              "mid-stack",
+              "s3",
               "div3",
-              "bot-stack"
+              "s4"
             ]
           },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Fog doesn't obscure — it disciplines. One red cuts the mist like a buoy light. Everything else holds the line.",
-              "emphasis": "quiet"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EEF0EC",
-                  "label": "Ground"
-                },
-                {
-                  "hex": "#1C2328",
-                  "label": "Ink"
-                },
-                {
-                  "hex": "#C41230",
-                  "label": "Signal"
-                },
-                {
-                  "hex": "#9DAAB0",
-                  "label": "Mist"
-                },
-                {
-                  "hex": "#56666D",
-                  "label": "Harbour"
-                },
-                {
-                  "hex": "#eaece8",
-                  "label": "Card"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "mid-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "left-col",
-              "right-col"
-            ]
-          },
-          "left-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "ht",
-              "meta",
-              "badge-row"
-            ]
-          },
-          "ht": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Tin Shore",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Links",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px · Flat"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                },
-                {
-                  "label": "Images",
-                  "value": "Grayscale → Colorize"
-                }
-              ]
-            },
-            "children": []
-          },
-          "badge-row": {
+          "s1": {
             "type": "Stack",
             "props": {
               "direction": "horizontal",
               "gap": "sm",
-              "align": "start"
+              "align": "center"
             },
             "children": [
               "b1",
@@ -2048,373 +2163,71 @@
           "b1": {
             "type": "Badge",
             "props": {
-              "text": "Grotesk",
-              "variant": "outlined"
+              "text": "display · bebas neue",
+              "variant": "filled"
             },
             "children": []
           },
           "b2": {
             "type": "Badge",
             "props": {
-              "text": "High Contrast",
-              "variant": "filled"
+              "text": "flat card",
+              "variant": "outlined"
             },
             "children": []
           },
           "b3": {
             "type": "Badge",
             "props": {
-              "text": "Complementary",
+              "text": "high contrast",
               "variant": "outlined"
             },
             "children": []
-          },
-          "right-col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "hero-prev",
-              "shader-prev"
-            ]
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex Hero"
-            },
-            "children": []
-          },
-          "shader-prev": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#EEF0EC",
-                "#9DAAB0"
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "bot-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "tokens",
-              "apply-btn"
-            ]
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#C41230"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#EEF0EC"
-                },
-                {
-                  "name": "--color-muted",
-                  "value": "#56666D"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#9DAAB0"
-                }
-              ]
-            },
-            "children": []
-          },
-          "apply-btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Tin Shore",
-              "action": "apply-theme",
-              "date": "2026-11-17"
-            },
-            "children": []
-          }
-        }
-      }
-    },
-    {
-      "name": "Velvet Measure",
-      "description": "A gallery composition drawn from jazz club geometry — warm tarnished surfaces, cinematic image presence, and a typographic rhythm that swings between condensed authority and open serif grace.",
-      "colors": {
-        "colorScheme": "analogous",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1C1208",
-          "--color-bg": "#FDF2E9",
-          "--color-link": "#8A6508",
-          "--color-link-hover": "#8B6508",
-          "--color-border": "#D4B896",
-          "--color-muted": "#786349",
-          "--color-sidebar-bg": "#F7E8D6",
-          "--color-nav-bg": "#FDF2E9",
-          "--color-nav-text": "#1C1208",
-          "--color-card-bg": "#F9EBD8"
-        },
-        "dark": {
-          "--color-text": "#F0E6D0",
-          "--color-bg": "#1A0F0A",
-          "--color-link": "#C9A227",
-          "--color-link-hover": "#E8BC3A",
-          "--color-border": "#3D2B1A",
-          "--color-muted": "#94816B",
-          "--color-sidebar-bg": "#1F1309",
-          "--color-nav-bg": "#1A0F0A",
-          "--color-nav-text": "#F0E6D0",
-          "--color-card-bg": "#231409"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Oswald",
-          "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "Newsreader",
-          "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
-          "category": "serif",
-          "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.04em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "elevated",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "2rem"
-      },
-      "layout": {
-        "borderRadius": "16px",
-        "containerMaxWidth": "1200px",
-        "sectionSpacing": "6rem",
-        "contentPadding": "2rem",
-        "gridStyle": "asymmetric"
-      },
-      "hero": {
-        "layout": "cinematic"
-      },
-      "links": {
-        "style": "color-only"
-      },
-      "background": {
-        "texture": "gradient"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "lift",
-        "opacity": "1",
-        "borderRadius": "16px"
-      },
-      "footer": {
-        "style": "boxed"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#FDF2E9",
-          "#D4B896"
-        ]
-      },
-      "font": {
-        "name": "Oswald",
-        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
-        "category": "sans-serif",
-        "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "gallery",
-        "name": "Immersive Gallery",
-        "dominantPrimitive": "image"
-      },
-      "date": "2026-11-16",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Velvet Measure",
-              "subtitle": "November 16, 2026"
-            },
-            "children": [
-              "s-main"
-            ]
-          },
-          "s-main": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "palette",
-              "s-mid",
-              "div1",
-              "s-bottom",
-              "apply-btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Where the brass is tarnished and the lights are low — geometry swings between condensed authority and open serif grace.",
-              "emphasis": "bold"
-            }
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#1C1208",
-                  "label": "Ink"
-                },
-                {
-                  "hex": "#FDF2E9",
-                  "label": "Cream"
-                },
-                {
-                  "hex": "#F9EBD8",
-                  "label": "Card"
-                },
-                {
-                  "hex": "#D4B896",
-                  "label": "Border"
-                },
-                {
-                  "hex": "#8A6508",
-                  "label": "Link"
-                },
-                {
-                  "hex": "#786349",
-                  "label": "Muted"
-                }
-              ]
-            }
-          },
-          "s-mid": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "s-type",
-              "hero-prev"
-            ]
-          },
-          "s-type": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "t-head",
-              "t-body",
-              "s-badges"
-            ]
-          },
-          "t-head": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Velvet Measure",
-              "variant": "heading",
-              "weight": "700"
-            }
-          },
-          "t-body": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Jazz club geometry — warm, cinematic, alive.",
-              "variant": "body"
-            }
-          },
-          "s-badges": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "b-sans",
-              "b-serif",
-              "b-mood"
-            ]
-          },
-          "b-sans": {
-            "type": "Badge",
-            "props": {
-              "text": "Oswald",
-              "variant": "filled"
-            }
-          },
-          "b-serif": {
-            "type": "Badge",
-            "props": {
-              "text": "Newsreader",
-              "variant": "outlined"
-            }
-          },
-          "b-mood": {
-            "type": "Badge",
-            "props": {
-              "text": "editorial",
-              "variant": "outlined"
-            }
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "cinematic",
-              "label": "Cinematic Hero"
-            }
           },
           "div1": {
             "type": "Divider",
             "props": {
               "style": "dashed"
-            }
+            },
+            "children": []
           },
-          "s-bottom": {
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "ht",
+              "mf"
+            ]
+          },
+          "ht": {
+            "type": "TypeSample",
+            "props": {
+              "text": "THE FINAL NUMBER",
+              "variant": "heading",
+              "weight": "900"
+            },
+            "children": []
+          },
+          "mf": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Dense type crowded against generous dark air. Tarnished brass burns. A printed program left on an empty stool after last call.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s3": {
             "type": "Stack",
             "props": {
               "direction": "horizontal",
@@ -2422,9 +2235,73 @@
               "align": "start"
             },
             "children": [
-              "meta",
-              "tokens"
+              "col",
+              "meta"
             ]
+          },
+          "col": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "pal",
+              "sh",
+              "hero"
+            ]
+          },
+          "pal": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1A1209",
+                  "label": "Ink"
+                },
+                {
+                  "hex": "#C9A227",
+                  "label": "Brass"
+                },
+                {
+                  "hex": "#F5EFE0",
+                  "label": "Program"
+                },
+                {
+                  "hex": "#836008",
+                  "label": "Link"
+                },
+                {
+                  "hex": "#6E6043",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#C8B88A",
+                  "label": "Border"
+                }
+              ]
+            },
+            "children": []
+          },
+          "sh": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#120E08",
+                "#C9A227"
+              ]
+            },
+            "children": []
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "rolodex",
+              "label": "Rolodex hero · grayscale ⟶ colorize"
+            },
+            "children": []
           },
           "meta": {
             "type": "ThemeMeta",
@@ -2432,69 +2309,91 @@
               "items": [
                 {
                   "label": "Grid",
-                  "value": "Asymmetric"
+                  "value": "Sidebar"
                 },
                 {
-                  "label": "Card",
-                  "value": "Elevated · 16px"
+                  "label": "Hero",
+                  "value": "Rolodex"
                 },
                 {
-                  "label": "Contrast",
-                  "value": "High"
+                  "label": "Link",
+                  "value": "[bracket]"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0px"
                 },
                 {
                   "label": "Texture",
-                  "value": "Gradient"
-                },
-                {
-                  "label": "Links",
-                  "value": "Color-only"
+                  "value": "Grid"
                 },
                 {
                   "label": "Footer",
-                  "value": "Boxed"
+                  "value": "Retro"
+                },
+                {
+                  "label": "Scheme",
+                  "value": "Complementary"
                 }
               ]
-            }
+            },
+            "children": []
           },
-          "tokens": {
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            },
+            "children": []
+          },
+          "s4": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "tok",
+              "btn"
+            ]
+          },
+          "tok": {
             "type": "TokenGrid",
             "props": {
               "tokens": [
                 {
                   "name": "--color-bg",
-                  "value": "#FDF2E9"
+                  "value": "#F5EFE0"
                 },
                 {
                   "name": "--color-text",
-                  "value": "#1C1208"
+                  "value": "#1A1209"
                 },
                 {
                   "name": "--color-link",
-                  "value": "#8A6508"
+                  "value": "#836008"
                 },
                 {
                   "name": "--color-border",
-                  "value": "#D4B896"
-                },
-                {
-                  "name": "--color-card-bg",
-                  "value": "#F9EBD8"
+                  "value": "#C8B88A"
                 }
               ]
-            }
+            },
+            "children": []
           },
-          "apply-btn": {
+          "btn": {
             "type": "ThemeActionButton",
             "props": {
-              "label": "Apply Velvet Measure",
+              "label": "Apply Last Set Standing",
               "action": "apply-theme",
-              "date": "2026-11-16"
-            }
+              "date": "2026-12-02"
+            },
+            "children": []
           }
         }
       }
     }
   ],
-  "currentDate": "2026-11-22"
+  "currentDate": "2026-12-08"
 }

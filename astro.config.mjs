@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import vercel from '@astrojs/vercel';
@@ -10,6 +11,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { remarkImagePath } from './src/plugins/remarkImagePath.mjs';
 import { syncPublicImages } from './scripts/lib/sync-public-images.mjs';
 import { themeApplyMapPlugin } from './scripts/lib/theme-apply-map-plugin.mjs';
+import { vercelRedirectsDevPlugin } from './scripts/lib/vercel-redirects-dev-plugin.mjs';
 import { isIndexedSitemapPage } from './src/data/searchIndexConfig.ts';
 import { resolveSitemapLastmod } from './src/utils/sitemapLastmod.ts';
 
@@ -22,9 +24,23 @@ const MANUAL_CHUNKS = [
   // /experiments/greco-diorama island. Scene modules belong here too: left in a
   // page chunk they would statically link this bundle and defeat the boundary.
   ['homes-3d', ['node_modules/three/', 'node_modules/three-stdlib/', 'node_modules/@react-three/', 'src/components/homes/HomeScene.tsx', 'src/components/diorama/DioramaScene.tsx']],
-  ['framer-motion', ['node_modules/framer-motion/', 'node_modules/motion-dom/', 'node_modules/motion-utils/']],
+  // json-render + Zod for /daily-themes only — ThemesExplorerMount must stay out of this graph.
+  [
+    'themes-explorer',
+    [
+      'node_modules/@json-render/',
+      'node_modules/zod/',
+      'src/components/generative-ui/ThemesExplorer.tsx',
+      'src/components/generative-ui/ThemeSpecRenderer.tsx',
+      'src/components/generative-ui/catalog.ts',
+      'src/components/generative-ui/registry.tsx',
+      'src/components/generative-ui/themeExplorer.ts',
+      'src/components/generative-ui/zodClientConfig.ts',
+    ],
+  ],
+  ['motion', ['node_modules/motion/', 'node_modules/framer-motion/', 'node_modules/motion-dom/', 'node_modules/motion-utils/']],
   ['paper-shaders', ['node_modules/@paper-design/shaders-react/', 'node_modules/@paper-design/shaders/']],
-  // Navigation imports this on every page; keep it out of hero-components or framer-motion loads site-wide.
+  // Navigation imports this on every page; keep it out of hero-components or the motion chunk loads site-wide.
   ['viewport-capabilities', ['src/utils/viewport-capabilities.ts', 'src/utils/breakpoints.ts']],
   ['career-components', ['src/components/CareerOdysseyWrapper.tsx']],
   [
@@ -37,7 +53,7 @@ const MANUAL_CHUNKS = [
       'src/components/hero/HeroTitle.tsx',
       'src/components/hero/layouts/StackedFanLayout.tsx',
       // HeroImageShader stays out — heroImageShaderMount lazy-loads it and must not
-      // pull CardStackHero / framer-motion onto every page.
+      // pull CardStackHero / motion onto every page.
     ],
   ],
   [
@@ -58,6 +74,8 @@ const MANUAL_CHUNKS = [
       'src/utils/heroImageShaderMount.ts',
     ],
   ],
+  // Experimental WebMCP — lazy-loaded from MainLayout; keep out of site-wide utils chunk.
+  ['webmcp', ['src/utils/webmcp.ts', 'src/scripts/webmcp.ts']],
   ['agent-experience', ['src/scripts/agent-experience.ts', 'src/utils/agentExperienceMetrics.ts']],
   ['utils', ['src/utils/', 'src/plugins/']],
 ];
@@ -163,8 +181,17 @@ export default defineConfig({
     }),
   ],
   vite: {
+    resolve: {
+      alias: {
+        'three-core': fileURLToPath(
+          new URL('./node_modules/three/build/three.module.js', import.meta.url),
+        ),
+        three: fileURLToPath(new URL('./src/shims/three.ts', import.meta.url)),
+      },
+    },
     plugins: [
       tailwindcss(),
+      vercelRedirectsDevPlugin(),
       serveRootMarkdownRoutesPlugin(),
       copyAssetsPlugin(),
       themeApplyMapPlugin(),

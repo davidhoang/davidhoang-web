@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
 import ProofOfConceptIssueCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
 import {
   getProofOfConceptIssuesArchive,
@@ -10,11 +11,19 @@ import {
 
 const pageDescription =
   'Proof of Concept — weekly newsletter on design, technology, and entrepreneurship. Free every Sunday.';
+const ogImage = '/images/header-images/img-header-subscribe.webp';
+const subscribeCanonicalUrl = absoluteUrl('/subscribe');
+const subscribePageJsonLd = buildWebPageJsonLd({
+  name: 'Subscribe',
+  description: pageDescription,
+  canonicalUrl: subscribeCanonicalUrl,
+});
 const pocArchive = getProofOfConceptIssuesArchive();
 const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
 ---
 
-<MainLayout title="Subscribe" description={pageDescription}>
+<MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(subscribePageJsonLd)} />
   <PageHeader
     title="Subscribe"
     image="/images/header-images/img-header-subscribe.webp"
@@ -34,7 +43,7 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
             </h3>
             <p class="subscribe-poc-canvas__lede">
               {pocArchive.count} recent Proof of Concept posts with cover art — drag or scroll the canvas, then
-              tap a cover to read on Substack.
+              tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
             </p>
           </div>
           <div class="subscribe-poc-canvas__stage">
@@ -163,6 +172,53 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     padding: var(--spacing-lg);
     text-align: center;
     color: var(--color-muted);
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details) {
+    position: absolute;
+    inset: auto var(--spacing-sm) var(--spacing-sm);
+    z-index: 2;
+    max-width: min(100% - 2 * var(--spacing-sm), 28rem);
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary) {
+    font-size: var(--text-caption-size);
+    line-height: 1.45;
+    color: var(--color-muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary::-webkit-details-marker) {
+    display: none;
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary::before) {
+    content: '▸ ';
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details[open] .poc-canvas-issue-details__summary::before) {
+    content: '▾ ';
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details .poc-canvas-issue-links) {
+    margin: var(--spacing-xs) 0 0;
+    padding: var(--spacing-sm);
+    max-height: min(40vh, 16rem);
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-card-bg, var(--color-bg));
+    box-shadow: var(--card-shadow, 0 1px 0 color-mix(in srgb, var(--color-text) 6%, transparent));
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-links li + li) {
+    margin-top: var(--spacing-xs);
+  }
+  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-links a) {
+    font-size: var(--text-ui-size);
+    line-height: 1.45;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
   @media (max-width: 480px) {
     .subscribe-page__title {

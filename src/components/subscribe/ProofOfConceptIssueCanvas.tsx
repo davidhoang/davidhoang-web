@@ -1,10 +1,17 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import '@/styles/uselayouts-tailwind.css';
 import {
-  LiquidGlassInfiniteGrid,
-  type GridItem,
-} from '@/components/infinite-grid';
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+} from 'react';
+import '@/styles/uselayouts-tailwind.css';
+import type { GridItem, LiquidGlassInfiniteGridProps } from '@/components/infinite-grid';
+import { afterLcpOrTimeout, scheduleIdleWork } from '@/utils/deferUntilAfterLcp';
 import type { ProofOfConceptCanvasIssue } from '@/utils/proofOfConceptIssues';
+
+type InfiniteGridComponent = ComponentType<LiquidGlassInfiniteGridProps>;
 
 type Props = {
   issues: ProofOfConceptCanvasIssue[];
@@ -35,24 +42,64 @@ function CanvasPlaceholder() {
 
 function IssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
   return (
-    <ul className="poc-canvas-issue-links sr-only">
-      {issues.map((issue) => (
-        <li key={issue.id}>
-          <a href={issue.url} target="_blank" rel="noopener noreferrer">
-            {issue.title}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <details className="poc-canvas-issue-details">
+      <summary className="poc-canvas-issue-details__summary">
+        Browse issues by title (keyboard)
+      </summary>
+      <ul className="poc-canvas-issue-links">
+        {issues.map((issue) => (
+          <li key={issue.id}>
+            <a href={issue.url} target="_blank" rel="noopener noreferrer">
+              {issue.title}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
 export default function ProofOfConceptIssueCanvas({ issues }: Props) {
-  const [gridReady, setGridReady] = useState(false);
+  const [LiquidGlassInfiniteGrid, setLiquidGlassInfiniteGrid] =
+    useState<InfiniteGridComponent | null>(null);
 
   useEffect(() => {
-    setGridReady(true);
+    let cancelled = false;
+    let cancelLcpWait: (() => void) | undefined;
+    let cancelIdle: (() => void) | undefined;
+
+    const loadGrid = () => {
+      if (cancelled) return;
+      void import('@/components/infinite-grid').then((mod) => {
+        if (!cancelled) setLiquidGlassInfiniteGrid(() => mod.LiquidGlassInfiniteGrid);
+      });
+    };
+
+    const uiRegression =
+      typeof window !== 'undefined' && localStorage.getItem('dh-ui-regression') === '1';
+
+    if (uiRegression) {
+      loadGrid();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    cancelLcpWait = afterLcpOrTimeout(
+      () => {
+        if (cancelled) return;
+        cancelIdle = scheduleIdleWork(loadGrid);
+      },
+      0,
+      6000,
+    );
+
+    return () => {
+      cancelled = true;
+      cancelLcpWait?.();
+      cancelIdle?.();
+    };
   }, []);
 
   const reducedMotion = useSyncExternalStore(
@@ -90,10 +137,10 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
     );
   }
 
-  // Infinite grid repeats every issue 9× for panning; defer until after hydration.
+  // Infinite grid repeats issues in a 3×3 matrix; defer chunk + DOM until after LCP/idle.
   return (
     <div className="poc-canvas-shell relative h-full w-full">
-      {!gridReady ? (
+      {!LiquidGlassInfiniteGrid ? (
         <CanvasPlaceholder />
       ) : (
         <LiquidGlassInfiniteGrid
@@ -102,6 +149,9 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
           gapVw={2}
           cardWidthVw={22}
           enableLiquidBlobs={!reducedMotion}
+          lazyLoadCoverImages
+          coverIntrinsicWidth={600}
+          coverIntrinsicHeight={600}
           onItemClick={onItemClick}
           className="poc-infinite-grid !min-h-0 !h-full !bg-[var(--color-bg)]"
           cardClassName="poc-infinite-grid__card"

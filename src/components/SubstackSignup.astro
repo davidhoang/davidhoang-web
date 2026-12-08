@@ -42,7 +42,7 @@ const showHeader = showTitle || Boolean(description?.trim());
   }
 
   <form
-    action="https://www.proofofconcept.pub/api/v1/free"
+    action="/api/newsletter-subscribe"
     method="post"
     class="signup-form"
     data-substack-signup
@@ -84,7 +84,7 @@ const showHeader = showTitle || Boolean(description?.trim());
         </button>
       </div>
     </div>
-    <p class="sr-only" role="status" data-signup-status></p>
+    <p class="signup-form-feedback" role="status" aria-live="polite" data-signup-status></p>
   </form>
 </div>
 
@@ -133,6 +133,26 @@ const showHeader = showTitle || Boolean(description?.trim());
 
   .signup-form {
     width: 100%;
+  }
+
+  .signup-form-feedback {
+    margin: var(--spacing-sm) 0 0;
+    min-height: 0;
+    font-size: var(--text-ui-size);
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .signup-form-feedback:empty {
+    display: none;
+  }
+
+  .signup-form-feedback[data-tone='error'] {
+    color: var(--color-text);
+  }
+
+  .signup-form-feedback[data-tone='success'] {
+    color: var(--color-muted);
   }
 
   .signup-form-row {
@@ -424,13 +444,23 @@ const showHeader = showTitle || Boolean(description?.trim());
   import { reportAgentEvent } from '../scripts/agent-experience';
   import { buildNewsletterSubmitEvent } from '../utils/agentExperienceMetrics';
 
+  function setSignupFeedback(form: HTMLFormElement, message: string, tone: 'error' | 'success' | '') {
+    const status = form.querySelector<HTMLElement>('[data-signup-status]');
+    if (!status) return;
+    status.textContent = message;
+    if (tone) {
+      status.setAttribute('data-tone', tone);
+    } else {
+      status.removeAttribute('data-tone');
+    }
+  }
+
   function resetSignup(form: HTMLFormElement) {
     const button = form.querySelector<HTMLButtonElement>('.subscribe-button');
     button?.classList.remove('is-loading');
     if (button) button.disabled = false;
     form.removeAttribute('aria-busy');
-    const status = form.querySelector<HTMLElement>('[data-signup-status]');
-    if (status) status.textContent = '';
+    setSignupFeedback(form, '', '');
   }
 
   function initSignups(options: { forceReset?: boolean } = {}) {
@@ -442,15 +472,43 @@ const showHeader = showTitle || Boolean(description?.trim());
         resetSignup(form);
       }
       if (form.dataset.initialized === 'true') return;
-      form.addEventListener('submit', () => {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
         form.setAttribute('aria-busy', 'true');
-        const status = form.querySelector<HTMLElement>('[data-signup-status]');
-        if (status) status.textContent = 'Opening newsletter signup…';
+        setSignupFeedback(form, 'Submitting…', '');
         const button = form.querySelector<HTMLButtonElement>('.subscribe-button');
         button?.classList.add('is-loading');
         if (button) button.disabled = true;
-        // Cross-origin POST navigates away; never include form values in analytics.
+
+        const emailField = form.querySelector<HTMLInputElement>('input[name="email"]');
+        const email = emailField?.value ?? '';
         reportAgentEvent(buildNewsletterSubmitEvent('attempted'));
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          const payload = (await response.json()) as { ok?: boolean; errors?: string[] };
+
+          if (response.ok && payload.ok) {
+            setSignupFeedback(form, 'Check your inbox to confirm your subscription.', 'success');
+            if (emailField) emailField.value = '';
+          } else {
+            const errors = payload.errors?.filter(Boolean);
+            const message =
+              errors?.[0] ??
+              (errors?.length ? errors.join('. ') : 'Something went wrong. Try again in a moment.');
+            setSignupFeedback(form, message, 'error');
+          }
+        } catch {
+          setSignupFeedback(form, 'Something went wrong. Try again in a moment.', 'error');
+        } finally {
+          button?.classList.remove('is-loading');
+          if (button) button.disabled = false;
+          form.removeAttribute('aria-busy');
+        }
       });
       form.dataset.initialized = 'true';
     });

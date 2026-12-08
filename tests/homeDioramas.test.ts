@@ -57,6 +57,12 @@ describe('web-ready clay homes', () => {
     const scene = readFileSync(new URL('../src/components/diorama/DioramaScene.tsx', import.meta.url), 'utf8');
     expect(scene).not.toMatch(/useGLTF\.preload/);
   });
+  it('replaces deprecated THREE.Clock with TimerClock for three.js client bundles', () => {
+    const shim = readFileSync(new URL('../src/shims/three.ts', import.meta.url), 'utf8');
+    const astroConfig = readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8');
+    expect(shim).toMatch(/TimerClock as Clock/);
+    expect(astroConfig).toMatch(/src\/shims\/three\.ts/);
+  });
   it('keeps the placeholder Greco experiment unlisted next to the finished /now homes', () => {
     const palettePaths: string[] = commandPalettePages.map((page) => page.path);
     expect(palettePaths).not.toContain('/experiments/greco-diorama');
@@ -67,6 +73,14 @@ describe('web-ready clay homes', () => {
     );
     expect(pageSource).toMatch(/robots="noindex,\s*follow"/);
   });
+  it('defers /now home poster fetches until the stage is on-screen', () => {
+    const viewer = readFileSync(new URL('../src/components/homes/HomeViewer.tsx', import.meta.url), 'utf8');
+    expect(viewer).toMatch(/setPosterSrc/);
+    expect(viewer).not.toMatch(/className="home-viewer__poster[^"]*"[^>]*src=\{posterUrl\}/);
+    const nowPage = readFileSync(new URL('../src/pages/now.astro', import.meta.url), 'utf8');
+    expect(nowPage).toMatch(/posterUrl="\/images\/homes\//);
+  });
+
   it('retains Kai as a separate mesh with his vertex-painted tabby coat', () => {
     const { json } = readGlb('greco-court');
     const kai = json.nodes.find((node: { name: string }) => node.name === 'Kai');

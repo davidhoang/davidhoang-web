@@ -25,6 +25,11 @@
   outline: none;
 }
 
+/* Skip link targets main — never ring the full content column (interactive controls keep :focus-visible). */
+main#main-content:focus {
+  outline: none;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -4,19 +4,48 @@ import { describe, expect, it } from 'vitest';
 
 const LEGACY_REDIRECTS = [
   { source: '/rss/notes', destination: '/rss/notes.xml' },
+  { source: '/rss/writing', destination: '/rss/writing.xml' },
+  {
+    source: '/rss/tag/:tag((?!.*\\.xml$)[^/]+)',
+    destination: '/rss/tag/:tag.xml',
+  },
   { source: '/feed', destination: '/rss.xml' },
   { source: '/feed.xml', destination: '/rss.xml' },
   { source: '/atom.xml', destination: '/rss.xml' },
   { source: '/notes.xml', destination: '/rss/notes.xml' },
+  { source: '/notes/rss.xml', destination: '/rss/notes.xml' },
+  { source: '/notes/feed.xml', destination: '/rss/notes.xml' },
+  { source: '/notes/rss', destination: '/rss/notes.xml' },
+  { source: '/notes/feed', destination: '/rss/notes.xml' },
   { source: '/blog', destination: '/writing' },
   { source: '/newsletter', destination: '/subscribe' },
   { source: '/resume', destination: '/cv' },
+  { source: '/odyssey', destination: '/career-odyssey' },
+  { source: '/home', destination: '/' },
+  { source: '/portfolio', destination: '/works' },
+  {
+    source: '/writing/mvc-is-decoupling',
+    destination: '/notes/mvc-is-decoupling',
+  },
+  {
+    source: '/writing/mvc-is-decoupling.md',
+    destination: '/notes/mvc-is-decoupling.md',
+  },
+  {
+    source: '/writing/dynamic-interfaces',
+    destination: '/notes/dynamic-interfaces',
+  },
+  {
+    source: '/writing/dynamic-interfaces.md',
+    destination: '/notes/dynamic-interfaces.md',
+  },
   { source: '/writing/tag', destination: '/writing' },
   { source: '/writing/tags', destination: '/writing' },
   {
     source: '/writing/optimizing-a-personal-website-for-ai-agents',
     destination: '/writing/optimizing-for-agents',
   },
+  { source: '/about.md', destination: '/bio.md' },
 ] as const;
 
 describe('legacy guessable URL paths (vercel.json)', () => {
