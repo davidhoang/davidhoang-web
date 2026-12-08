@@ -5,6 +5,7 @@ import {
   OG_GENERATED_IMAGE_SIZE,
   resolveContentOgImage,
   resolveOgBadge,
+  resolveOgImageMimeType,
   resolveOgTitleFontSize,
   resolveStaticOgImageSize,
 } from '../src/utils/ogImage';
@@ -91,6 +92,14 @@ describe('resolveContentOgImage', () => {
     });
     expect(url).toContain('/api/og');
     expect(url).toContain('title=One+Medical');
+  });
+});
+
+describe('resolveOgImageMimeType', () => {
+  it('maps /api/og and common static extensions', () => {
+    expect(resolveOgImageMimeType('https://www.davidhoang.com/api/og?title=Test')).toBe('image/png');
+    expect(resolveOgImageMimeType('/images/x.webp')).toBe('image/webp');
+    expect(resolveOgImageMimeType('/images/x.jpg')).toBe('image/jpeg');
   });
 });
 

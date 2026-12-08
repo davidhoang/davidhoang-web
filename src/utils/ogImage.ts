@@ -76,6 +76,19 @@ export function resolveOgTitleFontSize(titleLength: number): number {
  * Build a relative `/api/og` URL for a generated card. Layouts pass the result
  * through their absolute-URL helper before emitting it as `og:image`.
  */
+/** MIME type for `og:image:type` from a resolved absolute or relative OG image URL. */
+export function resolveOgImageMimeType(imageUrl: string | undefined | null): string | undefined {
+  if (!imageUrl) return undefined;
+  if (imageUrl.includes('/api/og')) return 'image/png';
+  const clean = imageUrl.split('#')[0].split('?')[0].toLowerCase();
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.gif')) return 'image/gif';
+  if (clean.endsWith('.avif')) return 'image/avif';
+  return undefined;
+}
+
 export function buildOgImageUrl(input: {
   title: string;
   description?: string;
