@@ -42,21 +42,21 @@ function CanvasPlaceholder() {
 
 function IssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
   return (
-    <ul className="poc-canvas-issue-links sr-only">
-      {issues.map((issue) => (
-        <li key={issue.id}>
-          <a
-            href={issue.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-          >
-            {issue.title}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <details className="poc-canvas-issue-details">
+      <summary className="poc-canvas-issue-details__summary">
+        Browse issues by title (keyboard)
+      </summary>
+      <ul className="poc-canvas-issue-links">
+        {issues.map((issue) => (
+          <li key={issue.id}>
+            <a href={issue.url} target="_blank" rel="noopener noreferrer">
+              {issue.title}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
