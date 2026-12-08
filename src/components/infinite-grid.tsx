@@ -300,7 +300,11 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
     const dragStartTarget = useRef({ x: 0, y: 0 });
     const lastPointer = useRef({ x: 0, y: 0, time: 0 });
     const dragDistance = useRef(0);
+    const pointerCaptured = useRef(false);
+    const pointerDownItemId = useRef<string | null>(null);
     const isInitialized = useRef(false);
+
+    const CLICK_DRAG_THRESHOLD = 6;
 
     const assignContainerRef = useCallback((node: HTMLDivElement | null) => {
       containerRef.current = node;
@@ -401,15 +405,15 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       if (e.button !== 0 && e.pointerType === 'mouse') return;
 
       isDragging.current = true;
+      pointerCaptured.current = false;
       dragDistance.current = 0;
       dragStart.current = { x: e.clientX, y: e.clientY };
       dragStartTarget.current = { ...targetPos.current };
       lastPointer.current = { x: e.clientX, y: e.clientY, time: performance.now() };
       velocity.current = { vx: 0, vy: 0 };
 
-      if (containerRef.current) {
-        containerRef.current.setPointerCapture(e.pointerId);
-      }
+      const itemEl = (e.target as HTMLElement).closest('[data-grid-item-id]');
+      pointerDownItemId.current = itemEl?.getAttribute('data-grid-item-id') ?? null;
     };
 
     const handlePointerMove = (e: React.PointerEvent) => {
@@ -434,14 +438,36 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       lastPointer.current = { x: e.clientX, y: e.clientY, time: now };
       targetPos.current.x = dragStartTarget.current.x + dx;
       targetPos.current.y = dragStartTarget.current.y + dy;
+
+      if (
+        !pointerCaptured.current &&
+        dragDistance.current >= CLICK_DRAG_THRESHOLD &&
+        containerRef.current
+      ) {
+        containerRef.current.setPointerCapture(e.pointerId);
+        pointerCaptured.current = true;
+        pointerDownItemId.current = null;
+      }
     };
 
     const handlePointerUp = (e: React.PointerEvent) => {
       if (!isDragging.current) return;
-      isDragging.current = false;
+
+      const itemId = pointerDownItemId.current;
+      const openItem =
+        dragDistance.current < CLICK_DRAG_THRESHOLD && itemId != null && !pointerCaptured.current;
 
       if (containerRef.current && containerRef.current.hasPointerCapture(e.pointerId)) {
         containerRef.current.releasePointerCapture(e.pointerId);
+      }
+
+      pointerCaptured.current = false;
+      isDragging.current = false;
+      pointerDownItemId.current = null;
+
+      if (openItem && onItemClick) {
+        const clicked = items.find((entry) => String(entry.id) === itemId);
+        if (clicked) onItemClick(clicked);
       }
     };
 
@@ -556,9 +582,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
                     {items.map((item) => (
                       <div
                         key={`b${blockId}-${item.id}`}
-                        onClick={() => {
-                          if (dragDistance.current < 6) onItemClick?.(item);
-                        }}
+                        data-grid-item-id={String(item.id)}
                         style={{
                           width: `${cardWidthVw}vw`,
                           userSelect: 'none',
