@@ -1,5 +1,16 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { markdownToHtml } from '../src/utils/aboutBioMarkdown';
+
+const aboutPage = readFileSync(join(process.cwd(), 'src/pages/about.astro'), 'utf-8');
+
+describe('About bio tab focus', () => {
+  it('uses an inset focus ring so horizontal scroll does not clip keyboard outlines', () => {
+    expect(aboutPage).toMatch(/\.bio-pipe-segment:focus-visible[\s\S]*box-shadow:\s*inset/);
+    expect(aboutPage).not.toMatch(/\.bio-pipe-segment:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/);
+  });
+});
 
 describe('About bio markdownToHtml links', () => {
   it('adds target, rel, and sr-only hint for external http(s) URLs', () => {
