@@ -1,6 +1,326 @@
 {
   "themes": [
     {
+      "name": "Eave & Interval",
+      "description": "A graphic poster drawn from Brazilian modernism — sculptural type at rest under deep shade, with generous intervals between the dense and the open.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C2B1E",
+          "--color-bg": "#E8F0E9",
+          "--color-link": "#A74816",
+          "--color-link-hover": "#9B3D10",
+          "--color-border": "#1C2B1E",
+          "--color-muted": "#566A5B",
+          "--color-sidebar-bg": "#DDE8DE",
+          "--color-nav-bg": "#E8F0E9",
+          "--color-nav-text": "#1C2B1E",
+          "--color-card-bg": "#DBE6DC"
+        },
+        "dark": {
+          "--color-text": "#E8F0E9",
+          "--color-bg": "#0D1F22",
+          "--color-link": "#E07B44",
+          "--color-link-hover": "#F0A070",
+          "--color-border": "#E8F0E9",
+          "--color-muted": "#6B9A74",
+          "--color-sidebar-bg": "#111F20",
+          "--color-nav-bg": "#0D1F22",
+          "--color-nav-text": "#E8F0E9",
+          "--color-card-bg": "#122023"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Libre Baskerville",
+          "url": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap",
+          "category": "serif",
+          "stack": "'Libre Baskerville', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "DM Sans",
+          "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "flat",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "0px",
+        "containerMaxWidth": "1150px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
+      },
+      "hero": {
+        "layout": "editorial"
+      },
+      "links": {
+        "style": "underline"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "split"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#E8F0E9",
+          "#1C2B1E"
+        ]
+      },
+      "font": {
+        "name": "Libre Baskerville",
+        "url": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap",
+        "category": "serif",
+        "stack": "'Libre Baskerville', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "poster",
+        "name": "Graphic Poster",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-09",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Eave & Interval",
+              "subtitle": "2026-12-09"
+            },
+            "children": [
+              "s1",
+              "div1",
+              "s2",
+              "div2",
+              "s3",
+              "btn"
+            ]
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "flat card",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "s2a",
+              "s2b"
+            ]
+          },
+          "s2a": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "ht",
+              "mf",
+              "pal"
+            ]
+          },
+          "ht": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Dense shade, generous interval.",
+              "variant": "heading",
+              "weight": "bold"
+            },
+            "children": []
+          },
+          "mf": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Brazilian modernism redrawn for the screen — sculptural letterforms held still beneath a canopy of shadow, breathing room carved between mass and silence.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "pal": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#E8F0E9",
+                  "label": "Bg"
+                },
+                {
+                  "hex": "#1C2B1E",
+                  "label": "Text"
+                },
+                {
+                  "hex": "#A74816",
+                  "label": "Link"
+                },
+                {
+                  "hex": "#566A5B",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#DBE6DC",
+                  "label": "Card"
+                },
+                {
+                  "hex": "#DDE8DE",
+                  "label": "Sidebar"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s2b": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "hp",
+              "meta"
+            ]
+          },
+          "hp": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "editorial",
+              "label": "Editorial hero"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Split"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Editorial"
+                },
+                {
+                  "label": "Heading",
+                  "value": "Libre Baskerville"
+                },
+                {
+                  "label": "Body",
+                  "value": "DM Sans"
+                },
+                {
+                  "label": "Links",
+                  "value": "Underline"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0 px"
+                },
+                {
+                  "label": "Image",
+                  "value": "Duotone / hover colorize"
+                },
+                {
+                  "label": "Palette",
+                  "value": "Split-complementary"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Eave & Interval",
+              "action": "apply-theme",
+              "date": "2026-12-09"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Wet Geometry",
       "description": "Rain-slicked surfaces rendered in disciplined restraint — deep charcoal ground, one shard of hot magenta, everything else held in careful stillness.",
       "colors": {
@@ -2022,378 +2342,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Last Set Standing",
-      "description": "The final number before closing: dense technical type crowded against generous dark air, tarnished brass burning against near-black, a system that reads like a printed program left on an empty stool.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A1209",
-          "--color-bg": "#F5EFE0",
-          "--color-link": "#836008",
-          "--color-link-hover": "#8B5E0A",
-          "--color-border": "#C8B88A",
-          "--color-muted": "#6E6043",
-          "--color-sidebar-bg": "#EDE4CE",
-          "--color-nav-bg": "#F5EFE0",
-          "--color-nav-text": "#1A1209",
-          "--color-card-bg": "#EEE8D5"
-        },
-        "dark": {
-          "--color-text": "#E8DFC4",
-          "--color-bg": "#120E08",
-          "--color-link": "#C9A227",
-          "--color-link-hover": "#E8C04A",
-          "--color-border": "#3A2E18",
-          "--color-muted": "#8F8268",
-          "--color-sidebar-bg": "#1C1710",
-          "--color-nav-bg": "#120E08",
-          "--color-nav-text": "#E8DFC4",
-          "--color-card-bg": "#1A1510"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bebas Neue",
-          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-          "category": "display",
-          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Source Serif 4",
-          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "400",
-        "bodyWeight": "300",
-        "bodyLineHeight": "1.9",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.333",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "flat",
-        "shadow": "none",
-        "borderWidth": "1px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "sidebar"
-      },
-      "hero": {
-        "layout": "rolodex"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "grayscale",
-        "hover": "colorize",
-        "opacity": "0.88",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#120E08",
-          "#C9A227"
-        ]
-      },
-      "font": {
-        "name": "Bebas Neue",
-        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-        "category": "display",
-        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "index",
-        "name": "System Index",
-        "dominantPrimitive": "grid"
-      },
-      "date": "2026-12-02",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Last Set Standing",
-              "subtitle": "2026-12-02"
-            },
-            "children": [
-              "s1",
-              "div1",
-              "s2",
-              "div2",
-              "s3",
-              "div3",
-              "s4"
-            ]
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display · bebas neue",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "flat card",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "stretch"
-            },
-            "children": [
-              "ht",
-              "mf"
-            ]
-          },
-          "ht": {
-            "type": "TypeSample",
-            "props": {
-              "text": "THE FINAL NUMBER",
-              "variant": "heading",
-              "weight": "900"
-            },
-            "children": []
-          },
-          "mf": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Dense type crowded against generous dark air. Tarnished brass burns. A printed program left on an empty stool after last call.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "col",
-              "meta"
-            ]
-          },
-          "col": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "stretch"
-            },
-            "children": [
-              "pal",
-              "sh",
-              "hero"
-            ]
-          },
-          "pal": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#1A1209",
-                  "label": "Ink"
-                },
-                {
-                  "hex": "#C9A227",
-                  "label": "Brass"
-                },
-                {
-                  "hex": "#F5EFE0",
-                  "label": "Program"
-                },
-                {
-                  "hex": "#836008",
-                  "label": "Link"
-                },
-                {
-                  "hex": "#6E6043",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#C8B88A",
-                  "label": "Border"
-                }
-              ]
-            },
-            "children": []
-          },
-          "sh": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#120E08",
-                "#C9A227"
-              ]
-            },
-            "children": []
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex hero · grayscale ⟶ colorize"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
-                {
-                  "label": "Link",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Retro"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Complementary"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "tok",
-              "btn"
-            ]
-          },
-          "tok": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EFE0"
-                },
-                {
-                  "name": "--color-text",
-                  "value": "#1A1209"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#836008"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#C8B88A"
-                }
-              ]
-            },
-            "children": []
-          },
-          "btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Last Set Standing",
-              "action": "apply-theme",
-              "date": "2026-12-02"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-08"
+  "currentDate": "2026-12-09"
 }
