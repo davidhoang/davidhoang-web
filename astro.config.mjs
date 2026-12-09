@@ -78,6 +78,9 @@ const MANUAL_CHUNKS = [
   ['webmcp', ['src/utils/webmcp.ts', 'src/scripts/webmcp.ts']],
   ['agent-experience', ['src/scripts/agent-experience.ts', 'src/utils/agentExperienceMetrics.ts']],
   ['utils', ['src/utils/', 'src/plugins/']],
+  // Search easter egg — dynamic import from command-palette-bootstrap only.
+  // After utils so pageInertLock stays in utils (nav mobile menu imports it).
+  ['command-palette', ['src/scripts/command-palette.ts']],
 ];
 
 // Explicit priority prevents a late-loading feature from capturing shared React

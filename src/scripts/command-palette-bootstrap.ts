@@ -1,0 +1,96 @@
+/**
+ * Thin site-wide bootstrap for the command palette easter egg (⌘K, empty nav
+ * click, 404 hint). Loads the full palette module on first open so the ~12 KiB
+ * handler is not on every page's critical path.
+ */
+
+import type { SearchTrigger } from '../utils/agentExperienceMetrics';
+
+declare global {
+  interface Window {
+    __cmdPaletteOpen?: (trigger: SearchTrigger) => void;
+    __cmdPaletteClose?: () => void;
+    __cmdPaletteListenerBound?: boolean;
+  }
+}
+
+let paletteInitPromise: Promise<void> | null = null;
+let paletteLoaded = false;
+let bootstrapCleanup: (() => void) | null = null;
+
+function loadCommandPaletteModule(): Promise<void> {
+  if (!paletteInitPromise) {
+    paletteInitPromise = import('./command-palette').then(({ initCommandPalette }) => {
+      initCommandPalette();
+      paletteLoaded = true;
+      bootstrapCleanup?.();
+      bootstrapCleanup = null;
+    });
+  }
+  return paletteInitPromise;
+}
+
+async function openPalette(trigger: SearchTrigger): Promise<void> {
+  await loadCommandPaletteModule();
+  window.__cmdPaletteOpen?.(trigger);
+}
+
+function bindBootstrapListeners(): () => void {
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const desktopNav = document.querySelector<HTMLElement>('.desktop-nav');
+  if (!nav || !desktopNav) return () => {};
+
+  const onGlobalKeydown = (e: KeyboardEvent) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key !== 'k') return;
+    e.preventDefault();
+    if (nav.classList.contains('cmd-palette-active')) {
+      window.__cmdPaletteClose?.();
+    } else {
+      void openPalette('keyboard');
+    }
+  };
+
+  const onDocumentClick = (e: MouseEvent) => {
+    const openTrigger = (e.target as HTMLElement).closest('[data-open-command-palette]');
+    if (openTrigger && !nav.classList.contains('cmd-palette-active')) {
+      e.preventDefault();
+      void openPalette('click');
+    }
+  };
+
+  const onNavClick = (e: MouseEvent) => {
+    if (nav.classList.contains('cmd-palette-active')) return;
+    if (window.innerWidth <= 767) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('a') || target.closest('button')) return;
+    void openPalette('click');
+  };
+
+  const onDesktopNavClick = (e: MouseEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('a')) return;
+    e.preventDefault();
+    void openPalette('click');
+  };
+
+  document.addEventListener('keydown', onGlobalKeydown);
+  document.addEventListener('click', onDocumentClick);
+  nav.addEventListener('click', onNavClick);
+  desktopNav.addEventListener('click', onDesktopNavClick);
+
+  return () => {
+    document.removeEventListener('keydown', onGlobalKeydown);
+    document.removeEventListener('click', onDocumentClick);
+    nav.removeEventListener('click', onNavClick);
+    desktopNav.removeEventListener('click', onDesktopNavClick);
+  };
+}
+
+export function initCommandPaletteBootstrap(): void {
+  if (paletteLoaded) {
+    void loadCommandPaletteModule();
+    return;
+  }
+  bootstrapCleanup?.();
+  bootstrapCleanup = bindBootstrapListeners();
+}
