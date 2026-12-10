@@ -1,6 +1,353 @@
 {
   "themes": [
     {
+      "name": "Foxed Pages",
+      "description": "A morning scholar's reading room: aged paper warmed by brass light, dense serif columns, and the quiet authority of a well-thumbed journal.",
+      "colors": {
+        "colorScheme": "analogous",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#2A1F14",
+          "--color-bg": "#F5EDD8",
+          "--color-link": "#7B3F1E",
+          "--color-link-hover": "#984E2B",
+          "--color-border": "#C8B48A",
+          "--color-muted": "#715E45",
+          "--color-sidebar-bg": "#EDE0C4",
+          "--color-nav-bg": "#F0E6CC",
+          "--color-nav-text": "#2A1F14",
+          "--color-card-bg": "#EEE3C6"
+        },
+        "dark": {
+          "--color-text": "#E8D8B4",
+          "--color-bg": "#1C1410",
+          "--color-link": "#C8973A",
+          "--color-link-hover": "#E0B05A",
+          "--color-border": "#3D2E1E",
+          "--color-muted": "#9A8774",
+          "--color-sidebar-bg": "#231A12",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#E8D8B4",
+          "--color-card-bg": "#261D14"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Spectral",
+          "url": "https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'Spectral', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "Literata",
+          "url": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap",
+          "category": "serif",
+          "stack": "'Literata', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "elevated",
+        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
+        "borderWidth": "1px",
+        "padding": "1.75rem"
+      },
+      "layout": {
+        "borderRadius": "4px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "magazine"
+      },
+      "hero": {
+        "layout": "stacked-fan"
+      },
+      "links": {
+        "style": "animated-underline"
+      },
+      "background": {
+        "texture": "grain"
+      },
+      "images": {
+        "style": "muted",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "editorial"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#F5EDD8",
+          "#C8B48A"
+        ]
+      },
+      "font": {
+        "name": "Spectral",
+        "url": "https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'Spectral', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "journal",
+        "name": "Editorial Journal",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-10",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Foxed Pages",
+              "subtitle": "December 10, 2026"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "div2",
+              "mid",
+              "div3",
+              "bot"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Brass light on yellowed margins. A pen uncapped at dawn. The column is the architecture; the serif is the spine.",
+              "emphasis": "quiet"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#F5EDD8",
+                  "label": "Page"
+                },
+                {
+                  "hex": "#EDE0C4",
+                  "label": "Sidebar"
+                },
+                {
+                  "hex": "#C8B48A",
+                  "label": "Border"
+                },
+                {
+                  "hex": "#715E45",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#7B3F1E",
+                  "label": "Link"
+                },
+                {
+                  "hex": "#2A1F14",
+                  "label": "Ink"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "left",
+              "right"
+            ]
+          },
+          "left": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "hs",
+              "bs",
+              "badges"
+            ]
+          },
+          "hs": {
+            "type": "TypeSample",
+            "props": {
+              "text": "The Well-Thumbed Journal",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "bs": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Dense columns, quiet authority, Literata for the body — a scholar's morning rendered in UI.",
+              "variant": "body"
+            },
+            "children": []
+          },
+          "badges": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "elevated",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "editorial",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "right": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "hero",
+              "shader"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "stacked-fan",
+              "label": "Hero: Stacked Fan"
+            },
+            "children": []
+          },
+          "shader": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "grain",
+              "colors": [
+                "#F5EDD8",
+                "#C8B48A"
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "bot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "meta",
+              "cta"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Magazine"
+                },
+                {
+                  "label": "Link",
+                  "value": "Animated Underline"
+                },
+                {
+                  "label": "Scheme",
+                  "value": "Analogous"
+                },
+                {
+                  "label": "Texture",
+                  "value": "Grain"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Editorial"
+                }
+              ]
+            },
+            "children": []
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Foxed Pages",
+              "action": "apply-theme",
+              "date": "2026-12-10"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Eave & Interval",
       "description": "A graphic poster drawn from Brazilian modernism — sculptural type at rest under deep shade, with generous intervals between the dense and the open.",
       "colors": {
@@ -1993,356 +2340,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Harbour Scatter",
-      "description": "Baltic stillness meets southwestern warmth — terracotta and fogged linen scattered across the viewport like postcards left on a cold dock at first light.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "standard",
-        "light": {
-          "--color-text": "#2C1F14",
-          "--color-bg": "#FAF3E8",
-          "--color-link": "#B43B17",
-          "--color-link-hover": "#9E2F0E",
-          "--color-border": "#D9C9B0",
-          "--color-muted": "#716454",
-          "--color-sidebar-bg": "#F5EBD9",
-          "--color-nav-bg": "#FAF3E8",
-          "--color-nav-text": "#2C1F14",
-          "--color-card-bg": "#F2E8D8"
-        },
-        "dark": {
-          "--color-text": "#EDE0CC",
-          "--color-bg": "#1C1410",
-          "--color-link": "#E8694A",
-          "--color-link-hover": "#F08060",
-          "--color-border": "#3A2C1E",
-          "--color-muted": "#948473",
-          "--color-sidebar-bg": "#231A12",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#EDE0CC",
-          "--color-card-bg": "#261D15"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Syne",
-          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-          "category": "sans-serif",
-          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "Lora",
-          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Lora', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "filled",
-        "shadow": "none",
-        "borderWidth": "0px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "12px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "standard"
-      },
-      "hero": {
-        "layout": "scattered"
-      },
-      "links": {
-        "style": "highlight"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "zoom",
-        "opacity": "1",
-        "borderRadius": "12px"
-      },
-      "footer": {
-        "style": "boxed"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#FAF3E8",
-          "#C8411A"
-        ]
-      },
-      "font": {
-        "name": "Syne",
-        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-        "category": "sans-serif",
-        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "playground",
-        "name": "Color Playground",
-        "dominantPrimitive": "surface"
-      },
-      "date": "2026-12-03",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Harbour Scatter",
-              "subtitle": "2026-12-03 — Daily Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "s1",
-              "s2",
-              "div2",
-              "meta",
-              "div3",
-              "s3",
-              "btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Baltic stillness. Southwestern fire. Terracotta postcards scattered across fogged linen — left on a cold dock before the world wakes.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#FAF3E8",
-                  "label": "Linen"
-                },
-                {
-                  "hex": "#F2E8D8",
-                  "label": "Card"
-                },
-                {
-                  "hex": "#B43B17",
-                  "label": "Terracotta"
-                },
-                {
-                  "hex": "#D9C9B0",
-                  "label": "Border"
-                },
-                {
-                  "hex": "#716454",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#2C1F14",
-                  "label": "Ink"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "ty1",
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "ty1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Harbour Scatter",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "Syne",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "filled card",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "split-comp",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero",
-              "shader"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "scattered",
-              "label": "Scattered Hero"
-            },
-            "children": []
-          },
-          "shader": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#FAF3E8",
-                "#C8411A"
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Scattered"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Standard"
-                },
-                {
-                  "label": "Link style",
-                  "value": "Highlight"
-                },
-                {
-                  "label": "Radius",
-                  "value": "12px"
-                },
-                {
-                  "label": "Body font",
-                  "value": "Lora (serif)"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Boxed"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "tok"
-            ]
-          },
-          "tok": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#B43B17"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#FAF3E8"
-                },
-                {
-                  "name": "--color-card-bg",
-                  "value": "#F2E8D8"
-                },
-                {
-                  "name": "--color-muted",
-                  "value": "#716454"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "12px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Harbour Scatter",
-              "action": "apply-theme",
-              "date": "2026-12-03"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-09"
+  "currentDate": "2026-12-10"
 }
