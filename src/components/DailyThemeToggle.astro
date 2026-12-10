@@ -258,13 +258,16 @@ const hasThemes = themes.length > 0;
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 
     if (open) {
-      requestAnimationFrame(() => {
-        const focusTarget =
-          closeBtn instanceof HTMLElement
-            ? closeBtn
-            : getCalendarFocusables(cal).find((el) => el instanceof HTMLElement);
-        focusTarget?.focus({ preventScroll: true });
-      });
+      const focusTarget =
+        closeBtn instanceof HTMLElement
+          ? closeBtn
+          : getCalendarFocusables(cal).find((el) => el instanceof HTMLElement);
+      focusTarget?.focus({ preventScroll: true });
+      if (focusTarget instanceof HTMLElement && document.activeElement !== focusTarget) {
+        requestAnimationFrame(() => {
+          focusTarget.focus({ preventScroll: true });
+        });
+      }
     } else if (restoreFocus) {
       toggleBtn.focus();
     }
