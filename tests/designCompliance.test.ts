@@ -181,6 +181,16 @@ describe('accessibility focus contract', () => {
     expect(content).toContain('iframe.tabIndex = -1');
     expect(content).toMatch(/comments-section__iframe-target:focus-visible/);
   });
+
+  it('uses an inset focus ring on Notes topic pills inside the horizontal scroll row', () => {
+    const content = readFileSync(join(ROOT, 'src/styles/modules/content-index.css'), 'utf-8');
+    expect(content).toMatch(
+      /\.filter-pills--scroll \.filter-pill:focus-visible[\s\S]*box-shadow:\s*inset/,
+    );
+    expect(content).not.toMatch(
+      /\.filter-pills--scroll \.filter-pill:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/,
+    );
+  });
 });
 
 describe('audit CLI flags', () => {
