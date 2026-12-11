@@ -6,6 +6,7 @@ import SubstackSignup from '../components/SubstackSignup.astro';
 import { AnimatedPhilosophyGrid, AnimatedPortfolioGrid } from '../components/AnimatedSections';
 import CardStackHeroLazy from '../components/CardStackHeroLazy';
 import { siteBioMetaThirdPerson } from '../data/siteCopy';
+import { absoluteUrl, buildWebPageJsonLd, PERSON_ID } from '../utils/structuredData';
 import { getCollection } from 'astro:content';
 import { buildHomeHeroCards } from '../utils/jevHomeHero';
 import { HOME_OG_PREVIEW } from '../utils/ogVideo';
@@ -63,6 +64,13 @@ const heroCards = homeHeroPlan.cards.map(card => card.id === 'atlassian'
 // has to be in this server markup.
 const pageTitle = 'David Hoang — Designer, Investor & Builder';
 const pageDescription = siteBioMetaThirdPerson;
+const homeCanonicalUrl = absoluteUrl('/');
+const homePageJsonLd = buildWebPageJsonLd({
+  name: pageTitle,
+  description: pageDescription,
+  canonicalUrl: homeCanonicalUrl,
+  mainEntityId: PERSON_ID,
+});
 
 // Philosophy items data
 const philosophyItems = [
@@ -116,6 +124,7 @@ const portfolioItems = [
   ogVideo={HOME_OG_PREVIEW.video}
   ogVideoSize={{ width: HOME_OG_PREVIEW.width, height: HOME_OG_PREVIEW.height }}
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(homePageJsonLd)} />
   {/* Preload hero card images early — Astro SSR preloads <img> sources inside
       the island, but the "about" thumbnail uses background-image (invisible to
       the preload scanner). Current work is the first card on mobile. */}
