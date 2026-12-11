@@ -57,6 +57,7 @@ describe('buildAgentDiscoveryContract', () => {
 
     const types = new Set(contract.discovery.resources.map((resource) => resource.type));
     expect(types.has('sitemap')).toBe(true);
+    expect(types.has('llms')).toBe(true);
     expect(types.has('rss')).toBe(true);
     expect(types.has('search-index')).toBe(true);
   });
@@ -94,7 +95,7 @@ describe('buildAgentDiscoveryContract', () => {
     expect(() => assertNoForbiddenEndpoints(contract)).not.toThrow();
 
     const advertised = collectAdvertisedUrls(contract).join('\n');
-    expect(advertised).not.toContain('/llms.txt');
+    expect(advertised).toContain('/llms.txt');
     expect(advertised).not.toContain('/.agent/inbox');
     expect(advertised).not.toContain('/api/og');
     expect(advertised).not.toContain('/api/theme-query');

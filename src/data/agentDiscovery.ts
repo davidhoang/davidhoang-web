@@ -4,11 +4,11 @@ import { z } from 'zod';
 export const CANONICAL_ORIGIN = 'https://www.davidhoang.com';
 
 /** Contract schema version — bump when breaking the JSON shape. */
-export const AGENT_DISCOVERY_VERSION = '1.0.0';
+export const AGENT_DISCOVERY_VERSION = '1.0.1';
 
 const discoveryResourceSchema = z.object({
   id: z.string().min(1),
-  type: z.enum(['sitemap', 'rss', 'search-index', 'robots']),
+  type: z.enum(['sitemap', 'rss', 'search-index', 'robots', 'llms']),
   url: z.url(),
   description: z.string().min(1),
 });
@@ -53,10 +53,11 @@ export type AgentDiscoveryContract = z.infer<typeof agentDiscoverySchema>;
 
 /**
  * Paths advertised in the contract. Only include resources that exist on main today.
- * Do not list /llms.txt or other planned endpoints until they ship.
+ * Only list resources that exist on main today.
  */
 export const PUBLIC_DISCOVERY_PATHS = [
   '/sitemap-index.xml',
+  '/llms.txt',
   '/rss.xml',
   '/rss/writing.xml',
   '/rss/notes.xml',
@@ -65,7 +66,6 @@ export const PUBLIC_DISCOVERY_PATHS = [
 ] as const;
 
 const FORBIDDEN_ADVERTISED_PATHS = [
-  '/llms.txt',
   '/.agent/inbox',
   '/api/og',
   '/api/theme-query',
@@ -83,7 +83,7 @@ export function buildAgentDiscoveryContract(
   options: { origin?: string; updated?: string } = {},
 ): AgentDiscoveryContract {
   const origin = (options.origin ?? CANONICAL_ORIGIN).replace(/\/+$/, '');
-  const updated = options.updated ?? '2026-08-07';
+  const updated = options.updated ?? '2026-12-11';
 
   const contract: AgentDiscoveryContract = {
     version: AGENT_DISCOVERY_VERSION,
@@ -108,6 +108,13 @@ export function buildAgentDiscoveryContract(
           type: 'sitemap',
           url: absoluteUrl('/sitemap-index.xml', origin),
           description: 'XML sitemap index of public pages.',
+        },
+        {
+          id: 'llms',
+          type: 'llms',
+          url: absoluteUrl('/llms.txt', origin),
+          description:
+            'Markdown-flavored curated manifest for models — start here for pages, writing, and notes.',
         },
         {
           id: 'rss-writing',
@@ -200,7 +207,7 @@ export function buildAgentDiscoveryContract(
         'Lightweight discovery and usage contract for agents. Prefer public discovery resources below; do not invent APIs or agent inboxes.',
       preferPublicDiscoveryResources: true,
       notes: [
-        'This document is separate from llms.txt and does not imply that /llms.txt exists.',
+        'For a human-readable overview, read /llms.txt before crawling; use discovery.resources for feeds and indexes.',
         'Only advertise and fetch endpoints listed under discovery.resources.',
         'Human actions are browser/email flows for people; there is no machine action inbox.',
         'Respect robots.txt. Do not call /api/ endpoints for content discovery.',
