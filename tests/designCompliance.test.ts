@@ -191,6 +191,16 @@ describe('accessibility focus contract', () => {
       /\.filter-pills--scroll \.filter-pill:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/,
     );
   });
+
+  it('uses an inset focus ring on writing essay TOC links inside the scrollable contents nav', () => {
+    const content = readFileSync(join(ROOT, 'src/components/ContentsNav.astro'), 'utf-8');
+    expect(content).toMatch(
+      /\.contents-nav__link:focus-visible[\s\S]*box-shadow:\s*inset/,
+    );
+    expect(content).not.toMatch(
+      /\.contents-nav__link:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/,
+    );
+  });
 });
 
 describe('audit CLI flags', () => {
