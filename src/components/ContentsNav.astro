@@ -274,8 +274,9 @@ const { items, label = 'Contents' } = Astro.props;
 
   @media (forced-colors: active) {
     .contents-nav__link:focus-visible {
+      /* Negative offset draws inside the link box so overflow:clip on the scrollport cannot clip it */
       outline: 2px solid Highlight;
-      outline-offset: 2px;
+      outline-offset: -2px;
       box-shadow: none;
     }
   }

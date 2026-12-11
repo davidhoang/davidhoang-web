@@ -201,7 +201,7 @@ describe('accessibility focus contract', () => {
       /\.contents-nav__link:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/,
     );
     expect(content).toMatch(
-      /@media \(forced-colors: active\)[\s\S]*\.contents-nav__link:focus-visible[\s\S]*outline:\s*2px solid Highlight/,
+      /@media \(forced-colors: active\)[\s\S]*\.contents-nav__link:focus-visible[\s\S]*outline:\s*2px solid Highlight[\s\S]*outline-offset:\s*-2px/,
     );
   });
 });
