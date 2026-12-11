@@ -200,6 +200,9 @@ describe('accessibility focus contract', () => {
     expect(content).not.toMatch(
       /\.contents-nav__link:focus-visible[\s\S]*outline:\s*var\(--focus-ring\)/,
     );
+    expect(content).toMatch(
+      /@media \(forced-colors: active\)[\s\S]*\.contents-nav__link:focus-visible[\s\S]*outline:\s*2px solid Highlight/,
+    );
   });
 });
 
