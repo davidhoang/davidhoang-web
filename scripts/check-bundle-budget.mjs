@@ -16,6 +16,7 @@ const budgets = {
 const optionalChunkBudgets = {
   'homes-3d': { rawKiB: 1050, gzipKiB: 280 },
   'themes-explorer': { rawKiB: 220, gzipKiB: 55 },
+  'command-palette': { rawKiB: 45, gzipKiB: 14 },
 };
 function optionalBudget(file) {
   const name = basename(file);
@@ -82,6 +83,9 @@ const optional3dGzipBytes = jsAssets
 const optionalThemesGzipBytes = jsAssets
   .filter((asset) => basename(asset.file).startsWith('themes-explorer.'))
   .reduce((sum, asset) => sum + asset.gzipBytes, 0);
+const optionalCommandPaletteGzipBytes = jsAssets
+  .filter((asset) => basename(asset.file).startsWith('command-palette.'))
+  .reduce((sum, asset) => sum + asset.gzipBytes, 0);
 const failures = [];
 
 // A static vendor → 3D import defeats the island's lazy boundary even when its
@@ -90,7 +94,7 @@ const failures = [];
 // through import(), so no page chunk pulls the renderer into its entry graph.
 const optionalFacades = ['HomeScene', 'DioramaScene', 'ThemesExplorer', 'ThemesExplorerMount'];
 const staticOptionalImport = new RegExp(
-  `\\b(?:import|export)\\s*(?:[^;'"()]*?from\\s*)?["'][^"']*(?:homes-3d|themes-explorer|${optionalFacades.filter((n) => n !== 'ThemesExplorerMount').join('|')})\\.[^"']+["']`,
+  `\\b(?:import|export)\\s*(?:[^;'"()]*?from\\s*)?["'][^"']*(?:homes-3d|themes-explorer|command-palette|${optionalFacades.filter((n) => n !== 'ThemesExplorerMount').join('|')})\\.[^"']+["']`,
 );
 const isOptionalFacade = (file) => optionalFacades.some((name) => basename(file).startsWith(`${name}.`));
 for (const asset of jsAssets) {
@@ -134,8 +138,12 @@ console.log('Bundle budget');
 console.log(`Core JS gzip: ${formatKiB(totalJsGzipBytes)} / ${budgets.maxTotalJsGzipKiB} KiB`);
 console.log(`Optional /now 3D gzip: ${formatKiB(optional3dGzipBytes)} / 280 KiB`);
 console.log(`Optional /daily-themes gzip: ${formatKiB(optionalThemesGzipBytes)} / 55 KiB`);
+console.log(`Optional command palette gzip: ${formatKiB(optionalCommandPaletteGzipBytes)} / 14 KiB`);
 if (optional3dGzipBytes > 280 * KIB) failures.push('Optional /now 3D total exceeds 280 KiB gzip');
 if (optionalThemesGzipBytes > 55 * KIB) failures.push('Optional /daily-themes total exceeds 55 KiB gzip');
+if (optionalCommandPaletteGzipBytes > 14 * KIB) {
+  failures.push('Optional command palette total exceeds 14 KiB gzip');
+}
 console.log('Largest JS assets:');
 for (const asset of jsAssets.slice(0, 8)) {
   const named = namedChunkKey(asset.file);
