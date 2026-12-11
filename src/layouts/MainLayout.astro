@@ -900,7 +900,15 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
           : (fn: () => void) => window.setTimeout(fn, 1);
 
       scheduleAgentExperience(bootAgentExperience);
-      document.addEventListener('astro:page-load', bootAgentExperience);
+      // astro:page-load also fires on the first document; idle schedule above owns that path.
+      let agentExperiencePageLoadSeen = false;
+      document.addEventListener('astro:page-load', () => {
+        if (!agentExperiencePageLoadSeen) {
+          agentExperiencePageLoadSeen = true;
+          return;
+        }
+        bootAgentExperience();
+      });
     </script>
     <!-- Progressive experimental WebMCP — lazy chunk; no-ops unless modelContext exists -->
     <script>
