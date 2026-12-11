@@ -888,6 +888,14 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
     </script>
     {import.meta.env.PROD && <Analytics mode="production" />}
     <script>
+      const agentExperienceWindow = window;
+      if (!agentExperienceWindow.__agentLandingAttribution) {
+        agentExperienceWindow.__agentLandingAttribution = {
+          referrer: document.referrer || '',
+          search: location.search || '',
+        };
+      }
+
       function bootAgentExperience() {
         void import('../scripts/agent-experience')
           .then(({ initAgentExperience }) => initAgentExperience())

@@ -8,12 +8,33 @@ import {
   buildSearchErrorEvent,
   buildSearchOpenEvent,
   buildSearchSelectEvent,
+  classifyAiReferralFromAttribution,
   classifyAiReferralOrigin,
   isSafeAgentEventPayload,
   resolveSearchResultType,
   sanitizeAnalyticsUrl,
   type AgentEventPayload,
 } from '../src/utils/agentExperienceMetrics';
+
+describe('classifyAiReferralFromAttribution', () => {
+  it('keeps landing UTMs after the live URL drops query params', () => {
+    expect(
+      classifyAiReferralFromAttribution(
+        { referrer: '', search: '?utm_source=perplexity&utm_medium=answer_engine' },
+        { referrer: 'https://www.davidhoang.com/', search: '' },
+      ),
+    ).toBe('perplexity');
+  });
+
+  it('uses landing referrer when the live referrer is same-origin', () => {
+    expect(
+      classifyAiReferralFromAttribution(
+        { referrer: 'https://chatgpt.com/', search: '' },
+        { referrer: 'https://www.davidhoang.com/writing', search: '' },
+      ),
+    ).toBe('chatgpt');
+  });
+});
 
 describe('classifyAiReferralOrigin', () => {
   it('classifies ChatGPT referrer hosts', () => {

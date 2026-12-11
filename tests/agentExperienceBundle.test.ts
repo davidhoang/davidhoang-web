@@ -22,6 +22,7 @@ describe('agent-experience bundle (poteto-mode perf)', () => {
     expect(mainLayout).toMatch(/void\s+import\(['"]\.\.\/scripts\/agent-experience['"]\)/);
     expect(mainLayout).toMatch(/requestIdleCallback/);
     expect(mainLayout).toMatch(/agentExperiencePageLoadSeen/);
+    expect(mainLayout).toMatch(/__agentLandingAttribution/);
     expect(mainLayout).not.toMatch(
       /addEventListener\(['"]astro:page-load['"],\s*bootAgentExperience\)/,
     );
