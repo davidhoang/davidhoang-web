@@ -1,15 +1,33 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const advisingInquiryUrl = 'https://tally.so/r/D4M0lb';
 
 const pageDescription =
   'Advising for Heads of Design at growth-stage startups — org scale, executive partnership, and design as strategy.';
 const ogImage = '/images/header-images/img-header-advising.webp';
+const advisingCanonicalUrl = absoluteUrl('/advising');
+const advisingPageJsonLd = buildWebPageJsonLd({
+  name: 'Advising',
+  description: pageDescription,
+  canonicalUrl: advisingCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Advising', item: advisingCanonicalUrl },
+]);
 ---
 
 <MainLayout title="Advising | David Hoang" description={pageDescription} ogImage={ogImage}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(advisingPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Advising"
     image={ogImage}
