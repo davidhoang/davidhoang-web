@@ -888,13 +888,18 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
     </script>
     {import.meta.env.PROD && <Analytics mode="production" />}
     <script>
-      import { initAgentExperience } from '../scripts/agent-experience';
-
       function bootAgentExperience() {
-        initAgentExperience();
+        void import('../scripts/agent-experience')
+          .then(({ initAgentExperience }) => initAgentExperience())
+          .catch(() => {});
       }
 
-      bootAgentExperience();
+      const scheduleAgentExperience =
+        typeof requestIdleCallback === 'function'
+          ? (fn: () => void) => requestIdleCallback(fn, { timeout: 3000 })
+          : (fn: () => void) => window.setTimeout(fn, 1);
+
+      scheduleAgentExperience(bootAgentExperience);
       document.addEventListener('astro:page-load', bootAgentExperience);
     </script>
     <!-- Progressive experimental WebMCP — lazy chunk; no-ops unless modelContext exists -->
