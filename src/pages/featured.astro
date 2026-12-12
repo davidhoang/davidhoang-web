@@ -1,7 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 import EditorialMediaCard from '../components/EditorialMediaCard.astro';
 import SpeakingEntryTitle from '../components/SpeakingEntryTitle.astro';
 import FeaturedSpeakingPreviewPanel from '../components/FeaturedSpeakingPreviewPanel.tsx';
@@ -18,6 +23,10 @@ const featuredPageJsonLd = buildWebPageJsonLd({
   description: pageDescription,
   canonicalUrl: featuredCanonicalUrl,
 });
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Featured', item: featuredCanonicalUrl },
+]);
 
 const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 
@@ -25,6 +34,7 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 
 <MainLayout title="Featured" description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(featuredPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Featured"
     image="/images/header-images/img-highlights-featured.webp"
