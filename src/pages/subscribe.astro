@@ -151,6 +151,12 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     background-color: var(--color-bg) !important;
     cursor: grab;
   }
+  /* Stage uses overflow:hidden — positive outline-offset rings are clipped (WCAG 2.4.7). */
+  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * (var(--focus-ring-width) + var(--focus-ring-offset)));
+    border-radius: 2px;
+  }
   .subscribe-poc-canvas__stage :global(.poc-infinite-grid .font-mono) {
     font-family: var(--font-body, inherit);
     text-transform: none;
