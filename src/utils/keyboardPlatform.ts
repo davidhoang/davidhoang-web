@@ -7,8 +7,8 @@ export function isApplePlatform(): boolean {
   if (typeof navigator === 'undefined') return false;
 
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
-  const platform = nav.userAgentData?.platform ?? nav.platform ?? '';
-  if (/mac|iphone|ipad|ipod|ios/i.test(platform)) return true;
+  const uaDataPlatform = nav.userAgentData?.platform;
+  if (uaDataPlatform && /mac|iphone|ipad|ipod|ios/i.test(uaDataPlatform)) return true;
 
   return /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
 }
