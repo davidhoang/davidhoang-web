@@ -173,6 +173,33 @@ export type ClassifyAiReferralInput = {
   utmMedium?: string | null;
 };
 
+export type AgentLandingAttribution = {
+  referrer: string;
+  search: string;
+};
+
+/** UTMs and referrer from the first paint, before view transitions rewrite the URL. */
+export function classifyAiReferralFromAttribution(
+  landing: AgentLandingAttribution | undefined,
+  current: { referrer: string | null; search: string },
+): AiReferralSource | null {
+  const search = landing?.search ?? current.search;
+  let utmSource: string | null = null;
+  let utmMedium: string | null = null;
+  try {
+    const params = new URLSearchParams(search);
+    utmSource = params.get('utm_source');
+    utmMedium = params.get('utm_medium');
+  } catch {
+    // Invalid search string — fall through with null UTMs.
+  }
+
+  const referrer =
+    landing != null ? landing.referrer || null : current.referrer || null;
+
+  return classifyAiReferralOrigin({ referrer, utmSource, utmMedium });
+}
+
 /**
  * Classify a browser visit as coming from a known AI answer engine.
  * Uses document.referrer host and optional utm_source / utm_medium only —

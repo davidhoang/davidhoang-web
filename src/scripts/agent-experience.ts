@@ -6,8 +6,9 @@
 import { track } from '@vercel/analytics';
 import {
   type AgentEventPayload,
+  type AgentLandingAttribution,
   buildAiReferralEvent,
-  classifyAiReferralOrigin,
+  classifyAiReferralFromAttribution,
   isSafeAgentEventPayload,
   sanitizeAnalyticsUrl,
 } from '../utils/agentExperienceMetrics';
@@ -16,6 +17,7 @@ declare global {
   interface Window {
     __agentExperienceInit?: boolean;
     __agentReferralSent?: boolean;
+    __agentLandingAttribution?: AgentLandingAttribution;
   }
 }
 
@@ -28,22 +30,13 @@ export function reportAgentEvent(payload: AgentEventPayload): void {
   }
 }
 
-function readUtm(param: string): string | null {
-  try {
-    return new URLSearchParams(window.location.search).get(param);
-  } catch {
-    return null;
-  }
-}
-
 export function reportAiReferralOnce(): void {
   if (typeof window === 'undefined') return;
   if (window.__agentReferralSent) return;
 
-  const source = classifyAiReferralOrigin({
+  const source = classifyAiReferralFromAttribution(window.__agentLandingAttribution, {
     referrer: document.referrer || null,
-    utmSource: readUtm('utm_source'),
-    utmMedium: readUtm('utm_medium'),
+    search: window.location.search,
   });
 
   if (!source) return;
