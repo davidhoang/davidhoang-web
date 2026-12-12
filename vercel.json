@@ -16,6 +16,11 @@
     { "source": "/feed", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/feed.xml", "destination": "/rss.xml", "statusCode": 301 },
     { "source": "/atom.xml", "destination": "/rss.xml", "statusCode": 301 },
+    {
+      "source": "/agent.json",
+      "destination": "/.well-known/agent.json",
+      "statusCode": 301
+    },
     { "source": "/notes.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
     { "source": "/notes/rss.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
     { "source": "/notes/feed.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
