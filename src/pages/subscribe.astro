@@ -151,6 +151,26 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     background-color: var(--color-bg) !important;
     cursor: grab;
   }
+  /* Stage uses overflow:hidden — keep the ring inside and above panning cards (WCAG 2.4.7). */
+  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible) {
+    outline: none;
+  }
+  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  }
+  @media (forced-colors: active) {
+    .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible::after) {
+      box-shadow: none;
+      border: 2px solid Highlight;
+      box-sizing: border-box;
+    }
+  }
   .subscribe-poc-canvas__stage :global(.poc-infinite-grid .font-mono) {
     font-family: var(--font-body, inherit);
     text-transform: none;
