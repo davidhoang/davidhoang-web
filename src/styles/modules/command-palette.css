@@ -32,11 +32,12 @@
 }
 
 /* Nav suppresses the global input ring — show a dedicated inset ring on the search row */
+/* Utilities-layer :focus-visible wins without !important — keep input ring suppressed */
 #cmdPaletteInput:focus,
 #cmdPaletteInput:focus-visible {
-  outline: none;
-  border: none;
-  box-shadow: none;
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .site-nav.cmd-palette-active .cmd-palette-input:focus-within {
