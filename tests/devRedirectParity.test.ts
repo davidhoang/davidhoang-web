@@ -25,6 +25,7 @@ describe('vercel.json redirect matcher (dev/preview parity)', () => {
     ['/sitemap.xml', '/sitemap-index.xml'],
     ['/blog', '/writing'],
     ['/speaking', '/featured'],
+    ['/agent.json', '/.well-known/agent.json'],
     ['/rss/tag/design', '/rss/tag/design.xml'],
     ['/writing/mvc-is-decoupling.md', '/notes/mvc-is-decoupling.md'],
     ['/writing/dynamic-interfaces.md', '/notes/dynamic-interfaces.md'],
