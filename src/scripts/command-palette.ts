@@ -588,8 +588,10 @@ export function initCommandPalette() {
       }
       saveRecentSearch(input!.value);
       reportSelectFromElement(item);
-      // Result rows are links — default navigation follows; do not restore opener focus.
-      close({ restoreFocus: false });
+      const opensInSameTab =
+        e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+      // Same-tab navigation follows; modified clicks keep the page — restore opener focus.
+      close({ restoreFocus: !opensInSameTab });
     }
   }
 

@@ -45,6 +45,17 @@
   border-radius: var(--radius-md);
 }
 
+@media (forced-colors: active) {
+  .site-nav.cmd-palette-active .cmd-palette-input:focus-within {
+    box-shadow: none;
+  }
+
+  #cmdPaletteInput:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
+
 .cmd-palette-input input::placeholder {
   color: var(--color-nav-text);
   opacity: 1;
