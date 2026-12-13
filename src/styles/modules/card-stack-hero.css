@@ -555,6 +555,12 @@
   border-radius: var(--radius-full);
 }
 
+/* Brief chip on deck cards: full token color — opacity < 1 fails WCAG on panel fills (PCD-302). */
+.hero-card .card-presentation--brief .card-editorial-label {
+  opacity: 1;
+  color: var(--color-hero-card-text);
+}
+
 /* Shader header cards: title overlaps dither/mesh — scrim + shadow for legibility */
 .card-has-shader .card-content {
   padding-top: 28px;
