@@ -41,6 +41,21 @@ describe('keyboardPlatform', () => {
     restoreIos();
   });
 
+  it('falls back to userAgent when userAgentData is absent', () => {
+    const original = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+      },
+    });
+    expect(isApplePlatform()).toBe(true);
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: original,
+    });
+  });
+
   it('treats Windows and Linux as non-Apple', () => {
     const restoreWin = mockNavigator('Windows');
     expect(isApplePlatform()).toBe(false);
