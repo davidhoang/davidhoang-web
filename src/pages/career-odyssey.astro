@@ -2,12 +2,33 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import CareerOdysseyWrapper from '../components/CareerOdysseyWrapper.tsx';
 import careerData from '../data/career-odyssey.json';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+  PERSON_ID,
+} from '../utils/structuredData';
 import '../styles/modules/career-odyssey.css';
 
-const pageDescription = "An interactive canvas exploring my 20-year career journey from art school to leading design teams at Atlassian, Replit, Webflow, and One Medical.";
+const pageDescription =
+  'An interactive canvas exploring my 20-year career journey from art school to leading design teams at Atlassian, Replit, Webflow, and One Medical.';
+const careerOdysseyCanonicalUrl = absoluteUrl('/career-odyssey');
+const careerOdysseyPageJsonLd = buildWebPageJsonLd({
+  name: 'Career Odyssey',
+  description: pageDescription,
+  canonicalUrl: careerOdysseyCanonicalUrl,
+  mainEntityId: PERSON_ID,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Career Odyssey', item: careerOdysseyCanonicalUrl },
+]);
 ---
 
 <MainLayout title="Career Odyssey" description={pageDescription} hideFooter={true}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(careerOdysseyPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <h1 class="sr-only">Career Odyssey</h1>
   {/* @ts-ignore - JSON import types don't match exactly */}
   <CareerOdysseyWrapper client:idle careerData={careerData} />
