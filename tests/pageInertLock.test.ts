@@ -21,6 +21,8 @@ describe('modal surfaces (PCD-276)', () => {
     expect(commandPalette).toMatch(/applyPageInertLock/);
     expect(commandPalette).toMatch(/clearModalDialogSurface/);
     expect(commandPalette).toMatch(/astro:before-swap/);
+    expect(commandPalette).toMatch(/pickFocusRestoreTarget/);
+    expect(commandPalette).toMatch(/consumeBootstrapOpener/);
   });
 
   it('wires mobile menu dialog semantics and background inert', () => {

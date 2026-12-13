@@ -46,6 +46,23 @@ const TYPE_LABELS: Record<string, string> = {
 
 const TYPE_ORDER = ['page', 'writing', 'note'];
 
+function pickFocusRestoreTarget(
+  element: Element | null | undefined,
+  paletteInput?: HTMLInputElement | null,
+): HTMLElement | null {
+  if (!(element instanceof HTMLElement)) return null;
+  if (element === document.body || element === document.documentElement) return null;
+  if (paletteInput && element === paletteInput) return null;
+  return element;
+}
+
+function consumeBootstrapOpener(paletteInput?: HTMLInputElement | null): HTMLElement | null {
+  const pending = window.__cmdPaletteOpener;
+  if (pending === undefined) return null;
+  delete window.__cmdPaletteOpener;
+  return pickFocusRestoreTarget(pending, paletteInput);
+}
+
 let searchIndexCache: SearchItem[] | null = null;
 let searchIndexPromise: Promise<SearchItem[]> | null = null;
 
@@ -307,8 +324,10 @@ export function initCommandPalette() {
 
   async function open(trigger: SearchTrigger = 'unknown') {
     if (nav!.classList.contains('cmd-palette-active')) return;
-    // Remember what triggered the palette so we can restore focus on close
-    triggerElement = document.activeElement as HTMLElement | null;
+    // Remember what had focus when the palette opened (bootstrap may have captured early).
+    triggerElement =
+      consumeBootstrapOpener(input)
+      ?? pickFocusRestoreTarget(document.activeElement, input);
     changePaletteState(true);
     input!.value = '';
     input!.setAttribute('aria-expanded', 'true');
@@ -341,9 +360,14 @@ export function initCommandPalette() {
     // Keep the rendered surface in place while its grid row collapses.
     // The next open replaces it; inert immediately removes closed results from focus.
     activeIndex = -1;
-    input!.blur();
-    triggerElement?.focus({ preventScroll: true });
+    const restoreTarget = triggerElement;
     triggerElement = null;
+    input!.blur();
+    if (restoreTarget) {
+      requestAnimationFrame(() => {
+        restoreTarget.focus({ preventScroll: true });
+      });
+    }
   }
 
   function reportSelectFromElement(el: Element | null) {

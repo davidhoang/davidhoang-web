@@ -31,12 +31,17 @@
   padding: 0;
 }
 
-/* Palette is already an active surface — skip the global input focus ring */
+/* Nav suppresses the global input ring — show a dedicated inset ring on the search row */
 #cmdPaletteInput:focus,
 #cmdPaletteInput:focus-visible {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+.site-nav.cmd-palette-active .cmd-palette-input:focus-within {
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  border-radius: var(--radius-md);
 }
 
 .cmd-palette-input input::placeholder {

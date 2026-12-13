@@ -11,6 +11,8 @@ declare global {
     __cmdPaletteOpen?: (trigger: SearchTrigger) => void;
     __cmdPaletteClose?: () => void;
     __cmdPaletteListenerBound?: boolean;
+    /** Captured synchronously before lazy-loading the palette module. */
+    __cmdPaletteOpener?: Element | null;
   }
 }
 
@@ -30,7 +32,8 @@ function loadCommandPaletteModule(): Promise<void> {
   return paletteInitPromise;
 }
 
-async function openPalette(trigger: SearchTrigger): Promise<void> {
+async function openPalette(trigger: SearchTrigger, opener?: Element | null): Promise<void> {
+  window.__cmdPaletteOpener = opener ?? document.activeElement;
   await loadCommandPaletteModule();
   window.__cmdPaletteOpen?.(trigger);
 }
@@ -46,7 +49,7 @@ function bindBootstrapListeners(): () => void {
     if (nav.classList.contains('cmd-palette-active')) {
       window.__cmdPaletteClose?.();
     } else {
-      void openPalette('keyboard');
+      void openPalette('keyboard', document.activeElement);
     }
   };
 
@@ -54,7 +57,7 @@ function bindBootstrapListeners(): () => void {
     const openTrigger = (e.target as HTMLElement).closest('[data-open-command-palette]');
     if (openTrigger && !nav.classList.contains('cmd-palette-active')) {
       e.preventDefault();
-      void openPalette('click');
+      void openPalette('click', openTrigger);
     }
   };
 
@@ -63,14 +66,14 @@ function bindBootstrapListeners(): () => void {
     if (window.innerWidth <= 767) return;
     const target = e.target as HTMLElement;
     if (target.closest('a') || target.closest('button')) return;
-    void openPalette('click');
+    void openPalette('click', document.activeElement);
   };
 
   const onDesktopNavClick = (e: MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.closest('a')) return;
     e.preventDefault();
-    void openPalette('click');
+    void openPalette('click', document.activeElement);
   };
 
   document.addEventListener('keydown', onGlobalKeydown);
