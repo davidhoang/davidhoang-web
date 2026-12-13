@@ -2,6 +2,12 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import ThemeCard from '../components/eval/ThemeCard.astro';
 import ContentsNav from '../components/ContentsNav.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const guideSections = [
   { slug: 'colors', text: 'Colors' },
@@ -32,6 +38,16 @@ const docsNav: { href: string; label: string; current?: boolean }[] = [
 
 const pageDescription =
   'Visual reference for theme-responsive design primitives and CSS classes. Toggle the daily theme in the nav to see how components adapt.';
+const designGuideCanonicalUrl = absoluteUrl('/design-guide');
+const designGuidePageJsonLd = buildWebPageJsonLd({
+  name: 'Design Guide',
+  description: pageDescription,
+  canonicalUrl: designGuideCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Design Guide', item: designGuideCanonicalUrl },
+]);
 ---
 
 <MainLayout
@@ -40,6 +56,8 @@ const pageDescription =
   disableContentMoodFilter={true}
   containerClass="container container-full"
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(designGuidePageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <div class="design-guide">
     <header class="guide-header">
       <nav class="guide-docs-nav" aria-label="Design system docs">
