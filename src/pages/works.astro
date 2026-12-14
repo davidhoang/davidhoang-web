@@ -3,8 +3,24 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { works, workKindLabel, workPresentation } from '../data/works';
 import { projects } from '../data/projects';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription = 'Selected work — career chapters, talks, launches, and side projects.';
+const worksCanonicalUrl = absoluteUrl('/works');
+const worksPageJsonLd = buildWebPageJsonLd({
+  name: 'Works',
+  description: pageDescription,
+  canonicalUrl: worksCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Works', item: worksCanonicalUrl },
+]);
 ---
 
 <MainLayout
@@ -12,6 +28,8 @@ const pageDescription = 'Selected work — career chapters, talks, launches, and
   description={pageDescription}
   disableContentMoodFilter
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(worksPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Works"
     image="/images/highlights/img-highlights-proof-of-concept.webp"
