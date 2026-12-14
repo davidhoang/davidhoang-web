@@ -20,20 +20,17 @@ export async function GET(context) {
 
   const allPosts = await getCollection('writing');
 
-  const posts = rssEntriesForFeed(allPosts, { production: import.meta.env.PROD }).filter(
-    (post) => (post.data.tags || []).includes(tag),
-  );
+  const taggedPosts = allPosts.filter((post) => (post.data.tags || []).includes(tag));
+  const posts = rssEntriesForFeed(taggedPosts, { production: import.meta.env.PROD });
 
-  const items = posts
-    .map((post) => ({
-      ...rssWritingItemPermalinks(context.site, post.id),
-      title: post.data.title,
-      pubDate: post.data.pubDate,
-      description: post.data.description,
-      content: renderRssMarkdownContent(post.body, context.site),
-      categories: ['writing', ...(post.data.tags || [])],
-    }))
-    .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+  const items = posts.map((post) => ({
+    ...rssWritingItemPermalinks(context.site, post.id),
+    title: post.data.title,
+    pubDate: post.data.pubDate,
+    description: post.data.description,
+    content: renderRssMarkdownContent(post.body, context.site),
+    categories: ['writing', ...(post.data.tags || [])],
+  }));
 
   return rss({
     title: `David Hoang — Writing — ${tag}`,
