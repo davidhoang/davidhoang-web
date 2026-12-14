@@ -1,6 +1,7 @@
-/** e.g. "December 31, 2025" */
+/** Format a date-only frontmatter value, parsed at midnight UTC. */
 export function formatLongDate(date: Date): string {
   return date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'long',
     day: 'numeric',
     year: 'numeric',
@@ -15,9 +16,10 @@ export function formatRelative(date: Date, now = Date.now()): string {
   if (diff < day * 2) return 'Yesterday';
   if (diff < day * 7) return `${Math.floor(diff / day)} days ago`;
   return date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'short',
     day: 'numeric',
-    year: date.getFullYear() !== new Date(now).getFullYear() ? 'numeric' : undefined,
+    year: date.getUTCFullYear() !== new Date(now).getUTCFullYear() ? 'numeric' : undefined,
   });
 }
 
