@@ -1,6 +1,354 @@
 {
   "themes": [
     {
+      "name": "Fired & Still",
+      "description": "A graphic poster drawn from kiln-fired mineral blues and sunbaked terracotta — high contrast, geometrically precise, with the quiet authority of hand-cut tile.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1A0E0A",
+          "--color-bg": "#F5EFE6",
+          "--color-link": "#1B4F8A",
+          "--color-link-hover": "#AD3E1A",
+          "--color-border": "#1A0E0A",
+          "--color-muted": "#745E51",
+          "--color-sidebar-bg": "#EDE4D8",
+          "--color-nav-bg": "#F5EFE6",
+          "--color-nav-text": "#1A0E0A",
+          "--color-card-bg": "#EDE4D8"
+        },
+        "dark": {
+          "--color-text": "#F0E8DC",
+          "--color-bg": "#0F1E30",
+          "--color-link": "#6EB3E8",
+          "--color-link-hover": "#E8703A",
+          "--color-border": "#F0E8DC",
+          "--color-muted": "#8AACCB",
+          "--color-sidebar-bg": "#162638",
+          "--color-nav-bg": "#0F1E30",
+          "--color-nav-text": "#F0E8DC",
+          "--color-card-bg": "#162638"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Bebas Neue",
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+          "category": "display",
+          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
+        },
+        "body": {
+          "name": "Literata",
+          "url": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap",
+          "category": "serif",
+          "stack": "'Literata', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.65",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.25rem"
+      },
+      "layout": {
+        "borderRadius": "0px",
+        "containerMaxWidth": "1150px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
+      },
+      "hero": {
+        "layout": "editorial"
+      },
+      "links": {
+        "style": "bracket"
+      },
+      "background": {
+        "texture": "grid"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "brutalist"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#1B4F8A",
+          "#C0441C"
+        ]
+      },
+      "font": {
+        "name": "Bebas Neue",
+        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+        "category": "display",
+        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "poster",
+        "name": "Graphic Poster",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-14",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Fired & Still",
+              "subtitle": "December 14, 2026"
+            },
+            "children": [
+              "s-main"
+            ]
+          },
+          "s-main": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "badge-row",
+              "palette",
+              "s-mid",
+              "s-bottom",
+              "divider",
+              "s-foot"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Kiln-fired mineral blues against sunbaked terracotta. No softness. No apology. Just the quiet authority of hand-cut tile.",
+              "emphasis": "bold"
+            }
+          },
+          "badge-row": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "display · Bebas Neue",
+              "variant": "filled"
+            }
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "complementary",
+              "variant": "outlined"
+            }
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "outlined cards",
+              "variant": "outlined"
+            }
+          },
+          "b4": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            }
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#F5EFE6",
+                  "label": "Bone"
+                },
+                {
+                  "hex": "#1A0E0A",
+                  "label": "Char"
+                },
+                {
+                  "hex": "#1B4F8A",
+                  "label": "Cobalt"
+                },
+                {
+                  "hex": "#AD3E1A",
+                  "label": "Ember"
+                },
+                {
+                  "hex": "#745E51",
+                  "label": "Ash"
+                },
+                {
+                  "hex": "#EDE4D8",
+                  "label": "Clay"
+                }
+              ]
+            }
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "heading-sample",
+              "hero-prev"
+            ]
+          },
+          "heading-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "FIRED & STILL",
+              "variant": "heading",
+              "weight": "700"
+            }
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "editorial",
+              "label": "Editorial Hero"
+            }
+          },
+          "s-bottom": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "meta",
+              "tokens"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Split"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Editorial"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None"
+                },
+                {
+                  "label": "Links",
+                  "value": "[bracket]"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0px · sharp"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Brutalist"
+                }
+              ]
+            }
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-bg",
+                  "value": "#F5EFE6"
+                },
+                {
+                  "name": "--color-link",
+                  "value": "#1B4F8A"
+                },
+                {
+                  "name": "--color-link-hover",
+                  "value": "#AD3E1A"
+                },
+                {
+                  "name": "--color-muted",
+                  "value": "#745E51"
+                },
+                {
+                  "name": "--color-border",
+                  "value": "#1A0E0A"
+                }
+              ]
+            }
+          },
+          "divider": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            }
+          },
+          "s-foot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "body-sample",
+              "cta"
+            ]
+          },
+          "body-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Literata · serif body — geometric grid, duotone image treatment.",
+              "variant": "caption"
+            }
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Theme",
+              "action": "apply-theme",
+              "date": "2026-12-14"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "Pixel Séance",
       "description": "A Y2K CRT bedroom translated into saturated depth — acid aqua scanlines humming against midnight navy, chrome gloss catching the dark.",
       "colors": {
@@ -2055,344 +2403,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Ruled & Gilded",
-      "description": "Art Deco draftsmanship meets nocturnal glamour — precision rules, gold geometry, and deep shadow hold a structured information grid with ceremonial weight.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A1208",
-          "--color-bg": "#F5EFE0",
-          "--color-link": "#836008",
-          "--color-link-hover": "#846008",
-          "--color-border": "#C9A84C",
-          "--color-muted": "#716349",
-          "--color-sidebar-bg": "#EDE4CE",
-          "--color-nav-bg": "#F5EFE0",
-          "--color-nav-text": "#1A1208",
-          "--color-card-bg": "#EDE4CE"
-        },
-        "dark": {
-          "--color-text": "#F0E6C8",
-          "--color-bg": "#1C1410",
-          "--color-link": "#D4A843",
-          "--color-link-hover": "#F0C860",
-          "--color-border": "#6B4F1A",
-          "--color-muted": "#958366",
-          "--color-sidebar-bg": "#231A0E",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F0E6C8",
-          "--color-card-bg": "#231A0E"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Cormorant Garamond",
-          "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
-        },
-        "body": {
-          "name": "IBM Plex Mono",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
-          "category": "monospace",
-          "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.6",
-        "letterSpacing": "0.03em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.333",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "3rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "sidebar"
-      },
-      "hero": {
-        "layout": "rolodex"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "muted",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#C9A84C",
-          "#1C1410"
-        ]
-      },
-      "font": {
-        "name": "Cormorant Garamond",
-        "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
-        "category": "serif",
-        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
-      },
-      "artDirection": {
-        "recipe": "index",
-        "name": "System Index",
-        "dominantPrimitive": "grid"
-      },
-      "date": "2026-12-07",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Ruled & Gilded",
-              "subtitle": "2026-12-07 · Art Deco Nocturnal"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "s1",
-              "s2",
-              "div2",
-              "s3",
-              "btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Precision rules the night. Gold geometry incises the darkness — every border a ceremony, every grid line a decree.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5EFE0",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#EDE4CE",
-                  "label": "Vellum"
-                },
-                {
-                  "hex": "#C9A84C",
-                  "label": "Gold Rule"
-                },
-                {
-                  "hex": "#836008",
-                  "label": "Gilt Link"
-                },
-                {
-                  "hex": "#716349",
-                  "label": "Muted Brass"
-                },
-                {
-                  "hex": "#1A1208",
-                  "label": "Obsidian"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "heading",
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Ruled & Gilded",
-              "variant": "heading",
-              "weight": "600"
-            },
-            "children": []
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "lg",
-              "align": "start"
-            },
-            "children": [
-              "hero",
-              "meta"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex Hero"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                },
-                {
-                  "label": "Links",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px · sharp"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Retro"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "tokens",
-              "layout"
-            ]
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-border",
-                  "value": "#C9A84C"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#836008"
-                },
-                {
-                  "name": "--font-heading",
-                  "value": "Cormorant Garamond"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "IBM Plex Mono"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "0px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "layout": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "sidebar"
-            },
-            "children": []
-          },
-          "btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Ruled & Gilded",
-              "action": "apply-theme",
-              "date": "2026-12-07"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-13"
+  "currentDate": "2026-12-14"
 }
