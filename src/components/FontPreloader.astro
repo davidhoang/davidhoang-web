@@ -10,7 +10,7 @@ import { fontPreloadFetchPriority, getCriticalFonts } from '../utils/font-preloa
 
 interface Props {
   pageType?: 'home' | 'blog' | 'about';
-  /** Cover/hero image is LCP — skip high-priority and ABC preloads (like home). */
+  /** Cover/hero image is LCP — skip font preloads (same as home hero). */
   imageLedLcp?: boolean;
   /** Font family names from today's theme (heading + body) — used to preload
    * self-hosted latin subsets so theme typography paints without FOUT. */

@@ -84,13 +84,16 @@ export function getCriticalFonts(
     fonts.push(ABC_DIATYPE_MONO);
   }
 
-  for (const name of themeFontNames) {
-    const url = SELF_HOSTED_LATIN[name];
-    if (url && !fonts.includes(url)) fonts.push(url);
-  }
+  // Image-led LCP — skip theme subset preloads too; fonts still load via @font-face when used.
+  if (!deferSiteUiFonts) {
+    for (const name of themeFontNames) {
+      const url = SELF_HOSTED_LATIN[name];
+      if (url && !fonts.includes(url)) fonts.push(url);
+    }
 
-  for (const path of themeLatinPreloadPaths) {
-    if (path && !fonts.includes(path)) fonts.push(path);
+    for (const path of themeLatinPreloadPaths) {
+      if (path && !fonts.includes(path)) fonts.push(path);
+    }
   }
 
   return fonts.slice(0, MAX_PRELOADS);
