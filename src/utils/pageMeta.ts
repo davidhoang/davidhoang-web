@@ -8,29 +8,38 @@ function normalizePathname(pathname: string): string {
   return pathname.replace(/\/+$/, '');
 }
 
-/**
- * Text-first hubs (no image PageHeader hero). Keep theme subset preloads so themed
- * typography paints without waiting on later @font-face discovery.
- */
-function isTextLedThemePreloadPath(pathname: string): boolean {
+/** Index routes that render an image `PageHeader` hero (LCP is the header image). */
+const IMAGE_PAGE_HEADER_PATHS = new Set([
+  '/about',
+  '/advising',
+  '/blogroll',
+  '/design-resources',
+  '/experiments',
+  '/featured',
+  '/investing',
+  '/labs',
+  '/notes',
+  '/now',
+  '/projects',
+  '/subscribe',
+  '/thesis',
+  '/works',
+]);
+
+export function pathnameHasImagePageHeaderHero(pathname: string): boolean {
   const path = normalizePathname(pathname);
-  if (path === '/writing' || path === '/uses' || path === '/daily-themes' || path === '/design-guide' || path === '/cv') {
-    return true;
-  }
-  if (isWritingTagListingPath(path)) return true;
-  // Writing/notes articles without a cover image are text-led unless imageLedLcp is set on the page.
-  if (path.includes('/writing/') || path.includes('/notes/')) return true;
-  return false;
+  if (IMAGE_PAGE_HEADER_PATHS.has(path)) return true;
+  // Work detail pages use the same image PageHeader pattern as the hub.
+  return path.startsWith('/works/');
 }
 
 /**
  * Skip daily-theme latin preloads when the hero/cover image should win LCP bandwidth.
+ * Defaults to keeping preloads unless the route is known image-led.
  */
 export function shouldSkipThemeFontPreloads(pathname: string, imageLedLcp = false): boolean {
   if (imageLedLcp || isHomeIndexPath(pathname)) return true;
-  if (isTextLedThemePreloadPath(pathname)) return false;
-  // Remaining routes use image PageHeader heroes or other non-text LCP surfaces.
-  return true;
+  return pathnameHasImagePageHeaderHero(pathname);
 }
 
 export function detectLayoutPageKind(pathname: string): LayoutPageKind {
