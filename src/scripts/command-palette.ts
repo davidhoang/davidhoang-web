@@ -46,6 +46,29 @@ const TYPE_LABELS: Record<string, string> = {
 
 const TYPE_ORDER = ['page', 'writing', 'note'];
 
+function pickFocusRestoreTarget(
+  element: Element | null | undefined,
+  paletteInput?: HTMLInputElement | null,
+): HTMLElement | null {
+  if (!(element instanceof HTMLElement)) return null;
+  if (element === document.body || element === document.documentElement) return null;
+  if (paletteInput && element === paletteInput) return null;
+  return element;
+}
+
+type BootstrapOpenerCapture =
+  | { kind: 'unset' }
+  | { kind: 'target'; element: HTMLElement }
+  | { kind: 'discarded' };
+
+function consumeBootstrapOpener(paletteInput?: HTMLInputElement | null): BootstrapOpenerCapture {
+  const pending = window.__cmdPaletteOpener;
+  if (pending === undefined) return { kind: 'unset' };
+  delete window.__cmdPaletteOpener;
+  const target = pickFocusRestoreTarget(pending, paletteInput);
+  return target ? { kind: 'target', element: target } : { kind: 'discarded' };
+}
+
 let searchIndexCache: SearchItem[] | null = null;
 let searchIndexPromise: Promise<SearchItem[]> | null = null;
 
@@ -253,6 +276,7 @@ export function initCommandPalette() {
   let indexLoadId = 0;
   let reportedEmptyForOpen = false;
   let widthAnimation: Animation | null = null;
+  let focusRestoreGeneration = 0;
 
   // Intrinsic nav width cannot interpolate through the search input swap.
   // Measure both states and retarget from the current width on interruptions.
@@ -307,8 +331,16 @@ export function initCommandPalette() {
 
   async function open(trigger: SearchTrigger = 'unknown') {
     if (nav!.classList.contains('cmd-palette-active')) return;
-    // Remember what triggered the palette so we can restore focus on close
-    triggerElement = document.activeElement as HTMLElement | null;
+    focusRestoreGeneration++;
+    // Remember what had focus when the palette opened (bootstrap may have captured early).
+    const bootstrapOpener = consumeBootstrapOpener(input);
+    if (bootstrapOpener.kind === 'target') {
+      triggerElement = bootstrapOpener.element;
+    } else if (bootstrapOpener.kind === 'unset') {
+      triggerElement = pickFocusRestoreTarget(document.activeElement, input);
+    } else {
+      triggerElement = null;
+    }
     changePaletteState(true);
     input!.value = '';
     input!.setAttribute('aria-expanded', 'true');
@@ -332,7 +364,9 @@ export function initCommandPalette() {
   (window as any).__cmdPaletteOpen = open;
   (window as any).__cmdPaletteClose = close;
 
-  function close() {
+  function close(options: { restoreFocus?: boolean } = {}) {
+    focusRestoreGeneration++;
+    const restoreGeneration = focusRestoreGeneration;
     indexLoadId++;
     changePaletteState(false);
     input!.value = '';
@@ -341,9 +375,18 @@ export function initCommandPalette() {
     // Keep the rendered surface in place while its grid row collapses.
     // The next open replaces it; inert immediately removes closed results from focus.
     activeIndex = -1;
-    input!.blur();
-    triggerElement?.focus({ preventScroll: true });
+    const restoreTarget = triggerElement;
     triggerElement = null;
+    input!.blur();
+    const shouldRestoreFocus = options.restoreFocus !== false;
+    if (shouldRestoreFocus && restoreTarget) {
+      requestAnimationFrame(() => {
+        if (restoreGeneration !== focusRestoreGeneration) return;
+        if (nav!.classList.contains('cmd-palette-active')) return;
+        if (!restoreTarget.isConnected) return;
+        restoreTarget.focus({ preventScroll: true });
+      });
+    }
   }
 
   function reportSelectFromElement(el: Element | null) {
@@ -358,7 +401,7 @@ export function initCommandPalette() {
   function navigate(path: string, el?: Element | null) {
     saveRecentSearch(input!.value);
     reportSelectFromElement(el ?? null);
-    close();
+    close({ restoreFocus: false });
     window.location.href = path;
   }
 
@@ -545,7 +588,10 @@ export function initCommandPalette() {
       }
       saveRecentSearch(input!.value);
       reportSelectFromElement(item);
-      close();
+      const opensInSameTab =
+        e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+      // Same-tab navigation follows; modified clicks keep the page — restore opener focus.
+      close({ restoreFocus: !opensInSameTab });
     }
   }
 
