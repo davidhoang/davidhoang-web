@@ -10,7 +10,7 @@ describe('/about image-led LCP (poteto-mode perf)', () => {
     expect(source).toMatch(/<MainLayout[^>]*imageLedLcp/);
   });
 
-  it('built /about does not high-priority preload site UI fonts', () => {
+  it('built /about does not preload fonts (hero image is LCP)', () => {
     const htmlPath = join(process.cwd(), 'dist/client/about/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
@@ -19,9 +19,7 @@ describe('/about image-led LCP (poteto-mode perf)', () => {
       return;
     }
     const html = readFileSync(htmlPath, 'utf8');
-    expect(html).not.toMatch(
-      /rel="preload"[^>]*ABCDiatype[^>]*fetchpriority="high"/,
-    );
+    expect(html).not.toMatch(/rel="preload"[^>]*as="font"/);
     expect(html).toMatch(/fetchpriority="high"/);
   });
 });

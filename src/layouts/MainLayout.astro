@@ -23,7 +23,7 @@ import {
   resolveStaticOgImageSize,
 } from '../utils/ogImage';
 import { resolveOpenGraphVideo } from '../utils/ogVideo';
-import { resolveLayoutPageKind, resolveOpenGraphType } from '../utils/pageMeta';
+import { resolveLayoutPageKind, resolveOpenGraphType, shouldSkipThemeFontPreloads } from '../utils/pageMeta';
 import { resolveCriticalUIFontFamily } from '../utils/font-preload';
 
 // Fonts already self-hosted in /public/fonts/ with an inlined @font-face below
@@ -178,6 +178,7 @@ const criticalUiFontFamily = resolveCriticalUIFontFamily(
   detectedPageType,
   todayTheme?.fonts?.body?.stack,
 );
+const skipThemeFontPreloads = shouldSkipThemeFontPreloads(Astro.url.pathname, imageLedLcp);
 
 // Get the canonical URL with fallback
 // Normalize: strip trailing slash (except for root "/") for consistent canonical URLs
@@ -322,6 +323,7 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
     <FontPreloader
       pageType={detectedPageType}
       imageLedLcp={imageLedLcp}
+      skipThemeFontPreloads={skipThemeFontPreloads}
       themeFontNames={Array.from(neededFontFamilies)}
       themeLatinPreloadPaths={uniqueThemeLatinPreloads}
     />

@@ -1,5 +1,46 @@
+import { isHomeIndexPath } from './font-preload';
+
 /** URL-derived layout page kind for theme priority and Open Graph typing. */
 export type LayoutPageKind = 'home' | 'blog' | 'about';
+
+function normalizePathname(pathname: string): string {
+  if (pathname === '/' || pathname === '') return '/';
+  return pathname.replace(/\/+$/, '');
+}
+
+/** Index routes that render an image `PageHeader` hero (LCP is the header image). */
+const IMAGE_PAGE_HEADER_PATHS = new Set([
+  '/about',
+  '/advising',
+  '/blogroll',
+  '/design-resources',
+  '/experiments',
+  '/featured',
+  '/investing',
+  '/labs',
+  '/notes',
+  '/now',
+  '/projects',
+  '/subscribe',
+  '/thesis',
+  '/works',
+]);
+
+export function pathnameHasImagePageHeaderHero(pathname: string): boolean {
+  const path = normalizePathname(pathname);
+  if (IMAGE_PAGE_HEADER_PATHS.has(path)) return true;
+  // Work detail pages use the same image PageHeader pattern as the hub.
+  return path.startsWith('/works/');
+}
+
+/**
+ * Skip daily-theme latin preloads when the hero/cover image should win LCP bandwidth.
+ * Defaults to keeping preloads unless the route is known image-led.
+ */
+export function shouldSkipThemeFontPreloads(pathname: string, imageLedLcp = false): boolean {
+  if (imageLedLcp || isHomeIndexPath(pathname)) return true;
+  return pathnameHasImagePageHeaderHero(pathname);
+}
 
 export function detectLayoutPageKind(pathname: string): LayoutPageKind {
   if (pathname === '/' || pathname === '') return 'home';

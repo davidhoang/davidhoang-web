@@ -80,4 +80,17 @@ describe('getCriticalFonts', () => {
     expect(blogCover.some((f) => f.includes('Diatype'))).toBe(false);
     expect(blogCover.some((f) => f.includes('Mono'))).toBe(false);
   });
+
+  it('keeps theme subset preloads on text-led home layout routes', () => {
+    const serifLatin = '/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2';
+    expect(getCriticalFonts('home', ['Cormorant Garamond'])).toContain(serifLatin);
+  });
+
+  it('skips theme subset preloads only when skipThemeFontPreloads is set', () => {
+    const serifLatin = '/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2';
+    expect(getCriticalFonts('home', ['Cormorant Garamond'], [], false, true)).toEqual([]);
+    expect(getCriticalFonts('about', ['Cormorant Garamond'], [], true, true)).toEqual([]);
+    expect(getCriticalFonts('blog', ['Cormorant Garamond'], [], true, true)).toEqual([]);
+    expect(getCriticalFonts('blog', ['Cormorant Garamond'])).toContain(serifLatin);
+  });
 });
