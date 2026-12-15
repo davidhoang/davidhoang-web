@@ -52,6 +52,11 @@ const MAX_PRELOADS = 5;
 
 const HIGH_PRIORITY_FONT_FILES = ['ABCDiatypeVariable-latin.woff2'];
 
+/** Site index — hero image is LCP (distinct from other `home` layout hubs like /writing). */
+export function isHomeIndexPath(pathname: string): boolean {
+  return pathname === '/' || pathname === '';
+}
+
 /** When the first viewport is a hero/cover image, keep font preloads off the LCP critical path. */
 export function isImageLedLcp(pageType: PageType, imageLedLcp?: boolean): boolean {
   return pageType === 'home' || imageLedLcp === true;
@@ -73,6 +78,8 @@ export function getCriticalFonts(
   themeFontNames: string[] = [],
   themeLatinPreloadPaths: string[] = [],
   imageLedLcp?: boolean,
+  /** True on `/`, explicit imageLedLcp pages, and other image-hero hubs — not all `home` layout routes. */
+  skipThemeFontPreloads = false,
 ): string[] {
   const fonts: string[] = [];
   const deferSiteUiFonts = isImageLedLcp(pageType, imageLedLcp);
@@ -84,8 +91,7 @@ export function getCriticalFonts(
     fonts.push(ABC_DIATYPE_MONO);
   }
 
-  // Image-led LCP — skip theme subset preloads too; fonts still load via @font-face when used.
-  if (!deferSiteUiFonts) {
+  if (!skipThemeFontPreloads) {
     for (const name of themeFontNames) {
       const url = SELF_HOSTED_LATIN[name];
       if (url && !fonts.includes(url)) fonts.push(url);
