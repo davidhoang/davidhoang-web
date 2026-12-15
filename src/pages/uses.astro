@@ -1,9 +1,25 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription =
   'Tools, hardware, and services David Hoang uses for design leadership, writing, and building davidhoang.com.';
+const usesCanonicalUrl = absoluteUrl('/uses');
+const usesPageJsonLd = buildWebPageJsonLd({
+  name: 'Uses',
+  description: pageDescription,
+  canonicalUrl: usesCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Uses', item: usesCanonicalUrl },
+]);
 
 type UsesItem = {
   name: string;
@@ -106,6 +122,8 @@ const sections: UsesSection[] = [
 ---
 
 <MainLayout title="Uses | David Hoang" description={pageDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(usesPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Uses"
     variant="text-only"

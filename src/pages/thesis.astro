@@ -7,9 +7,25 @@ import {
   thesisSections,
   type ThesisReadingLink,
 } from '../data/thesis';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription =
   'Convictions on software design, AI-native teams, and human × AI collaboration — with linked essays and notes.';
+const thesisCanonicalUrl = absoluteUrl('/thesis');
+const thesisPageJsonLd = buildWebPageJsonLd({
+  name: 'Thesis',
+  description: pageDescription,
+  canonicalUrl: thesisCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Thesis', item: thesisCanonicalUrl },
+]);
 
 const writingById = new Map(
   (await getCollection('writing', ({ data }) => !data.draft)).map((entry) => [entry.id, entry])
@@ -57,6 +73,8 @@ const sections = thesisSections.map((section) => ({
 ---
 
 <MainLayout title="Thesis | David Hoang" description={pageDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(thesisPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Conviction"
     image="/images/highlights/img-highlights-proof-of-concept.webp"
