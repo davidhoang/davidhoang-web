@@ -32,7 +32,7 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 
 ---
 
-<MainLayout title="Featured" description={pageDescription} ogImage={ogImage} imageLedLcp>
+<MainLayout title="Featured" description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(featuredPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
