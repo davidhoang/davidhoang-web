@@ -61,4 +61,21 @@
     padding: var(--spacing-xs) var(--spacing-sm);
     box-sizing: border-box;
   }
+
+  /* Footer brand — DH monogram + email (compact text; PCD-303) */
+  .footer-brand .footer-logo,
+  .footer-brand .footer-email-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    margin-inline: calc(-1 * var(--spacing-sm));
+    box-sizing: border-box;
+  }
+
+  .footer-brand .footer-logo {
+    align-self: flex-start;
+  }
 }
