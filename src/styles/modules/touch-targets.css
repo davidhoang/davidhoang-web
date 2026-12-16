@@ -1,12 +1,12 @@
 /* ============================================
    Touch target sizing (WCAG 2.5.8)
 
-   Scoped to coarse pointers so desktop (pointer: fine) layout stays unchanged.
+   Most rules apply only to coarse pointers.
    PCD-128
    ============================================ */
 
-@media (pointer: coarse) {
-  /* About — bio length tabs */
+/* About — bio length tabs also wrap on narrow fine-pointer screens. */
+@media (pointer: coarse), (max-width: 767px) {
   .bio-pipe-segment {
     display: inline-flex;
     align-items: center;
@@ -14,7 +14,9 @@
     min-height: 44px;
     padding-block: var(--spacing-xs);
   }
+}
 
+@media (pointer: coarse) {
   .bio-pipe-segment:first-child {
     padding-left: var(--spacing-xs);
   }

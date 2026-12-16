@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import sharp from 'sharp';
+import { contrastRatio } from './lib/contrast.mjs';
 
 // Run against an already-started local or preview server.
 const base = process.env.UI_TEST_URL || 'http://127.0.0.1:4321';
@@ -228,8 +230,93 @@ try {
   await touchPage.locator('#menuButton').tap();
   await touchPage.locator('#mobileMenu').waitFor({ state: 'hidden' });
   assert.equal(await touchPage.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
-  await touchContext.close();
   check('Touch targets and animated mobile-menu dismissal');
+
+  const textSpacing = `
+    * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+    p { margin-bottom: 2em !important; }
+  `;
+  await touchPage.setViewportSize({ width: 320, height: 740 });
+  await touchPage.goto(`${base}/about?layout=default`);
+  const bioTabs = touchPage.getByRole('tablist', { name: 'Bio versions' });
+  for (const adjusted of [false, true]) {
+    if (adjusted) await touchPage.addStyleTag({ content: textSpacing });
+    await touchPage.evaluate(() => document.fonts.ready);
+    const { allFit, allTallEnough } = await bioTabs.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      const tabs = [...el.querySelectorAll('[role=tab]')].map(tab => tab.getBoundingClientRect());
+      return {
+        allFit: el.scrollWidth <= el.clientWidth + 1 && tabs.every(tab =>
+          tab.left >= bounds.left - 1 && tab.right <= bounds.right + 1),
+        allTallEnough: tabs.every(tab => tab.height >= 44),
+      };
+    });
+    assert.ok(allFit, `All bio tabs should fit at 320px${adjusted ? ' with custom text spacing' : ''}`);
+    assert.ok(allTallEnough, 'Bio tabs should retain 44px touch targets');
+  }
+  const medium = bioTabs.getByRole('tab', { name: 'Medium', selected: true });
+  await medium.press('End');
+  const long = bioTabs.getByRole('tab', { name: 'Long Form', selected: true });
+  assert.ok(await long.evaluate(tab => tab === document.activeElement && tab.tabIndex === 0));
+  assert.ok(await long.evaluate(tab => {
+    const style = getComputedStyle(tab);
+    return tab.matches(':focus-visible') && style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
+  }), 'The keyboard-focused bio tab should have a visible outline');
+  assert.ok(await touchPage.getByRole('tabpanel', { name: 'Long Form' }).isVisible());
+  await bioTabs.getByRole('tab', { name: 'Social length' }).tap();
+  assert.ok(await touchPage.getByRole('tabpanel', { name: 'Social length' }).isVisible());
+  check('About bio tabs fit and retain touch and keyboard access at 320px with custom text spacing');
+
+  for (const [route, href] of [
+    ['/writing', '/writing/the-four-types-of-software-in-the-future'],
+    ['/writing/tag/software', '/writing/the-four-types-of-software-in-the-future'],
+    ['/notes', '/notes/dynamic-interfaces'],
+  ]) {
+    await touchPage.goto(`${base}${route}?layout=default`);
+    await touchPage.addStyleTag({ content: textSpacing });
+    await touchPage.evaluate(() => document.fonts.ready);
+    const preview = touchPage.locator(`.index-card[href="${href}"] .index-card__deck`);
+    assert.ok(await preview.isVisible(), `Expected a card preview on ${route}`);
+    const { width, scrollWidth, height, scrollHeight } = await preview.evaluate(el => ({
+      width: el.clientWidth, scrollWidth: el.scrollWidth,
+      height: el.clientHeight, scrollHeight: el.scrollHeight,
+    }));
+    assert.ok(scrollWidth <= width + 1 && scrollHeight <= height + 1,
+      `${route} preview clips under custom text spacing (${width}×${height} vs ${scrollWidth}×${scrollHeight})`);
+  }
+  await touchContext.close();
+  check('Shared Writing, topic, and Notes previews fit at 320px with custom text spacing');
+
+  for (const [colorScheme, route, width] of [
+    ['dark', '/subscribe', 1440],
+    ['light', '/design-resources', 1025],
+    ['dark', '/featured', 390],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme });
+    await page.goto(`${base}${route}?layout=default`);
+    await page.evaluate(() => document.fonts.ready);
+    const title = page.locator('.page-header--image .page-header__title');
+    const { color, wraps } = await title.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return { color: getComputedStyle(el).color, wraps: range.getClientRects().length > 1 };
+    });
+    if (route === '/design-resources') assert.ok(wraps, 'Expected a multi-line image-hero heading');
+    // A white image is the brightest possible background. Test the local scrim
+    // by itself, without help from the full-image overlay or the text shadow.
+    await page.addStyleTag({ content: `
+      .page-header--image .page-header__hero { background: white !important; }
+      .page-header--image .page-header__hero::before { background: none !important; }
+      .page-header__image, .page-header__hero-shader-mount { visibility: hidden !important; }
+      .page-header--image .page-header__title { color: transparent !important; text-shadow: none !important; }
+    ` });
+    const { channels } = await sharp(await title.screenshot({ animations: 'disabled' })).stats();
+    const rgbHex = (rgb) => rgb.map(c => Number(c).toString(16).padStart(2, '0')).join('');
+    const ratio = contrastRatio(rgbHex(color.match(/\d+/g)), rgbHex(channels.slice(0, 3).map(c => c.max)));
+    assert.ok(ratio >= 4.5, `${route} (${colorScheme}, ${width}px): worst-case hero contrast is ${ratio.toFixed(2)}:1`);
+  }
+  check('Image-hero text passes worst-case contrast on white at desktop and mobile, including a wrapped title');
 
   assert.deepEqual(errors, []);
   check('No uncaught browser errors');

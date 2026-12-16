@@ -270,13 +270,7 @@ const optimizedImage = isImageVariant
     transform-origin: center center;
   }
 
-  /* Gradient overlay — extends shared .hero-media dim layer */
   .page-header--image .page-header__hero::before {
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-text) 20%, transparent) 0%,
-      color-mix(in srgb, var(--color-text) 40%, transparent) 100%
-    );
     pointer-events: none;
   }
 
@@ -285,7 +279,18 @@ const optimizedImage = isImageVariant
     z-index: 2;
     text-align: center;
     padding: 0 var(--spacing-lg);
+    min-width: 0;
     max-width: 42rem;
+  }
+
+  .page-header--image .page-header__copy::before {
+    content: '';
+    position: absolute;
+    /* The copy corners reach 71% of the expanded ellipse, before the fade starts. */
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--page-header-copy-scrim);
   }
 
   .page-header--image .page-header__title {
@@ -293,14 +298,16 @@ const optimizedImage = isImageVariant
     font-size: var(--display-title-size-page);
     font-weight: var(--display-title-weight);
     letter-spacing: var(--display-title-letter-spacing);
-    text-shadow: 0 2px 20px color-mix(in srgb, var(--color-text) 40%, transparent);
+    color: var(--page-header-hero-copy-color);
+    text-shadow: var(--page-header-title-shadow);
+    overflow-wrap: anywhere;
     margin: 0;
   }
 
-  .page-header__subtitle--hero {
+  .page-header--image .page-header__subtitle--hero {
     margin-top: var(--spacing-sm);
-    color: color-mix(in srgb, var(--color-bg) 88%, transparent);
-    text-shadow: 0 1px 12px color-mix(in srgb, var(--color-text) 35%, transparent);
+    color: var(--page-header-hero-copy-color);
+    text-shadow: var(--page-header-subtitle-shadow);
   }
 
   /* Text variant - simple header */
@@ -325,29 +332,10 @@ const optimizedImage = isImageVariant
     margin: 0;
   }
 
-  /* Phone + tablet: stronger scrim so hero titles stay ≥4.5:1 on bright photos */
+  /* Phone + tablet keep the stronger full-image dim. */
   @media (max-width: 1024px) {
     .page-header--image .page-header__hero::before {
       background: var(--page-header-mobile-overlay);
-    }
-
-    .page-header--image .page-header__copy::before {
-      content: '';
-      position: absolute;
-      inset: calc(-1 * var(--spacing-md)) calc(-1 * var(--spacing-lg));
-      z-index: -1;
-      pointer-events: none;
-      border-radius: var(--radius-sm);
-      background: var(--page-header-mobile-copy-scrim);
-    }
-
-    .page-header--image .page-header__title {
-      color: var(--page-header-hero-title-color);
-      text-shadow: var(--page-header-mobile-title-shadow);
-    }
-
-    .page-header--image .page-header__subtitle--hero {
-      text-shadow: var(--page-header-mobile-subtitle-shadow);
     }
   }
 
