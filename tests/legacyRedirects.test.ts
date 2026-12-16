@@ -47,6 +47,10 @@ const LEGACY_REDIRECTS = [
   },
   { source: '/about.md', destination: '/bio.md' },
   { source: '/agent.json', destination: '/.well-known/agent.json' },
+  { source: '/llms', destination: '/llms.txt' },
+  { source: '/llms.md', destination: '/llms.txt' },
+  { source: '/llms.txt.md', destination: '/llms.txt' },
+  { source: '/search-index', destination: '/search-index.json' },
 ] as const;
 
 describe('legacy guessable URL paths (vercel.json)', () => {

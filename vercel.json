@@ -21,6 +21,14 @@
       "destination": "/.well-known/agent.json",
       "statusCode": 301
     },
+    { "source": "/llms", "destination": "/llms.txt", "statusCode": 301 },
+    { "source": "/llms.md", "destination": "/llms.txt", "statusCode": 301 },
+    { "source": "/llms.txt.md", "destination": "/llms.txt", "statusCode": 301 },
+    {
+      "source": "/search-index",
+      "destination": "/search-index.json",
+      "statusCode": 301
+    },
     { "source": "/notes.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
     { "source": "/notes/rss.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
     { "source": "/notes/feed.xml", "destination": "/rss/notes.xml", "statusCode": 301 },
