@@ -258,14 +258,23 @@ const headingId = 'comments-heading';
     border-radius: var(--radius-md, 8px);
   }
 
-  /* Inset ring — parent frame uses overflow:clip for rounded embed corners; outline+offset is clipped away.
+  /* Focus ring on frame overlay — target sits under full-size iframe, so inset shadow on target is not visible.
      :global — iframe target is mounted client-side without Astro scope attributes. */
   :global(.comments-section__iframe-target:focus-visible) {
     outline: none;
+  }
+
+  :global(.comments-section__frame:has(.comments-section__iframe-target:focus-visible))::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
     box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
   }
 
-  .comments-section__iframe {
+  :global(.comments-section__iframe) {
     display: block;
     width: 100%;
     min-height: 18.75rem;
@@ -304,7 +313,7 @@ const headingId = 'comments-heading';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .comments-section__iframe {
+    :global(.comments-section__iframe) {
       scroll-behavior: auto;
     }
   }
