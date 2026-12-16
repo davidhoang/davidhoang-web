@@ -68,6 +68,24 @@ Checks keyboard navigation, search, writing and notes filters, mobile menu focus
 newsletter form recovery, and responsive layouts from 320px to 1920px.
 Newsletter submissions are canceled in the browser; the check never sends an email to Substack.
 
+### PR accessibility smoke checks
+
+The advisory `PR Accessibility` workflow checks newsletter labels, contrast and focus,
+and article typography against a local static build of the PR head. It skips browser
+setup for diffs limited to `README.md` and Markdown under `docs/`. It does not replace
+`test:ui`, and it has no preview credentials or PR comment integration.
+
+```bash
+npx playwright install chromium
+npm run build
+python3 -m http.server 4323 --bind 127.0.0.1 --directory .vercel/output/static
+# In another terminal:
+npm run test:pr-a11y
+```
+
+The smoke checks only accept a loopback `UI_TEST_URL`. Axe's manual-review results appear
+in the test log; this is not a full WCAG audit.
+
 ### Other Commands
 
 ```bash

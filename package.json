@@ -32,6 +32,7 @@
     "check": "npx astro check",
     "test": "vitest run",
     "test:ui": "node scripts/test-ui-interactions.mjs",
+    "test:pr-a11y": "node --test scripts/test-pr-accessibility.mjs",
     "audit:a11y:label-in-name": "node scripts/audit-label-in-name.mjs",
     "test:theme-renderer": "node scripts/test-theme-renderer.mjs",
     "test:watch": "vitest"
