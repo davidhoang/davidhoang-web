@@ -253,14 +253,16 @@ const headingId = 'comments-heading';
     overflow: clip;
   }
 
-  .comments-section__iframe-target {
+  :global(.comments-section__iframe-target) {
     display: block;
     border-radius: var(--radius-md, 8px);
   }
 
-  .comments-section__iframe-target:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+  /* Inset ring — parent frame uses overflow:clip for rounded embed corners; outline+offset is clipped away.
+     :global — iframe target is mounted client-side without Astro scope attributes. */
+  :global(.comments-section__iframe-target:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
   }
 
   .comments-section__iframe {
