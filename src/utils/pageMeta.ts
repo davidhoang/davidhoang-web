@@ -33,12 +33,17 @@ export function pathnameHasImagePageHeaderHero(pathname: string): boolean {
   return path.startsWith('/works/');
 }
 
+/** Full-viewport interactive routes where WebGL/canvas work should win bandwidth over theme subset preloads. */
+const INTERACTIVE_LCP_PATHS = new Set(['/career-odyssey']);
+
 /**
  * Skip daily-theme latin preloads when the hero/cover image should win LCP bandwidth.
  * Defaults to keeping preloads unless the route is known image-led.
  */
 export function shouldSkipThemeFontPreloads(pathname: string, imageLedLcp = false): boolean {
   if (imageLedLcp || isHomeIndexPath(pathname)) return true;
+  const path = normalizePathname(pathname);
+  if (INTERACTIVE_LCP_PATHS.has(path)) return true;
   return pathnameHasImagePageHeaderHero(pathname);
 }
 

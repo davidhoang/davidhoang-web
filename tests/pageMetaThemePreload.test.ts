@@ -21,9 +21,12 @@ describe('shouldSkipThemeFontPreloads', () => {
     expect(shouldSkipThemeFontPreloads('/works/odyssey')).toBe(true);
   });
 
+  it('skips preloads on full-viewport interactive routes', () => {
+    expect(shouldSkipThemeFontPreloads('/career-odyssey')).toBe(true);
+  });
+
   it('keeps preloads on text-led routes outside the image hub allowlist', () => {
     expect(shouldSkipThemeFontPreloads('/404')).toBe(false);
-    expect(shouldSkipThemeFontPreloads('/career-odyssey')).toBe(false);
     expect(shouldSkipThemeFontPreloads('/experiments/greco-diorama')).toBe(false);
     expect(shouldSkipThemeFontPreloads('/notes/mvc-is-decoupling')).toBe(false);
   });
