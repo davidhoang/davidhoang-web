@@ -2,10 +2,26 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { blogroll } from '../data/blogroll';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription =
   'A blogroll of sites I read — the old WordPress habit of listing the people whose work I keep coming back to.';
 const headerImage = '/images/header-images/img-header-writing.webp';
+const blogrollCanonicalUrl = absoluteUrl('/blogroll');
+const blogrollPageJsonLd = buildWebPageJsonLd({
+  name: 'Blogroll',
+  description: pageDescription,
+  canonicalUrl: blogrollCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Blogroll', item: blogrollCanonicalUrl },
+]);
 
 function siteHost(url: string): string {
   return new URL(url).host.replace(/^www\./, '');
@@ -13,6 +29,8 @@ function siteHost(url: string): string {
 ---
 
 <MainLayout title="Blogroll | David Hoang" description={pageDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(blogrollPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Blogroll"
     image={headerImage}
