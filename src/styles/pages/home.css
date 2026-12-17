@@ -22,6 +22,11 @@
   --hero-cards-tuck: clamp(1.75rem, 4vw, 2.75rem);
 }
 
+/* Keyboard focus: tucked card bottoms sit under .home-content-start (z-index: 2). */
+.card-stack-section:has(.hero-card:focus-visible) {
+  z-index: 3;
+}
+
 /* Soft dot grid — Leuchtturm-style lattice. Type rhythm stays on --hero-baseline-size. */
 .card-stack-section::before {
   content: '';
