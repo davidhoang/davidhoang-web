@@ -3,7 +3,9 @@ import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
-import ProofOfConceptIssueCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
+import ProofOfConceptIssueCanvas, {
+  ProofOfConceptIssueLinkList,
+} from '../components/subscribe/ProofOfConceptIssueCanvas';
 import {
   getProofOfConceptIssuesArchive,
   mapProofOfConceptIssuesForCanvas,
@@ -49,6 +51,7 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
           <div class="subscribe-poc-canvas__stage">
             <ProofOfConceptIssueCanvas client:visible issues={pocCanvasIssues} />
           </div>
+          <ProofOfConceptIssueLinkList client:visible issues={pocCanvasIssues} />
         </section>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">
@@ -193,34 +196,33 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     text-align: center;
     color: var(--color-muted);
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details) {
-    position: absolute;
-    inset: auto var(--spacing-sm) var(--spacing-sm);
-    z-index: 2;
-    max-width: min(100% - 2 * var(--spacing-sm), 28rem);
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details) {
+    max-width: min(100%, 28rem);
+    padding-inline: var(--spacing-sm);
+    margin-inline: auto;
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details__summary) {
     font-size: var(--text-caption-size);
     line-height: 1.45;
     color: var(--color-muted);
     cursor: pointer;
     list-style: none;
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary::-webkit-details-marker) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details__summary::-webkit-details-marker) {
     display: none;
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary::before) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details__summary::before) {
     content: '▸ ';
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details[open] .poc-canvas-issue-details__summary::before) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details[open] .poc-canvas-issue-details__summary::before) {
     content: '▾ ';
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details__summary:focus-visible) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details__summary:focus-visible) {
     outline: var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
     border-radius: 4px;
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-details .poc-canvas-issue-links) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-details .poc-canvas-issue-links) {
     margin: var(--spacing-xs) 0 0;
     padding: var(--spacing-sm);
     max-height: min(40vh, 16rem);
@@ -230,10 +232,10 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     background: var(--color-card-bg, var(--color-bg));
     box-shadow: var(--card-shadow, 0 1px 0 color-mix(in srgb, var(--color-text) 6%, transparent));
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-links li + li) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-links li + li) {
     margin-top: var(--spacing-xs);
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-issue-links a) {
+  .subscribe-poc-canvas :global(.poc-canvas-issue-links a) {
     font-size: var(--text-ui-size);
     line-height: 1.45;
     color: var(--color-text);
