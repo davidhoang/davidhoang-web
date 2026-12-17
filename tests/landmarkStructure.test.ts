@@ -14,8 +14,9 @@ describe('page landmarks (PCD-276)', () => {
     expect(mainLayout).toMatch(/hideFooter \? <FooterLandmark/);
   });
 
-  it('suppresses programmatic main focus outline after skip link without removing :focus-visible rings', () => {
-    expect(accessibilityCss).toMatch(/main#main-content:focus/);
-    expect(accessibilityCss).toMatch(/:focus-visible\)/);
+  it('shows main focus ring for keyboard skip target without ring on mouse-only :focus', () => {
+    expect(accessibilityCss).toMatch(/main#main-content:focus:not\(:focus-visible\)/);
+    expect(accessibilityCss).toMatch(/main#main-content:focus-visible/);
+    expect(accessibilityCss).toMatch(/var\(--focus-ring\)/);
   });
 });

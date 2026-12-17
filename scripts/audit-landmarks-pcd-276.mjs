@@ -67,9 +67,14 @@ for (const path of routes) {
     failed = true;
     console.log('  FAIL: skip link did not move focus to main');
   }
-  if (focus.outlineWidth && focus.outlineWidth !== '0px' && focus.outlineStyle !== 'none') {
+  const hasVisibleRing =
+    focus.outlineStyle &&
+    focus.outlineStyle !== 'none' &&
+    focus.outlineWidth &&
+    focus.outlineWidth !== '0px';
+  if (!hasVisibleRing) {
     failed = true;
-    console.log('  FAIL: main shows outline after programmatic focus');
+    console.log('  FAIL: main should show focus ring after keyboard skip link');
   }
   await page.close();
 }
