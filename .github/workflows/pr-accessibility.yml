@@ -1,0 +1,66 @@
+name: PR Accessibility
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-accessibility-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  accessibility-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Decide whether browser checks are needed
+        id: scope
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-pr-accessibility-scope.mjs "$PR_BASE_SHA"
+
+      - name: Install dependencies
+        if: steps.scope.outputs.browser == 'true'
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        if: steps.scope.outputs.browser == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the PR head
+        if: steps.scope.outputs.browser == 'true'
+        run: npm run build
+
+      - name: Check newsletter controls and article readability
+        if: steps.scope.outputs.browser == 'true'
+        env:
+          UI_TEST_URL: http://127.0.0.1:4323
+        run: |
+          set -euo pipefail
+          # The Vercel adapter emits static pages but does not support astro preview.
+          python3 -m http.server 4323 --bind 127.0.0.1 --directory .vercel/output/static &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS -o /dev/null "$UI_TEST_URL/subscribe/"; then
+              npm run test:pr-a11y
+              exit
+            fi
+            sleep 1
+          done
+          echo "Local build did not serve /subscribe/."
+          exit 1
