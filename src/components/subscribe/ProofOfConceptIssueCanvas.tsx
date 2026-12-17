@@ -40,7 +40,7 @@ function CanvasPlaceholder() {
   );
 }
 
-function IssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
+export function ProofOfConceptIssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
   return (
     <details className="poc-canvas-issue-details">
       <summary className="poc-canvas-issue-details__summary">
@@ -158,7 +158,6 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
           aria-label="Proof of Concept issues with cover art — drag or scroll to explore"
         />
       )}
-      <IssueLinkList issues={issues} />
     </div>
   );
 }
