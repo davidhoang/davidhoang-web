@@ -25,9 +25,15 @@
   outline: none;
 }
 
-/* Skip link targets main — never ring the full content column (interactive controls keep :focus-visible). */
-main#main-content:focus {
+/* Skip-link lands on main — show token focus ring for keyboard (:focus-visible); suppress mouse-only :focus. */
+main#main-content:focus:not(:focus-visible) {
   outline: none;
+}
+
+main#main-content:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: 2px;
 }
 
 /* Respect users who prefer reduced motion */
