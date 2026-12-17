@@ -31,8 +31,9 @@ main#main-content:focus:not(:focus-visible) {
 }
 
 main#main-content:focus-visible {
+  /* Inset ring: full-width main + body overflow-x:hidden clips outward outline-offset. */
   outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline-offset: calc(-1 * var(--focus-ring-width));
   border-radius: 2px;
 }
 
