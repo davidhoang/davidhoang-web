@@ -125,10 +125,10 @@ const portfolioItems = [
   ogVideoSize={{ width: HOME_OG_PREVIEW.width, height: HOME_OG_PREVIEW.height }}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(homePageJsonLd)} />
-  {/* Preload hero card images early — Astro SSR preloads <img> sources inside
-      the island, but the "about" thumbnail uses background-image (invisible to
-      the preload scanner). Current work is the first card on mobile. */}
-  <link slot="head" rel="preload" as="image" href={dhWebOptimized.src} type="image/webp" fetchpriority="high" />
+  {/* Preload hero LCP early — Astro SSR does not see the skeleton <img>. The about
+      card thumbnail is background-image only; warm its cache without competing
+      for high-priority bandwidth with the Atlassian still (first card / LCP). */}
+  <link slot="head" rel="preload" as="image" href={dhWebOptimized.src} type="image/webp" fetchpriority="low" />
   <link slot="head" rel="preload" as="image" href={atlassianHero.src} type="image/webp" fetchpriority="high" />
   <h1 class="sr-only">{pageTitle}</h1>
   <!-- Card Stack Hero -->

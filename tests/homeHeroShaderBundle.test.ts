@@ -48,6 +48,23 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     expect(source).not.toMatch(/from"\.\/hero-components/);
   });
 
+  it('preloads only one hero image at high priority (LCP still, not about thumbnail)', () => {
+    const htmlPath = join(process.cwd(), 'dist/client/index.html');
+    if (!existsSync(htmlPath)) return;
+
+    const html = readFileSync(htmlPath, 'utf8');
+    const imagePreloads = [...html.matchAll(/<link[^>]+rel="preload"[^>]+as="image"[^>]*>/g)].map(
+      (m) => m[0],
+    );
+    expect(imagePreloads).toHaveLength(2);
+    const high = imagePreloads.filter((tag) => /fetchpriority="high"/.test(tag));
+    expect(high).toHaveLength(1);
+    expect(high[0]).toMatch(/atlassian|highlights-atlassian/i);
+    const low = imagePreloads.filter((tag) => /fetchpriority="low"/.test(tag));
+    expect(low).toHaveLength(1);
+    expect(low[0]).toMatch(/dh-web-light/i);
+  });
+
   it('does not modulepreload paper-shaders or HeroCardShaderPattern on the homepage', () => {
     const htmlPath = join(process.cwd(), 'dist/client/index.html');
     if (!existsSync(htmlPath)) return;
