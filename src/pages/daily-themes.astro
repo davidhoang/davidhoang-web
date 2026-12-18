@@ -3,13 +3,31 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ThemesExplorerMount from '../components/generative-ui/ThemesExplorerMount.tsx';
 import dailyThemes from '../data/daily-themes.json';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 import '../styles/modules/themes-explorer.css';
 
 const pageDescription =
   'Explore AI-generated daily themes for davidhoang.com — color palettes, typography, and layouts rendered with json-render.';
+const dailyThemesCanonicalUrl = absoluteUrl('/daily-themes');
+const dailyThemesPageJsonLd = buildWebPageJsonLd({
+  name: 'Daily Themes',
+  description: pageDescription,
+  canonicalUrl: dailyThemesCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Daily Themes', item: dailyThemesCanonicalUrl },
+]);
 ---
 
 <MainLayout title="Daily Themes" description={pageDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(dailyThemesPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Daily Themes"
     variant="text-only"
