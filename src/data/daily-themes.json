@@ -1,6 +1,347 @@
 {
   "themes": [
     {
+      "name": "Late Chart",
+      "description": "A jazz club at last call — tarnished brass, oxblood velvet, and ivory type breathing in generous dark space.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C1208",
+          "--color-bg": "#FDF2E9",
+          "--color-link": "#A34C18",
+          "--color-link-hover": "#7A2D0A",
+          "--color-border": "#C9A96E",
+          "--color-muted": "#7E6443",
+          "--color-sidebar-bg": "#F5E6D0",
+          "--color-nav-bg": "#FDF2E9",
+          "--color-nav-text": "#1C1208",
+          "--color-card-bg": "#F7E9D7"
+        },
+        "dark": {
+          "--color-text": "#F0E6CE",
+          "--color-bg": "#1A0F0A",
+          "--color-link": "#C8973A",
+          "--color-link-hover": "#E8B84B",
+          "--color-border": "#4A3018",
+          "--color-muted": "#957D60",
+          "--color-sidebar-bg": "#221408",
+          "--color-nav-bg": "#1A0F0A",
+          "--color-nav-text": "#F0E6CE",
+          "--color-card-bg": "#231308"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Oswald",
+          "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Lora",
+          "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Lora', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.85",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.75rem"
+      },
+      "layout": {
+        "borderRadius": "8px",
+        "containerMaxWidth": "1100px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "1.75rem",
+        "gridStyle": "standard"
+      },
+      "hero": {
+        "layout": "scattered"
+      },
+      "links": {
+        "style": "highlight"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "glow",
+        "opacity": "0.9",
+        "borderRadius": "4px"
+      },
+      "footer": {
+        "style": "retro"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#C8973A",
+          "#1A0F0A"
+        ]
+      },
+      "font": {
+        "name": "Oswald",
+        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+        "category": "sans-serif",
+        "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "playground",
+        "name": "Color Playground",
+        "dominantPrimitive": "surface"
+      },
+      "date": "2026-12-18",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Late Chart",
+              "subtitle": "2026-12-18 · Jazz Club at Last Call"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "s1",
+              "s2",
+              "div2",
+              "meta",
+              "div3",
+              "s3"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Tarnished brass catches the last pour. Ivory type breathes slow in velvet dark. This is the chart nobody rushed.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1C1208",
+                  "label": "Deep Espresso"
+                },
+                {
+                  "hex": "#FDF2E9",
+                  "label": "Ivory Breath"
+                },
+                {
+                  "hex": "#A34C18",
+                  "label": "Oxblood Link"
+                },
+                {
+                  "hex": "#C9A96E",
+                  "label": "Tarnished Brass"
+                },
+                {
+                  "hex": "#7E6443",
+                  "label": "Velvet Muted"
+                },
+                {
+                  "hex": "#F7E9D7",
+                  "label": "Card Warm"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "heading-sample",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "heading-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "One Last Set",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "Oswald",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "High Contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "Outlined Cards",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "lg",
+              "align": "start"
+            },
+            "children": [
+              "hero",
+              "layout"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "scattered",
+              "label": "Scattered Hero"
+            },
+            "children": []
+          },
+          "layout": {
+            "type": "LayoutPreview",
+            "props": {
+              "style": "standard"
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Color Scheme",
+                  "value": "Split-Complementary"
+                },
+                {
+                  "label": "Link Style",
+                  "value": "Highlight"
+                },
+                {
+                  "label": "Image Style",
+                  "value": "Duotone / Hover Glow"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Retro"
+                },
+                {
+                  "label": "Border Radius",
+                  "value": "8px"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None — C8973A · 1A0F0A"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "tokens",
+              "apply-btn"
+            ]
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#A34C18"
+                },
+                {
+                  "name": "--color-border",
+                  "value": "#C9A96E"
+                },
+                {
+                  "name": "--color-muted",
+                  "value": "#7E6443"
+                },
+                {
+                  "name": "--color-card-bg",
+                  "value": "#F7E9D7"
+                }
+              ]
+            },
+            "children": []
+          },
+          "apply-btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Late Chart",
+              "action": "apply-theme",
+              "date": "2026-12-18"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Harvest Ledger",
       "description": "A scholarly afternoon at a wide reading table — burgundy cloth, mustard marginalia, the calm authority of a well-indexed archive.",
       "colors": {
@@ -2064,335 +2405,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Tin Shore",
-      "description": "Baltic harbour stillness rendered through fogged linen, ice, and a single bolt of red — images lead with vivid presence against cold, airy surfaces.",
-      "colors": {
-        "colorScheme": "analogous",
-        "contrastMode": "standard",
-        "light": {
-          "--color-text": "#1E2B2F",
-          "--color-bg": "#EEF3F5",
-          "--color-link": "#C8001A",
-          "--color-link-hover": "#96000F",
-          "--color-border": "#C8D4D8",
-          "--color-muted": "#596A74",
-          "--color-sidebar-bg": "#E4ECF0",
-          "--color-nav-bg": "#EEF3F5",
-          "--color-nav-text": "#1E2B2F",
-          "--color-card-bg": "#E6EEF2"
-        },
-        "dark": {
-          "--color-text": "#D8E6EC",
-          "--color-bg": "#0D1F22",
-          "--color-link": "#ED616C",
-          "--color-link-hover": "#FF5A66",
-          "--color-border": "#1E3540",
-          "--color-muted": "#7A949F",
-          "--color-sidebar-bg": "#0F2429",
-          "--color-nav-bg": "#0D1F22",
-          "--color-nav-text": "#D8E6EC",
-          "--color-card-bg": "#122830"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Syne",
-          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-          "category": "sans-serif",
-          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "Source Serif 4",
-          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "filled",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "16px",
-        "containerMaxWidth": "1200px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "2rem",
-        "gridStyle": "asymmetric"
-      },
-      "hero": {
-        "layout": "cinematic"
-      },
-      "links": {
-        "style": "color-only"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "zoom",
-        "opacity": "1",
-        "borderRadius": "16px"
-      },
-      "footer": {
-        "style": "boxed"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#EEF3F5",
-          "#C8D4D8"
-        ]
-      },
-      "font": {
-        "name": "Syne",
-        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-        "category": "sans-serif",
-        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "gallery",
-        "name": "Immersive Gallery",
-        "dominantPrimitive": "image"
-      },
-      "date": "2026-12-11",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Tin Shore",
-              "subtitle": "2026 · 12 · 11"
-            },
-            "children": [
-              "manifesto",
-              "d1",
-              "s1",
-              "s2",
-              "d2",
-              "s3",
-              "s4"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Baltic harbour stillness. Fogged linen and ice hold the air; a single bolt of red cuts through like a mooring light at dusk.",
-              "emphasis": "quiet"
-            },
-            "children": []
-          },
-          "d1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "hero",
-              "pal"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "cinematic",
-              "label": "Cinematic hero"
-            },
-            "children": []
-          },
-          "pal": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EEF3F5",
-                  "label": "Fog"
-                },
-                {
-                  "hex": "#C8D4D8",
-                  "label": "Shore"
-                },
-                {
-                  "hex": "#E6EEF2",
-                  "label": "Card"
-                },
-                {
-                  "hex": "#596A74",
-                  "label": "Muted"
-                },
-                {
-                  "hex": "#1E2B2F",
-                  "label": "Ink"
-                },
-                {
-                  "hex": "#C8001A",
-                  "label": "Red"
-                }
-              ]
-            },
-            "children": []
-          },
-          "d2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "stretch"
-            },
-            "children": [
-              "heading",
-              "body-sample"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Cold Light on Still Water",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "body-sample": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Images arrive vivid against airy surfaces — each detail earned, each silence intentional.",
-              "variant": "body"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "meta",
-              "layout"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Asymmetric"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Cinematic"
-                },
-                {
-                  "label": "Links",
-                  "value": "Color-only"
-                },
-                {
-                  "label": "Cards",
-                  "value": "Filled · r16"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Analogous"
-                },
-                {
-                  "label": "Texture",
-                  "value": "None"
-                }
-              ]
-            },
-            "children": []
-          },
-          "layout": {
-            "type": "LayoutPreview",
-            "props": {
-              "style": "asymmetric"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "apply"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "Syne · sans",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "Source Serif 4",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "vivid / hover zoom",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "apply": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Tin Shore",
-              "action": "apply-theme",
-              "date": "2026-12-11"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-17"
+  "currentDate": "2026-12-18"
 }
