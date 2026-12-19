@@ -271,7 +271,12 @@ const optimizedImage = isImageVariant
   }
 
   .page-header--image .page-header__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-content);
     pointer-events: none;
+    background: var(--page-header-desktop-overlay, var(--hero-overlay));
   }
 
   .page-header--image .page-header__copy {

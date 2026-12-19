@@ -166,6 +166,17 @@ describe('hero motion continuity contract', () => {
   });
 });
 
+describe('page header hero contrast', () => {
+  it('applies a desktop image overlay token so titles are not judged only on --hero-overlay', () => {
+    const variables = readFileSync(join(ROOT, 'src/styles/modules/variables.css'), 'utf-8');
+    const header = readFileSync(join(ROOT, 'src/components/PageHeader.astro'), 'utf-8');
+    expect(variables).toContain('--page-header-desktop-overlay');
+    expect(header).toMatch(
+      /\.page-header--image \.page-header__hero::before[\s\S]*--page-header-desktop-overlay/,
+    );
+  });
+});
+
 describe('accessibility focus contract', () => {
   it('shows a focus ring on keyboard-focused embed iframes (comments, video)', () => {
     const content = readFileSync(
