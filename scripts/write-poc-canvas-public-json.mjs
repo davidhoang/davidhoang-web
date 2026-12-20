@@ -77,12 +77,12 @@ export function writePocCanvasPublicJson() {
   }
 
   const archive = JSON.parse(readFileSync(ARCHIVE_PATH, 'utf8'));
-  if (!Array.isArray(archive.issues) || archive.issues.length === 0) {
-    console.warn(`⚠ Skipping ${OUT_PATH} — archive has no issues`);
-    return false;
+  const issues = Array.isArray(archive.issues)
+    ? mapProofOfConceptIssuesForCanvas(archive)
+    : [];
+  if (issues.length === 0) {
+    console.warn(`⚠ Writing empty PoC canvas JSON — archive has no issues with covers`);
   }
-
-  const issues = mapProofOfConceptIssuesForCanvas(archive);
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(OUT_PATH, `${JSON.stringify(issues)}\n`, 'utf8');
   console.log(`✓ Wrote ${issues.length} PoC canvas issues → ${OUT_PATH}`);
@@ -90,6 +90,11 @@ export function writePocCanvasPublicJson() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const ok = writePocCanvasPublicJson();
-  process.exit(ok ? 0 : 1);
+  try {
+    writePocCanvasPublicJson();
+    process.exit(0);
+  } catch (err) {
+    console.error(err);
+    process.exit(1);
+  }
 }

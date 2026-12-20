@@ -221,11 +221,8 @@ export default function ProofOfConceptSubscribeCanvas() {
   }
 
   return (
-    <>
-      <div className="subscribe-poc-canvas__stage">
-        <ProofOfConceptIssueCanvasStage issues={issues} />
-      </div>
-      <ProofOfConceptIssueLinkList issues={issues} />
-    </>
+    <div className="subscribe-poc-canvas__stage">
+      <ProofOfConceptIssueCanvasStage issues={issues} />
+    </div>
   );
 }

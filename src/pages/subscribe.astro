@@ -43,6 +43,21 @@ const pocArchive = getProofOfConceptIssuesArchive();
             </p>
           </div>
           <ProofOfConceptSubscribeCanvas client:visible />
+          <details class="poc-canvas-issue-details">
+            <summary class="poc-canvas-issue-details__summary">
+              Browse issues by title (keyboard)
+            </summary>
+            <ul class="poc-canvas-issue-links">
+              {pocArchive.issues.map((issue) => (
+                <li>
+                  <a href={issue.url} target="_blank" rel="noopener noreferrer">
+                    {issue.title}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">

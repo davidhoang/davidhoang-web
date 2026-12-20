@@ -6,8 +6,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "npx astro dev",
-    "start": "npx astro dev",
+    "dev": "node scripts/write-poc-canvas-public-json.mjs && npx astro dev",
+    "start": "node scripts/write-poc-canvas-public-json.mjs && npx astro dev",
     "sync:poc-archive": "node scripts/sync-poc-archive.mjs",
     "build": "node scripts/optimize-images.mjs && node scripts/audit-theme-contrast.mjs && node scripts/sync-poc-archive.mjs && node scripts/write-poc-canvas-public-json.mjs && npx astro build && node scripts/copy-assets.js",
     "analyze": "ANALYZE=1 npm run build",
