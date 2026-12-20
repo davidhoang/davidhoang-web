@@ -60,7 +60,7 @@ export function ProofOfConceptIssueLinkList({ issues }: { issues: ProofOfConcept
   );
 }
 
-export default function ProofOfConceptIssueCanvas({ issues }: Props) {
+function ProofOfConceptIssueCanvasStage({ issues }: Props) {
   const [LiquidGlassInfiniteGrid, setLiquidGlassInfiniteGrid] =
     useState<InfiniteGridComponent | null>(null);
 
@@ -159,5 +159,25 @@ export default function ProofOfConceptIssueCanvas({ issues }: Props) {
         />
       )}
     </div>
+  );
+}
+
+/** One island for stage + keyboard link list — avoids serializing cover URLs twice in HTML. */
+export default function ProofOfConceptSubscribeCanvas({ issues }: Props) {
+  if (issues.length === 0) {
+    return (
+      <p className="poc-canvas-empty">
+        Cover art from recent issues will appear here after the next archive sync.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <div className="subscribe-poc-canvas__stage">
+        <ProofOfConceptIssueCanvasStage issues={issues} />
+      </div>
+      <ProofOfConceptIssueLinkList issues={issues} />
+    </>
   );
 }

@@ -3,9 +3,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
-import ProofOfConceptIssueCanvas, {
-  ProofOfConceptIssueLinkList,
-} from '../components/subscribe/ProofOfConceptIssueCanvas';
+import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
 import {
   getProofOfConceptIssuesArchive,
   mapProofOfConceptIssuesForCanvas,
@@ -48,10 +46,7 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
               tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
             </p>
           </div>
-          <div class="subscribe-poc-canvas__stage">
-            <ProofOfConceptIssueCanvas client:visible issues={pocCanvasIssues} />
-          </div>
-          <ProofOfConceptIssueLinkList client:visible issues={pocCanvasIssues} />
+          <ProofOfConceptSubscribeCanvas client:visible issues={pocCanvasIssues} />
         </section>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">
@@ -143,22 +138,23 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     color: var(--color-muted);
     max-width: 52ch;
   }
-  .subscribe-poc-canvas__stage {
+  /* Stage markup lives in the React island — :global so Astro-scoped CSS still applies. */
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage) {
     position: relative;
     height: clamp(22rem, 62vh, 40rem);
     border-block: 1px solid var(--color-border);
     background: var(--color-bg);
     overflow: hidden;
   }
-  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section) {
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section) {
     background-color: var(--color-bg) !important;
     cursor: grab;
   }
   /* Stage uses overflow:hidden — keep the ring inside and above panning cards (WCAG 2.4.7). */
-  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible) {
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible) {
     outline: none;
   }
-  .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible::after) {
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible::after) {
     content: '';
     position: absolute;
     inset: 0;
@@ -168,20 +164,21 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
   }
   @media (forced-colors: active) {
-    .subscribe-poc-canvas__stage :global(.poc-infinite-grid section:focus-visible::after) {
+    .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible::after) {
       box-shadow: none;
       border: 2px solid Highlight;
       box-sizing: border-box;
     }
   }
-  .subscribe-poc-canvas__stage :global(.poc-infinite-grid .font-mono) {
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid .font-mono) {
     font-family: var(--font-body, inherit);
     text-transform: none;
     letter-spacing: normal;
     color: var(--color-text);
   }
   /* Infinite grid tiles overlap while panning — caption needs its own surface for contrast. */
-  .subscribe-poc-canvas__stage :global(.poc-infinite-grid__card .text-center.flex-col.pointer-events-none) {
+  .subscribe-poc-canvas
+    :global(.subscribe-poc-canvas__stage .poc-infinite-grid__card .text-center.flex-col.pointer-events-none) {
     position: relative;
     z-index: 1;
     margin-top: var(--spacing-xs);
@@ -190,7 +187,7 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
     background: var(--color-card-bg);
     box-shadow: 0 0 0 1px var(--color-border);
   }
-  .subscribe-poc-canvas__stage :global(.poc-canvas-empty) {
+  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-canvas-empty) {
     margin: 0;
     padding: var(--spacing-lg);
     text-align: center;
