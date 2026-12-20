@@ -9,13 +9,28 @@ import {
 import '@/styles/uselayouts-tailwind.css';
 import type { GridItem, LiquidGlassInfiniteGridProps } from '@/components/infinite-grid';
 import { afterLcpOrTimeout, scheduleIdleWork } from '@/utils/deferUntilAfterLcp';
-import type { ProofOfConceptCanvasIssue } from '@/utils/proofOfConceptIssues';
+import {
+  POC_CANVAS_ISSUES_URL,
+  type ProofOfConceptCanvasIssue,
+} from '@/utils/proofOfConceptIssues';
 
 type InfiniteGridComponent = ComponentType<LiquidGlassInfiniteGridProps>;
 
 type Props = {
   issues: ProofOfConceptCanvasIssue[];
 };
+
+function isCanvasIssue(value: unknown): value is ProofOfConceptCanvasIssue {
+  if (!value || typeof value !== 'object') return false;
+  const row = value as Record<string, unknown>;
+  return (
+    typeof row.id === 'number' &&
+    typeof row.title === 'string' &&
+    (row.subtitle === null || typeof row.subtitle === 'string') &&
+    typeof row.coverImage === 'string' &&
+    typeof row.url === 'string'
+  );
+}
 
 function subscribeReducedMotion(onStoreChange: () => void) {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -162,13 +177,46 @@ function ProofOfConceptIssueCanvasStage({ issues }: Props) {
   );
 }
 
-/** One island for stage + keyboard link list — avoids serializing cover URLs twice in HTML. */
-export default function ProofOfConceptSubscribeCanvas({ issues }: Props) {
-  if (issues.length === 0) {
+/** One island for stage + keyboard link list. Issue data loads from public JSON so HTML stays small. */
+export default function ProofOfConceptSubscribeCanvas() {
+  const [issues, setIssues] = useState<ProofOfConceptCanvasIssue[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch(POC_CANVAS_ISSUES_URL)
+      .then((response) => {
+        if (!response.ok) throw new Error(`PoC canvas data ${response.status}`);
+        return response.json() as Promise<unknown>;
+      })
+      .then((data) => {
+        if (cancelled) return;
+        if (!Array.isArray(data) || !data.every(isCanvasIssue)) {
+          throw new Error('PoC canvas data invalid');
+        }
+        setIssues(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (loadFailed) {
     return (
       <p className="poc-canvas-empty">
         Cover art from recent issues will appear here after the next archive sync.
       </p>
+    );
+  }
+
+  if (!issues) {
+    return (
+      <div className="subscribe-poc-canvas__stage">
+        <CanvasPlaceholder />
+      </div>
     );
   }
 

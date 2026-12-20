@@ -31,6 +31,9 @@ export type ProofOfConceptCanvasIssue = {
   url: string;
 };
 
+/** Public slim JSON for /subscribe canvas (generated at build — see write-poc-canvas-public-json.mjs). */
+export const POC_CANVAS_ISSUES_URL = '/data/poc-canvas-issues.json';
+
 /** Legacy PoC covers that pointed at Twitter via pbs.substack.com now 404 on substackcdn. */
 function resolvePoCCanvasCover(issue: ProofOfConceptIssue): string {
   const cover = issue.coverImage;

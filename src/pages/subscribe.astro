@@ -4,10 +4,7 @@ import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
 import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
-import {
-  getProofOfConceptIssuesArchive,
-  mapProofOfConceptIssuesForCanvas,
-} from '../utils/proofOfConceptIssues';
+import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
 
 const pageDescription =
   'Proof of Concept — weekly newsletter on design, technology, and entrepreneurship. Free every Sunday.';
@@ -19,7 +16,6 @@ const subscribePageJsonLd = buildWebPageJsonLd({
   canonicalUrl: subscribeCanonicalUrl,
 });
 const pocArchive = getProofOfConceptIssuesArchive();
-const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
 ---
 
 <MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage}>
@@ -46,7 +42,7 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
               tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
             </p>
           </div>
-          <ProofOfConceptSubscribeCanvas client:visible issues={pocCanvasIssues} />
+          <ProofOfConceptSubscribeCanvas client:visible />
         </section>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">

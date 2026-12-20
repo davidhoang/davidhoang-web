@@ -35,11 +35,7 @@ describe('Subscribe PoC canvas bundle (poteto-mode perf)', () => {
       return;
     }
     const html = readFileSync(htmlPath, 'utf8');
-    const archive = JSON.parse(
-      readFileSync(join(process.cwd(), 'src/data/proof-of-concept-issues.json'), 'utf8'),
-    ) as { count: number };
-    const resizedHints = html.match(/w_600,c_limit/g) ?? [];
-    expect(resizedHints.length).toBeLessThanOrEqual(archive.count + 4);
+    expect((html.match(/"coverImage":/g) ?? []).length).toBe(0);
     expect(html.length).toBeLessThan(400_000);
   });
 });
