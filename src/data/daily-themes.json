@@ -1,6 +1,348 @@
 {
   "themes": [
     {
+      "name": "Pixel Pastoral",
+      "description": "Memphis geometry meets Y2K optimism at first light — acid aqua and blush tiles float over a misty aluminum dawn.",
+      "colors": {
+        "colorScheme": "triadic",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#1A1A3A",
+          "--color-bg": "#EBF5FB",
+          "--color-link": "#007399",
+          "--color-link-hover": "#B34A7E",
+          "--color-border": "#B8D4E8",
+          "--color-muted": "#556C7F",
+          "--color-sidebar-bg": "#DFF0FA",
+          "--color-nav-bg": "#EBF5FB",
+          "--color-nav-text": "#1A1A3A",
+          "--color-card-bg": "#F4FAFF"
+        },
+        "dark": {
+          "--color-text": "#D6EFFF",
+          "--color-bg": "#0A1628",
+          "--color-link": "#00D4AA",
+          "--color-link-hover": "#FF69B4",
+          "--color-border": "#1E3A5A",
+          "--color-muted": "#6290AE",
+          "--color-sidebar-bg": "#0D1F35",
+          "--color-nav-bg": "#0A1628",
+          "--color-nav-text": "#D6EFFF",
+          "--color-card-bg": "#0F2340"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Outfit",
+          "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap",
+          "category": "sans-serif",
+          "stack": "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Source Serif 4",
+          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
+          "category": "serif",
+          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "800",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.03em",
+        "headingTransform": "none",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "filled",
+        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
+        "borderWidth": "0px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "20px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "asymmetric"
+      },
+      "hero": {
+        "layout": "cinematic"
+      },
+      "links": {
+        "style": "highlight"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "vivid",
+        "hover": "zoom",
+        "opacity": "1",
+        "borderRadius": "16px"
+      },
+      "footer": {
+        "style": "boxed"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#EBF5FB",
+          "#00BFFF"
+        ]
+      },
+      "font": {
+        "name": "Outfit",
+        "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap",
+        "category": "sans-serif",
+        "stack": "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "gallery",
+        "name": "Immersive Gallery",
+        "dominantPrimitive": "image"
+      },
+      "date": "2026-12-21",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Pixel Pastoral",
+              "subtitle": "2026-12-21 · Daily UI Theme"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "s1",
+              "palette",
+              "div2",
+              "s2",
+              "meta",
+              "div3",
+              "s3",
+              "apply"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Memphis geometry meets Y2K optimism at first light — acid aqua and blush tiles float over a misty aluminum dawn.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "ht",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "ht": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Pixel Pastoral",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "sans-serif",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "triadic",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "filled cards",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#EBF5FB",
+                  "label": "Mist"
+                },
+                {
+                  "hex": "#00BFFF",
+                  "label": "Acid Aqua"
+                },
+                {
+                  "hex": "#B34A7E",
+                  "label": "Blush"
+                },
+                {
+                  "hex": "#007399",
+                  "label": "Deep Link"
+                },
+                {
+                  "hex": "#DFF0FA",
+                  "label": "Sidebar"
+                },
+                {
+                  "hex": "#1A1A3A",
+                  "label": "Ink"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hero",
+              "shader"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "cinematic",
+              "label": "Cinematic Hero"
+            },
+            "children": []
+          },
+          "shader": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#EBF5FB",
+                "#00BFFF"
+              ]
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "dotted"
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "meta",
+              "tokens"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Asymmetric"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Cinematic"
+                },
+                {
+                  "label": "Link Style",
+                  "value": "Highlight"
+                },
+                {
+                  "label": "Radius",
+                  "value": "20px"
+                },
+                {
+                  "label": "Image",
+                  "value": "Vivid / Hover Zoom"
+                }
+              ]
+            },
+            "children": []
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-bg",
+                  "value": "#EBF5FB"
+                },
+                {
+                  "name": "--color-link",
+                  "value": "#007399"
+                },
+                {
+                  "name": "--color-link-hover",
+                  "value": "#B34A7E"
+                },
+                {
+                  "name": "--color-card-bg",
+                  "value": "#F4FAFF"
+                }
+              ]
+            },
+            "children": []
+          },
+          "apply": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Pixel Pastoral",
+              "action": "apply-theme",
+              "date": "2026-12-21"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Spore & Umber",
       "description": "A late-night woodland journal rendered in bark brown and sage, where measured serif type and grayscale imagery cultivate quiet mystery through print-disciplined hierarchy.",
       "colors": {
@@ -2052,355 +2394,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Fired & Still",
-      "description": "A graphic poster drawn from kiln-fired mineral blues and sunbaked terracotta — high contrast, geometrically precise, with the quiet authority of hand-cut tile.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A0E0A",
-          "--color-bg": "#F5EFE6",
-          "--color-link": "#1B4F8A",
-          "--color-link-hover": "#AD3E1A",
-          "--color-border": "#1A0E0A",
-          "--color-muted": "#745E51",
-          "--color-sidebar-bg": "#EDE4D8",
-          "--color-nav-bg": "#F5EFE6",
-          "--color-nav-text": "#1A0E0A",
-          "--color-card-bg": "#EDE4D8"
-        },
-        "dark": {
-          "--color-text": "#F0E8DC",
-          "--color-bg": "#0F1E30",
-          "--color-link": "#6EB3E8",
-          "--color-link-hover": "#E8703A",
-          "--color-border": "#F0E8DC",
-          "--color-muted": "#8AACCB",
-          "--color-sidebar-bg": "#162638",
-          "--color-nav-bg": "#0F1E30",
-          "--color-nav-text": "#F0E8DC",
-          "--color-card-bg": "#162638"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bebas Neue",
-          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-          "category": "display",
-          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Literata",
-          "url": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap",
-          "category": "serif",
-          "stack": "'Literata', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.65",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1150px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "split"
-      },
-      "hero": {
-        "layout": "editorial"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "duotone",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "brutalist"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#1B4F8A",
-          "#C0441C"
-        ]
-      },
-      "font": {
-        "name": "Bebas Neue",
-        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-        "category": "display",
-        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "poster",
-        "name": "Graphic Poster",
-        "dominantPrimitive": "type"
-      },
-      "date": "2026-12-14",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Fired & Still",
-              "subtitle": "December 14, 2026"
-            },
-            "children": [
-              "s-main"
-            ]
-          },
-          "s-main": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "badge-row",
-              "palette",
-              "s-mid",
-              "s-bottom",
-              "divider",
-              "s-foot"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Kiln-fired mineral blues against sunbaked terracotta. No softness. No apology. Just the quiet authority of hand-cut tile.",
-              "emphasis": "bold"
-            }
-          },
-          "badge-row": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display · Bebas Neue",
-              "variant": "filled"
-            }
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "complementary",
-              "variant": "outlined"
-            }
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined cards",
-              "variant": "outlined"
-            }
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            }
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5EFE6",
-                  "label": "Bone"
-                },
-                {
-                  "hex": "#1A0E0A",
-                  "label": "Char"
-                },
-                {
-                  "hex": "#1B4F8A",
-                  "label": "Cobalt"
-                },
-                {
-                  "hex": "#AD3E1A",
-                  "label": "Ember"
-                },
-                {
-                  "hex": "#745E51",
-                  "label": "Ash"
-                },
-                {
-                  "hex": "#EDE4D8",
-                  "label": "Clay"
-                }
-              ]
-            }
-          },
-          "s-mid": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "heading-sample",
-              "hero-prev"
-            ]
-          },
-          "heading-sample": {
-            "type": "TypeSample",
-            "props": {
-              "text": "FIRED & STILL",
-              "variant": "heading",
-              "weight": "700"
-            }
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "editorial",
-              "label": "Editorial Hero"
-            }
-          },
-          "s-bottom": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "meta",
-              "tokens"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Split"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Editorial"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Links",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px · sharp"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Brutalist"
-                }
-              ]
-            }
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-bg",
-                  "value": "#F5EFE6"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#1B4F8A"
-                },
-                {
-                  "name": "--color-link-hover",
-                  "value": "#AD3E1A"
-                },
-                {
-                  "name": "--color-muted",
-                  "value": "#745E51"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#1A0E0A"
-                }
-              ]
-            }
-          },
-          "divider": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            }
-          },
-          "s-foot": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "body-sample",
-              "cta"
-            ]
-          },
-          "body-sample": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Literata · serif body — geometric grid, duotone image treatment.",
-              "variant": "caption"
-            }
-          },
-          "cta": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Theme",
-              "action": "apply-theme",
-              "date": "2026-12-14"
-            }
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-20"
+  "currentDate": "2026-12-21"
 }
