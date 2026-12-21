@@ -3,9 +3,25 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import DesignStackGrid from '../components/DesignStackGrid.astro';
 import { layoutInspirationSources } from '../data/layout-inspiration';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription = "A curated collection of design tools, references, and resources I use and recommend.";
 const headerImage = "/images/header-images/img-header-writing.webp";
+const designResourcesCanonicalUrl = absoluteUrl('/design-resources');
+const designResourcesPageJsonLd = buildWebPageJsonLd({
+  name: 'Design Resources',
+  description: pageDescription,
+  canonicalUrl: designResourcesCanonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Design Resources', item: designResourcesCanonicalUrl },
+]);
 
 /** Stack logos: cursor, replit, obsidian, excalidraw from Simple Icons (CC0); paper, Claude symbol, ghostly in src/assets/images/logos/stack/ (served as /images/logos/stack/). */
 const designStack = [
@@ -77,6 +93,8 @@ const resources = [
 ---
 
 <MainLayout title="Design Resources | David Hoang" description={pageDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(designResourcesPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Design Resources"
     image={headerImage}
