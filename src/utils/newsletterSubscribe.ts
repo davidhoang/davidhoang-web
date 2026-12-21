@@ -2,7 +2,7 @@ const SUBSTACK_FREE_SUBSCRIBE_URL = 'https://www.proofofconcept.pub/api/v1/free'
 
 export type NewsletterSubscribeResult =
   | { ok: true }
-  | { ok: false; errors: string[] };
+  | { ok: false; errors: string[]; code?: 'UPSTREAM_UNAVAILABLE' };
 
 function parseSubstackErrors(body: string): string[] {
   try {
@@ -23,14 +23,23 @@ export async function subscribeEmailToProofOfConcept(email: string): Promise<New
     return { ok: false, errors: ['Enter your email address.'] };
   }
 
-  const response = await fetch(SUBSTACK_FREE_SUBSCRIBE_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Accept: 'application/json, text/plain, */*',
-    },
-    body: new URLSearchParams({ email: normalized }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(SUBSTACK_FREE_SUBSCRIBE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        Accept: 'application/json, text/plain, */*',
+      },
+      body: new URLSearchParams({ email: normalized }),
+    });
+  } catch {
+    return {
+      ok: false,
+      errors: ['Something went wrong. Try again in a moment.'],
+      code: 'UPSTREAM_UNAVAILABLE',
+    };
+  }
 
   if (response.ok) {
     return { ok: true };
