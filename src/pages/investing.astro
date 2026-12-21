@@ -1,7 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { absoluteUrl, buildWebPageJsonLd } from '../utils/structuredData';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 
 const pageDescription =
   'Angel investor in design, AI, and creative tools — Visual Electric, Sublime, Galileo AI, and others.';
@@ -11,10 +16,15 @@ const investingPageJsonLd = buildWebPageJsonLd({
   description: pageDescription,
   canonicalUrl: investingCanonicalUrl,
 });
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Investing', item: investingCanonicalUrl },
+]);
 ---
 
 <MainLayout title="Investing | David Hoang" description={pageDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(investingPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader title="Investing" image="/images/highlights/img-highlights-proof-of-concept.webp" alt="Investing" />
   <div class="content-page content-page--compact-top investing-content container-narrow">
 

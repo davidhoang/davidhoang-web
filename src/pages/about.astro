@@ -3,10 +3,20 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import bioContent from '../content/bio.md?raw';
 import { siteBioMetaFirstPerson } from '../data/siteCopy';
-import { buildProfilePageJsonLd } from '../utils/structuredData';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildProfilePageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
 import { markdownToHtml } from '../utils/aboutBioMarkdown';
 
 const profilePageJsonLd = buildProfilePageJsonLd();
+const aboutCanonicalUrl = absoluteUrl('/about');
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'About', item: aboutCanonicalUrl },
+]);
 
 // Page metadata
 const pageDescription = siteBioMetaFirstPerson;
@@ -60,6 +70,7 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
 <MainLayout title="About" description={pageDescription} ogImage={ogImage} imageLedLcp>
   <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href="/bio.md" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="About"
     image="/images/header-images/img-about.webp"

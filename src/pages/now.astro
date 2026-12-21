@@ -5,7 +5,10 @@ import HomeViewer from '../components/homes/HomeViewer';
 import imgDavidNow from '../assets/images/img-david-now.webp';
 import buildingSimcityCover from '../assets/images/books/building-simcity.webp';
 import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
   buildNowPageJsonLd,
+  CANONICAL_SITE,
   NOW_LAST_UPDATED,
   NOW_LAST_UPDATED_LABEL,
 } from '../utils/structuredData';
@@ -14,10 +17,16 @@ import '../components/homes/homes.css';
 const pageDescription =
   'What David Hoang is focused on now — AI at Atlassian, Proof of Concept, agent experience, angel investing, and life in Palm Springs, San Francisco, and Sydney.';
 
+const nowCanonicalUrl = absoluteUrl('/now');
 const nowJsonLd = buildNowPageJsonLd({
   description: pageDescription,
   dateModified: NOW_LAST_UPDATED,
+  canonicalUrl: nowCanonicalUrl,
 });
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Now', item: nowCanonicalUrl },
+]);
 
 ---
 
@@ -27,6 +36,7 @@ const nowJsonLd = buildNowPageJsonLd({
   containerClass="container container-wide"
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(nowJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="Now"
     image={imgDavidNow}
