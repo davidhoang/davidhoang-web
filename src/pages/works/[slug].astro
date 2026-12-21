@@ -3,6 +3,12 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { workCaseStudies } from '../../data/workCaseStudies';
 import { resolveContentOgImage } from '../../utils/ogImage';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../../utils/structuredData';
 
 export function getStaticPaths() {
   return workCaseStudies.map((study) => ({
@@ -23,6 +29,17 @@ const ogImage = resolveContentOgImage({
   type: 'page',
   coverImage: study.heroImage,
 });
+const canonicalUrl = absoluteUrl(`/works/${study.slug}`);
+const caseStudyPageJsonLd = buildWebPageJsonLd({
+  name: study.title,
+  description: study.description,
+  canonicalUrl,
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Works', item: absoluteUrl('/works') },
+  { name: study.title, item: canonicalUrl },
+]);
 ---
 
 <MainLayout
@@ -31,6 +48,8 @@ const ogImage = resolveContentOgImage({
   ogImage={ogImage}
   disableContentMoodFilter
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(caseStudyPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title={study.title}
     image={study.heroImage}
