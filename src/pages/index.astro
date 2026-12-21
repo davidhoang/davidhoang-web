@@ -3,7 +3,8 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
-import { AnimatedPhilosophyGrid, AnimatedPortfolioGrid } from '../components/AnimatedSections';
+import { AnimatedPhilosophyGrid } from '../components/AnimatedSections';
+import { revealStagger } from '../utils/motion';
 import CardStackHeroLazy from '../components/CardStackHeroLazy';
 import { siteBioMetaThirdPerson } from '../data/siteCopy';
 import { absoluteUrl, buildWebPageJsonLd, PERSON_ID } from '../utils/structuredData';
@@ -60,8 +61,7 @@ const heroCards = homeHeroPlan.cards.map(card => card.id === 'atlassian'
   ? { ...card, heroImage: atlassianHero.src }
   : card);
 
-// Visible hero headline hydrates with the card island, so the document h1
-// has to be in this server markup.
+// Keep the document title distinct from the visible, server-rendered hero headline.
 const pageTitle = 'David Hoang — Designer, Investor & Builder';
 const pageDescription = siteBioMetaThirdPerson;
 const homeCanonicalUrl = absoluteUrl('/');
@@ -81,8 +81,7 @@ const philosophyItems = [
   { content: '<strong>Iteration over perfectionism.</strong> The number one way to be more productive is to reduce the iteration cycle.' },
 ];
 
-// Portfolio items data — images pre-optimized via astro:assets so the React
-// component just renders the resolved src/srcSet without re-deriving them.
+// Render the full grid at build time, including responsive image candidates.
 const portfolioItems = [
   {
     text: 'Sep 2024 ·',
@@ -113,6 +112,7 @@ const portfolioItems = [
     imageAlt: 'Proof of Concept newsletter branding and design layout',
   },
 ];
+const portfolioStagger = revealStagger(portfolioItems.length);
 ---
 
 <MainLayout
@@ -141,16 +141,41 @@ const portfolioItems = [
       client:visible
       aboutThumbnailSrc={dhWebOptimized.src}
       cards={heroCards}
-      lcpImageSrc={atlassianHero.src}
     />
   </section>
 
   <!-- Portfolio Section -->
   <section class="portfolio-section home-content-start" aria-labelledby="highlights-heading">
     <div class="home-section-header">
-      <h2 id="highlights-heading" class="home-section-heading text-heading">Selected work</h2>
+      <h2 id="highlights-heading" class="home-section-heading text-heading">Works</h2>
     </div>
-    <AnimatedPortfolioGrid items={portfolioItems} client:visible />
+    <div class="portfolio-grid" role="list" aria-label="Recent highlights and projects">
+      {portfolioItems.map(({ image, imageAlt, text, link, linkText }, index) => (
+        <div class="portfolio-content card" role="listitem" style={{ '--reveal-delay': `${index * portfolioStagger}s` }}>
+          <div class="portfolio-images img-frame">
+            <img
+              class="img-themed"
+              src={image.src}
+              srcset={image.srcSet}
+              sizes={image.sizes}
+              alt={imageAlt}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="portfolio-item-text">
+            <p class="text-body">
+              {text}{' '}
+              <a class="portfolio-card-link" href={link} target="_blank" rel="noopener noreferrer">
+                {linkText}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
   </section>
 
   <section class="design-philosophy" aria-labelledby="philosophy-heading">
@@ -160,7 +185,20 @@ const portfolioItems = [
 
   <!-- Full Newsletter Signup Section -->
   <section class="newsletter-section" aria-labelledby="newsletter-heading">
-    <SubstackSignup headingId="newsletter-heading" description="Weekly — design, technology, entrepreneurship." />
+    <SubstackSignup title="Newsletter" headingId="newsletter-heading" description="Subscribe to the weekly newsletter about design, technology, and entrepreneurship." />
   </section>
 
 </MainLayout>
+
+<script>
+  import { observerPool } from '../utils/observerPool';
+
+  document.addEventListener('astro:page-load', () => {
+    const grid = document.querySelector('.portfolio-grid');
+    if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stop = observerPool.observe(grid, (entry) => {
+      if (entry.isIntersecting) grid.setAttribute('data-revealed', '');
+    }, { once: true, rootMargin: '-24px' });
+    document.addEventListener('astro:before-swap', stop, { once: true });
+  });
+</script>

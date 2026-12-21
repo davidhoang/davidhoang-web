@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
-import { MotionConfig, useReducedMotion } from 'motion/react';
+import { MotionConfig } from 'motion/react';
+import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
 import { useSharedInView } from '../hooks/useSharedInView';
 import { cards as fallbackCards, resolveLayout } from './hero/types';
 import type { Card, HeroLayout, LayoutProps } from './hero/types';
@@ -28,6 +29,12 @@ const layoutComponents: Record<HeroLayout, React.ComponentType<LayoutProps>> = {
 interface CardStackHeroProps {
   aboutThumbnailSrc?: string;
   cards?: Card[];
+  preview?: React.ReactNode;
+}
+
+function readHeroLayout(): HeroLayout {
+  if (typeof window === 'undefined' || window.matchMedia(MQ_PHONE_MAX).matches) return 'stacked-fan';
+  return resolveLayout(document.documentElement.getAttribute('data-hero-layout'));
 }
 
 function openCardLink(link?: string) {
@@ -43,17 +50,16 @@ function openCardLink(link?: string) {
 export default function CardStackHero({
   aboutThumbnailSrc,
   cards: initialCards = fallbackCards,
-}: CardStackHeroProps = {}) {
+  preview,
+}: CardStackHeroProps) {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
   const [cardStyle, setCardStyle] = useState<string | null>(null);
-  // Match SSR first; the layout effect applies viewport/theme before paint.
-  const [heroLayout, setHeroLayout] = useState<HeroLayout>('stacked-fan');
+  const [heroLayout, setHeroLayout] = useState(readHeroLayout);
   const [cardPaletteRev, setCardPaletteRev] = useState(0);
   const [isLayoutReady, setIsLayoutReady] = useState(false);
   const [entranceKey, setEntranceKey] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotionPreference();
   const { ref: containerRef, isInView } = useSharedInView<HTMLDivElement>({
     threshold: 0.1,
     rootMargin: '50px',
@@ -61,6 +67,7 @@ export default function CardStackHero({
     enabled: !prefersReducedMotion,
     fallbackInView: true,
   });
+  const isLoaded = isLayoutReady && (isInView || prefersReducedMotion);
   const stableHoverRef = useRef(createStableCardHoverSetter(setHoveredCard));
   const onCardHover = useCallback((cardId: string | null) => {
     stableHoverRef.current.onCardHover(cardId);
@@ -73,16 +80,8 @@ export default function CardStackHero({
 
   const replayEntrance = useCallback(() => {
     setHasAnimatedIn(false);
-    setIsLoaded(false);
     setEntranceKey((key) => key + 1);
-    requestAnimationFrame(() => {
-      setIsLoaded(true);
-      window.setTimeout(
-        () => setHasAnimatedIn(true),
-        100 + initialCards.length * 80 + 500
-      );
-    });
-  }, [initialCards.length]);
+  }, []);
 
   // Apply viewport tier + layout before paint so mobile scale/height are correct
   // when cards become visible (avoids desktop-sized flash on phones).
@@ -99,8 +98,6 @@ export default function CardStackHero({
   // Daily theme: recolor hero cards from --color-link family; default theme keeps types.ts colors
   useEffect(() => {
     const bump = () => setCardPaletteRev((n) => n + 1);
-    bump();
-    const rafId = requestAnimationFrame(bump);
     const obs = new MutationObserver(bump);
     obs.observe(document.documentElement, {
       attributes: true,
@@ -108,15 +105,14 @@ export default function CardStackHero({
     });
     window.addEventListener('theme-changed', bump);
     return () => {
-      cancelAnimationFrame(rafId);
       obs.disconnect();
       window.removeEventListener('theme-changed', bump);
     };
   }, []);
 
   const displayCards: Card[] = useMemo(() => {
-    // Browser theme tokens are available only after the initial hydration render.
-    const themed = cardPaletteRev > 0 ? deriveHeroCardPalette(initialCards.length) : null;
+    // This component mounts on the client after the static preview.
+    const themed = deriveHeroCardPalette(initialCards.length);
     return initialCards.map((c, i) => {
       const color = themed?.[i] ?? c.color;
       const thumbnail = c.id === 'about' && aboutThumbnailSrc ? aboutThumbnailSrc : c.thumbnail;
@@ -138,8 +134,7 @@ export default function CardStackHero({
       // Normalize any legacy themes still emitting "glass" to "elevated".
       const rawCardStyle = root.getAttribute('data-card-style');
       setCardStyle(rawCardStyle === 'glass' ? 'elevated' : rawCardStyle);
-      const themeLayout = resolveLayout(root.getAttribute('data-hero-layout'));
-      setHeroLayout(mql.matches ? 'stacked-fan' : themeLayout);
+      setHeroLayout(readHeroLayout());
     };
 
     update();
@@ -159,28 +154,13 @@ export default function CardStackHero({
     };
   }, []);
 
-  // Shared observer pool defers hero entrance until the stack is on-screen.
-  // Reduced-motion skips observation and shows the settled layout immediately.
+  // The fan tracks its native animations directly. The other layouts use
+  // Motion's per-card spring targets and a shared interaction window.
   useEffect(() => {
-    if (!prefersReducedMotion) return;
-    setIsLoaded(true);
-    setHasAnimatedIn(true);
-  }, [prefersReducedMotion]);
-
-  // Trigger entrance animation after in view and layout is sized for viewport
-  useEffect(() => {
-    if (!isInView || !isLayoutReady) return;
-
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    const completeTimer = setTimeout(
-      () => setHasAnimatedIn(true),
-      100 + initialCards.length * 80 + 500,
-    );
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(completeTimer);
-    };
-  }, [isInView, isLayoutReady, initialCards.length]);
+    if (heroLayout === 'stacked-fan' || !isLoaded || prefersReducedMotion) return;
+    const timer = window.setTimeout(() => setHasAnimatedIn(true), initialCards.length * 80 + 500);
+    return () => window.clearTimeout(timer);
+  }, [heroLayout, isLoaded, prefersReducedMotion, initialCards.length, entranceKey]);
 
   const handleCardClick = (_cardId: string, link?: string) => {
     stableHoverRef.current.cancelPendingClear();
@@ -190,34 +170,35 @@ export default function CardStackHero({
 
   const LayoutComponent = layoutComponents[heroLayout];
 
+  // Keep the full first-paint frame in place while a themed layout loads.
   return (
-    <HeroDialProvider onReplayEntrance={replayEntrance}>
-    <MotionConfig reducedMotion="user">
-    <div
-      className={`card-stack-hero card-stack-hero--${heroLayout}${isLayoutReady ? ' card-stack-hero--layout-ready' : ''}`}
-      ref={containerRef}
-    >
-      <div className="card-stack-container">
-        <header className="card-stack-hero__intro">
-          <HeroTitle hasSelection={false} isVisible={isLoaded} />
-        </header>
-        <Suspense fallback={null}>
-          <LayoutComponent
-            key={entranceKey}
-            cards={displayCards}
-            selectedCard={null}
-            hoveredCard={hoveredCard}
-            isLoaded={isLoaded}
-            hasAnimatedIn={hasAnimatedIn}
-            cardStyle={cardStyle}
-            onCardClick={handleCardClick}
-            onCardDismiss={() => {}}
-            onCardHover={onCardHover}
-          />
-        </Suspense>
-      </div>
-    </div>
-    </MotionConfig>
-    </HeroDialProvider>
+    <Suspense fallback={preview}>
+      <HeroDialProvider onReplayEntrance={replayEntrance}>
+        <MotionConfig reducedMotion="user">
+          <div
+            className={`card-stack-hero card-stack-hero--${heroLayout}${isLayoutReady ? ' card-stack-hero--layout-ready' : ''}`}
+            ref={containerRef}
+          >
+            <div className="card-stack-container">
+              <header className="card-stack-hero__intro">
+                <HeroTitle />
+              </header>
+              <LayoutComponent
+                key={entranceKey}
+                cards={displayCards}
+                selectedCard={null}
+                hoveredCard={hoveredCard}
+                isLoaded={isLoaded}
+                hasAnimatedIn={prefersReducedMotion || hasAnimatedIn}
+                cardStyle={cardStyle}
+                onCardClick={handleCardClick}
+                onCardDismiss={() => {}}
+                onCardHover={onCardHover}
+              />
+            </div>
+          </div>
+        </MotionConfig>
+      </HeroDialProvider>
+    </Suspense>
   );
 }

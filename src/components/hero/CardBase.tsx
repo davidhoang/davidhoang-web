@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { type Card, cardHasHeroLayout } from './types';
+import { CardCopy, HeroCardFace } from './CardFace';
 import { HeroCardShaderDeferred } from './HeroCardShaderDeferred';
 
 interface CardBaseProps {
@@ -27,35 +28,6 @@ function videoMimeType(src: string): string | undefined {
   if (lower.endsWith('.mp4')) return 'video/mp4';
   if (lower.endsWith('.mov')) return 'video/quicktime';
   return undefined;
-}
-
-function CardCopy({ card }: { card: Card }) {
-  switch (card.variant) {
-    case 'spotlight':
-      return (
-        <>
-          <p className="card-editorial-label">{card.eyebrow}</p>
-          <h2 className="card-title">{card.title}</h2>
-          {card.subtitle && <p className="card-subtitle">{card.subtitle}</p>}
-          <p className="card-editorial-summary">{card.summary}</p>
-        </>
-      );
-    case 'feature':
-      return (
-        <>
-          <p className="card-editorial-label">{card.kicker}</p>
-          <h2 className="card-title">{card.title}</h2>
-          {card.subtitle && <p className="card-subtitle">{card.subtitle}</p>}
-        </>
-      );
-    case 'brief':
-      return (
-        <>
-          <p className="card-editorial-label">{card.label}</p>
-          <h2 className="card-title">{card.title}</h2>
-        </>
-      );
-  }
 }
 
 function CardHeroMedia({
@@ -188,45 +160,48 @@ export function CardBaseContent({
 }: CardBaseProps) {
   if (cardHasHeroLayout(card)) {
     return (
-      <div className={`card-hero-body card-hero-body--${card.variant}`}>
-        {isGlass && (
-          <div className="card-glass-overlay" style={{ backgroundColor: card.color }} />
-        )}
-        <CardHeroMedia card={card} isHeroMediaActive={isHeroMediaActive} />
-        <div className={`card-unified-panel card-presentation--${card.variant}`}>
-          <CardCopy card={card} />
-          <AnimatePresence>
-            {isSelected && (
-              <motion.div
-                className="card-unified-details"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-              >
-                <p className="card-description">{card.description}</p>
-                {card.link && (
-                  <div className="card-links">
-                    <a
-                      href={card.link}
-                      className="card-link card-link--primary"
-                      target={card.link.startsWith('http') ? '_blank' : undefined}
-                      rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      onClick={onLinkClick}
-                    >
-                      {card.linkText || 'Learn more'}
-                      <LinkChevron />
-                      {card.link.startsWith('http') ? (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      ) : null}
-                    </a>
-                  </div>
-                )}
-              </motion.div>
+      <HeroCardFace
+        card={card}
+        media={
+          <>
+            {isGlass && (
+              <div className="card-glass-overlay" style={{ backgroundColor: card.color }} />
             )}
-          </AnimatePresence>
-        </div>
-      </div>
+            <CardHeroMedia card={card} isHeroMediaActive={isHeroMediaActive} />
+          </>
+        }
+      >
+        <AnimatePresence>
+          {isSelected && (
+            <motion.div
+              className="card-unified-details"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+            >
+              <p className="card-description">{card.description}</p>
+              {card.link && (
+                <div className="card-links">
+                  <a
+                    href={card.link}
+                    className="card-link card-link--primary"
+                    target={card.link.startsWith('http') ? '_blank' : undefined}
+                    rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    onClick={onLinkClick}
+                  >
+                    {card.linkText || 'Learn more'}
+                    <LinkChevron />
+                    {card.link.startsWith('http') ? (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    ) : null}
+                  </a>
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </HeroCardFace>
     );
   }
 

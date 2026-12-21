@@ -22,8 +22,8 @@ describe('Home hero card shader bundle (PCD-143)', () => {
 
   it('defers CardStackHero + motion until after LCP and idle', () => {
     const lazy = readFileSync(join(process.cwd(), 'src/components/CardStackHeroLazy.tsx'), 'utf8');
-    expect(lazy).toMatch(/afterLcpOrTimeout/);
-    expect(lazy).toMatch(/scheduleIdleWork/);
+    expect(lazy).toContain('afterLcpOrTimeout(loadHero, 0)');
+    expect(lazy).toContain('scheduleIdleWork(loadHero)');
     expect(lazy).toMatch(/import\('\.\/CardStackHero'\)/);
     expect(lazy).not.toMatch(/\blazy\s*\(/);
     expect(lazy).not.toMatch(/\bSuspense\b/);
@@ -31,6 +31,8 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     const config = readFileSync(join(process.cwd(), 'astro.config.mjs'), 'utf8');
     const heroChunk = config.match(/'hero-components',\s*\[([\s\S]*?)\],/)?.[1] ?? '';
     expect(heroChunk).not.toMatch(/CardStackHeroLazy\.tsx/);
+    expect(heroChunk).not.toMatch(/'src\/components\/hero\/HeroTitle\.tsx'/);
+    expect(heroChunk).not.toContain('CardFace.tsx');
     expect(config).toMatch(/'lcp-defer'/);
   });
 
@@ -77,17 +79,18 @@ describe('Home hero card shader bundle (PCD-143)', () => {
     expect(shaderPreloads).toEqual([]);
   });
 
-  it('keeps paper-shaders out of the homepage island entry static graph', () => {
+  it('keeps the deferred deck, motion and shaders out of every homepage script entry', () => {
     const astroDir = join(process.cwd(), 'dist/client/_astro');
     if (!existsSync(astroDir)) return;
 
-    const indexIsland = readdirSync(astroDir).find(
+    const entries = readdirSync(astroDir).filter(
       (name) => name.startsWith('index.astro_astro_type_script_index_0_lang.') && name.endsWith('.js'),
     );
-    expect(indexIsland).toBeTruthy();
-
-    const source = readFileSync(join(astroDir, indexIsland!), 'utf8');
-    expect(source).not.toMatch(/paper-shaders\./);
-    expect(source).not.toMatch(/HeroCardShaderPattern/);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      const source = readFileSync(join(astroDir, entry), 'utf8');
+      expect(source).not.toMatch(/from"\.\/(?:hero-components|motion)/);
+      expect(source).not.toMatch(/paper-shaders\.|HeroCardShaderPattern/);
+    }
   });
 });

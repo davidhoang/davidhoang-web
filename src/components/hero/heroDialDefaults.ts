@@ -162,9 +162,9 @@ export const heroDialDefaults: HeroDialValues = {
     },
     entrance: {
       initialScale: 0.94,
-      staggerDelay: 0.08,
-      stiffness: 80,
-      damping: 16,
+      staggerDelay: 0.045,
+      stiffness: 120,
+      damping: 20,
       settleStiffness: 190,
       settleDamping: 24,
     },

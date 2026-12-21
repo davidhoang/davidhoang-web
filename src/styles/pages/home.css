@@ -154,6 +154,7 @@
 }
 
 .portfolio-content {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -161,6 +162,16 @@
   height: 100%;
   box-sizing: border-box;
   overflow: clip;
+  transition:
+    translate var(--duration-slower) var(--ease-inertia-smooth) var(--reveal-delay),
+    border-color var(--duration-slow) var(--ease-inertia),
+    background-color var(--duration-slow) var(--ease-inertia);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-grid:not([data-revealed]) .portfolio-content {
+    translate: 0 var(--spacing-sm);
+  }
 }
 
 .portfolio-item-text p {
@@ -174,14 +185,53 @@
   color: var(--color-link);
 }
 
+/* Keep one native link and extend its hit area across the image and card padding. */
+.portfolio-content .portfolio-card-link {
+  position: static;
+  background: transparent;
+}
+
+.portfolio-content .portfolio-card-link::before {
+  display: none;
+}
+
+.portfolio-content .portfolio-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  z-index: 1;
+}
+
+.portfolio-content .portfolio-card-link:focus-visible {
+  outline: none;
+}
+
+.portfolio-content .portfolio-card-link:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
+}
+
+@media (hover: hover) {
+  .portfolio-content:hover {
+    border-color: color-mix(in srgb, var(--color-link) 18%, var(--color-border));
+    background-color: color-mix(in srgb, var(--color-link) 3%, var(--color-card-bg));
+  }
+}
+
 .portfolio-images {
   width: 100%;
   overflow: hidden;
   aspect-ratio: 16 / 10;
 }
 
-/* PCD-127: global lazy-load fade starts at opacity:0; portfolio cards SSR before
-   hydration and looked like empty gray slabs inside fixed-aspect frames. */
+/* Show images as soon as they're decoded, without a second lazy-load fade. */
 .portfolio-section .portfolio-images :is(img, picture img)[loading='lazy'] {
   opacity: var(--image-opacity, 1);
   animation: none;

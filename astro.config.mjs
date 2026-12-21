@@ -19,7 +19,7 @@ const MANUAL_CHUNKS = [
   // Vendor packages first — keep them free of app-component cycles.
   ['react-vendor', ['node_modules/react/', 'node_modules/react-dom/', 'node_modules/scheduler/']],
   // careerOdysseyLazy anchors Vite's shared import() helper off career-components; keep chunk early.
-  ['lcp-defer', ['src/utils/deferUntilAfterLcp.ts', 'src/components/careerOdysseyLazy.ts']],
+  ['lcp-defer', ['src/utils/deferUntilAfterLcp.ts', 'src/utils/observerPool.ts', 'src/components/careerOdysseyLazy.ts']],
   // Reached only through dynamic imports, from the /now homes island and the
   // /experiments/greco-diorama island. Scene modules belong here too: left in a
   // page chunk they would statically link this bundle and defeat the boundary.
@@ -42,6 +42,8 @@ const MANUAL_CHUNKS = [
   ['paper-shaders', ['node_modules/@paper-design/shaders-react/', 'node_modules/@paper-design/shaders/']],
   // Navigation imports this on every page; keep it out of hero-components or the motion chunk loads site-wide.
   ['viewport-capabilities', ['src/utils/viewport-capabilities.ts', 'src/utils/breakpoints.ts']],
+  // Shared with the server preview and loaded before motion.
+  ['hero-headline', ['src/components/hero/HeroTitle.tsx', 'src/components/hero/CardFace.tsx']],
   ['career-components', ['src/components/CareerOdysseyWrapper.tsx']],
   [
     'hero-components',
@@ -50,7 +52,6 @@ const MANUAL_CHUNKS = [
       // CardStackHeroLazy stays out — island entry must not pull hero-components until after LCP.
       'src/components/hero/types.ts',
       'src/components/hero/CardBase.tsx',
-      'src/components/hero/HeroTitle.tsx',
       'src/components/hero/layouts/StackedFanLayout.tsx',
       // HeroImageShader stays out — heroImageShaderMount lazy-loads it and must not
       // pull CardStackHero / motion onto every page.

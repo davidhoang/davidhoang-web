@@ -1,46 +1,21 @@
-import { motion } from 'motion/react';
-import { rotatingRoles } from './types';
-
-interface HeroTitleProps {
-  hasSelection: boolean;
-  className?: string;
-  /** When false, headline stays slightly below and transparent until hero is ready */
-  isVisible?: boolean;
-}
-
-export function HeroTitle({ hasSelection, className, isVisible = true }: HeroTitleProps) {
-  const role = rotatingRoles[0];
-  const roleAriaLabel = role.link.startsWith('http')
-    ? `${role.label} — Proof of Concept newsletter (opens in new tab)`
-    : `${role.label} — Investing (opens in new tab)`;
-
+/** Shared by the server preview and interactive deck; never waits for motion. */
+export function HeroTitle() {
   return (
-    <motion.h2
-      className={`hero-title ${className || ''}`}
-      initial={{ opacity: 0, y: 22 }}
-      animate={{
-        y: isVisible ? (hasSelection ? -30 : 0) : 22,
-        opacity: isVisible ? (hasSelection ? 0.6 : 1) : 0,
-      }}
-      transition={{
-        y: { type: 'spring', stiffness: 380, damping: 32 },
-        opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-      }}
-    >
+    <h2 className="hero-title">
       <span className="hero-title__line">David Hoang is a</span>
       <span className="hero-title__line">
         Designer and{' '}
         <a
-          href={role.link}
+          href="/investing"
           className="role-link link-highlighter"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={roleAriaLabel}
+          aria-label="Investor — Investing (opens in new tab)"
         >
-          {role.label}
+          Investor
         </a>
         .
       </span>
-    </motion.h2>
+    </h2>
   );
 }

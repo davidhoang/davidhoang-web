@@ -1,132 +1,82 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { afterLcpOrTimeout, scheduleIdleWork } from '../utils/deferUntilAfterLcp';
 import type { Card } from './hero/types';
+import { HeroCardFace } from './hero/CardFace';
+import { HeroTitle } from './hero/HeroTitle';
 
-const LCP_STILL_SRC = '/images/davidhoang-web-config-still.webp';
-const LCP_STILL_WIDTH = 600;
-const LCP_STILL_HEIGHT = 338;
-
-/** Mirror mobileHeroStack peek poses (first 4 cards) — duplicated to keep this island off hero-components. */
-const SKELETON_STACK = [
-  { x: 0, y: 0, rotation: 0, scale: 1 },
-  { x: 20, y: 12, rotation: 2.5, scale: 0.97 },
-  { x: -14, y: 24, rotation: -2, scale: 0.94 },
-  { x: 10, y: 34, rotation: 1.5, scale: 0.91 },
-] as const;
-
-// Skeleton placeholder that mirrors hero title + card stack footprint (reduces layout jump).
-// Front card includes a real LCP <img> so the preloaded still paints before React hydrates.
-const CardStackHeroSkeleton = ({ lcpImageSrc }: { lcpImageSrc?: string }) => (
-  <>
-    <div
-      className="card-stack-hero-skeleton"
-      role="status"
-      aria-busy="true"
-      aria-label="Loading hero section"
-    >
-      <div className="card-stack-hero-skeleton__inner">
-        <div className="card-stack-hero-skeleton__bar card-stack-hero-skeleton__bar--eyebrow" />
-        <div className="card-stack-hero-skeleton__bar card-stack-hero-skeleton__bar--title" />
-        <div className="card-stack-hero-skeleton__cards">
-          {SKELETON_STACK.map((pose, i) => (
+// Render the same face, crop and starting pose as the first card in the deal.
+// Keep motion, shaders and the rest of the deck out of the preview bundle.
+function CardStackHeroPreview({ card }: { card?: Card }) {
+  return (
+    <div className="card-stack-hero card-stack-hero--stacked-fan card-stack-hero-skeleton">
+      <div className="card-stack-container">
+        <header className="card-stack-hero__intro">
+          <HeroTitle />
+        </header>
+        <div className="cards-wrapper card-stack-hero-skeleton__cards" aria-hidden="true">
+          {card?.heroImage && (
             <div
-              key={i}
-              className={
-                i === 0
-                  ? 'card-stack-hero-skeleton__card card-stack-hero-skeleton__card--lcp'
-                  : 'card-stack-hero-skeleton__card'
-              }
-              style={{
-                opacity: 0.4 + i * 0.1,
-                transform: `translate(${pose.x}px, ${pose.y}px) rotate(${pose.rotation}deg) scale(${pose.scale})`,
-                zIndex: SKELETON_STACK.length - i,
-                animationDelay: `${i * 0.12}s`,
-              }}
+              className="hero-card card-has-hero-layout card-stack-hero-skeleton__card"
+              style={{ backgroundColor: card.color }}
             >
-              {i === 0 && lcpImageSrc ? (
-                <img
-                  className="card-stack-hero-skeleton__lcp-img"
-                  src={lcpImageSrc}
-                  alt=""
-                  width={LCP_STILL_WIDTH}
-                  height={LCP_STILL_HEIGHT}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              ) : null}
+              <HeroCardFace
+                card={card}
+                media={
+                  <div className="card-hero-image-wrap">
+                    <img
+                      className="card-hero-image"
+                      src={card.heroImageStill ?? card.heroImage}
+                      alt=""
+                      width={600}
+                      height={338}
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </div>
+                }
+              />
             </div>
-          ))}
+          )}
         </div>
+        <div className="card-stack-hero-skeleton__deck-space" aria-hidden="true" />
       </div>
     </div>
-  </>
-);
-
-interface CardStackHeroLazyProps {
-  aboutThumbnailSrc?: string;
-  cards?: Card[];
-  /** Preloaded config still — painted in the skeleton fallback for LCP. */
-  lcpImageSrc?: string;
+  );
 }
 
-export default function CardStackHeroLazy({
-  aboutThumbnailSrc,
-  cards,
-  lcpImageSrc = LCP_STILL_SRC,
-}: CardStackHeroLazyProps = {}) {
-  const [CardStackHero, setCardStackHero] = useState<ComponentType<CardStackHeroLazyProps> | null>(
-    null,
-  );
+type HeroComponent = typeof import('./CardStackHero').default;
+type CardStackHeroLazyProps = Omit<ComponentProps<HeroComponent>, 'preview'>;
+
+export default function CardStackHeroLazy({ aboutThumbnailSrc, cards }: CardStackHeroLazyProps) {
+  const [CardStackHero, setCardStackHero] = useState<HeroComponent | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    let cancelLcpWait: (() => void) | undefined;
-    let cancelIdle: (() => void) | undefined;
-
     const loadHero = () => {
-      if (cancelled) return;
       void import('./CardStackHero').then((mod) => {
         if (!cancelled) setCardStackHero(() => mod.default);
       });
     };
 
-    // Playwright UI regression runs many route loads against a dev server; idle
-    // callbacks can be starved on CI runners and never hydrate the hero in time.
-    const uiRegression =
-      typeof window !== 'undefined' && localStorage.getItem('dh-ui-regression') === '1';
-
-    if (uiRegression) {
+    // afterLcpOrTimeout already schedules idle work. Browsers without LCP
+    // observations can proceed at the first idle opportunity after visibility.
+    let cancel: (() => void) | undefined;
+    if (localStorage.getItem('dh-ui-regression') === '1') {
       loadHero();
-      return () => {
-        cancelled = true;
-      };
+    } else if (window.PerformanceObserver?.supportedEntryTypes?.includes('largest-contentful-paint')) {
+      cancel = afterLcpOrTimeout(loadHero, 0);
+    } else {
+      cancel = scheduleIdleWork(loadHero);
     }
-
-    cancelLcpWait = afterLcpOrTimeout(
-      () => {
-        if (cancelled) return;
-        cancelIdle = scheduleIdleWork(loadHero);
-      },
-      0,
-      6000,
-    );
 
     return () => {
       cancelled = true;
-      cancelLcpWait?.();
-      cancelIdle?.();
+      cancel?.();
     };
   }, []);
 
-  if (!CardStackHero) {
-    return <CardStackHeroSkeleton lcpImageSrc={lcpImageSrc} />;
-  }
+  const preview = <CardStackHeroPreview card={cards?.[0]} />;
+  if (!CardStackHero) return preview;
 
-  return (
-    <CardStackHero
-      aboutThumbnailSrc={aboutThumbnailSrc}
-      cards={cards}
-      lcpImageSrc={lcpImageSrc}
-    />
-  );
+  return <CardStackHero aboutThumbnailSrc={aboutThumbnailSrc} cards={cards} preview={preview} />;
 }
