@@ -1,18 +1,15 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { rssEntriesForFeed } from '../../../utils/rssFeed';
+import { rssTagFeedAtomSelfHref, writingTagsForRssFeed } from '../../../utils/rssTagFeed';
 import { renderRssMarkdownContent } from '../../../utils/rssContentHtml';
 import { RSS_TRAILING_SLASH, rssWritingItemPermalinks } from '../../../utils/rssFeedItems';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('writing');
+  const tags = writingTagsForRssFeed(allPosts, { production: import.meta.env.PROD });
 
-  const allTags = new Set();
-  allPosts.forEach((post) =>
-    (post.data.tags || []).forEach((tag) => allTags.add(tag))
-  );
-
-  return [...allTags].map((tag) => ({ params: { tag } }));
+  return tags.map((tag) => ({ params: { tag } }));
 }
 
 export async function GET(context) {
@@ -41,7 +38,7 @@ export async function GET(context) {
     customData: [
       `<language>en-us</language>`,
       `<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
-      `<atom:link href="${new URL(`rss/tag/${tag}.xml`, context.site)}" rel="self" type="application/rss+xml"/>`,
+      `<atom:link href="${rssTagFeedAtomSelfHref(context.site, tag)}" rel="self" type="application/rss+xml"/>`,
     ].join(''),
     xmlns: {
       atom: 'http://www.w3.org/2005/Atom',
