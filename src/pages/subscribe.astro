@@ -9,10 +9,7 @@ import {
   CANONICAL_SITE,
 } from '../utils/structuredData';
 import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
-import {
-  getProofOfConceptIssuesArchive,
-  mapProofOfConceptIssuesForCanvas,
-} from '../utils/proofOfConceptIssues';
+import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
 
 const pageDescription =
   'Proof of Concept — weekly newsletter on design, technology, and entrepreneurship. Free every Sunday.';
@@ -28,7 +25,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Subscribe', item: subscribeCanonicalUrl },
 ]);
 const pocArchive = getProofOfConceptIssuesArchive();
-const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
 ---
 
 <MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage}>
@@ -56,7 +52,22 @@ const pocCanvasIssues = mapProofOfConceptIssuesForCanvas(pocArchive);
               tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
             </p>
           </div>
-          <ProofOfConceptSubscribeCanvas client:visible issues={pocCanvasIssues} />
+          <ProofOfConceptSubscribeCanvas client:visible />
+          <details class="poc-canvas-issue-details">
+            <summary class="poc-canvas-issue-details__summary">
+              Browse issues by title (keyboard)
+            </summary>
+            <ul class="poc-canvas-issue-links">
+              {pocArchive.issues.map((issue) => (
+                <li>
+                  <a href={issue.url} target="_blank" rel="noopener noreferrer">
+                    {issue.title}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">

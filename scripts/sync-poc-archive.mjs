@@ -5,6 +5,7 @@
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { writePocCanvasPublicJson } from './write-poc-canvas-public-json.mjs';
 
 const ARCHIVE_ORIGIN = 'https://www.proofofconcept.pub/api/v1/archive';
 /** Substack dropped `limit`/`offset`; archive is cursor-paged with `order_by=display_date`. */
@@ -146,12 +147,14 @@ async function main() {
   };
   writeFileSync(OUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(`✓ Wrote ${issues.length} PoC issues with cover images → ${OUT_PATH}`);
+  writePocCanvasPublicJson();
 }
 
 main().catch((err) => {
   console.error(err);
   if (existsSync(OUT_PATH)) {
     console.warn(`⚠ ${FALLBACK_WARNING}`);
+    writePocCanvasPublicJson();
     process.exit(0);
   }
   process.exit(1);
