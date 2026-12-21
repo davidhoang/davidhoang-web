@@ -1,7 +1,9 @@
 import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  plugins: [react()],
   resolve: {
     alias: {
       'three-core': fileURLToPath(
@@ -9,7 +11,6 @@ export default defineConfig({
       ),
     },
   },
-  esbuild: { jsx: 'automatic' },
   test: {
     include: ['tests/**/*.test.{ts,mjs,js}', 'evals/**/EVAL.ts'],
     environment: 'node',
