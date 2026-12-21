@@ -1,12 +1,14 @@
 import type { DialConfig, EasingConfig } from 'dialkit';
 import { HERO_HOVER_EASE } from './cardHover';
-import type { HeroDialValues } from './heroDialDefaults';
+import { heroDialDefaults, type HeroDialValues } from './heroDialDefaults';
 
 const hoverTween: EasingConfig = {
   type: 'easing',
   duration: 0.32,
   ease: [...HERO_HOVER_EASE],
 };
+
+const fanEntrance = heroDialDefaults.stackedFan.entrance;
 
 /** DialKit panel config for home hero cards across all layouts. */
 export const heroDialConfig: DialConfig = {
@@ -45,10 +47,10 @@ export const heroDialConfig: DialConfig = {
     },
     entrance: {
       _collapsed: true,
-      initialScale: [0.94, 0.8, 1],
-      staggerDelay: [0.08, 0, 0.2],
-      stiffness: [80, 20, 300],
-      damping: [16, 5, 50],
+      initialScale: [fanEntrance.initialScale, 0.8, 1],
+      staggerDelay: [fanEntrance.staggerDelay, 0, 0.2, 0.005],
+      stiffness: [fanEntrance.stiffness, 20, 300],
+      damping: [fanEntrance.damping, 5, 50],
       settleStiffness: [190, 50, 500],
       settleDamping: [24, 5, 50],
     },

@@ -9,6 +9,7 @@ export default defineConfig({
       ),
     },
   },
+  esbuild: { jsx: 'automatic' },
   test: {
     include: ['tests/**/*.test.{ts,mjs,js}', 'evals/**/EVAL.ts'],
     environment: 'node',

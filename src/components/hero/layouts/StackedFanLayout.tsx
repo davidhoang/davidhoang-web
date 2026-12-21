@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useId, type CSSProperties } from 'react';
-import { motion } from 'motion/react';
+import { motion, spring } from 'motion/react';
 import { useReducedMotionPreference as useReducedMotion } from '../../../hooks/useReducedMotionPreference';
 import { type Card, type LayoutProps, cardHasHeroLayout, cardHasShaderSurface } from '../types';
 import { CardBaseContent } from '../CardBase';
@@ -66,6 +66,8 @@ interface FanCardProps {
   focusedIndex: number | null;
   isLoaded: boolean;
   hasAnimatedIn: boolean;
+  prefersReducedMotion: boolean;
+  pointerHoverMotion: boolean;
   isMobileStack: boolean;
   activeIndex: number;
   mobileDims: MobileHeroCardDimensions | null;
@@ -85,6 +87,8 @@ function FanCard({
   focusedIndex,
   isLoaded,
   hasAnimatedIn,
+  prefersReducedMotion,
+  pointerHoverMotion,
   isMobileStack,
   activeIndex,
   mobileDims,
@@ -100,15 +104,12 @@ function FanCard({
     () => mobileStackOffsetFromActive(index, activeIndex, cardCount),
     [index, activeIndex, cardCount]
   );
-  const layoutPosition = isMobileStack ? mobileStack.position : scaledPosition;
   const stackScale = isMobileStack ? mobileStack.position.scale : 1;
   const isFront = isMobileStack ? mobileStack.offset === 0 : true;
-  const prefersReducedMotion = useReducedMotion();
-  const pointerHoverMotion = usePointerHoverMotionEnabled();
   // Pointer/tilt gated for hybrid; keyboard focus lift stays enabled (see pointerHoverDisabled).
-  const hoverDisabled = Boolean(prefersReducedMotion) || isMobileStack;
+  const hoverDisabled = prefersReducedMotion || isMobileStack;
   const pointerHoverDisabled = !pointerHoverMotion;
-  const tilt = useHeroCardTilt(dial, isMobileStack || pointerHoverDisabled);
+  const tilt = useHeroCardTilt(dial, isMobileStack || pointerHoverDisabled || !hasAnimatedIn);
 
   const { phase, isFocused, clearPress, pointerHandlers } = useHeroCardInteraction({
     cardId: card.id,
@@ -135,10 +136,10 @@ function FanCard({
     hover: fan.hover,
   });
   const restPose = {
-    x: isLoaded ? (isMobileStack ? layoutPosition.x : fanPose.x) : 0,
-    y: isLoaded ? (isMobileStack ? layoutPosition.y : fanPose.y) : 0,
-    rotate: isLoaded ? (isMobileStack ? layoutPosition.rotation : fanPose.rotate) : 0,
-    scale: isLoaded ? stackScale : fan.entrance.initialScale,
+    x: isMobileStack ? mobileStack.position.x : fanPose.x,
+    y: isMobileStack ? mobileStack.position.y : fanPose.y,
+    rotate: isMobileStack ? mobileStack.position.rotation : fanPose.rotate,
+    scale: stackScale,
     opacity: 1,
   };
 
@@ -164,15 +165,12 @@ function FanCard({
     : cardCount - index;
 
   const interactionTransition = heroCardInteractionTransition({
-    hasAnimatedIn,
+    // CSS owns the initial deal. A press or swipe never inherits its stagger.
+    hasAnimatedIn: true,
     phase,
     index,
     isLoaded,
-    entrance: {
-      stiffness: fan.entrance.stiffness,
-      damping: fan.entrance.damping,
-      staggerDelay: fan.entrance.staggerDelay,
-    },
+    entrance: fan.entrance,
     interactionSpring: isMobileStack ? undefined : {
       stiffness: fan.entrance.settleStiffness,
       damping: fan.entrance.settleDamping,
@@ -188,19 +186,13 @@ function FanCard({
       aria-hidden={isMobileStack && !isFront ? true : undefined}
       style={{
         ...dimensionStyle,
+        ['--deal-delay' as string]: `${index * fan.entrance.staggerDelay}s`,
         backgroundColor: isGlass ? 'transparent' : card.color,
         rotateX: tilt.rotateX,
         rotateY: tilt.rotateY,
         transformPerspective: 900,
       }}
-      initial={prefersReducedMotion ? false : {
-        x: 0,
-        y: 0,
-        rotate: 0,
-        scale: fan.entrance.initialScale,
-        opacity: 1,
-        zIndex: baseZ,
-      }}
+      initial={false}
       animate={{ ...animatePose, zIndex: baseZ }}
       transition={{
         ...(prefersReducedMotion ? { duration: 0 } : interactionTransition),
@@ -242,7 +234,7 @@ function FanCard({
         card={card}
         isSelected={false}
         isGlass={isGlass}
-        isHeroMediaActive={isFocused || (isMobileStack && isFront)}
+        isHeroMediaActive={hasAnimatedIn && (isFocused || (isMobileStack && isFront))}
         onLinkClick={(e) => e.stopPropagation()}
       />
     </motion.div>
@@ -253,7 +245,6 @@ export default function StackedFanLayout({
   cards,
   hoveredCard,
   isLoaded,
-  hasAnimatedIn,
   cardStyle,
   onCardClick,
   onCardHover,
@@ -261,8 +252,10 @@ export default function StackedFanLayout({
   const dial = useHeroDial();
   const fan = dial.stackedFan;
   const isGlass = cardStyle === 'glass';
-  const [isMobileStack, setIsMobileStack] = useState(false);
-  const [mobileDims, setMobileDims] = useState<MobileHeroCardDimensions | null>(null);
+  const [mobileDims, setMobileDims] = useState<MobileHeroCardDimensions | null>(() =>
+    isMobileHeroViewport() ? readMobileHeroCardDimensions(window.innerWidth) : null
+  );
+  const isMobileStack = mobileDims !== null;
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, cards.findIndex(card => card.id === 'atlassian')));
   const [keyboardFocusedIndex, setKeyboardFocusedIndex] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -280,10 +273,31 @@ export default function StackedFanLayout({
   const deckRef = useRef<HTMLDivElement>(null);
   const deckId = useId();
 
+  // Motion holds the settled transforms. One sampled spring per deck lets
+  // the browser interpolate the deal without rewriting six styles per frame.
+  const { stiffness, damping, initialScale } = fan.entrance;
+  const dealSpring = useMemo(() => spring({
+    keyframes: [0, 1], stiffness, damping, restDelta: 0.001,
+  }).toString(), [stiffness, damping]);
+  const [hasAnimatedIn, setHasAnimatedIn] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (!isLoaded || hasAnimatedIn) return;
+    const animations = deckRef.current?.getAnimations?.({ subtree: true }).filter(
+      (animation) => 'animationName' in animation && animation.animationName === 'hero-card-deal'
+    ) ?? [];
+    // Also settles when animations are disabled or cancelled mid-deal.
+    let cancelled = false;
+    void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      if (!cancelled) setHasAnimatedIn(true);
+    });
+    return () => { cancelled = true; };
+  }, [isLoaded, hasAnimatedIn]);
+
   const syncMobileStack = useCallback(() => {
     const mobile = isMobileHeroViewport();
-    setIsMobileStack(mobile);
-    setMobileDims(mobile ? readMobileHeroCardDimensions(window.innerWidth) : null);
+    const next = mobile ? readMobileHeroCardDimensions(window.innerWidth) : null;
+    setMobileDims((prev) => prev?.width === next?.width ? prev : next);
   }, []);
 
   useLayoutEffect(() => {
@@ -378,7 +392,12 @@ export default function StackedFanLayout({
           });
         }}
         className={`cards-wrapper${isMobileStack ? ' cards-wrapper--mobile-stack' : ''}`}
-        style={wrapperStyle}
+        data-deal={hasAnimatedIn ? undefined : isLoaded ? 'running' : 'paused'}
+        style={{
+          ...wrapperStyle,
+          ['--deal-spring' as string]: dealSpring,
+          ['--deal-scale' as string]: initialScale,
+        }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -407,6 +426,8 @@ export default function StackedFanLayout({
             focusedIndex={focusedIndex}
             isLoaded={isLoaded}
             hasAnimatedIn={hasAnimatedIn}
+            pointerHoverMotion={pointerHoverMotion}
+            prefersReducedMotion={prefersReducedMotion}
             isMobileStack={isMobileStack}
             activeIndex={activeIndex}
             mobileDims={mobileDims}

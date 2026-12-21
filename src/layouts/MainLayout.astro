@@ -230,7 +230,7 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     {/* Set viewport tier before paint — drives mobile-enhancements.css and hero scale */}
     <script is:inline>
-      {`(function () {
+      (function () {
         function syncViewportTier() {
           var w = window.innerWidth;
           var viewportTier = w <= 480 ? 'compact' : w <= 767 ? 'mobile' : w <= 1024 ? 'tablet' : w <= 1366 ? 'tablet-wide' : 'desktop';
@@ -247,7 +247,7 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
         }
         syncViewportTier();
         window.__syncViewportTier = syncViewportTier;
-      })();`}
+      })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

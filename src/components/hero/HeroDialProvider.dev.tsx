@@ -1,12 +1,11 @@
-import { useMemo, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import { heroDialConfig, type HeroDialParams } from './heroDialConfig';
 import { heroDialDefaults, type HeroDialValues } from './heroDialDefaults';
-import { HeroDialContext } from './heroDialContext';
 
-interface HeroDialProviderInnerProps {
-  children: ReactNode;
+interface HeroDialControlsProps {
+  onChange: (values: HeroDialValues) => void;
   onReplayEntrance?: () => void;
 }
 
@@ -14,7 +13,7 @@ function finiteOr<T extends number>(value: T | undefined | null, fallback: T): T
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
-export function HeroDialProviderInner({ children, onReplayEntrance }: HeroDialProviderInnerProps) {
+export default function HeroDialControls({ onChange, onReplayEntrance }: HeroDialControlsProps) {
   // Dev-only panel (also gated by HeroDialProvider + DialRoot productionEnabled).
   // A new panel id also resets HMR's in-memory tuning; older presets stay saved.
   const params = useDialKit('Home cards', heroDialConfig, {
@@ -99,15 +98,7 @@ export function HeroDialProviderInner({ children, onReplayEntrance }: HeroDialPr
     };
   }, [params]);
 
-  return (
-    <HeroDialContext.Provider value={values}>
-      {children}
-      <DialRoot
-        position="bottom-right"
-        defaultOpen
-        theme="system"
-        productionEnabled={false}
-      />
-    </HeroDialContext.Provider>
-  );
+  useLayoutEffect(() => onChange(values), [onChange, values]);
+
+  return <DialRoot position="bottom-right" defaultOpen theme="system" productionEnabled={false} />;
 }
