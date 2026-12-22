@@ -112,6 +112,12 @@
       ]
     },
     {
+      "source": "/data/poc-canvas-issues.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
       "source": "/home-hero-history.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=60, must-revalidate" }
