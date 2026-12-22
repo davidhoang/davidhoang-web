@@ -455,59 +455,66 @@ const showHeader = showTitle || Boolean(description?.trim());
     }
   }
 
-  function resetSignup(form: HTMLFormElement) {
+  const pendingSignups = new WeakMap<HTMLFormElement, AbortController>();
+
+  function setSubmitting(form: HTMLFormElement, busy: boolean) {
     const button = form.querySelector<HTMLButtonElement>('.subscribe-button');
-    button?.classList.remove('is-loading');
-    if (button) button.disabled = false;
-    form.removeAttribute('aria-busy');
-    setSignupFeedback(form, '', '');
+    const email = form.querySelector<HTMLInputElement>('input[name="email"]');
+    button?.classList.toggle('is-loading', busy);
+    if (button) button.disabled = busy;
+    if (email) email.readOnly = busy;
+    if (busy) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
   }
 
   function initSignups(options: { forceReset?: boolean } = {}) {
     const forceReset = options.forceReset ?? false;
     document.querySelectorAll<HTMLFormElement>('form[data-substack-signup]').forEach((form) => {
-      const submitting = form.getAttribute('aria-busy') === 'true';
-      // Late astro:page-load / pageshow must not clear in-flight submit feedback.
-      if (forceReset || !submitting) {
-        resetSignup(form);
+      if (forceReset) {
+        pendingSignups.get(form)?.abort();
+        pendingSignups.delete(form);
+        setSubmitting(form, false);
+        setSignupFeedback(form, '', '');
       }
       if (form.dataset.initialized === 'true') return;
+      const emailField = form.querySelector<HTMLInputElement>('input[name="email"]');
+      if (!emailField) return;
+      emailField.addEventListener('input', () => setSignupFeedback(form, '', ''));
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        form.setAttribute('aria-busy', 'true');
+        if (pendingSignups.has(form)) return;
+        const request = new AbortController();
+        pendingSignups.set(form, request);
+        setSubmitting(form, true);
         setSignupFeedback(form, 'Submitting…', '');
-        const button = form.querySelector<HTMLButtonElement>('.subscribe-button');
-        button?.classList.add('is-loading');
-        if (button) button.disabled = true;
-
-        const emailField = form.querySelector<HTMLInputElement>('input[name="email"]');
-        const email = emailField?.value ?? '';
-        reportAgentEvent(buildNewsletterSubmitEvent('attempted'));
 
         try {
+          reportAgentEvent(buildNewsletterSubmitEvent('attempted'));
           const response = await fetch(form.action, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ email }),
+            body: JSON.stringify({ email: emailField.value }),
+            signal: request.signal,
           });
           const payload = (await response.json()) as { ok?: boolean; errors?: string[] };
+          if (request.signal.aborted) return;
 
           if (response.ok && payload.ok) {
             setSignupFeedback(form, 'Check your inbox to confirm your subscription.', 'success');
-            if (emailField) emailField.value = '';
+            emailField.value = '';
           } else {
-            const errors = payload.errors?.filter(Boolean);
-            const message =
-              errors?.[0] ??
-              (errors?.length ? errors.join('. ') : 'Something went wrong. Try again in a moment.');
+            const message = payload.errors?.find(Boolean) || 'Something went wrong. Try again in a moment.';
             setSignupFeedback(form, message, 'error');
           }
         } catch {
-          setSignupFeedback(form, 'Something went wrong. Try again in a moment.', 'error');
+          if (!request.signal.aborted) {
+            setSignupFeedback(form, 'Something went wrong. Try again in a moment.', 'error');
+          }
         } finally {
-          button?.classList.remove('is-loading');
-          if (button) button.disabled = false;
-          form.removeAttribute('aria-busy');
+          if (pendingSignups.get(form) === request) {
+            pendingSignups.delete(form);
+            setSubmitting(form, false);
+          }
         }
       });
       form.dataset.initialized = 'true';

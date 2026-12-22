@@ -1,4 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import tasteCover from '../assets/images/blog/2023/2023-02-12-taste-cover.webp';
+import agentsCover from '../assets/images/blog/2026/img-2026-04-12-formlessness-cover.webp';
+import buildingCover from '../assets/images/blog/img-181-cover@2x.webp';
 import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -25,135 +29,155 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Subscribe', item: subscribeCanonicalUrl },
 ]);
 const pocArchive = getProofOfConceptIssuesArchive();
+const recommendedIssues = [
+  {
+    title: 'The role of taste (and what it means)',
+    href: '/writing/the-role-of-taste-and-what-it-means',
+    cover: tasteCover,
+    note: 'What designers can learn from Rick Rubin.',
+  },
+  {
+    title: 'The formlessness of AI agents',
+    href: '/writing/the-formlessness-of-ai-agents',
+    cover: agentsCover,
+    note: 'What comes after chat?',
+  },
+  {
+    title: 'Building your designs',
+    href: '/writing/building-your-designs',
+    cover: buildingCover,
+    note: 'What a rough iPhone prototype taught my team.',
+  },
+];
 ---
 
 <MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(subscribePageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
+    class="subscribe-cover"
     title="Subscribe"
-    image="/images/header-images/img-header-subscribe.webp"
-    alt="Subscribe to Proof of Concept"
+    image={ogImage}
+    alt="Interface sketches spread across a table"
   />
-  <div class="container container-narrow subscribe-page">
-    <div class="subscribe-page__stack">
-      <header class="subscribe-page__intro">
-        <h2 class="subscribe-page__title">Proof of Concept</h2>
-        <p class="subscribe-page__lead">Weekly notes on design, tech, and building. Free every Sunday.</p>
-      </header>
-      {pocArchive.count > 0 && (
-        <section class="subscribe-poc-canvas" aria-labelledby="subscribe-poc-canvas-title">
-          <div class="subscribe-poc-canvas__copy">
-            <h3 class="subscribe-poc-canvas__title" id="subscribe-poc-canvas-title">
-              Illustrated issues
-            </h3>
-            <p class="subscribe-poc-canvas__lede">
-              {pocArchive.count} recent Proof of Concept posts with cover art — drag or scroll the canvas, then
-              tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
-            </p>
-          </div>
-          <ProofOfConceptSubscribeCanvas client:visible />
-          <details class="poc-canvas-issue-details">
-            <summary class="poc-canvas-issue-details__summary">
-              Browse issues by title (keyboard)
-            </summary>
-            <ul class="poc-canvas-issue-links">
-              {pocArchive.issues.map((issue) => (
-                <li>
-                  <a href={issue.url} target="_blank" rel="noopener noreferrer">
-                    {issue.title}
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </section>
-      )}
-      <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">
-        <h3 class="subscribe-page__panel-title" id="subscribe-form-title">Email</h3>
-        <SubstackSignup showTitle={false} description="" compact />
+  <div class="container-narrow subscribe-page">
+    <section class="content-page__intro" aria-labelledby="newsletter-heading">
+      <SubstackSignup
+        headingId="newsletter-heading"
+        description="A free Sunday letter about design, technology, and building software."
+      />
+    </section>
+
+    <section class="content-page__section" aria-labelledby="recommended-heading">
+      <h2 id="recommended-heading">Three issues to try</h2>
+      <ul class="content-page__list" role="list">
+        {recommendedIssues.map((issue) => (
+          <li>
+            <a class="issue-pick" href={issue.href}>
+              <Image src={issue.cover} alt="" width={224} loading="lazy" decoding="async" />
+              <span>
+                <strong>{issue.title}</strong>
+                <span class="content-page__list-note">{issue.note}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {pocArchive.count > 0 && (
+      <section class="content-page__section subscribe-poc-canvas" aria-labelledby="subscribe-poc-canvas-title">
+        <h2 id="subscribe-poc-canvas-title">Illustrated archive</h2>
+        <p class="subscribe-poc-canvas__lede">Drag to explore the covers. Select one to read on Substack.</p>
+        <ProofOfConceptSubscribeCanvas client:visible />
+        <details class="poc-canvas-issue-details">
+          <summary class="poc-canvas-issue-details__summary">
+            Browse all {pocArchive.count} issues by title
+          </summary>
+          <ul class="poc-canvas-issue-links">
+            {pocArchive.issues.map((issue) => (
+              <li>
+                <a href={issue.url} target="_blank" rel="noopener noreferrer">
+                  {issue.title}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
-    </div>
+    )}
   </div>
 </MainLayout>
 
 <style>
+  :global(.subscribe-cover) {
+    --hero-height: min(38svh, 24rem);
+    --hero-height-mobile: 30svh;
+    --section-spacing: var(--spacing-xl);
+  }
+  @media (max-width: 767px) {
+    :global(#main-content .subscribe-cover .page-header__hero) {
+      min-height: 12rem;
+    }
+  }
   .subscribe-page {
-    padding-bottom: clamp(3rem, 8vw, 5rem);
+    margin-inline: auto;
+    padding-bottom: var(--daily-theme-fab-block-reserve);
   }
-  .subscribe-page__stack {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2rem, 5vw, 3rem);
-  }
-  .subscribe-page__intro {
-    padding-top: 0.25rem;
-  }
-  .subscribe-page__title {
-    margin: 0 0 var(--spacing-md);
-    font-size: clamp(1.35rem, 2.8vw, 1.75rem);
-    font-weight: var(--heading-weight, 600);
-    line-height: 1.25;
-    letter-spacing: var(--heading-letter-spacing, -0.02em);
-    color: var(--color-text);
-    max-width: 28ch;
-  }
-  .subscribe-page__lead {
-    margin: 0;
-    font-size: var(--body-size);
-    line-height: 1.65;
-    color: var(--color-muted);
-    max-width: 52ch;
-  }
-  .subscribe-page__panel {
-    background: var(--color-card-bg, var(--color-bg));
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg, 12px);
-    padding: clamp(1.5rem, 4vw, 2.25rem);
-    box-shadow: var(--card-shadow, 0 1px 0 color-mix(in srgb, var(--color-text) 6%, transparent));
-  }
-  .subscribe-page__panel-title {
-    margin: 0 0 calc(var(--spacing-xs) + 0.1rem);
-    font-size: var(--prose-size);
-    font-weight: 600;
-    color: var(--color-text);
-  }
-  .subscribe-page__panel-hint {
-    margin: 0 0 var(--spacing-lg);
-    font-size: var(--text-caption-size);
-    line-height: 1.5;
-    color: var(--color-muted);
-    max-width: 42ch;
-  }
-  /* Form block: no top rule inside the card; compact variant already scales type */
-  .subscribe-page__panel :global(.substack-signup) {
+  .subscribe-page :global(.substack-signup) {
     border-top: none;
     padding: 0;
   }
-  .subscribe-poc-canvas {
-    display: flex;
-    flex-direction: column;
+  .subscribe-page :global(.signup-header) {
+    margin-bottom: var(--spacing-lg);
+  }
+  .subscribe-page .content-page__list,
+  .subscribe-page .content-page__list > li {
+    padding-inline-start: 0;
+  }
+  .subscribe-page .issue-pick {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 20vw, 7rem) 1fr;
+    align-items: center;
     gap: var(--spacing-md);
-    margin-inline: calc(50% - 50vw);
-    width: 100vw;
-    max-width: 100vw;
-    padding-inline: max(var(--spacing-sm), env(safe-area-inset-left, 0px))
-      max(var(--spacing-sm), env(safe-area-inset-right, 0px));
+    padding-block: var(--spacing-sm);
+    line-height: 1.3;
+    border: 0;
   }
-  .subscribe-poc-canvas__copy {
-    max-width: var(--container-narrow, 42rem);
-    margin-inline: auto;
-    padding-inline: var(--spacing-sm);
+  .issue-pick::before,
+  .issue-pick::after {
+    content: none;
   }
-  .subscribe-poc-canvas__title {
-    margin: 0 0 var(--spacing-xs);
-    font-size: var(--prose-size);
-    font-weight: 600;
-    color: var(--color-text);
+  .issue-pick img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+  .issue-pick strong {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-color: var(--color-border);
+  }
+  @media (hover: hover) {
+    .issue-pick:hover strong {
+      text-decoration-color: currentColor;
+    }
+  }
+  .issue-pick .content-page__list-note {
+    font-size: var(--text-ui-size);
+    font-weight: var(--body-weight);
+  }
+  @media (max-width: 480px) {
+    .subscribe-page .issue-pick {
+      align-items: start;
+    }
+    .issue-pick .content-page__list-note {
+      font-size: var(--text-caption-size);
+    }
   }
   .subscribe-poc-canvas__lede {
-    margin: 0;
+    margin: 0 0 var(--spacing-md);
     font-size: var(--text-ui-size);
     line-height: 1.55;
     color: var(--color-muted);
@@ -162,6 +186,8 @@ const pocArchive = getProofOfConceptIssuesArchive();
   /* Stage markup lives in the React island — :global so Astro-scoped CSS still applies. */
   .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage) {
     position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
     height: clamp(22rem, 62vh, 40rem);
     border-block: 1px solid var(--color-border);
     background: var(--color-bg);
@@ -197,6 +223,11 @@ const pocArchive = getProofOfConceptIssuesArchive();
     letter-spacing: normal;
     color: var(--color-text);
   }
+  @media (max-width: 767px) {
+    .subscribe-poc-canvas :global([data-grid-item-id]) {
+      min-width: 42vw;
+    }
+  }
   /* Infinite grid tiles overlap while panning — caption needs its own surface for contrast. */
   .subscribe-poc-canvas
     :global(.subscribe-poc-canvas__stage .poc-infinite-grid__card .text-center.flex-col.pointer-events-none) {
@@ -208,19 +239,18 @@ const pocArchive = getProofOfConceptIssuesArchive();
     background: var(--color-card-bg);
     box-shadow: 0 0 0 1px var(--color-border);
   }
-  .subscribe-poc-canvas :global(.subscribe-poc-canvas__stage .poc-canvas-empty) {
+  .subscribe-poc-canvas :global(.poc-canvas-empty) {
     margin: 0;
     padding: var(--spacing-lg);
     text-align: center;
     color: var(--color-muted);
   }
   .subscribe-poc-canvas :global(.poc-canvas-issue-details) {
-    max-width: min(100%, 28rem);
-    padding-inline: var(--spacing-sm);
-    margin-inline: auto;
+    margin-top: var(--spacing-md);
   }
   .subscribe-poc-canvas :global(.poc-canvas-issue-details__summary) {
-    font-size: var(--text-caption-size);
+    padding-block: var(--spacing-md);
+    font-size: var(--text-ui-size);
     line-height: 1.45;
     color: var(--color-muted);
     cursor: pointer;
@@ -259,10 +289,5 @@ const pocArchive = getProofOfConceptIssuesArchive();
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 0.15em;
-  }
-  @media (max-width: 480px) {
-    .subscribe-page__title {
-      max-width: none;
-    }
   }
 </style>

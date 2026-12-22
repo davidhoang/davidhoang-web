@@ -422,7 +422,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       const dragMultiplier = 0.85;
       const dx = (e.clientX - dragStart.current.x) * dragMultiplier;
       const dy = (e.clientY - dragStart.current.y) * dragMultiplier;
-      dragDistance.current += Math.hypot(e.movementX, e.movementY);
+      dragDistance.current += Math.hypot(e.clientX - lastPointer.current.x, e.clientY - lastPointer.current.y);
 
       const now = performance.now();
       const dt = Math.max(now - lastPointer.current.time, 1);
@@ -455,7 +455,8 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
 
       const itemId = pointerDownItemId.current;
       const openItem =
-        dragDistance.current < CLICK_DRAG_THRESHOLD && itemId != null && !pointerCaptured.current;
+        e.type === 'pointerup' && dragDistance.current < CLICK_DRAG_THRESHOLD &&
+        itemId != null && !pointerCaptured.current;
 
       if (containerRef.current && containerRef.current.hasPointerCapture(e.pointerId)) {
         containerRef.current.releasePointerCapture(e.pointerId);
@@ -464,6 +465,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       pointerCaptured.current = false;
       isDragging.current = false;
       pointerDownItemId.current = null;
+      if (e.type === 'pointercancel') velocity.current = { vx: 0, vy: 0 };
 
       if (openItem && onItemClick) {
         const clicked = items.find((entry) => String(entry.id) === itemId);
@@ -476,6 +478,8 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       if (!el) return;
 
       const onWheel = (e: WheelEvent) => {
+        // Leave page scrolling and pinch-to-zoom to the browser.
+        if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
         e.preventDefault();
         const scrollSensitivity = 0.45;
         const deltaX = -e.deltaX * scrollSensitivity;
@@ -532,7 +536,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
           onPointerCancel={handlePointerUp}
           className="relative h-full w-full cursor-grab overflow-hidden select-none bg-white active:cursor-grabbing"
           style={{
-            touchAction: 'none',
+            touchAction: 'pan-y pinch-zoom',
             userSelect: 'none',
             WebkitUserSelect: 'none',
             backgroundColor: '#ffffff',
