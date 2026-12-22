@@ -4,6 +4,7 @@
  * handler is not on every page's critical path.
  */
 
+import { BREAKPOINT_NAV_BAR_MAX } from '../utils/breakpoints';
 import type { SearchTrigger } from '../utils/agentExperienceMetrics';
 
 declare global {
@@ -63,7 +64,7 @@ function bindBootstrapListeners(): () => void {
 
   const onNavClick = (e: MouseEvent) => {
     if (nav.classList.contains('cmd-palette-active')) return;
-    if (window.innerWidth <= 767) return;
+    if (window.innerWidth <= BREAKPOINT_NAV_BAR_MAX) return;
     const target = e.target as HTMLElement;
     if (target.closest('a') || target.closest('button')) return;
     void openPalette('click', document.activeElement);
