@@ -1,6 +1,4 @@
-function heroShaderTypeNeedsOverlay(shaderType: string | null | undefined): boolean {
-  return shaderType === 'waves' || shaderType === 'paper' || shaderType === 'grain';
-}
+import { heroShaderTypeNeedsOverlay } from './heroShaderOverlay';
 
 function shaderTypeNeedsBackground(shaderType: string | null | undefined): boolean {
   return Boolean(shaderType && shaderType !== 'none');

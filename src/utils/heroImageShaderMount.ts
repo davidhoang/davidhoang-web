@@ -7,8 +7,6 @@ import { heroShaderTypeNeedsOverlay } from './heroShaderOverlay';
 
 const MOUNTED_ATTR = 'data-hero-shader-root';
 
-export { heroShaderTypeNeedsOverlay } from './heroShaderOverlay';
-
 export function shouldMountHeroImageShader(): boolean {
   if (typeof document === 'undefined') return false;
   const root = document.documentElement;
