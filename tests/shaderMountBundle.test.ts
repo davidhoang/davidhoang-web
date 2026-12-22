@@ -54,6 +54,12 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     expect(utilsIdx).toBeGreaterThan(shaderIdx);
   });
 
+  it('shaderBootstrap stays import-free (isolates shader-bootstrap chunk on every layout)', () => {
+    const source = readFileSync(join(process.cwd(), 'src/utils/shaderBootstrap.ts'), 'utf8');
+    expect(source).not.toMatch(/^\s*import\s/m);
+    expect(source).toMatch(/function heroShaderTypeNeedsOverlay/);
+  });
+
   it('layout shader init script does not static-import react-vendor on notes', () => {
     const astroDir = clientAstroDir();
     if (!astroDir) return;

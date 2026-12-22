@@ -1,3 +1,4 @@
+/** Same predicate as `heroShaderOverlay.ts` — inlined so shader-bootstrap stays import-free. */
 function heroShaderTypeNeedsOverlay(shaderType: string | null | undefined): boolean {
   return shaderType === 'waves' || shaderType === 'paper' || shaderType === 'grain';
 }
