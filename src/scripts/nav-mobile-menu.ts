@@ -1,4 +1,4 @@
-import { BREAKPOINT_PHONE_MAX } from '../utils/breakpoints';
+import { BREAKPOINT_NAV_BAR_MAX } from '../utils/breakpoints';
 import {
   applyPageInertLock,
   capturePageInertLock,
@@ -26,7 +26,7 @@ export function initMobileMenu(): (() => void) | undefined {
   let pageInertLock: PageInertLock = [];
 
   function isMobile(): boolean {
-    return window.innerWidth <= BREAKPOINT_PHONE_MAX;
+    return window.innerWidth <= BREAKPOINT_NAV_BAR_MAX;
   }
 
   function open(): void {

@@ -14,7 +14,7 @@ defaultLayout:
     desktopMid: # 1025–1440px
       maxWidth: min(700px, calc(100vw - 56px))
       padding: 0 42px
-    tabletDesktop: # 768–1024px (and calmer 768–1440 overrides)
+    tabletDesktop: # 640–1024px, incl. unfolded foldables (and calmer 640–1440 overrides)
       maxWidth: min(620px, calc(100vw - 48px))
       padding: 0 36px
     mobile:
@@ -27,6 +27,8 @@ defaultLayout:
   breakpoints:
     small: 320px
     mobileSmall: 520px
+    navBarMax: 639px
+    foldable: 640px
     phoneMax: 767px
     tablet: 768px
     desktopSmall: 1025px
@@ -136,12 +138,12 @@ The nav is a fixed floating-pill defined in `src/components/Navigation.astro`. T
 
 | Viewport | Max / width | `.site-nav` padding |
 |---|---|---|
-| ≤767px | `100%` (full bleed bar) | `0` (+ `padding-top: env(safe-area-inset-top)`); `.nav-container` uses `0 1rem` |
-| 768–1024px | `min(620px, calc(100vw - 48px))` | `0 36px` |
+| ≤639px | `100%` (full bleed bar) | `0` (+ `padding-top: env(safe-area-inset-top)`); `.nav-container` uses `0 1rem` |
+| 640–1024px | `min(620px, calc(100vw - 48px))` | `0 36px` |
 | 1025–1440px | `min(700px, calc(100vw - 56px))` | `0 42px` |
 | ≥1441px | `min(600px, calc(100vw - 40px))` | `0 40px` |
 
-Desktop horizontal padding lives on `.site-nav`, never on `.nav-container` or a global `.container` (see `.cursor/rules/site-nav-css.mdc`). `--nav-height` is fixed at `48px` on tablet/desktop (≥768px) and `56px` on phone (≤767px; the bar itself is `calc(56px + env(safe-area-inset-top))`). `--nav-offset-top` is `24px` on tablet/desktop and `0px` on phone, so `--content-top-padding` resolves to a stable value across themes. Anything that depends on this (sticky sidebars, anchor `scroll-margin-top`, the hero texture `top` calc) can rely on it.
+Desktop horizontal padding lives on `.site-nav`, never on `.nav-container` or a global `.container` (see `.cursor/rules/site-nav-css.mdc`). `--nav-height` is fixed at `48px` on foldable/tablet/desktop (≥640px) and `56px` on phone (≤639px; the bar itself is `calc(56px + env(safe-area-inset-top))`). `--nav-offset-top` is `24px` on tablet/desktop and `0px` on phone, so `--content-top-padding` resolves to a stable value across themes. Anything that depends on this (sticky sidebars, anchor `scroll-margin-top`, the hero texture `top` calc) can rely on it.
 
 ### Spacing scale
 
@@ -353,8 +355,10 @@ A global rule in `src/styles/modules/accessibility-responsive.css` strips `trans
 |---|---|---|
 | `small` | 320px | Smallest phone — design floor |
 | `mobileSmall` | 520px | Compact phones (boundary for nav resize) |
-| `phoneMax` | 767px | **Phone layout ceiling** — hamburger nav, mobile hero safety, single-column grids |
-| `tablet` | 768px | **Tablet band starts** — floating pill nav, tablet hero tier, multi-column where allowed |
+| `navBarMax` | 639px | **Phone nav + hero ceiling** — hamburger bar, swipe card deck |
+| `foldable` | 640px | **Unfolded foldables (640–767px)** — floating pill nav and tucked card fan over the mobile page layout |
+| `phoneMax` | 767px | **Phone layout ceiling** — mobile hero safety, single-column grids |
+| `tablet` | 768px | **Tablet band starts** — multi-column where allowed |
 | `desktopSmall` | 1025px | **Desktop layout starts** — tablet band ends at 1024px |
 | `desktop` | 1440px | Standard laptop — design center |
 | `wide` | 1920px | Large display |
@@ -464,7 +468,8 @@ Body text and grids **must not overflow the viewport** at any width. Intentional
 Before finalizing a theme, mentally render at each of these widths:
 
 - **320px** — smallest phone. Does padding leave room for body text? Do headings fit on 1–2 lines?
-- **767px / 768px** — phone vs tablet nav and hero tier. Does multi-column collapse cleanly at 767?
+- **639px / 640px** — bar vs floating nav, swipe deck vs card fan.
+- **767px / 768px** — phone vs tablet page layout. Does multi-column collapse cleanly at 767?
 - **1440px** — standard laptop. Does the design look finished, not stretched?
 - **1920px+** — large display. Does `containerMaxWidth` cap the dead space at the edges?
 

@@ -1230,7 +1230,7 @@
   }
 }
 
-/* Tablet tier (768–1024px) — iPad portrait; synced via data-hero-viewport */
+/* Tablet tier (640–1024px) — unfolded foldables, iPad portrait; synced via data-hero-viewport */
 [data-hero-viewport='tablet'] .card-stack-hero--stacked-fan .cards-wrapper {
   transform: scale(0.88);
 }
@@ -1239,7 +1239,7 @@
   font-size: clamp(3.5rem, 6.5vw, 5rem);
 }
 
-/* Mobile hero stack — one prominent card with peeking deck (≤767px) */
+/* Mobile hero stack — one prominent card with peeking deck (≤639px) */
 [data-hero-viewport='mobile'] .card-stack-hero--stacked-fan .cards-wrapper,
 [data-hero-viewport='compact'] .card-stack-hero--stacked-fan .cards-wrapper,
 .cards-wrapper--mobile-stack {
@@ -1419,7 +1419,7 @@
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 639px) {
   /* Match readMobileHeroCardDimensions, including whole-pixel height. */
   .card-stack-hero.card-stack-hero--stacked-fan .card-stack-hero-skeleton__cards {
     --mobile-hero-card-width: clamp(252px, calc(100vw - 80px), 312px);

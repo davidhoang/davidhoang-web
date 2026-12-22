@@ -3,6 +3,8 @@
  * CSS cannot use these in @media; duplicate pixel values in stylesheets.
  */
 export const BREAKPOINT_COMPACT_MAX = 480;
+/** Bar nav + swipe deck end here; unfolded foldables (640–767px) get the floating pill + card fan. */
+export const BREAKPOINT_NAV_BAR_MAX = 639;
 export const BREAKPOINT_PHONE_MAX = 767;
 export const BREAKPOINT_TABLET_MIN = 768;
 export const BREAKPOINT_TABLET_MAX = 1024;
