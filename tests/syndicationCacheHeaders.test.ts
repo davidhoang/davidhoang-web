@@ -32,3 +32,9 @@ describe('syndication Cache-Control (vercel.json)', () => {
     expect(cacheControlFor(source)).toBe(SYNDICATION_CACHE_CONTROL);
   });
 });
+
+describe('PoC canvas JSON Cache-Control (vercel.json)', () => {
+  it('sets cache headers for /data/poc-canvas-issues.json', () => {
+    expect(cacheControlFor('/data/poc-canvas-issues.json')).toBe(SYNDICATION_CACHE_CONTROL);
+  });
+});
