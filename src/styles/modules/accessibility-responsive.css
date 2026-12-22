@@ -88,14 +88,16 @@ main#main-content:focus-visible {
      Extra-large:   min-width: 1920px
    ============================================ */
 
-@media (max-width: 767px) {
+@media (max-width: 639px) {
   /* Mobile nav is full-width at top: 0 with 56px height + safe-area-inset */
   :root {
     --nav-height: 56px;
     --nav-offset-top: 0px;
     --content-top-padding: calc(56px + env(safe-area-inset-top, 0px) + 1.5rem);
   }
+}
 
+@media (max-width: 767px) {
   /* Container - tighter padding on mobile */
   .container {
     padding: 1.0rem;
@@ -194,9 +196,24 @@ main#main-content:focus-visible {
 
 }
 
-/* Large tablet (768–1024px) — media-query backup for content offset.
+/* The .container reset above would slide text under the fixed nav.
+   Flush image heroes still opt out via MainLayout critical CSS. */
+@media (max-width: 767px) {
+  main.container {
+    padding-top: var(--content-top-padding);
+  }
+}
+
+/* The phone home deck carries its own clearance below the bar. */
+@media (max-width: 639px) {
+  main.container:has(.card-stack-section) {
+    padding-top: 1rem;
+  }
+}
+
+/* Floating-nav widths through tablet (640–1024px) — media-query backup for content offset.
    Primary tokens also live on [data-viewport-tier='tablet'] in tablet-enhancements.css. */
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 640px) and (max-width: 1024px) {
   :root {
     --content-top-padding: calc(var(--nav-height) + var(--nav-offset-top) + 2.25rem);
   }
