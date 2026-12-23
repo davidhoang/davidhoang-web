@@ -20,4 +20,15 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
     expect(html).not.toMatch(/<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Karla/);
     expect(html).toMatch(/qkB9XvYC6trAT55ZBi1ueQVIjQTD-JrIH2G7nytkHRyQ8p4wUje6bg\.woff2/);
   });
+
+  it('client theme bundle includes Karla when vendored in theme-daily-google-font-names', () => {
+    const bundlePath = join(process.cwd(), 'public/daily-theme-google-fonts.css');
+    const names = JSON.parse(
+      readFileSync(join(process.cwd(), 'src/data/theme-daily-google-font-names.json'), 'utf8'),
+    );
+    if (!names.includes('Karla')) return;
+    const bundle = readFileSync(bundlePath, 'utf8');
+    expect(bundle).toMatch(/font-family: 'Karla'/);
+    expect(bundle).toMatch(/qkB9XvYC6trAT55ZBi1ueQVIjQTD-JrIH2G7nytkHRyQ8p4wUje6bg\.woff2/);
+  });
 });
