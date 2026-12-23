@@ -40,6 +40,7 @@ export const SHARED_GENERIC_OG_IMAGES = new Set([
   '/images/img-dh.webp',
   '/images/highlights/img-highlights-proof-of-concept.webp',
   '/images/header-images/img-header-writing.webp',
+  '/images/header-images/img-header-subscribe.webp',
 ]);
 
 function normalizeOgAssetPath(value: string): string {

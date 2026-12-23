@@ -65,6 +65,8 @@ describe('isSharedGenericOgImage', () => {
   it('flags reused stock paths', () => {
     expect(isSharedGenericOgImage('/images/img-dh.webp')).toBe(true);
     expect(isSharedGenericOgImage('https://www.davidhoang.com/images/img-dh.webp')).toBe(true);
+    expect(isSharedGenericOgImage('/images/header-images/img-header-subscribe.webp')).toBe(true);
+    expect(isSharedGenericOgImage('/images/header-images/img-header-writing.webp')).toBe(true);
   });
 
   it('allows bespoke art', () => {

@@ -11,7 +11,7 @@ Published pages on davidhoang.com are **public**. Crawlers that honor `robots.tx
 | **Retrieval** | Indexing or live fetch so search / assistants can find, cite, or summarize a page | **Allow** public paths |
 | **Training** | Including page text in foundation-model or dataset training pipelines | **Allow** public paths |
 
-The only path group we disallow is **`/api/`** (non-public / machine endpoints — security and noise reduction, not an AI-specific block).
+The only path group we disallow is **`/api/`** (non-public / machine endpoints — security and noise reduction, not an AI-specific block), with one exception: **`Allow: /api/og`** so link-preview crawlers (Twitter, Facebook, Slack, etc.) can fetch generated Open Graph images referenced from HTML.
 
 This matches the site’s historical `Allow: /` + `Disallow: /api/` behavior. Changing training or retrieval access is a product decision: edit `robots.txt` deliberately and update this document in the same change.
 

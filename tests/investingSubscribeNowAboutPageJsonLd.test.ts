@@ -55,6 +55,12 @@ describe('investing / subscribe / now / about structured data wiring', () => {
         expect(source).toContain(description);
       });
 
+      it('uses a generated OG card instead of the stock header WebP', () => {
+        if (slug !== 'subscribe') return;
+        expect(source).toMatch(/buildOgImageUrl/);
+        expect(source).not.toContain("ogImage = '/images/header-images/img-header-subscribe.webp'");
+      });
+
       it('builds breadcrumb items on canonical URLs', () => {
         const canonicalUrl = `${CANONICAL_SITE}/${slug}`;
         if (nowPage) {

@@ -48,6 +48,14 @@ describe('public/robots.txt AI crawler policy', () => {
     expect(robots).toContain('Sitemap: https://www.davidhoang.com/sitemap-index.xml');
   });
 
+  it('allows /api/og for social preview crawlers while blocking other /api/ paths', () => {
+    const robots = readFileSync(robotsPath, 'utf8');
+    const wildcard = userAgentBlock(robots, '*');
+    expect(wildcard).toBeTruthy();
+    expect(wildcard!).toMatch(/Allow:\s*\/api\/og/);
+    expect(wildcard!).toMatch(/Disallow:\s*\/api\//);
+  });
+
   it('points maintainers at the policy doc and states robots.txt limitations', () => {
     const robots = readFileSync(robotsPath, 'utf8');
     expect(robots).toContain('docs/ai-crawler-policy.md');
