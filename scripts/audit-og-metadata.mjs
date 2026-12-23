@@ -14,6 +14,7 @@ const SHARED_GENERIC = [
   '/images/img-dh.webp',
   '/images/highlights/img-highlights-proof-of-concept.webp',
   '/images/header-images/img-header-writing.webp',
+  '/images/header-images/img-header-subscribe.webp',
 ];
 
 function readSitemapLocs() {

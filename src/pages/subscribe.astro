@@ -10,10 +10,15 @@ import {
 } from '../utils/structuredData';
 import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
 import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
+import { buildOgImageUrl } from '../utils/ogImage';
 
 const pageDescription =
   'Proof of Concept — weekly newsletter on design, technology, and entrepreneurship. Free every Sunday.';
-const ogImage = '/images/header-images/img-header-subscribe.webp';
+const ogImage = buildOgImageUrl({
+  title: 'Subscribe',
+  description: pageDescription,
+  type: 'page',
+});
 const subscribeCanonicalUrl = absoluteUrl('/subscribe');
 const subscribePageJsonLd = buildWebPageJsonLd({
   name: 'Subscribe',
