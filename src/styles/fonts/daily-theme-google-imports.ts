@@ -8,6 +8,7 @@ import raw_dm_sans_2 from './daily-theme-google/dm-sans.css?raw';
 import raw_fraunces_3 from './daily-theme-google/fraunces.css?raw';
 import raw_ibm_plex_sans_4 from './daily-theme-google/ibm-plex-sans.css?raw';
 import raw_instrument_sans_5 from './daily-theme-google/instrument-sans.css?raw';
+import raw_karla_11 from './daily-theme-google/karla.css?raw';
 import raw_lora_6 from './daily-theme-google/lora.css?raw';
 import raw_manrope_7 from './daily-theme-google/manrope.css?raw';
 import raw_newsreader_8 from './daily-theme-google/newsreader.css?raw';
@@ -21,6 +22,7 @@ export const dailyThemeGoogleFontCss: Record<string, string> = {
   "Fraunces": raw_fraunces_3,
   "IBM Plex Sans": raw_ibm_plex_sans_4,
   "Instrument Sans": raw_instrument_sans_5,
+  "Karla": raw_karla_11,
   "Lora": raw_lora_6,
   "Manrope": raw_manrope_7,
   "Newsreader": raw_newsreader_8,

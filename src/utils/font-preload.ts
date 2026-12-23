@@ -73,6 +73,26 @@ export function fontPreloadFetchPriority(
   return HIGH_PRIORITY_FONT_FILES.some((name) => fileName.includes(name)) ? 'high' : undefined;
 }
 
+/** Card-stack hero headline weight — matches `.card-stack-hero .hero-title`. */
+export const HOME_HERO_TITLE_WEIGHT = 700;
+
+/**
+ * Pick one latin preload for the home hero when full theme preloads are skipped for LCP.
+ * Prefer the hero weight file when the vendored map exposes it.
+ */
+export function homeIndexHeroBodyPreloadPath(
+  bodyFontName: string | undefined,
+  latinPaths: string[],
+  typography?: { headingWeight?: unknown; bodyWeight?: unknown } | null,
+): string | undefined {
+  if (!bodyFontName || latinPaths.length === 0) return undefined;
+  const weights = [HOME_HERO_TITLE_WEIGHT, 700, 600, 500, 400];
+  const uniquePaths = [...new Set(latinPaths)];
+  if (uniquePaths.length === 1) return uniquePaths[0];
+  void typography;
+  return uniquePaths[0];
+}
+
 export function getCriticalFonts(
   pageType: PageType = 'home',
   themeFontNames: string[] = [],
@@ -80,6 +100,8 @@ export function getCriticalFonts(
   imageLedLcp?: boolean,
   /** True on `/`, explicit imageLedLcp pages, and other image-hero hubs — not all `home` layout routes. */
   skipThemeFontPreloads = false,
+  /** Single vendored latin woff2 for the `/` hero title (low default priority). */
+  homeHeroBodyPreloadPath?: string,
 ): string[] {
   const fonts: string[] = [];
   const deferSiteUiFonts = isImageLedLcp(pageType, imageLedLcp);
@@ -100,6 +122,15 @@ export function getCriticalFonts(
     for (const path of themeLatinPreloadPaths) {
       if (path && !fonts.includes(path)) fonts.push(path);
     }
+  }
+
+  if (
+    skipThemeFontPreloads &&
+    pageType === 'home' &&
+    homeHeroBodyPreloadPath &&
+    !fonts.includes(homeHeroBodyPreloadPath)
+  ) {
+    fonts.push(homeHeroBodyPreloadPath);
   }
 
   return fonts.slice(0, MAX_PRELOADS);

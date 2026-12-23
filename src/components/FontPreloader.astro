@@ -14,6 +14,8 @@ interface Props {
   imageLedLcp?: boolean;
   /** Skip daily-theme subset preloads (homepage, imageLedLcp, image-hero hubs). */
   skipThemeFontPreloads?: boolean;
+  /** Low-priority `/` hero headline font (one latin woff2 when theme preloads are skipped). */
+  homeHeroBodyPreloadPath?: string;
   /** Font family names from today's theme (heading + body) — used to preload
    * self-hosted latin subsets so theme typography paints without FOUT. */
   themeFontNames?: string[];
@@ -25,6 +27,7 @@ const {
   pageType = 'home',
   imageLedLcp = false,
   skipThemeFontPreloads = false,
+  homeHeroBodyPreloadPath,
   themeFontNames = [],
   themeLatinPreloadPaths = [],
 } = Astro.props;
@@ -36,6 +39,7 @@ const criticalFonts = getCriticalFonts(
   themeLatinPreloadPaths,
   imageLedLcp,
   skipThemeFontPreloads,
+  homeHeroBodyPreloadPath,
 );
 
 ---
