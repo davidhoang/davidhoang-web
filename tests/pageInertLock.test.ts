@@ -31,5 +31,6 @@ describe('modal surfaces (PCD-276)', () => {
     expect(mobileMenu).toMatch(/capturePageInertLock/);
     expect(mobileMenu).toMatch(/clearModalDialogSurface\(mobileMenu\)/);
     expect(mobileMenu).toMatch(/astro:before-swap/);
+    expect(mobileMenu).toMatch(/focusInitialMenuLink/);
   });
 });

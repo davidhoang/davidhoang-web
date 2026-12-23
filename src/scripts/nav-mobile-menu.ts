@@ -24,6 +24,40 @@ export function initMobileMenu(): (() => void) | undefined {
   let isOpen = false;
   let openFrame = 0;
   let pageInertLock: PageInertLock = [];
+  let pendingMenuFocusCleanup: (() => void) | null = null;
+
+  function cancelPendingMenuFocus(): void {
+    cancelAnimationFrame(openFrame);
+    pendingMenuFocusCleanup?.();
+    pendingMenuFocusCleanup = null;
+  }
+
+  function focusInitialMenuLink(): void {
+    const first = mobileMenu.querySelector<HTMLAnchorElement>('.mobile-menu__links a[href]');
+    if (!first) return;
+
+    const attemptFocus = (attemptsLeft: number) => {
+      first.focus({ preventScroll: true });
+      if (document.activeElement === first || attemptsLeft <= 0) return;
+      requestAnimationFrame(() => attemptFocus(attemptsLeft - 1));
+    };
+
+    const onVisibilityReady = (event: TransitionEvent) => {
+      if (event.target !== mobileMenu || event.propertyName !== 'visibility') return;
+      cancelPendingMenuFocus();
+      requestAnimationFrame(() => attemptFocus(4));
+    };
+
+    pendingMenuFocusCleanup = () => {
+      mobileMenu.removeEventListener('transitionend', onVisibilityReady);
+    };
+    mobileMenu.addEventListener('transitionend', onVisibilityReady);
+
+    openFrame = requestAnimationFrame(() => {
+      mobileMenu.classList.add('is-open');
+      requestAnimationFrame(() => attemptFocus(8));
+    });
+  }
 
   function isMobile(): boolean {
     return window.innerWidth <= BREAKPOINT_NAV_BAR_MAX;
@@ -31,6 +65,8 @@ export function initMobileMenu(): (() => void) | undefined {
 
   function open(): void {
     if (isOpen || !isMobile()) return;
+
+    cancelPendingMenuFocus();
 
     scrollPosition = window.scrollY;
     document.documentElement.style.setProperty('--scroll-position', `${scrollPosition}px`);
@@ -50,10 +86,7 @@ export function initMobileMenu(): (() => void) | undefined {
     );
     applyPageInertLock(pageInertLock);
 
-    openFrame = requestAnimationFrame(() => {
-      mobileMenu.classList.add('is-open');
-      mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
-    });
+    focusInitialMenuLink();
 
     isOpen = true;
   }
@@ -61,7 +94,7 @@ export function initMobileMenu(): (() => void) | undefined {
   function close(restoreFocus = true): void {
     if (!isOpen) return;
 
-    cancelAnimationFrame(openFrame);
+    cancelPendingMenuFocus();
 
     mobileMenu.classList.remove('is-open');
     mobileMenu.setAttribute('aria-hidden', 'true');
