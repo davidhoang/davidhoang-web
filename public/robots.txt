@@ -4,7 +4,8 @@
 #
 # Stance: published site content is publicly crawlable for traditional search,
 # AI retrieval / citation, and model-training crawlers that honor robots.txt.
-# Only /api/ is disallowed (security / non-indexable endpoints).
+# Only /api/ is disallowed (security / non-indexable endpoints), except
+# /api/og which serves Open Graph / social preview images linked from pages.
 #
 # Limitations: robots.txt is voluntary. It cannot reliably distinguish every AI
 # use (user-triggered fetches, scrapers that ignore robots.txt, or operators
@@ -17,18 +18,22 @@
 # --- Traditional web search ---
 User-agent: Googlebot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: DuckDuckBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Applebot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 # --- AI retrieval / search indexing & user-triggered fetches ---
@@ -36,30 +41,37 @@ Disallow: /api/
 # complete list; operators may change roles over time).
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Claude-SearchBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Claude-User
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Perplexity-User
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Amazonbot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 # --- Model-training / extended AI datasets ---
@@ -67,39 +79,48 @@ Disallow: /api/
 # Current policy: allowed (same public access as the rest of the site).
 User-agent: GPTBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: CCBot
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: Bytespider
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 User-agent: meta-externalagent
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 # --- Default (all other crawlers) ---
 User-agent: *
 Allow: /
+Allow: /api/og
 Disallow: /api/
 
 Sitemap: https://www.davidhoang.com/sitemap-index.xml
