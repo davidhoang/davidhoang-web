@@ -24,38 +24,39 @@ export function initMobileMenu(): (() => void) | undefined {
   let isOpen = false;
   let openFrame = 0;
   let pageInertLock: PageInertLock = [];
-  let pendingMenuFocusCleanup: (() => void) | null = null;
+  let menuFocusGeneration = 0;
 
   function cancelPendingMenuFocus(): void {
     cancelAnimationFrame(openFrame);
-    pendingMenuFocusCleanup?.();
-    pendingMenuFocusCleanup = null;
+    menuFocusGeneration += 1;
   }
 
   function focusInitialMenuLink(): void {
     const first = mobileMenu.querySelector<HTMLAnchorElement>('.mobile-menu__links a[href]');
     if (!first) return;
 
+    const generation = menuFocusGeneration + 1;
+    menuFocusGeneration = generation;
+
+    const shouldMoveFocusToFirstLink = (): boolean => {
+      const active = document.activeElement;
+      if (active === menuButton || active === null || active === document.body) return true;
+      return !mobileMenu.contains(active);
+    };
+
     const attemptFocus = (attemptsLeft: number) => {
+      if (generation !== menuFocusGeneration || !isOpen) return;
+      if (!shouldMoveFocusToFirstLink()) return;
+
       first.focus({ preventScroll: true });
       if (document.activeElement === first || attemptsLeft <= 0) return;
       requestAnimationFrame(() => attemptFocus(attemptsLeft - 1));
     };
 
-    const onVisibilityReady = (event: TransitionEvent) => {
-      if (event.target !== mobileMenu || event.propertyName !== 'visibility') return;
-      cancelPendingMenuFocus();
-      requestAnimationFrame(() => attemptFocus(4));
-    };
-
-    pendingMenuFocusCleanup = () => {
-      mobileMenu.removeEventListener('transitionend', onVisibilityReady);
-    };
-    mobileMenu.addEventListener('transitionend', onVisibilityReady);
-
     openFrame = requestAnimationFrame(() => {
+      if (generation !== menuFocusGeneration) return;
       mobileMenu.classList.add('is-open');
-      requestAnimationFrame(() => attemptFocus(8));
+      requestAnimationFrame(() => attemptFocus(10));
     });
   }
 
@@ -86,9 +87,8 @@ export function initMobileMenu(): (() => void) | undefined {
     );
     applyPageInertLock(pageInertLock);
 
-    focusInitialMenuLink();
-
     isOpen = true;
+    focusInitialMenuLink();
   }
 
   function close(restoreFocus = true): void {
