@@ -1,6 +1,332 @@
 {
   "themes": [
     {
+      "name": "Fault Line",
+      "description": "Tectonic tension between dense typographic mass and sudden open breathing room — a playground of structural rhythm and saturated release.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1A1410",
+          "--color-bg": "#FCF3CF",
+          "--color-link": "#D6001C",
+          "--color-link-hover": "#CC3700",
+          "--color-border": "#1A1410",
+          "--color-muted": "#746537",
+          "--color-sidebar-bg": "#F5E9A0",
+          "--color-nav-bg": "#FCF3CF",
+          "--color-nav-text": "#1A1410",
+          "--color-card-bg": "#FFF8DC"
+        },
+        "dark": {
+          "--color-text": "#F5E9A0",
+          "--color-bg": "#1A1200",
+          "--color-link": "#FF4500",
+          "--color-link-hover": "#FF6B35",
+          "--color-border": "#F5E9A0",
+          "--color-muted": "#9A8A50",
+          "--color-sidebar-bg": "#231A00",
+          "--color-nav-bg": "#1A1200",
+          "--color-nav-text": "#F5E9A0",
+          "--color-card-bg": "#231A00"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Bebas Neue",
+          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+          "category": "display",
+          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
+        },
+        "body": {
+          "name": "Karla",
+          "url": "https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700;800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "filled",
+        "shadow": "none",
+        "borderWidth": "3px",
+        "padding": "1.75rem"
+      },
+      "layout": {
+        "borderRadius": "8px",
+        "containerMaxWidth": "1100px",
+        "sectionSpacing": "5rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "standard"
+      },
+      "hero": {
+        "layout": "scattered"
+      },
+      "links": {
+        "style": "highlight"
+      },
+      "background": {
+        "texture": "dots"
+      },
+      "images": {
+        "style": "vivid",
+        "hover": "zoom",
+        "opacity": "1",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "retro"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#FCF3CF",
+          "#D6001C"
+        ]
+      },
+      "font": {
+        "name": "Bebas Neue",
+        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
+        "category": "display",
+        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "playground",
+        "name": "Color Playground",
+        "dominantPrimitive": "surface"
+      },
+      "date": "2026-12-23",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Fault Line",
+              "subtitle": "2026-12-23"
+            },
+            "children": [
+              "s1"
+            ]
+          },
+          "s1": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "h1",
+              "palette",
+              "s2",
+              "meta",
+              "s3",
+              "div1",
+              "action"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Compression meets rupture. Dense type slams against sudden white silence — then a vein of saturated red tears everything open.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "FAULT LINE",
+              "variant": "heading",
+              "weight": "900"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1A1410",
+                  "label": "Obsidian"
+                },
+                {
+                  "hex": "#FCF3CF",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#D6001C",
+                  "label": "Fault Red"
+                },
+                {
+                  "hex": "#CC3700",
+                  "label": "Magma"
+                },
+                {
+                  "hex": "#F5E9A0",
+                  "label": "Sidebar"
+                },
+                {
+                  "hex": "#746537",
+                  "label": "Muted Earth"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s2": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "display / sans",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "split-complementary",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b4": {
+            "type": "Badge",
+            "props": {
+              "text": "highlight links",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "Scattered"
+                },
+                {
+                  "label": "Grid",
+                  "value": "Standard"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None"
+                },
+                {
+                  "label": "Texture",
+                  "value": "Dot Grid"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Retro"
+                },
+                {
+                  "label": "Cards",
+                  "value": "Filled / r:8px"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s3": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hero",
+              "tokens"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "scattered",
+              "label": "Scattered Hero"
+            },
+            "children": []
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#D6001C"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#FCF3CF"
+                },
+                {
+                  "name": "--color-text",
+                  "value": "#1A1410"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "8px"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "action": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Fault Line — Dec 23, 2026",
+              "action": "apply-theme",
+              "date": "2026-12-23"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Faience & Rule",
       "description": "Swiss precision meets Moroccan tilework — a sidebar index as precise as a zellige grid, in mineral white and oxblood with cobalt accents.",
       "colors": {
@@ -2095,321 +2421,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Wet Prism",
-      "description": "A gallery that captures the iridescent stillness of rain-slicked surfaces at dusk — vivid color suspended in cool, luminous air.",
-      "colors": {
-        "colorScheme": "triadic",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A1035",
-          "--color-bg": "#EEF0F7",
-          "--color-link": "#D4006E",
-          "--color-link-hover": "#A8005A",
-          "--color-border": "#C8CBDC",
-          "--color-muted": "#63657A",
-          "--color-sidebar-bg": "#E6E8F2",
-          "--color-nav-bg": "#EEF0F7",
-          "--color-nav-text": "#1A1035",
-          "--color-card-bg": "#F6F7FB"
-        },
-        "dark": {
-          "--color-text": "#F0EEF8",
-          "--color-bg": "#0E0C1E",
-          "--color-link": "#FF4DB2",
-          "--color-link-hover": "#FF80CC",
-          "--color-border": "#2A2640",
-          "--color-muted": "#827FA5",
-          "--color-sidebar-bg": "#15122A",
-          "--color-nav-bg": "#0E0C1E",
-          "--color-nav-text": "#F0EEF8",
-          "--color-card-bg": "#1A1730"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Syne",
-          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-          "category": "sans-serif",
-          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "Instrument Sans",
-          "url": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "800",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.65",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.03em",
-        "headingTransform": "none",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "elevated",
-        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
-        "borderWidth": "0px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "20px",
-        "containerMaxWidth": "1180px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "asymmetric"
-      },
-      "hero": {
-        "layout": "cinematic"
-      },
-      "links": {
-        "style": "color-only"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "glow",
-        "opacity": "1",
-        "borderRadius": "16px"
-      },
-      "footer": {
-        "style": "gradient"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#EEF0F7",
-          "#D4006E",
-          "#1A1035"
-        ]
-      },
-      "font": {
-        "name": "Syne",
-        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
-        "category": "sans-serif",
-        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "gallery",
-        "name": "Immersive Gallery",
-        "dominantPrimitive": "image"
-      },
-      "date": "2026-12-16",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Wet Prism",
-              "subtitle": "2026-12-16 · Daily UI Theme"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "div2",
-              "mid-stack",
-              "div3",
-              "type-h",
-              "div4",
-              "bot-stack",
-              "apply-btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Rain-slicked stone at dusk. Vivid pigment held in cool luminous suspension — the gallery as prism, the moment as still water.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EEF0F7",
-                  "label": "Mist"
-                },
-                {
-                  "hex": "#1A1035",
-                  "label": "Dusk"
-                },
-                {
-                  "hex": "#D4006E",
-                  "label": "Prism"
-                },
-                {
-                  "hex": "#A8005A",
-                  "label": "Deep Rose"
-                },
-                {
-                  "hex": "#63657A",
-                  "label": "Rain"
-                },
-                {
-                  "hex": "#C8CBDC",
-                  "label": "Glass"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "mid-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero-prev",
-              "meta"
-            ]
-          },
-          "hero-prev": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "cinematic",
-              "label": "Cinematic Hero"
-            }
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Asymmetric"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Triadic"
-                },
-                {
-                  "label": "Radius",
-                  "value": "20px"
-                },
-                {
-                  "label": "Links",
-                  "value": "Color-only"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Gradient"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "type-h": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Vivid color suspended in luminous air",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "div4": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "bot-stack": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "Syne / Instrument Sans",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "Elevated Cards",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "High Contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "Vivid · Hover Glow",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "apply-btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Wet Prism",
-              "action": "apply-theme",
-              "date": "2026-12-16"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-22"
+  "currentDate": "2026-12-23"
 }
