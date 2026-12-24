@@ -13,6 +13,8 @@ describe('writing graph bundle (poteto-mode perf)', () => {
     );
     expect(component).toMatch(/data-graph-url="\/writing-graph\.json"/);
     expect(component).not.toMatch(/define:vars=\{\{\s*graph\s*\}\}/);
+    expect(component).toMatch(/addEventListener\(['"]graph:show['"]/);
+    expect(component).not.toMatch(/graph:show['"][\s\S]*once:\s*true/);
   });
 
   it('built /writing omits inlined graph nodes payload', () => {

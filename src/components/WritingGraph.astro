@@ -85,9 +85,11 @@ const accessibleGraph = graph.nodes.map((node) => ({
     const TICKS = 320;
     const MAX_DEGREE = Number(root.getAttribute('data-max-degree')) || 1;
 
+    let graphReady = false;
     let initPromise = null;
 
     function initOnce() {
+      if (graphReady) return Promise.resolve();
       if (!initPromise) {
         initPromise = fetch(graphUrl)
           .then((res) => {
@@ -96,31 +98,38 @@ const accessibleGraph = graph.nodes.map((node) => ({
           })
           .then((graph) => {
             simulate(graph);
+            graphReady = true;
           })
           .catch(() => {
             initPromise = null;
-            if (hint) hint.textContent = 'Essay map is temporarily unavailable.';
+            if (hint) {
+              hint.textContent =
+                'Essay map is temporarily unavailable. Switch tabs and return to Graph to retry.';
+            }
           });
       }
       return initPromise;
     }
 
-    // Init when the garden view is actually visible.
+    // Retry on every Graph tab activation (see writing/index.astro `graph:show`).
+    root.addEventListener('graph:show', () => {
+      void initOnce();
+    });
+
+    // Init when the garden view is already visible (e.g. deep link ?view=graph).
     if (root.offsetParent !== null) {
-      initOnce();
+      void initOnce();
     } else {
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            initOnce();
+            void initOnce();
             io.disconnect();
             break;
           }
         }
       });
       io.observe(root);
-      // Also init when the tab toggle fires a custom event.
-      root.addEventListener('graph:show', initOnce, { once: true });
     }
 
     function simulate(graph) {
