@@ -16,6 +16,7 @@ import {
   buildSiteGraphJsonLd,
   buildWritingTagCollectionPageJsonLd,
   NOW_LAST_UPDATED,
+  SITE_DESCRIPTION,
   SITE_LANGUAGE,
   toIsoDate,
   toIsoDateOnly,
@@ -57,12 +58,12 @@ describe('buildSiteGraphJsonLd', () => {
     expect(byId.get(NOTES_ID)?.isPartOf).toEqual({ '@id': WEBSITE_ID });
   });
 
-  it('defaults WebSite description to the stable site blurb', () => {
+  it('defaults WebSite description to the canonical third-person bio (homepage meta)', () => {
     const graph = buildSiteGraphJsonLd();
     const website = (graph['@graph'] as Array<Record<string, unknown>>).find(
       (n) => n['@id'] === WEBSITE_ID,
     )!;
-    expect(website.description).toBe('The official website of David Hoang');
+    expect(website.description).toBe(SITE_DESCRIPTION);
   });
 });
 
