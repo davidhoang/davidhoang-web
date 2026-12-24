@@ -67,6 +67,7 @@ describe('search index policy (PC-40)', () => {
     expect(isExcludedFromSearchIndex('/rss.xml')).toBe(true);
     expect(isExcludedFromSearchIndex('/rss/notes.xml')).toBe(true);
     expect(isExcludedFromSearchIndex('/search-index.json')).toBe(true);
+    expect(isExcludedFromSearchIndex('/writing-graph.json')).toBe(true);
     expect(isExcludedFromSearchIndex('/llms.txt')).toBe(true);
     expect(isExcludedFromSearchIndex('/.well-known/agent.json')).toBe(true);
     expect(isExcludedFromSearchIndex('/design.md')).toBe(true);
