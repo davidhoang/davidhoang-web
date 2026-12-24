@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { siteBioMetaThirdPerson } from '../src/data/siteCopy';
 import {
   BLOG_ID,
   NOTES_ID,
@@ -63,7 +64,8 @@ describe('buildSiteGraphJsonLd', () => {
     const website = (graph['@graph'] as Array<Record<string, unknown>>).find(
       (n) => n['@id'] === WEBSITE_ID,
     )!;
-    expect(website.description).toBe(SITE_DESCRIPTION);
+    expect(website.description).toBe(siteBioMetaThirdPerson);
+    expect(SITE_DESCRIPTION).toBe(siteBioMetaThirdPerson);
   });
 });
 
