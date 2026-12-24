@@ -98,6 +98,7 @@ const accessibleGraph = graph.nodes.map((node) => ({
           })
           .then((graph) => {
             simulate(graph);
+            resetHint();
             graphReady = true;
           })
           .catch(() => {
