@@ -1,6 +1,367 @@
 {
   "themes": [
     {
+      "name": "Wet Asphalt Deco",
+      "description": "Graphic poster precision meets rain-slick urban atmosphere — sharp geometry, high-contrast warmth, and typographic authority drawn from city signage at dusk.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1A1410",
+          "--color-bg": "#F5EFE6",
+          "--color-link": "#BA300A",
+          "--color-link-hover": "#9A2608",
+          "--color-border": "#1A1410",
+          "--color-muted": "#6E645B",
+          "--color-sidebar-bg": "#EDE6DA",
+          "--color-nav-bg": "#F5EFE6",
+          "--color-nav-text": "#1A1410",
+          "--color-card-bg": "#EDE6DA"
+        },
+        "dark": {
+          "--color-text": "#F0E8DC",
+          "--color-bg": "#120E0A",
+          "--color-link": "#F4722B",
+          "--color-link-hover": "#F9A166",
+          "--color-border": "#F0E8DC",
+          "--color-muted": "#8C7F72",
+          "--color-sidebar-bg": "#1C1710",
+          "--color-nav-bg": "#120E0A",
+          "--color-nav-text": "#F0E8DC",
+          "--color-card-bg": "#1C1710"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Syne",
+          "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "IBM Plex Sans",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "800",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.6",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.03em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "2",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "flat",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.25rem"
+      },
+      "layout": {
+        "borderRadius": "0px",
+        "containerMaxWidth": "1200px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
+      },
+      "hero": {
+        "layout": "editorial"
+      },
+      "links": {
+        "style": "bracket"
+      },
+      "background": {
+        "texture": "grid"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "brutalist"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#C4320A",
+          "#120E0A"
+        ]
+      },
+      "font": {
+        "name": "Syne",
+        "url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap",
+        "category": "sans-serif",
+        "stack": "'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "poster",
+        "name": "Graphic Poster",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-24",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Wet Asphalt Deco",
+              "subtitle": "2026-12-24"
+            },
+            "children": [
+              "s-main"
+            ]
+          },
+          "s-main": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "h1",
+              "badge-row",
+              "divider-1",
+              "palette",
+              "s-mid",
+              "divider-2",
+              "s-bot",
+              "apply"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Rain-slick geometry under sodium light. Every edge is a decision. Every glyph, a poster. The city at dusk doesn't whisper — it stencils.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "WET ASPHALT DECO",
+              "variant": "heading",
+              "weight": "800"
+            },
+            "children": []
+          },
+          "badge-row": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "sans-serif",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "flat card",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b4": {
+            "type": "Badge",
+            "props": {
+              "text": "brutalist footer",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "divider-1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1A1410",
+                  "label": "Tar"
+                },
+                {
+                  "hex": "#F5EFE6",
+                  "label": "Bone"
+                },
+                {
+                  "hex": "#BA300A",
+                  "label": "Signal"
+                },
+                {
+                  "hex": "#9A2608",
+                  "label": "Ember"
+                },
+                {
+                  "hex": "#6E645B",
+                  "label": "Grime"
+                },
+                {
+                  "hex": "#EDE6DA",
+                  "label": "Chalk"
+                }
+              ]
+            },
+            "children": []
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "hero-prev",
+              "meta"
+            ]
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "editorial",
+              "label": "Editorial Hero"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Grid",
+                  "value": "Split"
+                },
+                {
+                  "label": "Hero",
+                  "value": "Editorial"
+                },
+                {
+                  "label": "Shader",
+                  "value": "None"
+                },
+                {
+                  "label": "Links",
+                  "value": "[bracket]"
+                },
+                {
+                  "label": "Radius",
+                  "value": "0px"
+                },
+                {
+                  "label": "Image",
+                  "value": "Duotone"
+                }
+              ]
+            },
+            "children": []
+          },
+          "divider-2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "s-bot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "tokens",
+              "shader"
+            ]
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-link",
+                  "value": "#BA300A"
+                },
+                {
+                  "name": "--color-border",
+                  "value": "#1A1410"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#F5EFE6"
+                },
+                {
+                  "name": "border-radius",
+                  "value": "0px"
+                },
+                {
+                  "name": "heading-font",
+                  "value": "Syne"
+                }
+              ]
+            },
+            "children": []
+          },
+          "shader": {
+            "type": "ShaderPreview",
+            "props": {
+              "type": "none",
+              "colors": [
+                "#C4320A",
+                "#120E0A"
+              ]
+            },
+            "children": []
+          },
+          "apply": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Wet Asphalt Deco",
+              "action": "apply-theme",
+              "date": "2026-12-24"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Fault Line",
       "description": "Tectonic tension between dense typographic mass and sudden open breathing room — a playground of structural rhythm and saturated release.",
       "colors": {
@@ -2069,359 +2430,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Harvest Ledger",
-      "description": "A scholarly afternoon at a wide reading table — burgundy cloth, mustard marginalia, the calm authority of a well-indexed archive.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#2C1A0E",
-          "--color-bg": "#FDF2E9",
-          "--color-link": "#8B1A2F",
-          "--color-link-hover": "#C0392B",
-          "--color-border": "#C4A882",
-          "--color-muted": "#786349",
-          "--color-sidebar-bg": "#F5E6D0",
-          "--color-nav-bg": "#FDF2E9",
-          "--color-nav-text": "#2C1A0E",
-          "--color-card-bg": "#F9EBD8"
-        },
-        "dark": {
-          "--color-text": "#F0DFC0",
-          "--color-bg": "#1C1410",
-          "--color-link": "#D4845A",
-          "--color-link-hover": "#E8A87A",
-          "--color-border": "#4A3520",
-          "--color-muted": "#988166",
-          "--color-sidebar-bg": "#231810",
-          "--color-nav-bg": "#1C1410",
-          "--color-nav-text": "#F0DFC0",
-          "--color-card-bg": "#261C12"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Libre Baskerville",
-          "url": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap",
-          "category": "serif",
-          "stack": "'Libre Baskerville', Georgia, 'Times New Roman', serif"
-        },
-        "body": {
-          "name": "Source Serif 4",
-          "url": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Source Serif 4', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.7",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.333",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "2px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "3rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "sidebar"
-      },
-      "hero": {
-        "layout": "rolodex"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "muted",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "2px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#8B1A2F",
-          "#FDF2E9"
-        ]
-      },
-      "font": {
-        "name": "Libre Baskerville",
-        "url": "https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap",
-        "category": "serif",
-        "stack": "'Libre Baskerville', Georgia, 'Times New Roman', serif"
-      },
-      "artDirection": {
-        "recipe": "index",
-        "name": "System Index",
-        "dominantPrimitive": "grid"
-      },
-      "date": "2026-12-17",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Harvest Ledger",
-              "subtitle": "December 17, 2026"
-            },
-            "children": [
-              "s1"
-            ]
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "palette",
-              "s2",
-              "div1",
-              "s3",
-              "meta",
-              "div2",
-              "s4",
-              "btn"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Burgundy cloth, mustard marginalia. The calm authority of a well-indexed archive — where every footnote earns its place.",
-              "emphasis": "quiet"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#2C1A0E",
-                  "label": "Ink"
-                },
-                {
-                  "hex": "#FDF2E9",
-                  "label": "Vellum"
-                },
-                {
-                  "hex": "#8B1A2F",
-                  "label": "Burgundy"
-                },
-                {
-                  "hex": "#C4A882",
-                  "label": "Border"
-                },
-                {
-                  "hex": "#F9EBD8",
-                  "label": "Card"
-                },
-                {
-                  "hex": "#786349",
-                  "label": "Muted"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "heading",
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "The Well-Indexed Archive",
-              "variant": "heading",
-              "weight": "bold"
-            },
-            "children": []
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "editorial",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "lg",
-              "align": "start"
-            },
-            "children": [
-              "hero",
-              "shader"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex Hero"
-            },
-            "children": []
-          },
-          "shader": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#8B1A2F",
-                "#FDF2E9"
-              ]
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
-                {
-                  "label": "Link style",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Card style",
-                  "value": "Outlined · 2px radius"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Retro"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "tokens"
-            ]
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-text",
-                  "value": "#2C1A0E"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#FDF2E9"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#8B1A2F"
-                },
-                {
-                  "name": "--color-border",
-                  "value": "#C4A882"
-                },
-                {
-                  "name": "--color-muted",
-                  "value": "#786349"
-                }
-              ]
-            },
-            "children": []
-          },
-          "btn": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Harvest Ledger",
-              "action": "apply-theme",
-              "date": "2026-12-17"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-23"
+  "currentDate": "2026-12-24"
 }
