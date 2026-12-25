@@ -94,6 +94,16 @@
     margin-inline: calc(-1 * var(--spacing-xs));
   }
 
+  /* Match case-study back link: no global rule underline inside the 44px tap box. */
+  .work-case-study__meta a {
+    border-bottom: none;
+    text-decoration: none;
+  }
+
+  .work-case-study__meta a::after {
+    display: none;
+  }
+
   .works-projects__link {
     display: inline-flex;
     align-items: center;
