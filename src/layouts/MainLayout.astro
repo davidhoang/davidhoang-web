@@ -24,7 +24,11 @@ import {
 } from '../utils/ogImage';
 import { resolveOpenGraphVideo } from '../utils/ogVideo';
 import { resolveLayoutPageKind, resolveOpenGraphType, shouldSkipThemeFontPreloads } from '../utils/pageMeta';
-import { resolveCriticalUIFontFamily } from '../utils/font-preload';
+import {
+  homeIndexHeroBodyPreloadPath,
+  isHomeIndexPath,
+  resolveCriticalUIFontFamily,
+} from '../utils/font-preload';
 
 // Fonts already self-hosted in /public/fonts/ with an inlined @font-face below
 // (see FONT_CSS_RAW). Vendored Google Fonts for the themes archive live in
@@ -179,6 +183,18 @@ const criticalUiFontFamily = resolveCriticalUIFontFamily(
   todayTheme?.fonts?.body?.stack,
 );
 const skipThemeFontPreloads = shouldSkipThemeFontPreloads(Astro.url.pathname, imageLedLcp);
+const bodyLatinPreloadPaths =
+  todayTheme?.fonts?.body?.name && GOOGLE_VENDORED_FOR_ARCHIVE.has(todayTheme.fonts.body.name)
+    ? latinWoff2ForThemeFont(todayTheme.fonts.body.name, 'body', todayTheme.typography)
+    : [];
+const homeHeroBodyPreloadPath =
+  skipThemeFontPreloads && isHomeIndexPath(Astro.url.pathname)
+    ? homeIndexHeroBodyPreloadPath(
+        todayTheme?.fonts?.body?.name,
+        bodyLatinPreloadPaths,
+        todayTheme?.typography,
+      )
+    : undefined;
 
 // Get the canonical URL with fallback
 // Normalize: strip trailing slash (except for root "/") for consistent canonical URLs
@@ -324,6 +340,7 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
       pageType={detectedPageType}
       imageLedLcp={imageLedLcp}
       skipThemeFontPreloads={skipThemeFontPreloads}
+      homeHeroBodyPreloadPath={homeHeroBodyPreloadPath}
       themeFontNames={Array.from(neededFontFamilies)}
       themeLatinPreloadPaths={uniqueThemeLatinPreloads}
     />
@@ -694,7 +711,10 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
             }
           });
           
-          document.fonts.load('400 16px ' + criticalFontName).then(function() {
+          var loadSpec = document.documentElement.getAttribute('data-page-type') === 'home'
+            ? '700 50px ' + criticalFontName
+            : '400 16px ' + criticalFontName;
+          document.fonts.load(loadSpec).then(function() {
             updateFontLoadingState();
           }).catch(function() {
             setTimeout(updateFontLoadingState, 2000);

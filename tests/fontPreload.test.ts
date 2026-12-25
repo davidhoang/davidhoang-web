@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   fontPreloadFetchPriority,
   getCriticalFonts,
+  homeIndexHeroBodyPreloadPath,
   resolveCriticalUIFontFamily,
 } from '../src/utils/font-preload';
 
@@ -84,6 +85,19 @@ describe('getCriticalFonts', () => {
   it('keeps theme subset preloads on text-led home layout routes', () => {
     const serifLatin = '/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2';
     expect(getCriticalFonts('home', ['Cormorant Garamond'])).toContain(serifLatin);
+  });
+
+  it('preloads one hero body latin file on `/` when theme preloads are skipped', () => {
+    const karlaLatin =
+      '/fonts/daily-theme/qkB9XvYC6trAT55ZBi1ueQVIjQTD-JrIH2G7nytkHRyQ8p4wUje6bg.woff2';
+    const home = getCriticalFonts('home', ['Karla'], [karlaLatin], false, true, karlaLatin);
+    expect(home).toEqual([karlaLatin]);
+    expect(fontPreloadFetchPriority('home', karlaLatin)).toBeUndefined();
+  });
+
+  it('homeIndexHeroBodyPreloadPath dedupes latin paths', () => {
+    const path = '/fonts/daily-theme/x.woff2';
+    expect(homeIndexHeroBodyPreloadPath('Karla', [path, path], null)).toBe(path);
   });
 
   it('skips theme subset preloads only when skipThemeFontPreloads is set', () => {
