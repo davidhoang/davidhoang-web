@@ -94,10 +94,9 @@
     margin-inline: calc(-1 * var(--spacing-xs));
   }
 
-  /* Match case-study back link: no global rule underline inside the 44px tap box. */
+  /* Drop dotted border / animated ::after line inside the 44px tap box; keep theme text-decoration. */
   .work-case-study__meta a {
     border-bottom: none;
-    text-decoration: none;
   }
 
   .work-case-study__meta a::after {
