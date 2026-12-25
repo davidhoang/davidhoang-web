@@ -13,6 +13,28 @@ function footerColumnTouchTargetBlock(css: string): string | null {
   return match ? match[1] : null;
 }
 
+function worksTouchTargetBlock(css: string): string | null {
+  const marker = '/* Works — case study nav';
+  const start = css.indexOf(marker);
+  if (start < 0) return null;
+  const slice = css.slice(start);
+  const match = slice.match(
+    /@media \(pointer: coarse\), \(max-width: 767px\) \{\s*\.work-case-study__back,\s*\.work-case-study__meta a \{([^}]+)\}/,
+  );
+  return match ? match[1] : null;
+}
+
+describe('works touch targets (poteto-mode a11y)', () => {
+  it('scopes case study and projects links to 44px on mobile/coarse', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');
+    const ruleBody = worksTouchTargetBlock(css);
+    expect(ruleBody, 'works touch-target block').not.toBeNull();
+    expect(ruleBody).toMatch(/min-height:\s*44px/);
+    expect(ruleBody).toMatch(/display:\s*inline-flex/);
+    expect(css).toMatch(/\.works-projects__link[\s\S]*min-height:\s*44px/);
+  });
+});
+
 describe('footer touch targets (poteto-mode a11y)', () => {
   it('scopes footer column 44px sizing inside the mobile/coarse media query', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');
