@@ -24,6 +24,41 @@ export function initMobileMenu(): (() => void) | undefined {
   let isOpen = false;
   let openFrame = 0;
   let pageInertLock: PageInertLock = [];
+  let menuFocusGeneration = 0;
+
+  function cancelPendingMenuFocus(): void {
+    cancelAnimationFrame(openFrame);
+    menuFocusGeneration += 1;
+  }
+
+  function focusInitialMenuLink(): void {
+    const first = mobileMenu.querySelector<HTMLAnchorElement>('.mobile-menu__links a[href]');
+    if (!first) return;
+
+    const generation = menuFocusGeneration + 1;
+    menuFocusGeneration = generation;
+
+    const shouldMoveFocusToFirstLink = (): boolean => {
+      const active = document.activeElement;
+      if (active === menuButton || active === null || active === document.body) return true;
+      return !mobileMenu.contains(active);
+    };
+
+    const attemptFocus = (attemptsLeft: number) => {
+      if (generation !== menuFocusGeneration || !isOpen) return;
+      if (!shouldMoveFocusToFirstLink()) return;
+
+      first.focus({ preventScroll: true });
+      if (document.activeElement === first || attemptsLeft <= 0) return;
+      requestAnimationFrame(() => attemptFocus(attemptsLeft - 1));
+    };
+
+    openFrame = requestAnimationFrame(() => {
+      if (generation !== menuFocusGeneration) return;
+      mobileMenu.classList.add('is-open');
+      requestAnimationFrame(() => attemptFocus(10));
+    });
+  }
 
   function isMobile(): boolean {
     return window.innerWidth <= BREAKPOINT_NAV_BAR_MAX;
@@ -31,6 +66,8 @@ export function initMobileMenu(): (() => void) | undefined {
 
   function open(): void {
     if (isOpen || !isMobile()) return;
+
+    cancelPendingMenuFocus();
 
     scrollPosition = window.scrollY;
     document.documentElement.style.setProperty('--scroll-position', `${scrollPosition}px`);
@@ -50,18 +87,14 @@ export function initMobileMenu(): (() => void) | undefined {
     );
     applyPageInertLock(pageInertLock);
 
-    openFrame = requestAnimationFrame(() => {
-      mobileMenu.classList.add('is-open');
-      mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
-    });
-
     isOpen = true;
+    focusInitialMenuLink();
   }
 
   function close(restoreFocus = true): void {
     if (!isOpen) return;
 
-    cancelAnimationFrame(openFrame);
+    cancelPendingMenuFocus();
 
     mobileMenu.classList.remove('is-open');
     mobileMenu.setAttribute('aria-hidden', 'true');
