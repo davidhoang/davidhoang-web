@@ -40,11 +40,18 @@ const THEME_ATTRS: [string, string, string][] = [
   ['footer.style', 'data-footer-style', 'classic'],
 ];
 
+export type ThemeApplyFontLoad = {
+  typography?: { headingWeight?: string; bodyWeight?: string };
+  entries: Array<{ role: 'heading' | 'body'; name: string; url: string }>;
+};
+
 export type ThemeApplyResult = {
   styles: Record<string, string>;
   lightColors: Record<string, string>;
   darkColors: Record<string, string>;
   attrs: Record<string, string>;
+  fontLoad: ThemeApplyFontLoad;
+  tracking: Record<string, unknown>;
 };
 
 /** Build the styles + attrs needed to apply a theme without re-running heavy logic. */
@@ -106,5 +113,45 @@ export function buildThemeApply(theme: Record<string, unknown> | null | undefine
     attrs['data-contrast-mode'] = contrastMode;
   }
 
-  return { styles, lightColors, darkColors, attrs };
+  const fontsFull = theme?.fonts as
+    | {
+        heading?: { name?: string; url?: string; category?: string };
+        body?: { name?: string; url?: string; category?: string };
+      }
+    | undefined;
+  const fontLoad: ThemeApplyFontLoad = {
+    typography: {
+      headingWeight: String(getNestedValue(theme, 'typography.headingWeight') ?? ''),
+      bodyWeight: String(getNestedValue(theme, 'typography.bodyWeight') ?? ''),
+    },
+    entries: [],
+  };
+  if (fontsFull?.heading?.name && fontsFull.heading.url) {
+    fontLoad.entries.push({
+      role: 'heading',
+      name: fontsFull.heading.name,
+      url: fontsFull.heading.url,
+    });
+  }
+  if (fontsFull?.body?.name && fontsFull.body.url) {
+    fontLoad.entries.push({
+      role: 'body',
+      name: fontsFull.body.name,
+      url: fontsFull.body.url,
+    });
+  }
+
+  const tracking = {
+    date: String((theme as { date?: string } | undefined)?.date || ''),
+    name: String((theme as { name?: string } | undefined)?.name || ''),
+    fonts: theme?.fonts,
+    colors: { light: { '--color-bg': lightColors['--color-bg'] } },
+    cards: theme?.cards,
+    navigation: theme?.navigation,
+    links: theme?.links,
+    layout: theme?.layout,
+    footer: theme?.footer,
+  };
+
+  return { styles, lightColors, darkColors, attrs, fontLoad, tracking };
 }
