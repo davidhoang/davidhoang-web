@@ -78,6 +78,40 @@
   }
 }
 
+/* Works — case study nav + projects sidebar links were ~19–22px tall on phones. */
+@media (pointer: coarse), (max-width: 767px) {
+  .work-case-study__back,
+  .work-case-study__meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--spacing-xs);
+    box-sizing: border-box;
+  }
+
+  .work-case-study__back {
+    padding-inline: var(--spacing-xs);
+    margin-inline: calc(-1 * var(--spacing-xs));
+  }
+
+  /* Drop dotted border / animated ::after line inside the 44px tap box; keep theme text-decoration. */
+  .work-case-study__meta a {
+    border-bottom: none;
+  }
+
+  .work-case-study__meta a::after {
+    display: none;
+  }
+
+  .works-projects__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--spacing-xs);
+    box-sizing: border-box;
+  }
+}
+
 /* Footer column links — accordion footer on phones; tap targets were ~29px tall. */
 @media (pointer: coarse), (max-width: 767px) {
   .footer-nav .footer-col .footer-link {
