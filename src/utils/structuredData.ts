@@ -3,7 +3,7 @@
  * Keep entities linked via stable @ids; only emit facts supported by page/content data.
  */
 
-import { siteBioLead } from '../data/siteCopy';
+import { siteBioLead, siteBioMetaThirdPerson } from '../data/siteCopy';
 
 export const CANONICAL_SITE = 'https://www.davidhoang.com';
 
@@ -14,7 +14,8 @@ export const NOTES_ID = `${CANONICAL_SITE}/notes#garden`;
 
 export const SITE_NAME = 'David Hoang';
 export const SITE_ALTERNATE_NAME = 'davidhoang.com';
-export const SITE_DESCRIPTION = 'The official website of David Hoang';
+/** Sitewide meta / WebSite JSON-LD — aligned with homepage description (siteCopy). */
+export const SITE_DESCRIPTION = siteBioMetaThirdPerson;
 export const SITE_LANGUAGE = 'en-US';
 
 /** Default `<meta name="robots">` for public indexable pages (matches MainLayout). */
