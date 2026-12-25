@@ -154,6 +154,7 @@ const hasThemes = themes.length > 0;
   function getThemesApplyEntry(date) {
     if (!date) return null;
     const map = (typeof window !== 'undefined' && window.__themesApplyMap) || {};
+    if (!Object.prototype.hasOwnProperty.call(map, date)) return null;
     return map[date] || null;
   }
 
