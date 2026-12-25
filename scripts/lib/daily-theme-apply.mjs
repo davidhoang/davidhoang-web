@@ -113,5 +113,42 @@ export function buildThemeApply(theme) {
     attrs['data-contrast-mode'] = contrastMode;
   }
 
-  return { styles, lightColors, darkColors, attrs };
+  /** @type {{ typography?: { headingWeight?: string, bodyWeight?: string }, entries: Array<{ role: string, name: string, url: string }> }} */
+  const fontLoad = {
+    typography: {
+      headingWeight: /** @type {string | undefined} */ (getNestedValue(theme, 'typography.headingWeight')),
+      bodyWeight: /** @type {string | undefined} */ (getNestedValue(theme, 'typography.bodyWeight')),
+    },
+    entries: [],
+  };
+  const fontHeading = fonts?.heading;
+  const fontBody = fonts?.body;
+  if (fontHeading?.name && fontHeading?.url) {
+    fontLoad.entries.push({
+      role: 'heading',
+      name: fontHeading.name,
+      url: fontHeading.url,
+    });
+  }
+  if (fontBody?.name && fontBody?.url) {
+    fontLoad.entries.push({
+      role: 'body',
+      name: fontBody.name,
+      url: fontBody.url,
+    });
+  }
+
+  const tracking = {
+    date: String(/** @type {{ date?: string } | undefined} */ (theme)?.date || ''),
+    name: String(/** @type {{ name?: string } | undefined} */ (theme)?.name || ''),
+    fonts: theme?.fonts,
+    colors: { light: { '--color-bg': lightColors['--color-bg'] } },
+    cards: theme?.cards,
+    navigation: theme?.navigation,
+    links: theme?.links,
+    layout: theme?.layout,
+    footer: theme?.footer,
+  };
+
+  return { styles, lightColors, darkColors, attrs, fontLoad, tracking };
 }

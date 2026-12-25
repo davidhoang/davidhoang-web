@@ -84,7 +84,6 @@ const hasThemes = themes.length > 0;
           <button
             class={`calendar-day ${theme.date === currentDate ? 'current' : ''}`}
             data-date={theme.date}
-            data-theme-data={JSON.stringify(theme)}
             title={theme.name}
           >
             <span class="day-number">{new Date(theme.date + 'T12:00:00').getDate()}</span>
@@ -152,23 +151,11 @@ const hasThemes = themes.length > 0;
     ['footer.style', 'data-footer-style', 'classic'],
   ];
 
-  function getNestedValue(obj, path) {
-    return path.split('.').reduce((o, k) => o && o[k], obj);
-  }
-
-  function getThemeDataByDate(date) {
+  function getThemesApplyEntry(date) {
     if (!date) return null;
-    const calendar = document.getElementById('theme-calendar');
-    if (!calendar) return null;
-    const btn = calendar.querySelector('.calendar-day[data-date="' + date + '"]');
-    if (!btn) return null;
-    const raw = btn.getAttribute('data-theme-data');
-    if (!raw) return null;
-    try {
-      return JSON.parse(raw);
-    } catch (e) {
-      return null;
-    }
+    const map = (typeof window !== 'undefined' && window.__themesApplyMap) || {};
+    if (!Object.prototype.hasOwnProperty.call(map, date)) return null;
+    return map[date] || null;
   }
 
   function getFirstThemeDate() {
@@ -182,20 +169,6 @@ const hasThemes = themes.length > 0;
     if (!date) return false;
     const calendar = document.getElementById('theme-calendar');
     return !!(calendar && calendar.querySelector('.calendar-day[data-date="' + date + '"]'));
-  }
-
-  /** Daily themes must never set --content-padding below 1rem (flush text when .container side padding is zeroed for shaders). */
-  function clampMinContentPadding(raw) {
-    if (raw == null || raw === '') return '1rem';
-    const s = String(raw).trim();
-    const m = s.match(/^([\d.]+)\s*(rem|px|em)?$/i);
-    if (!m) return '1rem';
-    let n = parseFloat(m[1]);
-    const unit = (m[2] || 'rem').toLowerCase();
-    if (Number.isNaN(n) || n <= 0) return '1rem';
-    if (unit === 'px') n = n / 16;
-    const clamped = Math.max(1, n);
-    return `${clamped}rem`;
   }
 
   /** Parse CSS font-weight 100–900 from theme strings */
@@ -533,115 +506,62 @@ const hasThemes = themes.length > 0;
         applyDailyTheme(date);
         syncThemeQueryParam(date);
 
-        // Dispatch event for preference tracking
-        const themeDataStr = btn.getAttribute('data-theme-data');
-        if (themeDataStr) {
-          try {
-            const themeData = JSON.parse(themeDataStr);
-            window.dispatchEvent(new CustomEvent('theme-selected', { detail: themeData }));
-          } catch (e) {
-            // Ignore parse errors
-          }
+        const entry = getThemesApplyEntry(date);
+        if (entry && entry.tracking) {
+          window.dispatchEvent(new CustomEvent('theme-selected', { detail: entry.tracking }));
         }
       });
     });
   }
 
   function applyDailyTheme(date) {
-    let themeData = getThemeDataByDate(date);
-    if (!themeData) {
+    let entry = getThemesApplyEntry(date);
+    if (!entry) {
       const firstDate = getFirstThemeDate();
-      if (firstDate) themeData = getThemeDataByDate(firstDate);
+      if (firstDate) entry = getThemesApplyEntry(firstDate);
     }
-    if (!themeData) return;
+    if (!entry) return;
 
     const root = document.documentElement;
     const isDark = root.getAttribute('data-theme') === 'dark';
-    const colors = isDark ? themeData.colors.dark : themeData.colors.light;
+    const colors = isDark ? entry.darkColors : entry.lightColors;
 
-    // Apply colors
     Object.entries(colors).forEach(([key, value]) => {
       root.style.setProperty(key, value);
     });
 
-    // Apply mapped CSS properties
-    THEME_PROPS.forEach(([path, prop]) => {
-      const val = getNestedValue(themeData, path);
-      if (!val) return;
-      if (prop === '--content-padding') {
-        root.style.setProperty(prop, clampMinContentPadding(val));
-        return;
-      }
+    Object.entries(entry.styles).forEach(([prop, val]) => {
       root.style.setProperty(prop, val);
     });
-
-    enforceTypographyWeightHierarchy(root, themeData);
-
-    // Apply mapped data attributes
-    THEME_ATTRS.forEach(([path, attr, defaultVal]) => {
-      const val = getNestedValue(themeData, path);
-      root.setAttribute(attr, val || defaultVal);
-    });
-
-    // Special cases: contrast mode
-    if (themeData.colors.contrastMode && themeData.colors.contrastMode !== 'standard') {
-      root.setAttribute('data-contrast-mode', themeData.colors.contrastMode);
-    } else {
-      root.removeAttribute('data-contrast-mode');
+    if (!entry.styles['--card-shadow']) {
+      root.style.setProperty('--card-shadow', 'none');
     }
-
-    // Special cases: fonts
-    if (themeData.fonts) {
-      const headingFont = themeData.fonts.heading;
-      const bodyFont = themeData.fonts.body;
-      if (headingFont) root.style.setProperty('--font-heading', headingFont.stack);
-      if (bodyFont) {
-        root.style.setProperty('--font-body', bodyFont.stack);
-        root.style.setProperty('--font-primary', bodyFont.stack);
-      }
-      loadFonts(
-        [
-          headingFont && { font: headingFont, role: 'heading' },
-          bodyFont && { font: bodyFont, role: 'body' },
-        ].filter(Boolean),
-        themeData.typography,
-      );
-    }
-
-    // Special cases: font variation settings
-    if (themeData.typography && themeData.typography.fontVariationSettings && themeData.typography.fontVariationSettings !== 'normal') {
-      root.style.setProperty('--font-variation-settings', themeData.typography.fontVariationSettings);
-    } else {
+    if (!entry.styles['--font-variation-settings']) {
       root.style.removeProperty('--font-variation-settings');
     }
 
-    // Special cases: card shadow
-    if (themeData.cards) {
-      root.style.setProperty('--card-shadow', (themeData.cards.shadow && themeData.cards.shadow !== 'none') ? themeData.cards.shadow : 'none');
-    }
+    const typography = entry.fontLoad && entry.fontLoad.typography ? entry.fontLoad.typography : {};
+    enforceTypographyWeightHierarchy(root, { typography });
 
-    // Special cases: border radius (computed values)
-    if (themeData.layout && themeData.layout.borderRadius) {
-      const br = themeData.layout.borderRadius;
-      root.style.setProperty('--radius-sm', br === '0px' ? '0px' : `calc(${br} * 0.5)`);
-      root.style.setProperty('--radius-md', br);
-      root.style.setProperty('--radius-lg', `calc(${br} * 1.5)`);
-      root.style.setProperty('--radius-xl', `calc(${br} * 2)`);
-    }
-
-    // Special cases: grid style (conditional remove)
-    if (themeData.layout && themeData.layout.gridStyle && themeData.layout.gridStyle !== 'standard') {
-      root.setAttribute('data-grid-style', themeData.layout.gridStyle);
-    } else {
+    Object.entries(entry.attrs).forEach(([attr, val]) => {
+      root.setAttribute(attr, val);
+    });
+    if (!entry.attrs['data-grid-style']) {
       root.removeAttribute('data-grid-style');
     }
+    if (!entry.attrs['data-contrast-mode']) {
+      root.removeAttribute('data-contrast-mode');
+    }
 
-    // Special cases: shader
-    if (themeData.shader) {
-      root.setAttribute('data-shader', themeData.shader.type || 'none');
-      if (themeData.shader.colors) root.setAttribute('data-shader-colors', JSON.stringify(themeData.shader.colors));
-    } else {
-      root.setAttribute('data-shader', 'none');
+    const fontEntries = entry.fontLoad && entry.fontLoad.entries ? entry.fontLoad.entries : [];
+    if (fontEntries.length) {
+      loadFonts(
+        fontEntries.map((item) => ({
+          role: item.role,
+          font: { name: item.name, url: item.url },
+        })),
+        typography,
+      );
     }
 
     root.setAttribute('data-daily-theme', date);
