@@ -11,6 +11,6 @@ describe('DailyThemeToggle keyboard', () => {
   it('opens the theme calendar from Enter/Space on the daily trigger', () => {
     expect(toggleSource).toMatch(/toggleBtn\.addEventListener\('keydown'/);
     expect(toggleSource).toMatch(/e\.key !== 'Enter' && e\.key !== ' '/);
-    expect(toggleSource).toMatch(/setCalendarOpen\(!calendar\.classList\.contains\('open'\)\)/);
+    expect(toggleSource).toMatch(/setCalendarOpen\(willOpen, willOpen \? \{ entryFocus: false \}/);
   });
 });
