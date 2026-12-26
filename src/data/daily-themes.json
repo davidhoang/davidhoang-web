@@ -1,6 +1,321 @@
 {
   "themes": [
     {
+      "name": "Lacquer & Reed",
+      "description": "A late-night jazz interior rendered in tarnished brass and oxblood — where cinematic image-weight meets the charged silence between notes.",
+      "colors": {
+        "colorScheme": "analogous",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C1208",
+          "--color-bg": "#F5EDD8",
+          "--color-link": "#8B1A1A",
+          "--color-link-hover": "#836008",
+          "--color-border": "#C9B99A",
+          "--color-muted": "#6E604A",
+          "--color-sidebar-bg": "#EDE1C6",
+          "--color-nav-bg": "#F5EDD8",
+          "--color-nav-text": "#1C1208",
+          "--color-card-bg": "#EEE3C4"
+        },
+        "dark": {
+          "--color-text": "#E8D8B4",
+          "--color-bg": "#130E07",
+          "--color-link": "#C9922A",
+          "--color-link-hover": "#E8B84B",
+          "--color-border": "#3A2E1C",
+          "--color-muted": "#8F8269",
+          "--color-sidebar-bg": "#1A1309",
+          "--color-nav-bg": "#130E07",
+          "--color-nav-text": "#E8D8B4",
+          "--color-card-bg": "#1E160A"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Oswald",
+          "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        "body": {
+          "name": "Literata",
+          "url": "https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap",
+          "category": "serif",
+          "stack": "'Literata', Georgia, 'Times New Roman', serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "0.06em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "elevated",
+        "shadow": "0 24px 48px rgba(0,0,0,0.2)",
+        "borderWidth": "0px",
+        "padding": "2rem"
+      },
+      "layout": {
+        "borderRadius": "16px",
+        "containerMaxWidth": "1200px",
+        "sectionSpacing": "6rem",
+        "contentPadding": "2rem",
+        "gridStyle": "asymmetric"
+      },
+      "hero": {
+        "layout": "cinematic"
+      },
+      "links": {
+        "style": "color-only"
+      },
+      "background": {
+        "texture": "none"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "glow",
+        "opacity": "0.9",
+        "borderRadius": "16px"
+      },
+      "footer": {
+        "style": "gradient"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#130E07",
+          "#1E160A"
+        ]
+      },
+      "font": {
+        "name": "Oswald",
+        "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap",
+        "category": "sans-serif",
+        "stack": "'Oswald', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "gallery",
+        "name": "Immersive Gallery",
+        "dominantPrimitive": "image"
+      },
+      "date": "2026-12-26",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Lacquer & Reed",
+              "subtitle": "December 26, 2026"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "div2",
+              "mid-stack",
+              "div3",
+              "bot-stack"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Tarnished brass. Oxblood leather. The hiss of a needle finding the groove at midnight — this is the UI that plays after last call.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#1C1208",
+                  "label": "Pitch"
+                },
+                {
+                  "hex": "#8B1A1A",
+                  "label": "Oxblood"
+                },
+                {
+                  "hex": "#836008",
+                  "label": "Burnished"
+                },
+                {
+                  "hex": "#F5EDD8",
+                  "label": "Vellum"
+                },
+                {
+                  "hex": "#C9B99A",
+                  "label": "Reed"
+                },
+                {
+                  "hex": "#6E604A",
+                  "label": "Smoke"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "mid-stack": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "left-col",
+              "hero-prev"
+            ]
+          },
+          "left-col": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "heading-sample",
+              "badge-row",
+              "meta"
+            ]
+          },
+          "heading-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "The Silence Between Notes",
+              "variant": "heading",
+              "weight": "700"
+            },
+            "children": []
+          },
+          "badge-row": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "Oswald / Literata",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "Elevated Cards",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "High Contrast",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "Cinematic"
+                },
+                {
+                  "label": "Grid",
+                  "value": "Asymmetric"
+                },
+                {
+                  "label": "Images",
+                  "value": "Duotone / Hover Glow"
+                },
+                {
+                  "label": "Links",
+                  "value": "Color-only"
+                },
+                {
+                  "label": "Footer",
+                  "value": "Gradient"
+                }
+              ]
+            },
+            "children": []
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "cinematic",
+              "label": "Cinematic Hero"
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "bot-stack": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "apply-btn"
+            ]
+          },
+          "apply-btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Lacquer & Reed",
+              "action": "apply-theme",
+              "date": "2026-12-26"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Veranda Pressroom",
       "description": "A Brazilian modernist reading room at midnight — broad eaves translated into generous column measure, rosewood warmth pressed into deep canopy ink.",
       "colors": {
@@ -2107,334 +2422,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Tin Shore",
-      "description": "A graphic poster stripped to its bones — fogged linen and pine tar anchored by a single red signal, tall cold type pressing through harbor silence.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1C1F1A",
-          "--color-bg": "#EEE9E0",
-          "--color-link": "#C0202A",
-          "--color-link-hover": "#8C151D",
-          "--color-border": "#1C1F1A",
-          "--color-muted": "#5D605B",
-          "--color-sidebar-bg": "#E5DFD4",
-          "--color-nav-bg": "#EEE9E0",
-          "--color-nav-text": "#1C1F1A",
-          "--color-card-bg": "#E8E2D8"
-        },
-        "dark": {
-          "--color-text": "#DDD8CC",
-          "--color-bg": "#181C17",
-          "--color-link": "#E16168",
-          "--color-link-hover": "#F05A62",
-          "--color-border": "#DDD8CC",
-          "--color-muted": "#878B86",
-          "--color-sidebar-bg": "#1E231D",
-          "--color-nav-bg": "#181C17",
-          "--color-nav-text": "#DDD8CC",
-          "--color-card-bg": "#1f231e"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Archivo Black",
-          "url": "https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400&display=swap",
-          "category": "sans-serif",
-          "stack": "'Archivo Black', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "Crimson Text",
-          "url": "https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Crimson Text', Georgia, 'Times New Roman', serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "900",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.65",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.03em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1140px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "split"
-      },
-      "hero": {
-        "layout": "editorial"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "none"
-      },
-      "images": {
-        "style": "grayscale",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "split"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#EEE9E0",
-          "#C0202A"
-        ]
-      },
-      "font": {
-        "name": "Archivo Black",
-        "url": "https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400&display=swap",
-        "category": "sans-serif",
-        "stack": "'Archivo Black', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "poster",
-        "name": "Graphic Poster",
-        "dominantPrimitive": "type"
-      },
-      "date": "2026-12-19",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Tin Shore",
-              "subtitle": "2026-12-19"
-            },
-            "children": [
-              "manifesto",
-              "div1",
-              "palette",
-              "div2",
-              "mid",
-              "div3",
-              "bot"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Fogged linen. Pine tar. One red signal in the harbor silence — everything else holds its breath.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#EEE9E0",
-                  "label": "Linen"
-                },
-                {
-                  "hex": "#1C1F1A",
-                  "label": "Tar"
-                },
-                {
-                  "hex": "#C0202A",
-                  "label": "Signal"
-                },
-                {
-                  "hex": "#8C151D",
-                  "label": "Deep Red"
-                },
-                {
-                  "hex": "#5D605B",
-                  "label": "Harbor"
-                },
-                {
-                  "hex": "#E8E2D8",
-                  "label": "Card"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "mid": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "left",
-              "right"
-            ]
-          },
-          "left": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "h1",
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "h1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "TIN SHORE",
-              "variant": "heading",
-              "weight": "900"
-            },
-            "children": []
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "sans-serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined cards",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "right": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "hero",
-              "shader"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "editorial",
-              "label": "Editorial Hero"
-            },
-            "children": []
-          },
-          "shader": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#EEE9E0",
-                "#C0202A"
-              ]
-            },
-            "children": []
-          },
-          "div3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "bot": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "meta",
-              "cta"
-            ]
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Split"
-                },
-                {
-                  "label": "Links",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Radius",
-                  "value": "0px"
-                },
-                {
-                  "label": "Images",
-                  "value": "Grayscale → Color"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Complementary"
-                }
-              ]
-            },
-            "children": []
-          },
-          "cta": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Tin Shore",
-              "action": "apply-theme",
-              "date": "2026-12-19"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-25"
+  "currentDate": "2026-12-26"
 }
