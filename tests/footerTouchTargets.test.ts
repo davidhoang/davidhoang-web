@@ -51,5 +51,7 @@ describe('daily themes touch targets (PCD-365)', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');
     expect(css).toMatch(/Daily themes calendar[\s\S]*\.theme-calendar \.credit-link[\s\S]*min-height:\s*44px/);
     expect(css).toMatch(/\.theme-calendar \.credit-link[\s\S]*display:\s*inline-flex/);
+    expect(css).toMatch(/\.theme-calendar \.credit-link[\s\S]*border-bottom:\s*none/);
+    expect(css).toMatch(/\.theme-calendar \.credit-link::after[\s\S]*display:\s*none/);
   });
 });
