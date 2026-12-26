@@ -522,13 +522,13 @@ html[data-e-ink="true"] {
    ============================================ */
 
 /* Underline (default) */
-[data-link-style="underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.speaking-entry__link) {
+[data-link-style="underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):not(.speaking-entry__link) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 /* Highlight - background highlight on hover */
-[data-link-style="highlight"] a:not(.nav-link):not(.footer-link):not(.link-highlighter) {
+[data-link-style="highlight"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link) {
   text-decoration: none;
   border-radius: var(--radius-sm);
   box-decoration-break: clone;
@@ -539,18 +539,18 @@ html[data-e-ink="true"] {
     box-shadow var(--duration-fast) var(--ease-standard);
 }
 
-[data-link-style="highlight"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):hover {
+[data-link-style="highlight"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):hover {
   background-color: var(--color-link);
   color: var(--color-bg);
 }
 
 /* Animated underline - grows on hover */
-[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter) {
+[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link) {
   text-decoration: none;
   position: relative;
 }
 
-[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter)::after {
+[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link)::after {
   content: '';
   position: absolute;
   bottom: -2px;
@@ -561,44 +561,44 @@ html[data-e-ink="true"] {
   transition: width 0.3s ease;
 }
 
-[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):hover::after {
+[data-link-style="animated-underline"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):hover::after {
   width: 100%;
 }
 
 /* Color only - no underline */
-[data-link-style="color-only"] a:not(.nav-link):not(.footer-link):not(.link-highlighter) {
+[data-link-style="color-only"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link) {
   text-decoration: none;
   transition: opacity 0.3s var(--ease-inertia);
 }
 
-[data-link-style="color-only"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):hover {
+[data-link-style="color-only"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):hover {
   opacity: 0.8;
 }
 
 /* Bracket - decorative brackets on hover */
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter) {
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link) {
   text-decoration: none;
   position: relative;
 }
 
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter)::before,
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter)::after {
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link)::before,
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link)::after {
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter)::before {
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link)::before {
   content: '[';
   transform: translateX(5px);
 }
 
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter)::after {
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link)::after {
   content: ']';
   transform: translateX(-5px);
 }
 
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):hover::before,
-[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):hover::after {
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):hover::before,
+[data-link-style="bracket"] a:not(.nav-link):not(.footer-link):not(.link-highlighter):not(.credit-link):hover::after {
   opacity: 1;
   transform: translateX(0);
 }

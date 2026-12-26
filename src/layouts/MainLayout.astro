@@ -528,9 +528,13 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
         position: absolute;
         top: -9999px;
         left: -9999px;
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        min-height: 44px;
         background: var(--color-text);
         color: var(--color-bg);
-        padding: var(--spacing-xs);
+        padding: var(--spacing-xs) var(--spacing-sm);
         text-decoration: none;
         border-radius: var(--radius-sm);
         z-index: 10000;
