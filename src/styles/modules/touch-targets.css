@@ -125,3 +125,16 @@
     box-sizing: border-box;
   }
 }
+
+/* Daily themes calendar — credit footnotes were ~15px tall on phones (PCD-365). */
+@media (pointer: coarse), (max-width: 767px) {
+  .theme-calendar .credit-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--spacing-xs);
+    padding-inline: var(--spacing-xs);
+    margin-inline: calc(-1 * var(--spacing-xs));
+    box-sizing: border-box;
+  }
+}

@@ -45,3 +45,11 @@ describe('footer touch targets (poteto-mode a11y)', () => {
     expect(ruleBody).toMatch(/display:\s*inline-flex/);
   });
 });
+
+describe('daily themes touch targets (PCD-365)', () => {
+  it('scopes calendar credit links to 44px on mobile/coarse', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');
+    expect(css).toMatch(/Daily themes calendar[\s\S]*\.theme-calendar \.credit-link[\s\S]*min-height:\s*44px/);
+    expect(css).toMatch(/\.theme-calendar \.credit-link[\s\S]*display:\s*inline-flex/);
+  });
+});
