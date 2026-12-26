@@ -18,4 +18,9 @@ describe('DailyThemeToggle closed panel (PCD-286)', () => {
     expect(toggleSource).toMatch(/cal\.setAttribute\('aria-hidden', open \? 'false' : 'true'\)/);
     expect(toggleSource).toMatch(/cal\.inert = !open/);
   });
+
+  it('defers calendar entry focus so keyboard open moves focus into the dialog', () => {
+    expect(toggleSource).toMatch(/attemptCalendarEntryFocus/);
+    expect(toggleSource).toMatch(/closeBtn instanceof HTMLElement/);
+  });
 });

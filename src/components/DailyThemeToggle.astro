@@ -235,11 +235,16 @@ const hasThemes = themes.length > 0;
         closeBtn instanceof HTMLElement
           ? closeBtn
           : getCalendarFocusables(cal).find((el) => el instanceof HTMLElement);
-      focusTarget?.focus({ preventScroll: true });
-      if (focusTarget instanceof HTMLElement && document.activeElement !== focusTarget) {
-        requestAnimationFrame(() => {
+      if (focusTarget instanceof HTMLElement) {
+        // Defer past the Daily FAB keydown/click activation — sync focus() is often undone
+        // when the browser finishes the activating key event and leaves focus on the toggle.
+        const attemptCalendarEntryFocus = (attemptsLeft) => {
+          if (!cal.classList.contains('open')) return;
           focusTarget.focus({ preventScroll: true });
-        });
+          if (document.activeElement === focusTarget || attemptsLeft <= 0) return;
+          requestAnimationFrame(() => attemptCalendarEntryFocus(attemptsLeft - 1));
+        };
+        requestAnimationFrame(() => attemptCalendarEntryFocus(4));
       }
     } else if (restoreFocus) {
       toggleBtn.focus();
