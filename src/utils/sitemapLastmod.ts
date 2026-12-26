@@ -253,10 +253,13 @@ export function getSitemapLastmodMap(): Map<string, Date> {
   applyGitBackedStaticLastmods(map, writing);
 
   // PoC archive sync refreshes proof-of-concept-issues.json during every build, so git-backed
-  // lastmod for /subscribe is usually suppressed. Use the archive sync timestamp instead.
+  // lastmod for /subscribe is usually suppressed. Fall back to archive sync time without
+  // overwriting a newer git-backed date from subscribe.astro or clean archive history.
+  const subscribeUrl = absoluteUrl('/subscribe');
   const pocSyncedAt = new Date(getProofOfConceptIssuesArchive().syncedAt);
   if (!Number.isNaN(pocSyncedAt.getTime())) {
-    map.set(absoluteUrl('/subscribe'), pocSyncedAt);
+    const gitBacked = map.get(subscribeUrl);
+    map.set(subscribeUrl, maxDate([gitBacked, pocSyncedAt].filter((d): d is Date => !!d))!);
   }
 
   cachedMap = map;
