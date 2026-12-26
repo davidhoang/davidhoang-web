@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -33,6 +33,15 @@ describe('sitemapLastmod', () => {
 
   it('aligns /now with structured data constant', () => {
     expect(resolveSitemapLastmod(absoluteUrl('/now'))?.toISOString().slice(0, 10)).toBe('2026-10-09');
+  });
+
+  it('uses PoC archive syncedAt for /subscribe even when git lastmod is blocked by build sync', () => {
+    const lastmod = resolveSitemapLastmod(absoluteUrl('/subscribe'));
+    expect(lastmod).toBeDefined();
+    const { syncedAt } = JSON.parse(
+      readFileSync(join(process.cwd(), 'src/data/proof-of-concept-issues.json'), 'utf8'),
+    ) as { syncedAt: string };
+    expect(lastmod!.toISOString()).toBe(new Date(syncedAt).toISOString());
   });
 
   it('resolves static page sources to real page files', () => {

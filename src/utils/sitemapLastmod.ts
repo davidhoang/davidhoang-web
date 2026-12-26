@@ -9,6 +9,7 @@ import { basename, join } from 'node:path';
 import { thesisSections } from '../data/thesis';
 import { workCaseStudies } from '../data/workCaseStudies';
 import { discoverableStaticPages } from '../data/navigation';
+import { getProofOfConceptIssuesArchive } from './proofOfConceptIssues';
 import { absoluteUrl, NOW_LAST_UPDATED, toIsoDateOnly } from './structuredData';
 
 type ContentEntry = {
@@ -250,6 +251,13 @@ export function getSitemapLastmodMap(): Map<string, Date> {
   }
 
   applyGitBackedStaticLastmods(map, writing);
+
+  // PoC archive sync refreshes proof-of-concept-issues.json during every build, so git-backed
+  // lastmod for /subscribe is usually suppressed. Use the archive sync timestamp instead.
+  const pocSyncedAt = new Date(getProofOfConceptIssuesArchive().syncedAt);
+  if (!Number.isNaN(pocSyncedAt.getTime())) {
+    map.set(absoluteUrl('/subscribe'), pocSyncedAt);
+  }
 
   cachedMap = map;
   return map;
