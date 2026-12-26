@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -33,6 +33,15 @@ describe('sitemapLastmod', () => {
 
   it('aligns /now with structured data constant', () => {
     expect(resolveSitemapLastmod(absoluteUrl('/now'))?.toISOString().slice(0, 10)).toBe('2026-10-09');
+  });
+
+  it('never lets PoC syncedAt downgrade /subscribe git-backed lastmod', () => {
+    const lastmod = resolveSitemapLastmod(absoluteUrl('/subscribe'));
+    expect(lastmod).toBeDefined();
+    const { syncedAt } = JSON.parse(
+      readFileSync(join(process.cwd(), 'src/data/proof-of-concept-issues.json'), 'utf8'),
+    ) as { syncedAt: string };
+    expect(lastmod!.getTime()).toBeGreaterThanOrEqual(new Date(syncedAt).getTime());
   });
 
   it('resolves static page sources to real page files', () => {
