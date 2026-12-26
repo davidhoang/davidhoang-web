@@ -216,12 +216,29 @@ const hasThemes = themes.length > 0;
     );
   }
 
+  function focusCalendarEntry(cal) {
+    const closeBtn = document.getElementById('close-calendar');
+    const focusTarget =
+      closeBtn instanceof HTMLElement
+        ? closeBtn
+        : getCalendarFocusables(cal).find((el) => el instanceof HTMLElement);
+    if (!(focusTarget instanceof HTMLElement)) return;
+
+    const attemptCalendarEntryFocus = (attemptsLeft) => {
+      if (!cal.classList.contains('open')) return;
+      focusTarget.focus({ preventScroll: true });
+      if (document.activeElement === focusTarget || attemptsLeft <= 0) return;
+      requestAnimationFrame(() => attemptCalendarEntryFocus(attemptsLeft - 1));
+    };
+    requestAnimationFrame(() => attemptCalendarEntryFocus(4));
+  }
+
   /** Sync open state, modal semantics, and keyboard entry focus for the theme calendar dialog. */
   function setCalendarOpen(open, options = {}) {
     const restoreFocus = options.restoreFocus === true;
+    const entryFocus = options.entryFocus !== false;
     const cal = document.getElementById('theme-calendar');
     const toggleBtn = document.getElementById('daily-theme-toggle');
-    const closeBtn = document.getElementById('close-calendar');
     if (!cal || !toggleBtn) return;
 
     cal.classList.toggle('open', open);
@@ -230,23 +247,9 @@ const hasThemes = themes.length > 0;
     cal.inert = !open;
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 
-    if (open) {
-      const focusTarget =
-        closeBtn instanceof HTMLElement
-          ? closeBtn
-          : getCalendarFocusables(cal).find((el) => el instanceof HTMLElement);
-      if (focusTarget instanceof HTMLElement) {
-        // Defer past the Daily FAB keydown/click activation — sync focus() is often undone
-        // when the browser finishes the activating key event and leaves focus on the toggle.
-        const attemptCalendarEntryFocus = (attemptsLeft) => {
-          if (!cal.classList.contains('open')) return;
-          focusTarget.focus({ preventScroll: true });
-          if (document.activeElement === focusTarget || attemptsLeft <= 0) return;
-          requestAnimationFrame(() => attemptCalendarEntryFocus(attemptsLeft - 1));
-        };
-        requestAnimationFrame(() => attemptCalendarEntryFocus(4));
-      }
-    } else if (restoreFocus) {
+    if (open && entryFocus) {
+      focusCalendarEntry(cal);
+    } else if (!open && restoreFocus) {
       toggleBtn.focus();
     }
   }
@@ -381,11 +384,20 @@ const hasThemes = themes.length > 0;
     toggleBtn.dataset.initialized = 'true';
 
     // Pointer opens the panel; keyboard users get Enter/Space (no click handler — avoids double-toggle with pointerdown).
+    let keyboardEntryFocusPending = false;
     toggleBtn.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
       e.stopPropagation();
-      setCalendarOpen(!calendar.classList.contains('open'));
+      const willOpen = !calendar.classList.contains('open');
+      keyboardEntryFocusPending = willOpen;
+      setCalendarOpen(willOpen, willOpen ? { entryFocus: false } : undefined);
+    });
+    toggleBtn.addEventListener('keyup', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (!keyboardEntryFocusPending) return;
+      keyboardEntryFocusPending = false;
+      if (calendar.classList.contains('open')) focusCalendarEntry(calendar);
     });
 
     // Close button

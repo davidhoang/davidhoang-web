@@ -19,8 +19,10 @@ describe('DailyThemeToggle closed panel (PCD-286)', () => {
     expect(toggleSource).toMatch(/cal\.inert = !open/);
   });
 
-  it('defers calendar entry focus so keyboard open moves focus into the dialog', () => {
-    expect(toggleSource).toMatch(/attemptCalendarEntryFocus/);
-    expect(toggleSource).toMatch(/closeBtn instanceof HTMLElement/);
+  it('defers calendar entry focus until after Enter/Space is released on the daily trigger', () => {
+    expect(toggleSource).toMatch(/focusCalendarEntry/);
+    expect(toggleSource).toMatch(/entryFocus: false/);
+    expect(toggleSource).toMatch(/keyboardEntryFocusPending/);
+    expect(toggleSource).toMatch(/toggleBtn\.addEventListener\('keyup'/);
   });
 });
