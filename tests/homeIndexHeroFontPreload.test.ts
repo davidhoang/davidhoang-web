@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const assertBuild = process.env.ASSERT_BUILD_OUTPUT === '1';
 
 describe('/ index hero font preload (poteto-mode PCD-353)', () => {
-  it('preloads vendored Karla latin for the hero when theme preloads are skipped', () => {
+  it('preloads vendored today-theme heading latin for the hero when theme preloads are skipped', () => {
     const htmlPath = join(process.cwd(), 'dist/client/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
@@ -14,11 +14,13 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
       return;
     }
     const html = readFileSync(htmlPath, 'utf8');
+    // 2026-12-26 (Lacquer & Reed): home defers heading preloads for LCP; preloads vendored body Literata.
+    const literataLatin = 'or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2';
     expect(html).toMatch(
-      /rel="preload"[^>]*href="\/fonts\/daily-theme\/qkB9XvYC6trAT55ZBi1ueQVIjQTD-JrIH2G7nytkHRyQ8p4wUje6bg\.woff2"/,
+      new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${literataLatin}"`),
     );
-    expect(html).not.toMatch(/<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Karla/);
-    expect(html).toMatch(/qkB9XvYC6trAT55ZBi1ueQVIjQTD-JrIH2G7nytkHRyQ8p4wUje6bg\.woff2/);
+    expect(html).not.toMatch(/<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Literata/);
+    expect(html).toMatch(new RegExp(literataLatin));
   });
 
   it('client theme bundle includes Karla when vendored in theme-daily-google-font-names', () => {
