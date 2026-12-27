@@ -26,6 +26,16 @@
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
+  scroll-padding-top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-sm));
+}
+
+.career-odyssey-container:focus {
+  outline: none;
+}
+
+.career-odyssey-container:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset, 2px));
 }
 
 .career-odyssey-container.is-panning {
@@ -58,6 +68,7 @@
 
 .co-year-marker {
   position: absolute;
+  top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-sm));
   transform: translateX(-50%);
   font-size: var(--text-eyebrow-size);
   font-weight: 600;
