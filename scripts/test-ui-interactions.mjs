@@ -66,6 +66,7 @@ try {
     assert.equal(await calendar.evaluate((el) => el.inert), false);
     assert.equal(await calendar.getAttribute('aria-modal'), 'true');
     assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 1);
+    assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
     assert.ok(await focused('#close-calendar'));
     await page.keyboard.press('Escape');
     assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
@@ -77,7 +78,17 @@ try {
     assert.ok(await page.locator('#theme-calendar').evaluate((cal) => cal.contains(document.activeElement)));
     await page.keyboard.press('Escape');
     assert.ok(await focused('#daily-theme-toggle'));
+    await themeToggle.click();
+    await page.locator('#theme-calendar.open').waitFor();
+    await page.keyboard.press('Meta+k');
+    await page.locator('#cmdPaletteResults .cmd-palette-item').first().waitFor();
+    assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
+    await page.locator('#close-calendar').click();
+    assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert), false);
     check('Theme calendar inert/aria-hidden when closed; keyboard, focus trap, and Escape when open');
+    check('Theme calendar + command palette nested page inert restores after both close');
   }
 
   assert.equal(await page.locator('.cmd-k-hint').count(), 0);

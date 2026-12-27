@@ -42,6 +42,27 @@ export function releasePageInertLock(lock: PageInertLock): void {
   });
 }
 
+let pageBackgroundInertDepth = 0;
+let pageBackgroundInertSnapshot: PageInertLock = [];
+
+/** Nested modal support — only the first opener snapshots; last closer restores. */
+export function pushPageBackgroundInert(...exclude: HTMLElement[]): void {
+  if (pageBackgroundInertDepth === 0) {
+    pageBackgroundInertSnapshot = capturePageInertLock(...exclude);
+    applyPageInertLock(pageBackgroundInertSnapshot);
+  }
+  pageBackgroundInertDepth += 1;
+}
+
+export function popPageBackgroundInert(): void {
+  if (pageBackgroundInertDepth <= 0) return;
+  pageBackgroundInertDepth -= 1;
+  if (pageBackgroundInertDepth === 0) {
+    releasePageInertLock(pageBackgroundInertSnapshot);
+    pageBackgroundInertSnapshot = [];
+  }
+}
+
 export function setModalDialogSurface(
   surface: HTMLElement,
   { label, labelledBy }: { label?: string; labelledBy?: string } = {},
