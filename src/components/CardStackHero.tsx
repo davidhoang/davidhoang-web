@@ -5,8 +5,7 @@ import { useSharedInView } from '../hooks/useSharedInView';
 import { cards as fallbackCards, resolveLayout } from './hero/types';
 import type { Card, HeroLayout, LayoutProps } from './hero/types';
 import { createStableCardHoverSetter } from './hero/cardHover';
-import { readHeroViewportTier } from './hero/heroViewport';
-import { MQ_PHONE_MAX } from '../utils/breakpoints';
+import { MQ_STACKED_FAN } from '../utils/breakpoints';
 import { deriveHeroCardPalette } from './hero/themeCardColors';
 import { HeroTitle } from './hero/HeroTitle';
 import { HeroDialProvider } from './hero/HeroDialProvider';
@@ -33,7 +32,7 @@ interface CardStackHeroProps {
 }
 
 function readHeroLayout(): HeroLayout {
-  if (typeof window === 'undefined' || window.matchMedia(MQ_PHONE_MAX).matches) return 'stacked-fan';
+  if (typeof window === 'undefined' || window.matchMedia(MQ_STACKED_FAN).matches) return 'stacked-fan';
   return resolveLayout(document.documentElement.getAttribute('data-hero-layout'));
 }
 
@@ -83,16 +82,9 @@ export default function CardStackHero({
     setEntranceKey((key) => key + 1);
   }, []);
 
-  // Apply viewport tier + layout before paint so mobile scale/height are correct
-  // when cards become visible (avoids desktop-sized flash on phones).
+  // MainLayout sets both viewport tiers before paint and keeps them in sync.
   useLayoutEffect(() => {
-    const syncHeroViewport = () => {
-      document.documentElement.setAttribute('data-hero-viewport', readHeroViewportTier());
-    };
-    syncHeroViewport();
-    window.addEventListener('resize', syncHeroViewport);
     setIsLayoutReady(true);
-    return () => window.removeEventListener('resize', syncHeroViewport);
   }, []);
 
   // Daily theme: recolor hero cards from --color-link family; default theme keeps types.ts colors
@@ -121,12 +113,11 @@ export default function CardStackHero({
   }, [cardPaletteRev, aboutThumbnailSrc, initialCards]);
 
   // Observe data-card-style and data-hero-layout on <html>.
-  // On mobile (≤767px), force stacked-fan regardless of theme — editorial,
-  // scattered, and rolodex assume desktop dimensions and overflow on phones.
+  // Keep the same deck mounted across compact and short, wide touch views.
   // Also listen for theme-changed (dispatched on document) so layout sync isn't
   // solely dependent on MutationObserver delivery under a busy main thread.
   useLayoutEffect(() => {
-    const mql = window.matchMedia(MQ_PHONE_MAX);
+    const mql = window.matchMedia(MQ_STACKED_FAN);
 
     const update = () => {
       const root = document.documentElement;

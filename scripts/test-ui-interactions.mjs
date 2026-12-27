@@ -232,6 +232,60 @@ try {
   assert.equal(await touchPage.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
   check('Touch targets and animated mobile-menu dismissal');
 
+  // Exercise a live fold. Reloading between widths misses stale focus and menu locks.
+  await touchPage.emulateMedia({ reducedMotion: 'reduce' });
+  const cover = { width: 382, height: 678 };
+  await touchPage.setViewportSize(cover);
+  await touchPage.goto(`${base}/?layout=default`);
+  const deck = touchPage.locator('.card-stack-hero--layout-ready .cards-wrapper');
+  const dots = touchPage.locator('.mobile-deck-dot');
+  await dots.first().waitFor();
+  await touchPage.evaluate(() => document.fonts.ready);
+  assert.match(await deck.evaluate(el => getComputedStyle(el).touchAction), /pinch-zoom/);
+  const picker = await touchPage.locator('.mobile-deck-dots').boundingBox();
+  assert.ok(picker.y + picker.height <= cover.height, 'Cover picker fits on screen');
+  await dots.nth(2).tap();
+  await touchPage.locator('#menuButton').tap();
+  await touchPage.locator('#mobileMenu.is-open').waitFor();
+  // A desktop-only template must not replace the deck when the phone opens.
+  await touchPage.evaluate(() => document.documentElement.setAttribute('data-hero-layout', 'scattered'));
+  for (const [width, height] of [[669, 951], [867, 669], [951, 585], [951, 669]]) {
+    await touchPage.setViewportSize({ width, height });
+    await touchPage.locator('#mobileMenu').waitFor({ state: 'hidden' });
+    await touchPage.locator('.card-stack-hero--stacked-fan .cards-wrapper:not(.cards-wrapper--mobile-stack)').waitFor();
+    assert.equal(await touchPage.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
+    assert.equal(await dots.count(), 0);
+    const navFits = await touchPage.locator('.site-nav').evaluate(nav => {
+      const bounds = nav.getBoundingClientRect();
+      return [...nav.querySelectorAll('a')].every(link => {
+        const r = link.getBoundingClientRect();
+        return r.width >= 44 && r.height >= 44 && r.left >= bounds.left && r.right <= bounds.right;
+      });
+    });
+    assert.ok(navFits, `All navigation links fit and have touch targets at ${width}px`);
+    await touchPage.waitForFunction(() => {
+      const cards = [...document.querySelectorAll('.card-stack-hero--stacked-fan .hero-card')];
+      const section = document.querySelector('.home-content-start');
+      return section?.getBoundingClientRect().top <= innerHeight && cards.length > 1 && cards.every(card => {
+        const rect = card.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= innerWidth;
+      });
+    });
+  }
+  await touchPage.setViewportSize(cover);
+  await dots.nth(2).waitFor();
+  assert.equal(await dots.nth(2).getAttribute('aria-current'), 'true');
+  await touchPage.setViewportSize({ width: 669, height: 951 });
+  const fanLink = deck.locator('.hero-card').last();
+  await touchPage.locator('.cards-wrapper:not(.cards-wrapper--mobile-stack)').waitFor();
+  await fanLink.focus();
+  await touchPage.setViewportSize(cover);
+  await dots.last().waitFor();
+  assert.ok(await fanLink.evaluate(el => el === document.activeElement && el.tabIndex === 0 && !el.ariaHidden));
+  assert.equal(await deck.locator('.hero-card[tabindex="0"]').count(), 1);
+  await touchPage.emulateMedia({ reducedMotion: 'no-preference' });
+  check('Duo cover, open, rotate and fold back with menu cleanup, card selection and keyboard focus');
+
   const textSpacing = `
     * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
     p { margin-bottom: 2em !important; }

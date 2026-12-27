@@ -1,4 +1,4 @@
-export function initScrollDetection(): void {
+export function initScrollDetection(): (() => void) | undefined {
   const nav: HTMLElement | null = document.querySelector('.site-nav');
   if (!nav) return;
   const navEl: HTMLElement = nav;
@@ -24,4 +24,9 @@ export function initScrollDetection(): void {
 
   // Listen to scroll events
   window.addEventListener('scroll', handleScroll, { passive: true });
+  return () => {
+    window.removeEventListener('scroll', handleScroll);
+    if (scrollTimeout) clearTimeout(scrollTimeout);
+    navEl.classList.remove('is-scrolling');
+  };
 }
