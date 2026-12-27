@@ -68,6 +68,7 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
     if ((e.target as HTMLElement).closest('.co-node')) return;
     const el = containerRef.current;
     if (!el) return;
+    el.focus({ preventScroll: true });
     e.preventDefault();
     panRef.current = {
       startX: e.clientX,
@@ -230,6 +231,13 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
             position: 'relative',
           }}
         >
+          <div
+            className="co-canvas-inner"
+            style={{
+              width: canvasWidth,
+              minHeight: canvasHeight,
+            }}
+          >
           {/* Year markers (floating, subtle) */}
           {yearMarkers.map(({ year, x }) => (
             <div
@@ -284,6 +292,7 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
               onDragStart={handleDragStart}
             />
           ))}
+          </div>
         </div>
       </div>
 

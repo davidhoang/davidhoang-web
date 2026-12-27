@@ -18,11 +18,15 @@ describe('/career-odyssey pan region keyboard (PCD-371)', () => {
     expect(canvasSource).toContain('co-milestones-heading');
   });
 
-  it('shows a focus ring on the scroll region and clears the nav safe area on the canvas', () => {
+  it('shows a focus ring on the scroll region and shifts canvas content below the nav', () => {
     expect(odysseyCss).toMatch(/\.career-odyssey-container:focus-visible/);
     expect(odysseyCss).toMatch(/var\(--focus-ring\)/);
-    expect(odysseyCss).toMatch(
-      /\.co-year-marker[\s\S]*top:\s*calc\(var\(--nav-height\) \+ var\(--nav-offset-top\)/,
-    );
+    expect(odysseyCss).toContain('--co-safe-top');
+    expect(odysseyCss).toMatch(/env\(safe-area-inset-top/);
+    expect(odysseyCss).toMatch(/\.co-canvas-inner[\s\S]*translateY\(var\(--co-safe-top\)\)/);
+  });
+
+  it('focuses the pan region when empty canvas is clicked', () => {
+    expect(canvasSource).toMatch(/\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
   });
 });

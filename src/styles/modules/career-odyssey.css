@@ -13,6 +13,9 @@
   height: 100dvh;
   background: var(--color-bg);
   z-index: 0;
+  --co-safe-top: calc(
+    var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px) + var(--spacing-sm)
+  );
 }
 
 /* ─── Scrollable container (horizontal) ───── */
@@ -26,7 +29,7 @@
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
-  scroll-padding-top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-sm));
+  scroll-padding-top: var(--co-safe-top);
 }
 
 .career-odyssey-container:focus {
@@ -62,13 +65,20 @@
 
 .co-canvas {
   min-height: 100%;
+  padding-bottom: var(--co-safe-top);
+  box-sizing: border-box;
+}
+
+.co-canvas-inner {
+  position: relative;
+  transform: translateY(var(--co-safe-top));
 }
 
 /* ─── Year markers ───────────────────────── */
 
 .co-year-marker {
   position: absolute;
-  top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-sm));
+  top: var(--spacing-sm);
   transform: translateX(-50%);
   font-size: var(--text-eyebrow-size);
   font-weight: 600;
