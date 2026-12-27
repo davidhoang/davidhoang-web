@@ -13,6 +13,9 @@
   height: 100dvh;
   background: var(--color-bg);
   z-index: 0;
+  --co-safe-top: calc(
+    var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px) + var(--spacing-sm)
+  );
 }
 
 /* ─── Scrollable container (horizontal) ───── */
@@ -26,6 +29,16 @@
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
+  scroll-padding-top: var(--co-safe-top);
+}
+
+.career-odyssey-container:focus {
+  outline: none;
+}
+
+.career-odyssey-container:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset, 2px));
 }
 
 .career-odyssey-container.is-panning {
@@ -52,12 +65,22 @@
 
 .co-canvas {
   min-height: 100%;
+  padding-bottom: var(--co-safe-top);
+  box-sizing: border-box;
+  display: flow-root; /* contain .co-canvas-inner margin-top for layout + centering */
+}
+
+.co-canvas-inner {
+  position: relative;
+  /* margin (not transform) — (hover: none) strips transform on tap/sticky hover */
+  margin-top: var(--co-safe-top);
 }
 
 /* ─── Year markers ───────────────────────── */
 
 .co-year-marker {
   position: absolute;
+  top: var(--spacing-sm);
   transform: translateX(-50%);
   font-size: var(--text-eyebrow-size);
   font-weight: 600;

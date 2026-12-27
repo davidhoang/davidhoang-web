@@ -68,6 +68,7 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
     if ((e.target as HTMLElement).closest('.co-node')) return;
     const el = containerRef.current;
     if (!el) return;
+    el.focus({ preventScroll: true });
     e.preventDefault();
     panRef.current = {
       startX: e.clientX,
@@ -110,10 +111,15 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
     if (!el || nodePositions.length === 0) return;
     const activeNode = nodePositions.find(n => n.active) || nodePositions[nodePositions.length - 1];
     if (activeNode) {
+      const inner = el.querySelector('.co-canvas-inner');
+      const layoutInset =
+        inner instanceof HTMLElement
+          ? inner.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop
+          : 0;
       const nodeCanvasX = activeNode.x - bounds.minX;
       const nodeCanvasY = activeNode.y - bounds.minY;
       el.scrollLeft = nodeCanvasX - el.clientWidth / 2;
-      el.scrollTop = nodeCanvasY - el.clientHeight / 2;
+      el.scrollTop = nodeCanvasY + layoutInset - el.clientHeight / 2;
     }
   }, [nodePositions.length > 0]); // only on first render
 
@@ -215,6 +221,7 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
         ref={containerRef}
         className={`career-odyssey-container${isPanning ? ' is-panning' : ''}`}
         role="region"
+        tabIndex={0}
         aria-labelledby="co-milestones-heading"
         onPointerDown={handleCanvasPointerDown}
         onPointerMove={handleCanvasPointerMove}
@@ -229,6 +236,13 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
             position: 'relative',
           }}
         >
+          <div
+            className="co-canvas-inner"
+            style={{
+              width: canvasWidth,
+              minHeight: canvasHeight,
+            }}
+          >
           {/* Year markers (floating, subtle) */}
           {yearMarkers.map(({ year, x }) => (
             <div
@@ -236,7 +250,6 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
               className="co-year-marker"
               style={{
                 left: x - bounds.minX,
-                top: 20,
               }}
             >
               {year}
@@ -284,6 +297,7 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
               onDragStart={handleDragStart}
             />
           ))}
+          </div>
         </div>
       </div>
 
