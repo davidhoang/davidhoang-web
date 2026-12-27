@@ -23,10 +23,17 @@ describe('/career-odyssey pan region keyboard (PCD-371)', () => {
     expect(odysseyCss).toMatch(/var\(--focus-ring\)/);
     expect(odysseyCss).toContain('--co-safe-top');
     expect(odysseyCss).toMatch(/env\(safe-area-inset-top/);
-    expect(odysseyCss).toMatch(/\.co-canvas-inner[\s\S]*translateY\(var\(--co-safe-top\)\)/);
+    expect(odysseyCss).toMatch(/\.co-canvas-inner[\s\S]*margin-top:\s*var\(--co-safe-top\)/);
+    expect(odysseyCss).not.toMatch(/\.co-canvas-inner[\s\S]*translateY\(var\(--co-safe-top\)\)/);
   });
 
   it('focuses the pan region when empty canvas is clicked', () => {
     expect(canvasSource).toMatch(/\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
+  });
+
+  it('accounts for canvas layout inset when centering on mount', () => {
+    expect(canvasSource).toContain('co-canvas-inner');
+    expect(canvasSource).toMatch(/layoutInset/);
+    expect(canvasSource).toMatch(/nodeCanvasY \+ layoutInset/);
   });
 });

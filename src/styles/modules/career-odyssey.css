@@ -71,7 +71,8 @@
 
 .co-canvas-inner {
   position: relative;
-  transform: translateY(var(--co-safe-top));
+  /* margin (not transform) — (hover: none) strips transform on tap/sticky hover */
+  margin-top: var(--co-safe-top);
 }
 
 /* ─── Year markers ───────────────────────── */
