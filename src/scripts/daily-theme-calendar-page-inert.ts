@@ -1,12 +1,8 @@
 import {
-  applyPageInertLock,
-  capturePageInertLock,
   modalChromeExclusions,
-  releasePageInertLock,
-  type PageInertLock,
+  popPageBackgroundInert,
+  pushPageBackgroundInert,
 } from '../utils/pageInertLock';
-
-let pageInertLock: PageInertLock = [];
 
 function dailyThemeChromeRoots(calendar: HTMLElement): HTMLElement[] {
   const toggle = calendar.closest<HTMLElement>('.daily-theme-toggle');
@@ -20,15 +16,11 @@ function dailyThemeChromeRoots(calendar: HTMLElement): HTMLElement[] {
 }
 
 export function lockPageForThemeCalendar(calendar: HTMLElement): void {
-  pageInertLock = capturePageInertLock(
-    ...modalChromeExclusions(...dailyThemeChromeRoots(calendar)),
-  );
-  applyPageInertLock(pageInertLock);
+  pushPageBackgroundInert(...modalChromeExclusions(...dailyThemeChromeRoots(calendar)));
 }
 
 export function releasePageForThemeCalendar(): void {
-  releasePageInertLock(pageInertLock);
-  pageInertLock = [];
+  popPageBackgroundInert();
 }
 
 declare global {
@@ -37,6 +29,7 @@ declare global {
       lock: (calendar: HTMLElement) => void;
       release: () => void;
     };
+    __dhDailyThemePageInertPending?: HTMLElement;
   }
 }
 
@@ -46,6 +39,12 @@ export function registerDailyThemePageInertBridge(): void {
     lock: lockPageForThemeCalendar,
     release: releasePageForThemeCalendar,
   };
+
+  const pending = window.__dhDailyThemePageInertPending;
+  if (pending instanceof HTMLElement) {
+    delete window.__dhDailyThemePageInertPending;
+    lockPageForThemeCalendar(pending);
+  }
 }
 
 registerDailyThemePageInertBridge();

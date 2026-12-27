@@ -20,7 +20,8 @@ describe('DailyThemeToggle closed panel (PCD-286)', () => {
   });
 
   it('locks the page behind the open calendar via pageInertLock (PCD-369)', () => {
-    expect(toggleSource).toMatch(/__dhDailyThemePageInert\?\.lock\(cal\)/);
+    expect(toggleSource).toMatch(/__dhDailyThemePageInertPending/);
+    expect(toggleSource).toMatch(/__dhDailyThemePageInert\.lock\(cal\)/);
     expect(toggleSource).toMatch(/__dhDailyThemePageInert\?\.release\(\)/);
     expect(toggleSource).toMatch(/daily-theme-calendar-page-inert/);
   });

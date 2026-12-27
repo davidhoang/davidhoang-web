@@ -1,12 +1,10 @@
 import { BREAKPOINT_NAV_BAR_MAX } from '../utils/breakpoints';
 import {
-  applyPageInertLock,
-  capturePageInertLock,
   modalChromeExclusions,
-  releasePageInertLock,
+  popPageBackgroundInert,
+  pushPageBackgroundInert,
   setModalDialogSurface,
   clearModalDialogSurface,
-  type PageInertLock,
 } from '../utils/pageInertLock';
 
 export function initMobileMenu(): (() => void) | undefined {
@@ -23,7 +21,6 @@ export function initMobileMenu(): (() => void) | undefined {
   let scrollPosition = 0;
   let isOpen = false;
   let openFrame = 0;
-  let pageInertLock: PageInertLock = [];
   let menuFocusGeneration = 0;
 
   function cancelPendingMenuFocus(): void {
@@ -82,10 +79,9 @@ export function initMobileMenu(): (() => void) | undefined {
     hamburger?.classList.add('is-active');
 
     setModalDialogSurface(mobileMenu);
-    pageInertLock = capturePageInertLock(
+    pushPageBackgroundInert(
       ...modalChromeExclusions(...(nav ? [nav, mobileMenu] : [mobileMenu])),
     );
-    applyPageInertLock(pageInertLock);
 
     isOpen = true;
     focusInitialMenuLink();
@@ -106,8 +102,7 @@ export function initMobileMenu(): (() => void) | undefined {
     nav?.classList.remove('mobile-menu-active');
 
     clearModalDialogSurface(mobileMenu);
-    releasePageInertLock(pageInertLock);
-    pageInertLock = [];
+    popPageBackgroundInert();
     // CSS visibility owns the exit transition; inert removes its links immediately,
     // including when reduced motion means no transitionend event will fire.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) mobileMenu.hidden = true;

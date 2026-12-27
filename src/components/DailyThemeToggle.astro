@@ -251,8 +251,15 @@ const hasThemes = themes.length > 0;
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 
     if (open) {
-      globalThis.__dhDailyThemePageInert?.lock(cal);
+      if (globalThis.__dhDailyThemePageInert) {
+        globalThis.__dhDailyThemePageInert.lock(cal);
+      } else {
+        globalThis.__dhDailyThemePageInertPending = cal;
+      }
     } else {
+      if (globalThis.__dhDailyThemePageInertPending === cal) {
+        delete globalThis.__dhDailyThemePageInertPending;
+      }
       globalThis.__dhDailyThemePageInert?.release();
     }
 
@@ -301,6 +308,8 @@ const hasThemes = themes.length > 0;
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      if (document.querySelector('.site-nav.cmd-palette-active')) return;
+      if (document.body.classList.contains('mobile-menu-open')) return;
       const cal = document.getElementById('theme-calendar');
       if (!cal || !cal.classList.contains('open')) return;
       e.preventDefault();

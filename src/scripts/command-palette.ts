@@ -27,13 +27,11 @@ import {
   type CommandPaletteSearchItem as SearchItem,
 } from '../utils/commandPaletteSearch';
 import {
-  applyPageInertLock,
-  capturePageInertLock,
   modalChromeExclusions,
   clearModalDialogSurface,
-  releasePageInertLock,
+  popPageBackgroundInert,
+  pushPageBackgroundInert,
   setModalDialogSurface,
-  type PageInertLock,
 } from '../utils/pageInertLock';
 
 const SEARCH_INDEX_URL = '/search-index.json';
@@ -271,7 +269,6 @@ export function initCommandPalette() {
   if (!nav || !input || !results || !desktopNav || !dropdown) return;
 
   let activeIndex = -1;
-  let pageInertLock: PageInertLock = [];
   let triggerElement: HTMLElement | null = null;
   let searchIndex: SearchItem[] = [];
   let indexLoadId = 0;
@@ -288,14 +285,12 @@ export function initCommandPalette() {
     dropdown!.inert = !isOpen;
     if (isOpen) {
       setModalDialogSurface(dropdown!, { labelledBy: 'cmdPaletteInput' });
-      pageInertLock = capturePageInertLock(
+      pushPageBackgroundInert(
         ...modalChromeExclusions(nav!, ...(mobileMenu ? [mobileMenu] : [])),
       );
-      applyPageInertLock(pageInertLock);
     } else {
       clearModalDialogSurface(dropdown!);
-      releasePageInertLock(pageInertLock);
-      pageInertLock = [];
+      popPageBackgroundInert();
       nav!.classList.remove('cmd-palette-has-results');
     }
 
