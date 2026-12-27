@@ -11,11 +11,14 @@ interface Props {
   heading?: string;
 }
 
+import { discussPostIdFromPathname } from '../utils/commentsEmbed';
+
 const COMMENTS_ORIGIN =
   import.meta.env.PUBLIC_COMMENTS_ORIGIN?.replace(/\/$/, '') ||
   'https://astro-discuss--dh-design.replit.app';
 
-const { postId = Astro.url.pathname, heading = 'Discussion' } = Astro.props;
+const { postId: postIdInput = Astro.url.pathname, heading = 'Discussion' } = Astro.props;
+const discussPostId = discussPostIdFromPathname(postIdInput);
 const headingId = 'comments-heading';
 ---
 
@@ -23,7 +26,7 @@ const headingId = 'comments-heading';
   class="comments-section section-divider"
   data-comments-section
   data-comments-origin={COMMENTS_ORIGIN}
-  data-post-id={postId}
+  data-post-id={discussPostId}
   aria-labelledby={headingId}
 >
   <h2 id={headingId} class="text-eyebrow comments-section__heading">{heading}</h2>
@@ -98,8 +101,12 @@ const headingId = 'comments-heading';
       if (!frame) return;
 
       const origin = getOrigin(section);
-      const postId = section.getAttribute('data-post-id') || '/';
-      const embedUrl = `${origin}/embed?postId=${encodeURIComponent(postId)}`;
+      const rawPostId = section.getAttribute('data-post-id') ?? '';
+      const embedUrl = (() => {
+        const base = origin.replace(/\/+$/, '');
+        const postId = rawPostId.trim().replace(/^\/+/, '').replace(/\/+$/, '');
+        return `${base}/embed?postId=${encodeURIComponent(postId)}`;
+      })();
 
       const iframe = document.createElement('iframe');
       iframe.className = 'comments-section__iframe';
