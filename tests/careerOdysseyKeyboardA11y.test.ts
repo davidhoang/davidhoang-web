@@ -35,5 +35,7 @@ describe('/career-odyssey pan region keyboard (PCD-371)', () => {
     expect(canvasSource).toContain('co-canvas-inner');
     expect(canvasSource).toMatch(/layoutInset/);
     expect(canvasSource).toMatch(/nodeCanvasY \+ layoutInset/);
+    expect(canvasSource).toMatch(/getBoundingClientRect\(\)\.top/);
+    expect(odysseyCss).toMatch(/\.co-canvas[\s\S]*display:\s*flow-root/);
   });
 });

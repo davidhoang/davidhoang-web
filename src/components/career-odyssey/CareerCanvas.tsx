@@ -112,7 +112,10 @@ const CareerCanvas: React.FC<Props> = ({ careerData }) => {
     const activeNode = nodePositions.find(n => n.active) || nodePositions[nodePositions.length - 1];
     if (activeNode) {
       const inner = el.querySelector('.co-canvas-inner');
-      const layoutInset = inner instanceof HTMLElement ? inner.offsetTop : 0;
+      const layoutInset =
+        inner instanceof HTMLElement
+          ? inner.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop
+          : 0;
       const nodeCanvasX = activeNode.x - bounds.minX;
       const nodeCanvasY = activeNode.y - bounds.minY;
       el.scrollLeft = nodeCanvasX - el.clientWidth / 2;
