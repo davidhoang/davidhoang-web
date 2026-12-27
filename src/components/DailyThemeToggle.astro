@@ -244,6 +244,9 @@ const hasThemes = themes.length > 0;
     const toggleBtn = document.getElementById('daily-theme-toggle');
     if (!cal || !toggleBtn) return;
 
+    const wasOpen = cal.classList.contains('open');
+    if (wasOpen === open) return;
+
     cal.classList.toggle('open', open);
     cal.setAttribute('aria-modal', open ? 'true' : 'false');
     cal.setAttribute('aria-hidden', open ? 'false' : 'true');

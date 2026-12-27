@@ -13,6 +13,7 @@ describe('daily theme calendar page inert (PCD-369)', () => {
     expect(source).toMatch(/daily-theme-toggle/);
     expect(source).toMatch(/parent !== document\.body/);
     expect(source).toMatch(/pushPageBackgroundInert/);
+    expect(source).toMatch(/calendarPageLockHeld/);
     expect(source).toMatch(/__dhDailyThemePageInertPending/);
   });
 });

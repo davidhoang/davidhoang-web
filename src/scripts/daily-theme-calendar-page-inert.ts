@@ -15,12 +15,18 @@ function dailyThemeChromeRoots(calendar: HTMLElement): HTMLElement[] {
   return roots;
 }
 
+let calendarPageLockHeld = false;
+
 export function lockPageForThemeCalendar(calendar: HTMLElement): void {
+  if (calendarPageLockHeld) return;
   pushPageBackgroundInert(...modalChromeExclusions(...dailyThemeChromeRoots(calendar)));
+  calendarPageLockHeld = true;
 }
 
 export function releasePageForThemeCalendar(): void {
+  if (!calendarPageLockHeld) return;
   popPageBackgroundInert();
+  calendarPageLockHeld = false;
 }
 
 declare global {
@@ -43,7 +49,10 @@ export function registerDailyThemePageInertBridge(): void {
   const pending = window.__dhDailyThemePageInertPending;
   if (pending instanceof HTMLElement) {
     delete window.__dhDailyThemePageInertPending;
-    lockPageForThemeCalendar(pending);
+    const cal = document.getElementById('theme-calendar');
+    if (cal?.classList.contains('open')) {
+      lockPageForThemeCalendar(pending);
+    }
   }
 }
 

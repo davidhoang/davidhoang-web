@@ -19,6 +19,11 @@ describe('DailyThemeToggle closed panel (PCD-286)', () => {
     expect(toggleSource).toMatch(/cal\.inert = !open/);
   });
 
+  it('skips redundant setCalendarOpen so navigation does not pop foreign locks', () => {
+    expect(toggleSource).toMatch(/const wasOpen = cal\.classList\.contains\('open'\)/);
+    expect(toggleSource).toMatch(/if \(wasOpen === open\) return/);
+  });
+
   it('locks the page behind the open calendar via pageInertLock (PCD-369)', () => {
     expect(toggleSource).toMatch(/__dhDailyThemePageInertPending/);
     expect(toggleSource).toMatch(/__dhDailyThemePageInert\.lock\(cal\)/);
