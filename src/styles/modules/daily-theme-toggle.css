@@ -160,9 +160,23 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
   }
 }
 
-.calendar-hub-link:focus-visible {
+.theme-calendar :where(
+  .close-btn,
+  .appearance-btn,
+  .calendar-day,
+  .calendar-hub-link,
+  .credit-link
+):focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* Selection uses a link-colored inset ring; keyboard focus needs a distinct outer ring. */
+.theme-calendar .calendar-day.selected:focus-visible,
+.theme-calendar .calendar-day.current:focus-visible,
+.theme-calendar .default-day.active:focus-visible,
+.theme-calendar .e-ink-day.active:focus-visible {
+  box-shadow: none;
 }
 
 .close-btn {

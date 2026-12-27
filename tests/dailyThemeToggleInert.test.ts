@@ -19,6 +19,12 @@ describe('DailyThemeToggle closed panel (PCD-286)', () => {
     expect(toggleSource).toMatch(/cal\.inert = !open/);
   });
 
+  it('locks the page behind the open calendar via pageInertLock (PCD-369)', () => {
+    expect(toggleSource).toMatch(/__dhDailyThemePageInert\?\.lock\(cal\)/);
+    expect(toggleSource).toMatch(/__dhDailyThemePageInert\?\.release\(\)/);
+    expect(toggleSource).toMatch(/daily-theme-calendar-page-inert/);
+  });
+
   it('defers calendar entry focus until after Enter/Space is released on the daily trigger', () => {
     expect(toggleSource).toMatch(/focusCalendarEntry/);
     expect(toggleSource).toMatch(/entryFocus: false/);

@@ -120,6 +120,9 @@ const hasThemes = themes.length > 0;
   </div>
 )}
 
+<script>
+  import '../scripts/daily-theme-calendar-page-inert';
+</script>
 
 <script is:inline define:vars={{ currentDate, googleVendedFontNames }}>
   // NOTE: This block is inlined into HTML as plain JS — no TypeScript (e.g. `as Foo`) or the whole script fails to parse and nothing runs.
@@ -246,6 +249,12 @@ const hasThemes = themes.length > 0;
     cal.setAttribute('aria-hidden', open ? 'false' : 'true');
     cal.inert = !open;
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+    if (open) {
+      globalThis.__dhDailyThemePageInert?.lock(cal);
+    } else {
+      globalThis.__dhDailyThemePageInert?.release();
+    }
 
     if (open && entryFocus) {
       focusCalendarEntry(cal);

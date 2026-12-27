@@ -66,6 +66,7 @@ try {
     assert.equal(await calendar.evaluate((el) => el.inert), false);
     assert.equal(await calendar.getAttribute('aria-modal'), 'true');
     assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 1);
+    assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
     assert.ok(await focused('#close-calendar'));
     await page.keyboard.press('Escape');
     assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
