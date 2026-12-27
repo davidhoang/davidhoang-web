@@ -145,8 +145,7 @@ main#main-content:focus-visible {
     line-height: 1.65;
   }
 
-  ul,
-  ol {
+  :is(ul, ol):not(:where(.site-nav *, .mobile-menu *)) {
     padding-left: 1.25em;
   }
 
@@ -201,13 +200,15 @@ main#main-content:focus-visible {
 @media (max-width: 767px) {
   main.container {
     padding-top: var(--content-top-padding);
+    /* Keep full-bleed breakouts centered even with a single side inset. */
+    padding-inline: max(var(--spacing-md), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
 }
 
 /* The phone home deck carries its own clearance below the bar. */
 @media (max-width: 639px) {
   main.container:has(.card-stack-section) {
-    padding-top: 1rem;
+    padding-top: calc(var(--spacing-md) + env(safe-area-inset-top, 0px));
   }
 }
 

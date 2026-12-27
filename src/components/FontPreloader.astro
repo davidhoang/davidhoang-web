@@ -71,7 +71,7 @@ const criticalFonts = getCriticalFonts(
           document.fonts.ready.then(() => {
             var uiFont =
               document.documentElement.getAttribute('data-critical-ui-font') || 'ABC Diatype';
-            document.fonts.check('1rem ' + uiFont);
+            document.fonts.check('1rem ' + JSON.stringify(uiFont));
             document.documentElement.classList.add('fonts-loaded');
           });
         }

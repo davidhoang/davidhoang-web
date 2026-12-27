@@ -44,14 +44,15 @@ export interface MobileHeroCardDimensions {
  * Card footprint for mobile stack — inset for gutters + deck peek so cards
  * don't kiss the viewport edge or get clipped by overflow-x: clip.
  */
-export function readMobileHeroCardDimensions(viewportWidth: number): MobileHeroCardDimensions {
+export function readMobileHeroCardDimensions(viewportWidth: number, shortViewport = false): MobileHeroCardDimensions {
   const reserved = (MOBILE_STACK_EDGE_GUTTER + MOBILE_STACK_MAX_SIDE_PEEK) * 2;
   const width = Math.min(
     Math.max(MOBILE_STACK_MIN_CARD_WIDTH, Math.round(viewportWidth - reserved)),
-    MOBILE_STACK_MAX_CARD_WIDTH
+    // Reserve room for the picker above browser chrome on short displays.
+    shortViewport ? 258 : MOBILE_STACK_MAX_CARD_WIDTH
   );
   const height = Math.round(width * (4 / 3));
-  const peek = MOBILE_STACK_TAIL.y + 20;
+  const peek = MOBILE_STACK_TAIL.y + (shortViewport ? 0 : 20);
   return {
     width,
     height,

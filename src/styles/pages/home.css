@@ -454,13 +454,25 @@
   }
 }
 
-/* Unfolded foldables share the tablet hero rhythm (floating nav + card fan). */
-@media (min-width: 640px) and (max-width: 767px) {
+/* The preview reserves exactly the same space as the settled deck. */
+@media (max-width: 1024px) {
+  .card-stack-section:has(.card-stack-hero--stacked-fan) {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1024px) {
   .card-stack-section {
-    margin-top: 32px;
-    --hero-background-offset: calc(var(--content-top-padding, 6rem) + 32px);
-    --hero-cards-tuck: clamp(1.75rem, 4vw, 2.75rem);
-    min-height: clamp(480px, calc(52dvh + 4.25rem), 680px);
+    margin-top: var(--spacing-xl);
+    --hero-background-offset: calc(var(--content-top-padding, 6rem) + var(--spacing-xl));
+    --hero-cards-tuck: var(--spacing-md);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1024px) and (max-height: 740px) {
+  .card-stack-section:has(.card-stack-hero--stacked-fan) {
+    margin-top: 0;
+    --hero-background-offset: var(--content-top-padding);
   }
 }
 

@@ -29,6 +29,16 @@ describe('mobileHeroStack', () => {
     expect(dims.width).toBe(252);
   });
 
+  it('leaves room for the picker in short windows and keeps the 3:4 card aspect', () => {
+    for (const width of [320, 382, 466]) {
+      const dims = readMobileHeroCardDimensions(width, true);
+      expect(dims.height).toBe(Math.round(dims.width * 4 / 3));
+      expect(dims.wrapperHeight).toBeLessThanOrEqual(392);
+      expect(dims.wrapperHeight - dims.height).toBeGreaterThanOrEqual(48);
+      expect(dims.wrapperWidth).toBeLessThan(width);
+    }
+  });
+
   it('orders stack offsets from the active card', () => {
     const front = mobileStackOffsetFromActive(2, 2, 6);
     expect(front.offset).toBe(0);

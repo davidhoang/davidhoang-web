@@ -233,7 +233,7 @@ At ≤767px, the framework actively overrides risky theme-driven layout choices.
 
 **Forced overrides at ≤767px:**
 
-- **Hero layout** — always renders as `stacked-fan` regardless of `hero.layout` value. `editorial`, `scattered`, `rolodex`, and `cinematic` are desktop-only because they assume horizontal canvas. Implemented in `CardStackHero.tsx` via `matchMedia('(max-width: 767px)')`.
+- **Hero layout** — always renders as `stacked-fan` regardless of `hero.layout` value. The same safeguard applies to short touch windows up to 1024px wide and 767px tall, including unfolded landscape phones. `MQ_STACKED_FAN` controls only the hero template. Navigation and page grids keep their width breakpoints.
 - **Container width** — `--container-max-width` is overridden to `100%`. Theme-set values (e.g., a narrow 640px container) become irrelevant; the page fills the viewport with safe gutters from `--content-padding`.
 - **Card stack overflow** — `card-stack-section` clips horizontally regardless of `data-hero-layout`. Belt-and-suspenders for any layout that JS hasn't downgraded.
 - **Grid columns** — multi-column grids (`asymmetric`, `split`, `magazine`, `sidebar`) collapse to single column.
@@ -250,6 +250,7 @@ Mobile (≤767px) is allowed — and encouraged — to **override presentation**
 - **Deck navigation (no Previous/Next)** — do **not** mount Previous/Next buttons or a live position count above the deck. Primary touch path is horizontal swipe; WCAG 2.5.1 requires a single-pointer alternative via a **dot picker** below the deck (`mobile-deck-dots` / `mobile-deck-dot` in `StackedFanLayout.tsx`, styled in `card-stack-hero.css`). Each dot is a 44×44px target that selects a card. Start with current work when present (Atlassian card when in the deck). Left/Right wrap through cards; Home/End select the first/last. A polite live region announces the active card title and position. Only the front card participates in the mobile tab order and accessibility tree; dot buttons sit outside the deck group.
 - **Swipe gestures** — lock horizontal or vertical intent. Horizontal swipes cycle cards without triggering navigation; vertical gestures remain page scrolling. Arrow-key navigation moves focus to the new front card after the index changes.
 - **Motion entry** — fan cards keep motion-only deal animation (opacity stays 1). Reduced motion changes cards immediately. Dot picker sits in document flow below the deck and does not overlap the following section.
+- **Resizing** — keep the active card when folding and bring a focused fan link to the front. Up to 740px tall, the phone deck reserves space for the picker with a smaller 3:4 card. From 640–1024px wide, fit both outer edges of the resting fan inside the viewport and keep the bottoms tucked under Works. Match the preview and interactive geometry.
 
 **What mobile must not override:**
 

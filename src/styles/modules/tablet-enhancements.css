@@ -10,7 +10,6 @@
 [data-viewport-tier='tablet'] {
   --tablet-section-gap: var(--spacing-2xl);
   --tablet-prose-measure: min(42rem, 100%);
-  --tablet-hero-scale: 0.88;
   --content-top-padding: calc(var(--nav-height) + var(--nav-offset-top) + 2.25rem);
 }
 
@@ -31,16 +30,6 @@
 [data-viewport-tier='tablet'] .prose-tablet :is(p, li) {
   overflow-wrap: break-word;
   word-wrap: break-word;
-}
-
-/* Home hero — slightly smaller fan on tablet portrait */
-[data-viewport-tier='tablet'] .card-stack-hero--stacked-fan .cards-wrapper {
-  transform: scale(var(--tablet-hero-scale, 0.88));
-}
-
-[data-viewport-tier='tablet'] .card-stack-section {
-  margin-top: 32px;
-  --hero-background-offset: calc(var(--content-top-padding, 6rem) + 32px);
 }
 
 [data-viewport-tier='tablet'] .philosophy-grid {

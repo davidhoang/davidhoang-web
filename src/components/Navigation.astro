@@ -116,7 +116,7 @@ const logoAccessibleName = accessibleNameWithVisibleLabel('DH', 'David Hoang hom
 <script>
   import { initMobileMenu } from '../scripts/nav-mobile-menu';
   import { initScrollDetection } from '../scripts/nav-scroll';
-  import { shouldEnableSentientNav, syncHybridPointerAttribute } from '../utils/viewport-capabilities';
+  import { shouldEnablePointerHoverMotion, shouldEnableSentientNav, syncHybridPointerAttribute } from '../utils/viewport-capabilities';
 
   let isInitialized = false;
   let cleanupFunctions: Array<() => void> = [];
@@ -125,7 +125,7 @@ const logoAccessibleName = accessibleNameWithVisibleLabel('DH', 'David Hoang hom
   /** Desktop-only nav FX — dynamic import so mobile/tablet skip the parse cost. */
   async function initDesktopNavFx(generation: number, cleanups: Array<() => void>) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || window.innerWidth <= 767) return;
+    if (reduceMotion || window.innerWidth <= 767 || !shouldEnablePointerHoverMotion()) return;
 
     if (shouldEnableSentientNav()) {
       const { initSentientNav } = await import('../scripts/nav-sentient');
@@ -160,7 +160,8 @@ const logoAccessibleName = accessibleNameWithVisibleLabel('DH', 'David Hoang hom
     syncHybridPointerAttribute();
     const mobileMenuCleanup = initMobileMenu();
     if (mobileMenuCleanup) cleanupFunctions.push(mobileMenuCleanup);
-    initScrollDetection();
+    const scrollCleanup = initScrollDetection();
+    if (scrollCleanup) cleanupFunctions.push(scrollCleanup);
 
     void initDesktopNavFx(generation, cleanupFunctions);
   }

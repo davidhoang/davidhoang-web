@@ -389,6 +389,19 @@
   background-color: transparent !important;
 }
 
+@media (pointer: coarse) {
+  .site-nav .logo,
+  .site-nav .nav-links a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .site-nav .nav-links a:not(.rss-link) {
+    padding-inline: var(--spacing-sm);
+    white-space: nowrap;
+  }
+}
+
 @media (hover: hover) and (min-width: 640px) {
   .site-nav:hover .nav-links a.rss-link:hover {
     transform: translateY(-2px) scale(1.06);

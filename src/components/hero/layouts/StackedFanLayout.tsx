@@ -56,6 +56,11 @@ function mobileCardDimensionStyle(dims: MobileHeroCardDimensions, borderRadius: 
   };
 }
 
+function readDeckDimensions() {
+  if (!isMobileHeroViewport()) return null;
+  return readMobileHeroCardDimensions(window.innerWidth, window.matchMedia('(max-height: 740px)').matches);
+}
+
 interface FanCardProps {
   card: Card;
   index: number;
@@ -202,6 +207,8 @@ function FanCard({
       onMouseMove={tilt.onMouseMove}
       {...pointerHandlers}
       onFocus={(event) => {
+        // Folding must leave the focused link on top, including with reduced motion.
+        if (!isMobileStack) onActivate(index);
         // Mouse/touch clicks should not pin the fan open after the pointer leaves.
         if (hoverDisabled || !event.currentTarget.matches(':focus-visible')) return;
         pointerHandlers.onFocus();
@@ -252,9 +259,7 @@ export default function StackedFanLayout({
   const dial = useHeroDial();
   const fan = dial.stackedFan;
   const isGlass = cardStyle === 'glass';
-  const [mobileDims, setMobileDims] = useState<MobileHeroCardDimensions | null>(() =>
-    isMobileHeroViewport() ? readMobileHeroCardDimensions(window.innerWidth) : null
-  );
+  const [mobileDims, setMobileDims] = useState(readDeckDimensions);
   const isMobileStack = mobileDims !== null;
   const [activeIndex, setActiveIndex] = useState(() => Math.max(0, cards.findIndex(card => card.id === 'atlassian')));
   const [keyboardFocusedIndex, setKeyboardFocusedIndex] = useState<number | null>(null);
@@ -295,9 +300,11 @@ export default function StackedFanLayout({
   }, [isLoaded, hasAnimatedIn]);
 
   const syncMobileStack = useCallback(() => {
-    const mobile = isMobileHeroViewport();
-    const next = mobile ? readMobileHeroCardDimensions(window.innerWidth) : null;
-    setMobileDims((prev) => prev?.width === next?.width ? prev : next);
+    const next = readDeckDimensions();
+    if (!next) touchStartRef.current = null;
+    setMobileDims((prev) =>
+      prev?.wrapperHeight === next?.wrapperHeight && prev?.width === next?.width ? prev : next
+    );
   }, []);
 
   useLayoutEffect(() => {
@@ -323,6 +330,7 @@ export default function StackedFanLayout({
     return {
       width: fan.wrapper.width,
       height: fan.wrapper.height,
+      '--fan-height': `${fan.wrapper.height}px`,
       marginTop: fan.wrapper.marginTop,
     };
   }, [isMobileStack, mobileDims, fan.wrapper.width, fan.wrapper.height, fan.wrapper.marginTop]);

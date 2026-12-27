@@ -251,15 +251,16 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
           var w = window.innerWidth;
           var viewportTier = w <= 480 ? 'compact' : w <= 767 ? 'mobile' : w <= 1024 ? 'tablet' : w <= 1366 ? 'tablet-wide' : 'desktop';
           var heroTier = w <= 480 ? 'compact' : w <= 639 ? 'mobile' : w <= 1024 ? 'tablet' : 'desktop';
-          document.documentElement.setAttribute('data-viewport-tier', viewportTier);
-          document.documentElement.setAttribute('data-hero-viewport', heroTier);
+          var root = document.documentElement;
+          if (root.dataset.viewportTier !== viewportTier) root.dataset.viewportTier = viewportTier;
+          if (root.dataset.heroViewport !== heroTier) root.dataset.heroViewport = heroTier;
           var hasTouch = navigator.maxTouchPoints > 0 || window.matchMedia('(any-pointer: coarse)').matches;
           var hasHover = window.matchMedia('(hover: hover)').matches
             || window.matchMedia('(any-hover: hover)').matches;
           var hybridPointer = hasTouch && hasHover;
           var hoverMotion = window.matchMedia('(hover: hover)').matches && !hybridPointer;
-          document.documentElement.setAttribute('data-hybrid-pointer', hybridPointer ? 'true' : 'false');
-          document.documentElement.setAttribute('data-hover-motion', hoverMotion ? 'true' : 'false');
+          if (root.dataset.hybridPointer !== String(hybridPointer)) root.setAttribute('data-hybrid-pointer', String(hybridPointer));
+          if (root.dataset.hoverMotion !== String(hoverMotion)) root.setAttribute('data-hover-motion', String(hoverMotion));
         }
         syncViewportTier();
         window.__syncViewportTier = syncViewportTier;
@@ -716,9 +717,9 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
           });
           
           var loadSpec = document.documentElement.getAttribute('data-page-type') === 'home'
-            ? '700 50px ' + criticalFontName
-            : '400 16px ' + criticalFontName;
-          document.fonts.load(loadSpec).then(function() {
+            ? '700 50px '
+            : '400 16px ';
+          document.fonts.load(loadSpec + JSON.stringify(criticalFontName)).then(function() {
             updateFontLoadingState();
           }).catch(function() {
             setTimeout(updateFontLoadingState, 2000);
@@ -788,16 +789,12 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
       syncBlogPostMoodFilterBypass();
       document.addEventListener('astro:page-load', syncBlogPostMoodFilterBypass);
 
-      // Keep data-viewport-tier / data-hero-viewport in sync on resize and view transitions
-      let viewportTierTimer: ReturnType<typeof setTimeout> | undefined;
-      function scheduleViewportTierSync() {
-        clearTimeout(viewportTierTimer);
-        viewportTierTimer = setTimeout(() => {
-          (window as Window & { __syncViewportTier?: () => void }).__syncViewportTier?.();
-        }, 150);
+      // Cross breakpoints with the CSS, even while a fold or split-view resize is in progress.
+      function syncViewportTier() {
+        (window as Window & { __syncViewportTier?: () => void }).__syncViewportTier?.();
       }
-      window.addEventListener('resize', scheduleViewportTierSync);
-      document.addEventListener('astro:page-load', scheduleViewportTierSync);
+      window.addEventListener('resize', syncViewportTier);
+      document.addEventListener('astro:page-load', syncViewportTier);
 
       // Helper to update browser theme-color
       function updateBrowserThemeColor(theme: string) {

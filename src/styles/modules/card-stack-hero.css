@@ -1216,10 +1216,6 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .card-stack-hero--stacked-fan .cards-wrapper {
-    transform: scale(0.8);
-  }
-
   .card-stack-hero--editorial .card-stack-hero__intro {
     align-items: center;
     text-align: center;
@@ -1230,13 +1226,51 @@
   }
 }
 
-/* Tablet tier (640–1024px) — unfolded foldables, iPad portrait; synced via data-hero-viewport */
-[data-hero-viewport='tablet'] .card-stack-hero--stacked-fan .cards-wrapper {
-  transform: scale(0.88);
+/* The outer cards sit at ±400px and extend another 144px when rotated.
+   Fit the whole fan and reclaim the unused height below its scaled box.
+   Apply the same geometry to the first paint and the interactive deck. */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .card-stack-hero.card-stack-hero--stacked-fan {
+    min-height: 0;
+  }
+
+  .card-stack-hero--stacked-fan .cards-wrapper {
+    --fan-scale: 0.55;
+    transform: scale(var(--fan-scale));
+    transform-origin: center top;
+    top: 0;
+    margin-bottom: calc(var(--fan-height, 340px) * (var(--fan-scale) - 1) - var(--hero-cards-tuck));
+  }
+
+  .card-stack-hero--stacked-fan .card-unified-panel.card-presentation--brief {
+    justify-content: flex-start;
+  }
+
+  .card-stack-hero--stacked-fan .cards-wrapper .hero-card:not(.card-has-hero-layout) .card-content {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  @supports (transform: scale(calc(1px / 1px))) {
+    .card-stack-hero--stacked-fan .cards-wrapper {
+      --fan-scale: min(0.88, calc((100vw - 2 * var(--spacing-md)) / 1088px));
+    }
+  }
 }
 
 [data-hero-viewport='tablet'] .card-stack-hero .hero-title {
   font-size: clamp(3.5rem, 6.5vw, 5rem);
+}
+
+/* Wide, short windows need space for browser controls and the floating theme picker. */
+@media (min-width: 640px) and (max-width: 1024px) and (max-height: 740px) {
+  .card-stack-hero--stacked-fan .card-stack-hero__intro {
+    margin-bottom: 0;
+  }
+
+  .card-stack-hero--stacked-fan .card-stack-hero__intro .hero-title {
+    font-size: clamp(2.75rem, 5.5vw, 3.25rem);
+    margin-bottom: var(--spacing-xs);
+  }
 }
 
 /* Mobile hero stack — one prominent card with peeking deck (≤639px) */
@@ -1245,7 +1279,6 @@
 .cards-wrapper--mobile-stack {
   transform: none;
   margin-inline: auto;
-  touch-action: pan-y;
 }
 
 [data-hero-viewport='mobile'] .card-stack-hero--stacked-fan .card-stack-container,
@@ -1259,8 +1292,8 @@
   margin-top: clamp(0.25rem, 1.5vw, 0.75rem);
 }
 
-@media (max-width: 767px) {
-  /* Mobile stack — rebalance media vs copy inside the fixed 3:4 fan card */
+@media (max-width: 1024px) {
+  /* Keep the copy clear of the tucked edge on the scaled fan as well as the phone deck. */
   .card-stack-hero--stacked-fan .cards-wrapper .hero-card.card-has-hero-layout .card-hero-image-wrap {
     height: 48%;
     min-height: 92px;
@@ -1314,7 +1347,9 @@
   .card-stack-hero--stacked-fan .cards-wrapper .hero-card:not(.card-has-hero-layout) .card-content {
     padding: var(--spacing-md);
   }
+}
 
+@media (max-width: 767px) {
   .card-stack-hero {
     min-height: 360px;
     padding-left: 0;
@@ -1328,10 +1363,6 @@
 
   .card-stack-hero--stacked-fan .card-stack-container {
     height: auto;
-  }
-
-  .card-stack-hero--stacked-fan .cards-wrapper:not(.cards-wrapper--mobile-stack, .card-stack-hero-skeleton__cards) {
-    transform: scale(0.75);
   }
 
   .card-selected:not(.card-hero-fullscreen) {
@@ -1370,10 +1401,6 @@
 }
 
 @media (max-width: 480px) {
-  .card-stack-hero--stacked-fan .cards-wrapper:not(.cards-wrapper--mobile-stack, .card-stack-hero-skeleton__cards) {
-    transform: scale(0.65);
-  }
-
   .card-stack-container {
     height: 340px;
   }
@@ -1420,12 +1447,20 @@
 }
 
 @media (max-width: 639px) {
+  .card-stack-hero--stacked-fan .card-stack-hero__intro {
+    padding-inline: var(--spacing-md);
+  }
+
+  .card-stack-hero--stacked-fan .hero-title {
+    font-size: clamp(2.375rem, 12vw, 3.875rem);
+  }
+
   /* Match readMobileHeroCardDimensions, including whole-pixel height. */
   .card-stack-hero.card-stack-hero--stacked-fan .card-stack-hero-skeleton__cards {
-    --mobile-hero-card-width: clamp(252px, calc(100vw - 80px), 312px);
+    --mobile-hero-card-width: clamp(252px, calc(100vw - 80px), var(--deck-max-width, 312px));
     --mobile-hero-card-height: round(nearest, calc(var(--mobile-hero-card-width) * 4 / 3), 1px);
     width: calc(var(--mobile-hero-card-width) + 40px);
-    height: calc(var(--mobile-hero-card-height) + 68px);
+    height: calc(var(--mobile-hero-card-height) + var(--deck-peek, 68px));
     margin-top: 0;
     margin-bottom: 0;
     top: 0;
@@ -1442,7 +1477,21 @@
   .card-stack-hero-skeleton__deck-space {
     display: block;
     height: 44px;
-    margin-top: var(--spacing-md);
+    margin-top: var(--deck-picker-gap, var(--spacing-md));
+  }
+}
+
+/* Short cover and split-view windows leave less room above the deck. */
+@media (max-width: 639px) and (max-height: 740px) {
+  .card-stack-hero--stacked-fan {
+    --deck-max-width: 258px;
+    --deck-peek: 48px;
+    --deck-picker-gap: var(--spacing-xs);
+  }
+
+  .card-stack-hero--stacked-fan .hero-title {
+    font-size: clamp(1.875rem, 9vw, 2.625rem);
+    margin-bottom: var(--spacing-xs);
   }
 }
 
@@ -1466,7 +1515,7 @@
   flex-wrap: wrap;
   gap: var(--spacing-xs);
   width: min(100%, 320px);
-  margin: var(--spacing-md) auto 0;
+  margin: var(--deck-picker-gap, var(--spacing-md)) auto 0;
 }
 
 .mobile-deck-dot {
