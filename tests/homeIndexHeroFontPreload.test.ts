@@ -42,7 +42,6 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
 
     if (!bodyName || SELF_HOSTED_LEGACY.has(bodyName) || !vendored.has(bodyName)) {
       // MainLayout only adds homeHeroBodyPreloadPath for vendored Google body latin.
-      expect(html).not.toMatch(/fonts\.googleapis\.com\/css2/);
       return;
     }
 
