@@ -1,0 +1,634 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { photos, type Photo } from '../../data/photos';
+
+const pageDescription = 'A growing feed of photographs by David Hoang, beginning with the Ricoh GR III.';
+const heroImage = '/images/ricoh-griii/desert-moon.webp';
+
+const formatDate = (date: string) =>
+  new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${date}T00:00:00Z`));
+
+const formatPhotoMeta = (photo: Photo) =>
+  [photo.location, photo.date && formatDate(photo.date), photo.camera].filter(Boolean).join(' · ');
+---
+
+<MainLayout title="Photos | David Hoang" description={pageDescription} ogImage={heroImage}>
+  <PageHeader
+    title="Photos"
+    image={heroImage}
+    alt="Desert boulders beneath a clouded sky and a faint moon"
+    priority={true}
+  />
+
+  <div class="content-page content-page--compact-top photos-content">
+    {photos.length > 0 ? (
+      <ol class="photo-feed" aria-label="Photographs">
+        {photos.map((photo, index) => (
+          <li class="photo-feed__item">
+            <figure class="photo-feed__figure">
+              <button
+                type="button"
+                class="photo-feed__open"
+                data-photo-open
+                data-photo-src={photo.image.src}
+                data-photo-alt={photo.alt}
+                data-photo-caption={photo.caption ?? photo.alt}
+                data-photo-meta={formatPhotoMeta(photo)}
+                aria-label={`View ${photo.caption ?? photo.alt} full screen`}
+              >
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  class="photo-feed__image"
+                  widths={[480, 960, 1440, 1920]}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </button>
+              {(photo.caption || photo.date || photo.location || photo.camera) && (
+                <figcaption class="photo-feed__caption">
+                  {photo.caption && <p class="photo-feed__description">{photo.caption}</p>}
+                  {(photo.location || photo.date || photo.camera) && (
+                    <p class="photo-feed__meta">
+                      {photo.location && <span>{photo.location}</span>}
+                      {photo.date && <time datetime={photo.date}>{formatDate(photo.date)}</time>}
+                      {photo.camera && <span>{photo.camera}</span>}
+                    </p>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <section class="photos-empty" aria-label="Photo feed status">
+        <p class="text-eyebrow">First frames</p>
+        <p>Photos coming soon.</p>
+      </section>
+    )}
+  </div>
+
+  {photos.length > 0 && (
+    <dialog id="photo-viewer" class="photo-viewer" aria-label="Full-screen photo viewer">
+      <div class="photo-viewer__toolbar">
+        <button type="button" class="photo-viewer__close" aria-label="Close photo viewer" data-photo-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M5 5 19 19M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="photo-viewer__media">
+        <img data-photo-viewer-image alt="" decoding="async" />
+      </div>
+      <div class="photo-viewer__caption">
+        <span class="photo-viewer__title" data-photo-viewer-caption></span>
+        <span class="photo-viewer__meta" data-photo-viewer-meta></span>
+      </div>
+      <div class="photo-viewer__transition" aria-hidden="true" data-photo-transition>
+        <img class="photo-viewer__transition-image" data-photo-transition-image alt="" />
+      </div>
+    </dialog>
+  )}
+</MainLayout>
+
+<script>
+  function initPhotoViewer() {
+    const dialog = document.querySelector<HTMLDialogElement>('#photo-viewer');
+    if (!dialog || dialog.dataset.initialized === 'true') return;
+
+    const image = dialog.querySelector<HTMLImageElement>('[data-photo-viewer-image]')!;
+    const caption = dialog.querySelector<HTMLElement>('[data-photo-viewer-caption]')!;
+    const meta = dialog.querySelector<HTMLElement>('[data-photo-viewer-meta]')!;
+    const closeButton = dialog.querySelector<HTMLButtonElement>('[data-photo-close]')!;
+    const media = dialog.querySelector<HTMLElement>('.photo-viewer__media')!;
+    const transitionFrame = dialog.querySelector<HTMLElement>('[data-photo-transition]')!;
+    const transitionImage = dialog.querySelector<HTMLImageElement>('[data-photo-transition-image]')!;
+    if (!image || !caption || !meta || !closeButton || !media || !transitionFrame || !transitionImage) return;
+
+    const viewer: HTMLDialogElement = dialog;
+    dialog.dataset.initialized = 'true';
+    let trigger: HTMLButtonElement | null = null;
+    let activeAnimations: Animation[] = [];
+    let transitionId = 0;
+    let closing = false;
+
+    function motionSettings() {
+      const styles = getComputedStyle(document.documentElement);
+      const durationToken = styles.getPropertyValue('--duration-slowest').trim();
+      const duration = Number.parseFloat(durationToken) * (durationToken.endsWith('ms') ? 1 : 1000);
+      const easing = styles.getPropertyValue('--ease-inertia-smooth').trim();
+      return { duration: Number.isFinite(duration) ? duration : 0, easing, fill: 'both' as const };
+    }
+
+    function photoRect(sourceImage: HTMLImageElement) {
+      const bounds = media.getBoundingClientRect();
+      const ratio = sourceImage.naturalWidth && sourceImage.naturalHeight
+        ? sourceImage.naturalWidth / sourceImage.naturalHeight
+        : sourceImage.getBoundingClientRect().width / sourceImage.getBoundingClientRect().height;
+      const width = Math.min(bounds.width, bounds.height * ratio);
+      const height = width / ratio;
+      return new DOMRect(bounds.left + (bounds.width - width) / 2, bounds.top + (bounds.height - height) / 2, width, height);
+    }
+
+    function placeTransitionFrame(rect: DOMRect) {
+      transitionFrame.style.left = `${rect.left}px`;
+      transitionFrame.style.top = `${rect.top}px`;
+      transitionFrame.style.width = `${rect.width}px`;
+      transitionFrame.style.height = `${rect.height}px`;
+      transitionFrame.dataset.active = 'true';
+    }
+
+    function frameTransform(from: DOMRect, to: DOMRect) {
+      return `translate3d(${from.left - to.left}px, ${from.top - to.top}px, 0) scale(${from.width / to.width}, ${from.height / to.height})`;
+    }
+
+    function sourceImageTransform(sourceImage: HTMLImageElement) {
+      const offset = sourceImage.style.getPropertyValue('--photo-parallax-y') || '0%';
+      const scale = getComputedStyle(sourceImage).getPropertyValue('--photo-parallax-scale').trim() || '1';
+      return `translate3d(0, ${offset}, 0) scale(${scale})`;
+    }
+
+    function prepareTransition(source: HTMLButtonElement, target: DOMRect, src: string, captionOpacity: string) {
+      const sourceImage = source.querySelector<HTMLImageElement>('img');
+      if (!sourceImage) return null;
+      placeTransitionFrame(target);
+      transitionImage.src = src;
+      transitionImage.style.setProperty('--photo-parallax-y', sourceImage.style.getPropertyValue('--photo-parallax-y') || '0%');
+      transitionFrame.querySelector('.photo-feed__caption')?.remove();
+      const sourceCaption = source.closest('figure')?.querySelector<HTMLElement>('.photo-feed__caption');
+      const movingCaption = sourceCaption?.cloneNode(true) as HTMLElement | undefined;
+      if (movingCaption) {
+        movingCaption.style.opacity = captionOpacity;
+        movingCaption.style.transform = 'none';
+        transitionFrame.append(movingCaption);
+      }
+      return { sourceImage, movingCaption, sourceTransform: sourceImageTransform(sourceImage) };
+    }
+
+    function stopAnimations() {
+      activeAnimations.forEach((animation) => animation.cancel());
+      activeAnimations = [];
+    }
+
+    function clearTransition() {
+      stopAnimations();
+      transitionFrame.removeAttribute('data-active');
+      transitionFrame.querySelector('.photo-feed__caption')?.remove();
+      transitionImage.removeAttribute('src');
+      transitionImage.style.removeProperty('--photo-parallax-y');
+      delete viewer.dataset.transitioning;
+    }
+
+    async function runTransition(
+      fromFrame: string,
+      toFrame: string,
+      fromImage: string,
+      toImage: string,
+      fromCaption: string,
+      toCaption: string,
+      fromBackground: string,
+      toBackground: string,
+    ) {
+      const id = ++transitionId;
+      stopAnimations();
+      const settings = motionSettings();
+      activeAnimations = [
+        transitionFrame.animate([{ transform: fromFrame }, { transform: toFrame }], settings),
+        transitionImage.animate([{ transform: fromImage }, { transform: toImage }], settings),
+        viewer.animate([{ backgroundColor: fromBackground }, { backgroundColor: toBackground }], settings),
+      ];
+      const movingCaption = transitionFrame.querySelector<HTMLElement>('.photo-feed__caption');
+      if (movingCaption) {
+        activeAnimations.push(movingCaption.animate([{ opacity: fromCaption }, { opacity: toCaption }], settings));
+      }
+      await Promise.all(activeAnimations.map((animation) => animation.finished.catch(() => undefined)));
+      return id === transitionId;
+    }
+
+    async function closeViewer() {
+      if (!viewer.open || closing) return;
+      closing = true;
+      const activeTrigger = trigger;
+      const sourceImage = activeTrigger?.querySelector<HTMLImageElement>('img');
+      const sourceRect = activeTrigger?.getBoundingClientRect();
+      const canTravel = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        && activeTrigger?.isConnected && sourceImage && sourceRect
+        && sourceRect.bottom > 0 && sourceRect.top < window.innerHeight;
+
+      if (canTravel && activeTrigger && sourceImage && sourceRect) {
+        const target = photoRect(sourceImage);
+        const wasTraveling = transitionFrame.hasAttribute('data-active');
+        const fromFrame = wasTraveling ? getComputedStyle(transitionFrame).transform : 'none';
+        const fromImage = wasTraveling ? getComputedStyle(transitionImage).transform : 'none';
+        const fromCaption = wasTraveling
+          ? getComputedStyle(transitionFrame.querySelector('.photo-feed__caption') || transitionFrame).opacity
+          : '0';
+        const fromBackground = getComputedStyle(viewer).backgroundColor;
+        if (!wasTraveling) prepareTransition(activeTrigger, target, image.currentSrc || image.src, '0');
+        viewer.dataset.transitioning = 'true';
+        const sourceCaption = activeTrigger.closest('figure')?.querySelector<HTMLElement>('.photo-feed__caption');
+        const toCaption = sourceCaption ? '1' : '0';
+        const finished = await runTransition(
+          fromFrame,
+          frameTransform(sourceRect, target),
+          fromImage,
+          sourceImageTransform(sourceImage),
+          fromCaption,
+          toCaption,
+          fromBackground,
+          'transparent',
+        );
+        if (!finished) return;
+      }
+      viewer.close();
+      clearTransition();
+      closing = false;
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-photo-open]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        trigger = button;
+        const sourceImage = button.querySelector<HTMLImageElement>('img');
+        if (!sourceImage) return;
+        const sourceRect = button.getBoundingClientRect();
+        const sourceCaption = button.closest('figure')?.querySelector<HTMLElement>('.photo-feed__caption');
+        const captionOpacity = sourceCaption ? getComputedStyle(sourceCaption).opacity : '0';
+        const preview = sourceImage.currentSrc;
+        const fullImage = button.dataset.photoSrc || '';
+        image.src = preview || fullImage;
+        image.alt = button.dataset.photoAlt || '';
+        caption.textContent = button.dataset.photoCaption || '';
+        meta.textContent = button.dataset.photoMeta || '';
+        const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (animate) viewer.dataset.transitioning = 'true';
+        dialog.showModal();
+        if (fullImage && fullImage !== preview) {
+          const highResolutionImage = new window.Image();
+          highResolutionImage.src = fullImage;
+          void highResolutionImage.decode().then(() => {
+            if (dialog.open && trigger === button) image.src = fullImage;
+          }).catch(() => {});
+        }
+        if (animate) {
+          const target = photoRect(sourceImage);
+          const moving = prepareTransition(button, target, preview || fullImage, captionOpacity);
+          if (moving) {
+            const background = getComputedStyle(viewer).backgroundColor;
+            const finished = await runTransition(
+              frameTransform(sourceRect, target),
+              'none',
+              moving.sourceTransform,
+              'none',
+              captionOpacity,
+              '0',
+              'transparent',
+              background,
+            );
+            if (finished && !closing) clearTransition();
+          } else {
+            clearTransition();
+          }
+        }
+      });
+    });
+
+    closeButton.addEventListener('click', () => void closeViewer());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) void closeViewer();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      void closeViewer();
+    });
+    dialog.addEventListener('close', () => {
+      transitionId++;
+      clearTransition();
+      image.removeAttribute('src');
+      if (trigger?.isConnected) trigger.focus();
+    });
+  }
+
+  function initPhotoParallax() {
+    const feed = document.querySelector<HTMLOListElement>('.photo-feed');
+    if (!feed || feed.dataset.parallaxInitialized === 'true') return;
+    feed.dataset.parallaxInitialized = 'true';
+
+    const images = Array.from(feed.querySelectorAll<HTMLImageElement>('.photo-feed__image'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const controller = new AbortController();
+    let frame: number | null = null;
+
+    function update() {
+      frame = null;
+      if (reducedMotion.matches) {
+        images.forEach((image) => image.style.removeProperty('--photo-parallax-y'));
+        return;
+      }
+
+      const viewportMiddle = window.innerHeight / 2;
+      const positions = images.map((image) => ({ image, frame: image.parentElement?.getBoundingClientRect() }));
+      positions.forEach(({ image, frame: photoFrame }) => {
+        if (!photoFrame) return;
+        const distance = photoFrame.top + photoFrame.height / 2 - viewportMiddle;
+        const progress = Math.max(-1, Math.min(1, distance / (viewportMiddle + photoFrame.height / 2)));
+        image.style.setProperty('--photo-parallax-y', `${(-progress * 3).toFixed(2)}%`);
+      });
+    }
+
+    function scheduleUpdate() {
+      if (frame === null) frame = requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true, signal: controller.signal });
+    window.addEventListener('resize', scheduleUpdate, { passive: true, signal: controller.signal });
+    reducedMotion.addEventListener('change', scheduleUpdate, { signal: controller.signal });
+    document.addEventListener('astro:before-swap', () => {
+      controller.abort();
+      if (frame !== null) cancelAnimationFrame(frame);
+    }, { once: true });
+    scheduleUpdate();
+  }
+
+  initPhotoViewer();
+  document.addEventListener('astro:page-load', initPhotoViewer);
+  initPhotoParallax();
+  document.addEventListener('astro:page-load', initPhotoParallax);
+</script>
+
+<style>
+  .photos-content {
+    max-width: var(--prose-width-xl);
+  }
+
+  .photo-feed {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .photo-feed__item {
+    min-width: 0;
+  }
+
+  .photo-feed__item + .photo-feed__item {
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-2xl);
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  }
+
+  .photo-feed__figure {
+    --photo-parallax-scale: 1.08;
+    margin: 0;
+    position: relative;
+    overflow: clip;
+  }
+
+  .photo-feed__figure:has(.photo-feed__open:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .photo-feed__open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .photo-feed__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    transform: translate3d(0, var(--photo-parallax-y, 0%), 0) scale(var(--photo-parallax-scale));
+  }
+
+  .photo-feed__caption {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: var(--spacing-2xl) var(--spacing-lg) var(--spacing-lg);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-photo-scrim) 82%, transparent),
+      color-mix(in srgb, var(--color-photo-scrim) 42%, transparent) 48%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .photo-feed__description,
+  .photo-feed__meta {
+    margin: 0;
+  }
+
+  .photo-feed__description {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-photo-scrim-text);
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+  }
+
+  .photo-feed__meta {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--spacing-md);
+    white-space: nowrap;
+    color: var(--color-photo-scrim-text);
+    font-size: var(--body-size);
+  }
+
+  @media (hover: hover) {
+    .photo-feed__caption {
+      opacity: 0;
+      transform: translateY(var(--spacing-sm));
+      transition:
+        opacity var(--duration-slow) var(--ease-inertia-smooth),
+        transform var(--duration-slow) var(--ease-inertia-smooth);
+    }
+
+    .photo-feed__figure:hover .photo-feed__caption,
+    .photo-feed__figure:focus-within .photo-feed__caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .photo-viewer {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--spacing-md);
+    padding-top: max(var(--spacing-md), env(safe-area-inset-top, 0px));
+    padding-right: max(var(--spacing-xl), env(safe-area-inset-right, 0px));
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--spacing-xl), env(safe-area-inset-left, 0px));
+    border: 0;
+    border-radius: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .photo-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--spacing-md);
+  }
+
+  .photo-viewer::backdrop {
+    background: transparent;
+  }
+
+  .photo-viewer[data-transitioning] .photo-viewer__media img {
+    visibility: hidden;
+  }
+
+  .photo-viewer__toolbar,
+  .photo-viewer__caption {
+    transition: opacity var(--duration-normal) var(--ease-standard);
+  }
+
+  .photo-viewer[data-transitioning] .photo-viewer__toolbar,
+  .photo-viewer[data-transitioning] .photo-viewer__caption {
+    opacity: 0;
+  }
+
+  .photo-viewer__transition {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    overflow: clip;
+    pointer-events: none;
+    transform-origin: top left;
+  }
+
+  .photo-viewer__transition[data-active] {
+    display: block;
+  }
+
+  .photo-viewer__transition-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-viewer__toolbar {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .photo-viewer__close {
+    display: grid;
+    place-items: center;
+    width: var(--spacing-2xl);
+    height: var(--spacing-2xl);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-card-bg);
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .photo-viewer__close svg {
+    width: var(--spacing-lg);
+    height: var(--spacing-lg);
+  }
+
+  @media (hover: hover) {
+    .photo-viewer__close:hover {
+      background: var(--color-sidebar-bg);
+      border-color: var(--color-text);
+    }
+  }
+
+  .photo-viewer__media {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .photo-viewer__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .photo-viewer__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    min-width: 0;
+    font-size: var(--body-size);
+  }
+
+  .photo-viewer__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .photo-viewer__meta {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .photos-empty {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-xl);
+  }
+
+  .photos-empty p {
+    margin: 0;
+  }
+
+  .photos-empty p + p {
+    margin-top: var(--spacing-sm);
+  }
+
+  @media (max-width: 768px) {
+    .photo-viewer {
+      padding-right: max(var(--spacing-lg), env(safe-area-inset-right, 0px));
+      padding-left: max(var(--spacing-lg), env(safe-area-inset-left, 0px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-feed__image {
+      transform: none;
+    }
+  }
+</style>

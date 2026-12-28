@@ -9,6 +9,7 @@ export const navItems = [
 /** Pages shown in the mobile full-screen menu below primary nav links */
 export const mobileSecondaryNavItems = [
   { path: '/now', label: 'Now' },
+  { path: '/photos', label: 'Photos' },
   { path: '/notes', label: 'Notes' },
   { path: '/blogroll', label: 'Blogroll' },
   { path: '/works', label: 'Works' },
@@ -28,6 +29,7 @@ export const commandPalettePages = [
   { title: 'Featured', description: 'Featured work and press', path: '/featured', type: 'page' },
   { title: 'Subscribe', description: 'Subscribe to updates', path: '/subscribe', type: 'page' },
   { title: 'Now', description: 'What David is doing now', path: '/now', type: 'page' },
+  { title: 'Photos', description: 'A feed of photographs by David Hoang', path: '/photos', type: 'page' },
   { title: 'Career Odyssey', description: 'Career journey and timeline', path: '/career-odyssey', type: 'page' },
   { title: 'Notes', description: 'Digital garden notes', path: '/notes', type: 'page' },
   {
@@ -141,6 +143,7 @@ export const footerSections = [
     links: [
       { href: '/writing', label: 'Writing', ariaLabel: 'Writing', external: false },
       { href: '/notes', label: 'Notes', ariaLabel: 'Digital garden notes', external: false },
+      { href: '/photos', label: 'Photos', ariaLabel: 'Photographs by David Hoang', external: false },
       { href: '/blogroll', label: 'Blogroll', ariaLabel: 'Blogroll of sites I read', external: false },
       { href: '/now', label: 'Now', ariaLabel: 'What David is doing now', external: false },
       { href: '/subscribe', label: 'Subscribe', ariaLabel: 'Subscribe to updates', external: false },
