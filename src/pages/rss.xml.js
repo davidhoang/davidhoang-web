@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { rssEntriesForFeed } from '../utils/rssFeed';
 import { renderRssMarkdownContent } from '../utils/rssContentHtml';
+import { writingHubDescription } from '../data/writingCopy';
 import { RSS_TRAILING_SLASH, rssWritingItemPermalinks } from '../utils/rssFeedItems';
 
 export async function GET(context) {
@@ -20,8 +21,7 @@ export async function GET(context) {
 
   return rss({
     title: 'David Hoang — Writing',
-    description:
-      'Essays and articles on design, technology, and building products. Notes live separately at /rss/notes.xml.',
+    description: writingHubDescription,
     site: context.site,
     trailingSlash: RSS_TRAILING_SLASH,
     items,

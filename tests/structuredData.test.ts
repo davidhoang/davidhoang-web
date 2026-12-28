@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { siteBioMetaThirdPerson } from '../src/data/siteCopy';
+import { writingHubDescription } from '../src/data/writingCopy';
 import {
   BLOG_ID,
   NOTES_ID,
@@ -57,6 +58,14 @@ describe('buildSiteGraphJsonLd', () => {
 
     expect(byId.get(BLOG_ID)?.isPartOf).toEqual({ '@id': WEBSITE_ID });
     expect(byId.get(NOTES_ID)?.isPartOf).toEqual({ '@id': WEBSITE_ID });
+  });
+
+  it('Blog description matches the /writing hub copy', () => {
+    const graph = buildSiteGraphJsonLd();
+    const blog = (graph['@graph'] as Array<Record<string, unknown>>).find(
+      (n) => n['@id'] === BLOG_ID,
+    )!;
+    expect(blog.description).toBe(writingHubDescription);
   });
 
   it('defaults WebSite description to the canonical third-person bio (homepage meta)', () => {
