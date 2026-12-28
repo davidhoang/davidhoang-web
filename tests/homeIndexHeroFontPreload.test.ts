@@ -7,9 +7,23 @@ import { latinWoff2ForThemeFont } from '../src/utils/theme-daily-google-preload'
 
 const assertBuild = process.env.ASSERT_BUILD_OUTPUT === '1';
 
+/** Keep in sync with SELF_HOSTED_LEGACY in MainLayout.astro */
+const SELF_HOSTED_LEGACY = new Set([
+  'Inter',
+  'Space Grotesk',
+  'Cormorant Garamond',
+  'Source Serif 4',
+]);
+
 function todayThemeFromArchive() {
   const currentDate = dailyThemes.currentDate;
   return dailyThemes.themes.find((t) => t.date === currentDate) ?? dailyThemes.themes[0];
+}
+
+function vendoredGoogleFontNames(): string[] {
+  return JSON.parse(
+    readFileSync(join(process.cwd(), 'src/data/theme-daily-google-font-names.json'), 'utf8'),
+  );
 }
 
 describe('/ index hero font preload (poteto-mode PCD-353)', () => {
@@ -21,29 +35,33 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
       }
       return;
     }
+    const html = readFileSync(htmlPath, 'utf8');
     const theme = todayThemeFromArchive();
     const bodyName = theme?.fonts?.body?.name;
-    const latinPaths = bodyName
-      ? latinWoff2ForThemeFont(bodyName, 'body', theme.typography)
-      : [];
+    const vendored = new Set(vendoredGoogleFontNames());
+
+    if (!bodyName || SELF_HOSTED_LEGACY.has(bodyName) || !vendored.has(bodyName)) {
+      // MainLayout only adds homeHeroBodyPreloadPath for vendored Google body latin.
+      expect(html).not.toMatch(/fonts\.googleapis\.com\/css2/);
+      return;
+    }
+
+    const latinPaths = latinWoff2ForThemeFont(bodyName, 'body', theme.typography);
     const expectedPreload = homeIndexHeroBodyPreloadPath(
       bodyName,
       latinPaths,
       theme.typography,
     );
-    expect(expectedPreload, 'today theme should vendored at least one body latin woff2').toBeTruthy();
+    expect(expectedPreload, 'vendored body should resolve a latin preload path').toBeTruthy();
 
-    const html = readFileSync(htmlPath, 'utf8');
     const woff2File = expectedPreload!.split('/').pop()!;
     expect(html).toMatch(
       new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${woff2File.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
     );
-    if (bodyName) {
-      const familyQuery = encodeURIComponent(bodyName).replace(/%20/g, '\\+');
-      expect(html).not.toMatch(
-        new RegExp(`fonts\\.googleapis\\.com\\/css2\\?family=${familyQuery}`),
-      );
-    }
+    const familyQuery = encodeURIComponent(bodyName).replace(/%20/g, '\\+');
+    expect(html).not.toMatch(
+      new RegExp(`fonts\\.googleapis\\.com\\/css2\\?family=${familyQuery}`),
+    );
     expect(html).toMatch(new RegExp(woff2File));
   });
 
