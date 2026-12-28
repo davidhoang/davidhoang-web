@@ -249,7 +249,12 @@
 }
 
 @media (max-width: 767px) {
-  .writing-post__prose {
+  /* PCD-370: one reserve on header + grid (covers prose, share, tags, comments) without nesting */
+  .writing-post :is(.writing-post__header, .writing-post__grid) {
+    padding-inline-end: var(--daily-theme-fab-inline-reserve);
+  }
+
+  .writing-post {
     padding-bottom: var(--daily-theme-fab-block-reserve);
   }
 }

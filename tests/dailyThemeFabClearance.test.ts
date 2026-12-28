@@ -21,9 +21,11 @@ describe('daily theme FAB scroll clearance (PCD-370)', () => {
     );
   });
 
-  it('applies inline reserve to writing post prose without nesting', () => {
-    const layout = readFileSync(join(process.cwd(), 'src/styles/modules/layout.css'), 'utf8');
-    expect(layout).toMatch(/:has\(\.writing-post\)\s*\.writing-post__prose/);
+  it('applies writing post FAB reserve on header and grid only', () => {
+    const postCss = readFileSync(join(process.cwd(), 'src/styles/pages/writing-post.css'), 'utf8');
+    expect(postCss).toMatch(
+      /\.writing-post\s*:is\(\.writing-post__header,\s*\.writing-post__grid\)[\s\S]*padding-inline-end:\s*var\(--daily-theme-fab-inline-reserve\)/,
+    );
     const editorial = readFileSync(
       join(process.cwd(), 'src/styles/pages/writing-editorial.css'),
       'utf8',
