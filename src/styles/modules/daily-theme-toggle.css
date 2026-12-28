@@ -369,8 +369,12 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
 /* Responsive */
 
 @media (max-width: 767px) {
+  :root {
+    --daily-theme-fab-offset-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+
   .daily-theme-toggle {
-    bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+    bottom: var(--daily-theme-fab-offset-bottom);
     right: max(1rem, env(safe-area-inset-right, 1rem));
   }
 
@@ -428,10 +432,11 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
 @media (max-width: 480px) {
   :root {
     --daily-theme-fab-size: 52px;
+    --daily-theme-fab-offset-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
   }
 
   .daily-theme-toggle {
-    bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
+    bottom: var(--daily-theme-fab-offset-bottom);
     right: max(0.75rem, env(safe-area-inset-right, 0.75rem));
   }
 

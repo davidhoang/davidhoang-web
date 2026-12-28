@@ -248,6 +248,12 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+@media (max-width: 767px) {
+  .writing-post__prose {
+    padding-bottom: var(--daily-theme-fab-block-reserve);
+  }
+}
+
 @media (max-width: 1024px) {
   .writing-post__grid,
   .writing-post[data-has-toc] .writing-post__grid {

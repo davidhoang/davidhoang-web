@@ -357,3 +357,9 @@
 .writing-tag-index__heading {
   margin: 0;
 }
+
+@media (max-width: 767px) {
+  .writing-editorial {
+    padding-bottom: calc(clamp(3rem, 6vw, 5rem) + var(--daily-theme-fab-block-reserve));
+  }
+}
