@@ -26,6 +26,8 @@ interface Props {
   class?: string;
   /** The hero opens the page, so it loads eagerly unless a page opts out. */
   priority?: boolean;
+  /** Omit the local radial scrim when the full-image overlay provides enough contrast. */
+  copyScrim?: boolean;
 }
 
 const {
@@ -36,7 +38,8 @@ const {
   variant = 'image',
   subtitle,
   class: className = '',
-  priority = true
+  priority = true,
+  copyScrim = true,
 } = Astro.props;
 
 const isImageVariant = variant === 'image' && image;
@@ -46,7 +49,7 @@ const optimizedImage = isImageVariant
   : undefined;
 ---
 
-<header class:list={['page-header', { 'page-header--image': isImageVariant, 'page-header--text': !isImageVariant }, className]}>
+<header class:list={['page-header', { 'page-header--image': isImageVariant, 'page-header--text': !isImageVariant, 'page-header--no-copy-scrim': !copyScrim }, className]}>
   {isImageVariant ? (
     <div
       class="page-header__hero hero-media"
@@ -296,6 +299,10 @@ const optimizedImage = isImageVariant
     z-index: -1;
     pointer-events: none;
     background: var(--page-header-copy-scrim);
+  }
+
+  .page-header--image.page-header--no-copy-scrim .page-header__copy::before {
+    content: none;
   }
 
   .page-header--image .page-header__title {
