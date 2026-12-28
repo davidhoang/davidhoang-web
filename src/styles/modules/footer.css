@@ -313,6 +313,11 @@
 }
 
 @media (max-width: 767px) {
+  /* PCD-370: scroll clearance for the fixed daily-theme FAB on all standard footers */
+  .site-footer:not(.site-footer--landmark-minimal) {
+    padding-bottom: calc(var(--section-spacing, 4rem) + var(--daily-theme-fab-block-reserve));
+  }
+
   .site-footer {
     font-size: var(--body-size);
   }
