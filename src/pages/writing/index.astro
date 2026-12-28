@@ -20,6 +20,7 @@ import {
   buildCollectionHubPageJsonLd,
   CANONICAL_SITE,
 } from '../../utils/structuredData';
+import { writingHubDescription } from '../../data/writingCopy';
 import '../../styles/pages/writing-editorial.css';
 
 const allPosts = await getCollection('writing');
@@ -56,8 +57,7 @@ const postsWithMeta = await Promise.all(
 const featured = postsWithMeta[0];
 const feedPosts = postsWithMeta.slice(1);
 
-const pageDescription =
-  'Essays on design, engineering, AI, and entrepreneurship.';
+const pageDescription = writingHubDescription;
 const ogImage = buildOgImageUrl({
   title: 'Writing',
   description: pageDescription,

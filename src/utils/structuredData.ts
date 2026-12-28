@@ -4,6 +4,7 @@
  */
 
 import { siteBioLead, siteBioMetaThirdPerson } from '../data/siteCopy';
+import { writingHubDescription } from '../data/writingCopy';
 
 export const CANONICAL_SITE = 'https://www.davidhoang.com';
 
@@ -112,7 +113,7 @@ export function buildBlogJsonLd(): JsonLd {
     '@id': BLOG_ID,
     name: 'Writing',
     url: `${CANONICAL_SITE}/writing`,
-    description: 'Essays and posts on design, engineering, AI, and entrepreneurship.',
+    description: writingHubDescription,
     inLanguage: SITE_LANGUAGE,
     publisher: idRef(PERSON_ID),
     author: idRef(PERSON_ID),
