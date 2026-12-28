@@ -1,11 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import dailyThemes from '../src/data/daily-themes.json';
+import { homeIndexHeroBodyPreloadPath } from '../src/utils/font-preload';
+import { latinWoff2ForThemeFont } from '../src/utils/theme-daily-google-preload';
 
 const assertBuild = process.env.ASSERT_BUILD_OUTPUT === '1';
 
+/** Keep in sync with SELF_HOSTED_LEGACY in MainLayout.astro */
+const SELF_HOSTED_LEGACY = new Set([
+  'Inter',
+  'Space Grotesk',
+  'Cormorant Garamond',
+  'Source Serif 4',
+]);
+
+function todayThemeFromArchive() {
+  const currentDate = dailyThemes.currentDate;
+  return dailyThemes.themes.find((t) => t.date === currentDate) ?? dailyThemes.themes[0];
+}
+
+function vendoredGoogleFontNames(): string[] {
+  return JSON.parse(
+    readFileSync(join(process.cwd(), 'src/data/theme-daily-google-font-names.json'), 'utf8'),
+  );
+}
+
 describe('/ index hero font preload (poteto-mode PCD-353)', () => {
-  it('preloads vendored today-theme heading latin for the hero when theme preloads are skipped', () => {
+  it('preloads vendored today-theme body latin for the hero when theme preloads are skipped', () => {
     const htmlPath = join(process.cwd(), 'dist/client/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
@@ -14,13 +36,32 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
       return;
     }
     const html = readFileSync(htmlPath, 'utf8');
-    // 2026-12-26 (Lacquer & Reed): home defers heading preloads for LCP; preloads vendored body Literata.
-    const literataLatin = 'or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2';
-    expect(html).toMatch(
-      new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${literataLatin}"`),
+    const theme = todayThemeFromArchive();
+    const bodyName = theme?.fonts?.body?.name;
+    const vendored = new Set(vendoredGoogleFontNames());
+
+    if (!bodyName || SELF_HOSTED_LEGACY.has(bodyName) || !vendored.has(bodyName)) {
+      // MainLayout only adds homeHeroBodyPreloadPath for vendored Google body latin.
+      return;
+    }
+
+    const latinPaths = latinWoff2ForThemeFont(bodyName, 'body', theme.typography);
+    const expectedPreload = homeIndexHeroBodyPreloadPath(
+      bodyName,
+      latinPaths,
+      theme.typography,
     );
-    expect(html).not.toMatch(/<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Literata/);
-    expect(html).toMatch(new RegExp(literataLatin));
+    expect(expectedPreload, 'vendored body should resolve a latin preload path').toBeTruthy();
+
+    const woff2File = expectedPreload!.split('/').pop()!;
+    expect(html).toMatch(
+      new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${woff2File.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
+    );
+    const familyQuery = encodeURIComponent(bodyName).replace(/%20/g, '\\+');
+    expect(html).not.toMatch(
+      new RegExp(`fonts\\.googleapis\\.com\\/css2\\?family=${familyQuery}`),
+    );
+    expect(html).toMatch(new RegExp(woff2File));
   });
 
   it('client theme bundle includes Karla when vendored in theme-daily-google-font-names', () => {
