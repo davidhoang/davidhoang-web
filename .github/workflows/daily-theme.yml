@@ -58,6 +58,9 @@ jobs:
           DAILY_THEME_REQUIRE_RENDER: '1'
         run: npm run generate-theme -- --candidates 5
 
+      - name: Vendor daily theme Google Fonts
+        run: npm run vendor-daily-theme-fonts
+
       - name: Verify build
         run: npm run build
 
@@ -69,6 +72,12 @@ jobs:
             src/data/theme-render-signatures.json \
             src/data/last-good-theme.json \
             src/data/build-log.json \
+            public/fonts/daily-theme \
+            public/daily-theme-google-fonts.css \
+            src/data/theme-daily-google-font-latin.json \
+            src/data/theme-daily-google-font-names.json \
+            src/styles/fonts/daily-theme-google \
+            src/styles/fonts/daily-theme-google-imports.ts \
             || echo "changes=true" >> $GITHUB_OUTPUT
 
       - name: Commit and push changes
@@ -80,6 +89,12 @@ jobs:
             src/data/daily-themes.json \
             src/data/build-log.json \
             src/data/theme-render-signatures.json \
-            src/data/last-good-theme.json
+            src/data/last-good-theme.json \
+            public/fonts/daily-theme \
+            public/daily-theme-google-fonts.css \
+            src/data/theme-daily-google-font-latin.json \
+            src/data/theme-daily-google-font-names.json \
+            src/styles/fonts/daily-theme-google \
+            src/styles/fonts/daily-theme-google-imports.ts
           git commit -m "chore: generate daily theme for $(date +%Y-%m-%d)"
           git push

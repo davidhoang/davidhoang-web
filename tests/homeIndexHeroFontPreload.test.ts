@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import dailyThemes from '../src/data/daily-themes.json';
+import { homeIndexHeroBodyPreloadPath } from '../src/utils/font-preload';
+import { latinWoff2ForThemeFont } from '../src/utils/theme-daily-google-preload';
 
 const assertBuild = process.env.ASSERT_BUILD_OUTPUT === '1';
 
+function todayThemeFromArchive() {
+  const currentDate = dailyThemes.currentDate;
+  return dailyThemes.themes.find((t) => t.date === currentDate) ?? dailyThemes.themes[0];
+}
+
 describe('/ index hero font preload (poteto-mode PCD-353)', () => {
-  it('preloads vendored today-theme heading latin for the hero when theme preloads are skipped', () => {
+  it('preloads vendored today-theme body latin for the hero when theme preloads are skipped', () => {
     const htmlPath = join(process.cwd(), 'dist/client/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
@@ -13,14 +21,30 @@ describe('/ index hero font preload (poteto-mode PCD-353)', () => {
       }
       return;
     }
-    const html = readFileSync(htmlPath, 'utf8');
-    // 2026-12-26 (Lacquer & Reed): home defers heading preloads for LCP; preloads vendored body Literata.
-    const literataLatin = 'or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2';
-    expect(html).toMatch(
-      new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${literataLatin}"`),
+    const theme = todayThemeFromArchive();
+    const bodyName = theme?.fonts?.body?.name;
+    const latinPaths = bodyName
+      ? latinWoff2ForThemeFont(bodyName, 'body', theme.typography)
+      : [];
+    const expectedPreload = homeIndexHeroBodyPreloadPath(
+      bodyName,
+      latinPaths,
+      theme.typography,
     );
-    expect(html).not.toMatch(/<link[^>]+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Literata/);
-    expect(html).toMatch(new RegExp(literataLatin));
+    expect(expectedPreload, 'today theme should vendored at least one body latin woff2').toBeTruthy();
+
+    const html = readFileSync(htmlPath, 'utf8');
+    const woff2File = expectedPreload!.split('/').pop()!;
+    expect(html).toMatch(
+      new RegExp(`rel="preload"[^>]*href="/fonts/daily-theme/${woff2File.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`),
+    );
+    if (bodyName) {
+      const familyQuery = encodeURIComponent(bodyName).replace(/%20/g, '\\+');
+      expect(html).not.toMatch(
+        new RegExp(`fonts\\.googleapis\\.com\\/css2\\?family=${familyQuery}`),
+      );
+    }
+    expect(html).toMatch(new RegExp(woff2File));
   });
 
   it('client theme bundle includes Karla when vendored in theme-daily-google-font-names', () => {
