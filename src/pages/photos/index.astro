@@ -21,6 +21,7 @@ const formatPhotoMeta = (photo: Photo) =>
     image={heroImage}
     alt="Desert boulders beneath a clouded sky and a faint moon"
     priority={true}
+    copyScrim={false}
   />
 
   <div class="content-page content-page--compact-top photos-content">
@@ -105,10 +106,12 @@ const formatPhotoMeta = (photo: Photo) =>
     const caption = dialog.querySelector<HTMLElement>('[data-photo-viewer-caption]')!;
     const meta = dialog.querySelector<HTMLElement>('[data-photo-viewer-meta]')!;
     const closeButton = dialog.querySelector<HTMLButtonElement>('[data-photo-close]')!;
+    const toolbar = dialog.querySelector<HTMLElement>('.photo-viewer__toolbar')!;
+    const viewerCaption = dialog.querySelector<HTMLElement>('.photo-viewer__caption')!;
     const media = dialog.querySelector<HTMLElement>('.photo-viewer__media')!;
     const transitionFrame = dialog.querySelector<HTMLElement>('[data-photo-transition]')!;
     const transitionImage = dialog.querySelector<HTMLImageElement>('[data-photo-transition-image]')!;
-    if (!image || !caption || !meta || !closeButton || !media || !transitionFrame || !transitionImage) return;
+    if (!image || !caption || !meta || !closeButton || !toolbar || !viewerCaption || !media || !transitionFrame || !transitionImage) return;
 
     const viewer: HTMLDialogElement = dialog;
     dialog.dataset.initialized = 'true';
@@ -193,6 +196,7 @@ const formatPhotoMeta = (photo: Photo) =>
       toCaption: string,
       fromBackground: string,
       toBackground: string,
+      entering: boolean,
     ) {
       const id = ++transitionId;
       stopAnimations();
@@ -202,6 +206,21 @@ const formatPhotoMeta = (photo: Photo) =>
         transitionImage.animate([{ transform: fromImage }, { transform: toImage }], settings),
         viewer.animate([{ backgroundColor: fromBackground }, { backgroundColor: toBackground }], settings),
       ];
+      for (const element of [toolbar, viewerCaption]) {
+        const startOpacity = getComputedStyle(element).opacity;
+        activeAnimations.push(element.animate(entering
+          ? [
+              { opacity: startOpacity, offset: 0 },
+              { opacity: '0', offset: 0.25 },
+              { opacity: '1', offset: 0.8 },
+              { opacity: '1', offset: 1 },
+            ]
+          : [
+              { opacity: startOpacity, offset: 0 },
+              { opacity: '0', offset: 0.55 },
+              { opacity: '0', offset: 1 },
+            ], settings));
+      }
       const movingCaption = transitionFrame.querySelector<HTMLElement>('.photo-feed__caption');
       if (movingCaption) {
         activeAnimations.push(movingCaption.animate([{ opacity: fromCaption }, { opacity: toCaption }], settings));
@@ -242,6 +261,7 @@ const formatPhotoMeta = (photo: Photo) =>
           toCaption,
           fromBackground,
           'transparent',
+          false,
         );
         if (!finished) return;
       }
@@ -288,6 +308,7 @@ const formatPhotoMeta = (photo: Photo) =>
               '0',
               'transparent',
               background,
+              true,
             );
             if (finished && !closing) clearTransition();
           } else {
