@@ -5,7 +5,8 @@
 .writing-editorial {
   --writing-gutter: clamp(1.25rem, 4vw, 3.5rem);
   --writing-max: min(100%, 1600px);
-  padding-inline: var(--writing-gutter);
+  padding-inline-start: var(--writing-gutter);
+  padding-inline-end: var(--writing-gutter);
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
 
@@ -360,6 +361,7 @@
 
 @media (max-width: 767px) {
   .writing-editorial {
+    padding-inline-end: max(var(--writing-gutter), var(--daily-theme-fab-inline-reserve));
     padding-bottom: calc(clamp(3rem, 6vw, 5rem) + var(--daily-theme-fab-block-reserve));
   }
 }

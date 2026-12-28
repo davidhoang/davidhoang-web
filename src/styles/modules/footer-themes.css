@@ -208,3 +208,10 @@
   font-family: var(--font-mono);
 }
 
+/* PCD-370: theme footers use padding shorthand — restore FAB clearance on mobile */
+@media (max-width: 767px) {
+  :is([data-footer-style]) .site-footer:not(.site-footer--landmark-minimal) {
+    padding-bottom: calc(var(--section-spacing, 4rem) + var(--daily-theme-fab-block-reserve));
+  }
+}
+
