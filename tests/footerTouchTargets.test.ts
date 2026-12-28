@@ -46,6 +46,16 @@ describe('footer touch targets (poteto-mode a11y)', () => {
   });
 });
 
+describe('primary nav touch targets (PCD-365)', () => {
+  it('scopes desktop nav links to 44px inside the floating pill breakpoint', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/modules/nav.css'), 'utf8');
+    expect(css).toMatch(
+      /@media \(min-width: 640px\) \{[\s\S]*\.site-nav \.nav-links a \{[\s\S]*min-width:\s*44px[\s\S]*min-height:\s*44px/,
+    );
+    expect(css).toMatch(/\.nav-links a\.rss-link[\s\S]*min-width:\s*44px[\s\S]*min-height:\s*44px/);
+  });
+});
+
 describe('daily themes touch targets (PCD-365)', () => {
   it('scopes calendar credit links to 44px on mobile/coarse', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');

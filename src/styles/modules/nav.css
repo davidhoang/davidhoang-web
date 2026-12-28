@@ -325,6 +325,16 @@
     height: auto;
   }
 
+  /* PCD-365 — 44px hit area on floating pill links (all pointers; coarse had this only before). */
+  .site-nav .nav-links a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .nav-links a:not(.rss-link) {
     height: auto;
     padding: calc(var(--spacing-xs) + 0.1rem) 0.7rem;
@@ -378,8 +388,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 24px;
-  min-height: 24px;
+  min-width: 44px;
+  min-height: 44px;
   padding: var(--spacing-xs);
 }
 
@@ -390,8 +400,7 @@
 }
 
 @media (pointer: coarse) {
-  .site-nav .logo,
-  .site-nav .nav-links a {
+  .site-nav .logo {
     min-width: 44px;
     min-height: 44px;
   }
