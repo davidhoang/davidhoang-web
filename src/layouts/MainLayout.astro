@@ -4,6 +4,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import FooterLandmark from '../components/FooterLandmark.astro';
 import DailyThemeToggle from '../components/DailyThemeToggle.astro';
+import KonamiArcade from '../components/KonamiArcade.astro';
 import FontPreloader from '../components/FontPreloader.astro';
 import Analytics from '@vercel/analytics/astro';
 import { ClientRouter } from 'astro:transitions';
@@ -771,6 +772,10 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
     <div transition:persist="daily-theme-toggle">
       <DailyThemeToggle />
     </div>
+    <KonamiArcade />
+    <script>
+      import '../scripts/konami-arcade';
+    </script>
 
     <script>
       /** Mood filter + overflow-x:hidden break position:sticky; bypass on pages with sticky Contents

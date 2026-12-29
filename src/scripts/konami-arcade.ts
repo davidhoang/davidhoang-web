@@ -1,0 +1,87 @@
+const CODE = [
+  'arrowup', 'arrowup', 'arrowdown', 'arrowdown',
+  'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a',
+];
+
+const GAME_URL = '/games/super-c';
+
+function initKonamiArcade(dialog: HTMLDialogElement): () => void {
+  const closeButton = dialog.querySelector<HTMLButtonElement>('[data-arcade-close]')!;
+  const frame = dialog.querySelector<HTMLIFrameElement>('[data-arcade-frame]')!;
+  const status = dialog.querySelector<HTMLElement>('[data-arcade-status]')!;
+  const abort = new AbortController();
+  const { signal } = abort;
+  const recent: string[] = [];
+
+  function closeGame() {
+    frame.removeAttribute('src');
+    status.textContent = '';
+    recent.length = 0;
+  }
+
+  function openGame() {
+    if (dialog.open) return;
+    dialog.showModal();
+    closeButton.focus();
+    status.textContent = 'Loading game…';
+    frame.src = GAME_URL;
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (dialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable], [role="textbox"]')) {
+      recent.length = 0;
+      return;
+    }
+
+    recent.push(event.key.toLowerCase());
+    if (recent.length > CODE.length) recent.shift();
+    if (recent.length === CODE.length && CODE.every((key, index) => recent[index] === key)) {
+      recent.length = 0;
+      openGame();
+    }
+  }, { signal });
+
+  closeButton.addEventListener('click', () => dialog.close(), { signal });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  }, { signal });
+  dialog.addEventListener('close', closeGame, { signal });
+  window.addEventListener('message', (event) => {
+    if (event.origin !== location.origin || event.source !== frame.contentWindow || !dialog.open) return;
+    if (event.data === 'super-c-arcade-close') dialog.close();
+    if (event.data === 'super-c-arcade-ready') {
+      status.textContent = 'Press Enter to start. The game has its own controls and settings.';
+      frame.focus();
+    }
+    if (event.data === 'super-c-arcade-start') status.textContent = '';
+  }, { signal });
+
+  return () => {
+    abort.abort();
+    closeGame();
+    if (dialog.open) dialog.close();
+  };
+}
+
+let currentDialog: HTMLDialogElement | null = null;
+let cleanup: (() => void) | null = null;
+
+function mountArcade() {
+  const dialog = document.querySelector<HTMLDialogElement>('[data-konami-arcade]');
+  if (dialog === currentDialog) return;
+  cleanup?.();
+  currentDialog = dialog;
+  cleanup = dialog ? initKonamiArcade(dialog) : null;
+}
+
+mountArcade();
+document.addEventListener('astro:after-swap', mountArcade);
+document.addEventListener('astro:page-load', mountArcade);
+document.addEventListener('astro:before-swap', () => {
+  cleanup?.();
+  cleanup = null;
+  currentDialog = null;
+});
