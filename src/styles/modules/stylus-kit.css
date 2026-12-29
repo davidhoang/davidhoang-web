@@ -1,0 +1,110 @@
+.stylus-ink-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: calc(var(--z-nav) - 1);
+  pointer-events: none;
+}
+
+.stylus-kit {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(var(--spacing-md), env(safe-area-inset-bottom, 0px));
+  width: max-content;
+  max-width: calc(100vw - var(--spacing-xl));
+  margin-inline: auto;
+  z-index: calc(var(--z-daily-theme-ui) - 1);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-sidebar-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-hover);
+  font-family: var(--font-primary);
+  font-size: var(--text-caption-size);
+}
+
+.stylus-kit__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.stylus-kit button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--spacing-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.stylus-kit button[aria-pressed='true'] {
+  background: var(--color-card-bg);
+  border-color: var(--color-link);
+  color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .stylus-kit button:hover:not(:disabled) {
+    background: var(--color-card-bg);
+  }
+}
+
+.stylus-kit button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stylus-kit svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.stylus-kit__divider {
+  width: 1px;
+  height: 22px;
+  background: var(--color-border);
+}
+
+body.mobile-menu-open .stylus-kit {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .stylus-kit {
+    bottom: calc(var(--daily-theme-fab-offset-bottom) + var(--daily-theme-fab-size) + var(--spacing-sm));
+  }
+}
+
+@media (max-width: 360px) {
+  .stylus-kit__tool span {
+    display: none;
+  }
+}
+
+@media print {
+  .stylus-kit,
+  .stylus-ink-layer {
+    display: none !important;
+  }
+}
