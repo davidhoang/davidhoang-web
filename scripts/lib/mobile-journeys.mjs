@@ -136,4 +136,27 @@ export async function testMobileJourneys(page, base, check) {
   await page.waitForFunction(playing);
   assert.equal(await page.locator('.hero-card-shader-deferred-host').count(), 0);
   check('Low-data artwork, offscreen playback pause and resume, and theme control while scrolling');
+
+  await page.goto(`${base}/photos`);
+  await page.locator('.photo-feed__figure').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[382, 678], [669, 951], [951, 669]]) {
+    await page.setViewportSize({ width, height });
+    const { gaps, clear } = await page.evaluate(() => {
+      const toggle = document.getElementById('daily-theme-toggle').getBoundingClientRect();
+      let bottom = document.querySelector('.page-header__hero').getBoundingClientRect().bottom;
+      const gaps = [];
+      for (const figure of document.querySelectorAll('.photo-feed__figure')) {
+        const rect = figure.getBoundingClientRect();
+        gaps.push(rect.left, innerWidth - rect.right, rect.top - bottom);
+        bottom = rect.bottom;
+      }
+      const clear = [...document.querySelectorAll('.photo-feed__meta')].every(meta =>
+        meta.getBoundingClientRect().right <= toggle.left);
+      return { gaps, clear };
+    });
+    assert.ok(gaps[0] > 0 && gaps.every(gap => Math.abs(gap - gaps[0]) < 1), `Uneven Photos gaps at ${width}px: ${gaps}`);
+    assert.ok(clear, `Photos captions clear the theme control at ${width}px`);
+  }
+  check('Duo Photos gutters and vertical gaps match through folding and rotation');
 }
