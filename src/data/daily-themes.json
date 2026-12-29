@@ -1,6 +1,369 @@
 {
   "themes": [
     {
+      "name": "Plasma Siesta",
+      "description": "Palm Springs meets Y2K optimism — acid aqua poolside geometry blazing under full afternoon sun, with chrome-edged type cutting through the glare.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#0A1A2E",
+          "--color-bg": "#E8F9F7",
+          "--color-link": "#007F75",
+          "--color-link-hover": "#CC2F72",
+          "--color-border": "#0A1A2E",
+          "--color-muted": "#3A6B78",
+          "--color-sidebar-bg": "#D4F4F0",
+          "--color-nav-bg": "#E8F9F7",
+          "--color-nav-text": "#0A1A2E",
+          "--color-card-bg": "#F0FBFA"
+        },
+        "dark": {
+          "--color-text": "#D4F4F0",
+          "--color-bg": "#041420",
+          "--color-link": "#00E8D4",
+          "--color-link-hover": "#FF3B8F",
+          "--color-border": "#00E8D4",
+          "--color-muted": "#5AACB8",
+          "--color-sidebar-bg": "#071D2E",
+          "--color-nav-bg": "#041420",
+          "--color-nav-text": "#D4F4F0",
+          "--color-card-bg": "#071D2E"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Unbounded",
+          "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&display=swap",
+          "category": "display",
+          "stack": "'Unbounded', 'Helvetica Neue', Arial, sans-serif"
+        },
+        "body": {
+          "name": "DM Sans",
+          "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap",
+          "category": "sans-serif",
+          "stack": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "800",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.6",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.03em",
+        "headingTransform": "uppercase",
+        "scaleRatio": "1.618",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "2px",
+        "padding": "1.25rem"
+      },
+      "layout": {
+        "borderRadius": "2px",
+        "containerMaxWidth": "1150px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "split"
+      },
+      "hero": {
+        "layout": "editorial"
+      },
+      "links": {
+        "style": "bracket"
+      },
+      "background": {
+        "texture": "grid"
+      },
+      "images": {
+        "style": "duotone",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "0px"
+      },
+      "footer": {
+        "style": "split"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#00C4B4",
+          "#041420"
+        ]
+      },
+      "font": {
+        "name": "Unbounded",
+        "url": "https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&display=swap",
+        "category": "display",
+        "stack": "'Unbounded', 'Helvetica Neue', Arial, sans-serif"
+      },
+      "artDirection": {
+        "recipe": "poster",
+        "name": "Graphic Poster",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-29",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Plasma Siesta",
+              "subtitle": "2026-12-29"
+            },
+            "children": [
+              "manifesto",
+              "div1",
+              "palette",
+              "div2",
+              "mid",
+              "div3",
+              "bot"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Acid aqua poolside geometry blazing under full afternoon sun — chrome type cuts clean through the glare. Palm Springs, Y2K, no regrets.",
+              "emphasis": "bold"
+            },
+            "children": []
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#E8F9F7",
+                  "label": "BG"
+                },
+                {
+                  "hex": "#00C4B4",
+                  "label": "Aqua"
+                },
+                {
+                  "hex": "#007F75",
+                  "label": "Link"
+                },
+                {
+                  "hex": "#CC2F72",
+                  "label": "Hover"
+                },
+                {
+                  "hex": "#3A6B78",
+                  "label": "Muted"
+                },
+                {
+                  "hex": "#0A1A2E",
+                  "label": "Ink"
+                }
+              ]
+            },
+            "children": []
+          },
+          "div2": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            },
+            "children": []
+          },
+          "mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "left",
+              "right"
+            ]
+          },
+          "left": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": [
+              "h1",
+              "badges",
+              "tokens"
+            ]
+          },
+          "h1": {
+            "type": "TypeSample",
+            "props": {
+              "text": "PLASMA SIESTA",
+              "variant": "heading",
+              "weight": "900"
+            },
+            "children": []
+          },
+          "badges": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "display",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "outlined",
+              "variant": "outlined"
+            },
+            "children": []
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "high contrast",
+              "variant": "filled"
+            },
+            "children": []
+          },
+          "tokens": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "radius",
+                  "value": "2px"
+                },
+                {
+                  "name": "grid",
+                  "value": "split"
+                },
+                {
+                  "name": "links",
+                  "value": "[bracket]"
+                },
+                {
+                  "name": "texture",
+                  "value": "grid"
+                },
+                {
+                  "name": "images",
+                  "value": "duotone"
+                }
+              ]
+            },
+            "children": []
+          },
+          "right": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "hero",
+              "layout"
+            ]
+          },
+          "hero": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "editorial",
+              "label": "Editorial Hero"
+            },
+            "children": []
+          },
+          "layout": {
+            "type": "LayoutPreview",
+            "props": {
+              "style": "split"
+            },
+            "children": []
+          },
+          "div3": {
+            "type": "Divider",
+            "props": {
+              "style": "solid"
+            },
+            "children": []
+          },
+          "bot": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "center"
+            },
+            "children": [
+              "meta",
+              "cta"
+            ]
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "heading",
+                  "value": "Unbounded"
+                },
+                {
+                  "label": "body",
+                  "value": "DM Sans"
+                },
+                {
+                  "label": "scheme",
+                  "value": "complementary"
+                },
+                {
+                  "label": "shader",
+                  "value": "none"
+                },
+                {
+                  "label": "footer",
+                  "value": "split"
+                }
+              ]
+            },
+            "children": []
+          },
+          "cta": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Plasma Siesta",
+              "action": "apply-theme",
+              "date": "2026-12-29"
+            },
+            "children": []
+          }
+        }
+      }
+    },
+    {
       "name": "Overexposed Garden",
       "description": "A backyard-in-July energy channeled through bleached citrus tones, chunky display type, and scattered cards that feel like photos tossed on a picnic table.",
       "colors": {
@@ -2032,359 +2395,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Faience & Rule",
-      "description": "Swiss precision meets Moroccan tilework — a sidebar index as precise as a zellige grid, in mineral white and oxblood with cobalt accents.",
-      "colors": {
-        "colorScheme": "complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1C1410",
-          "--color-bg": "#F5F0EA",
-          "--color-link": "#1A4E8A",
-          "--color-link-hover": "#B03020",
-          "--color-border": "#1C1410",
-          "--color-muted": "#746556",
-          "--color-sidebar-bg": "#EDE6DC",
-          "--color-nav-bg": "#F5F0EA",
-          "--color-nav-text": "#1C1410",
-          "--color-card-bg": "#EDE6DC"
-        },
-        "dark": {
-          "--color-text": "#F0EAE0",
-          "--color-bg": "#18120C",
-          "--color-link": "#6AADDF",
-          "--color-link-hover": "#D4604A",
-          "--color-border": "#F0EAE0",
-          "--color-muted": "#908171",
-          "--color-sidebar-bg": "#221A12",
-          "--color-nav-bg": "#18120C",
-          "--color-nav-text": "#F0EAE0",
-          "--color-card-bg": "#221A12"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Space Grotesk",
-          "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-          "category": "sans-serif",
-          "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        },
-        "body": {
-          "name": "IBM Plex Mono",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
-          "category": "monospace",
-          "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.6",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.333",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "outlined",
-        "shadow": "none",
-        "borderWidth": "2px",
-        "padding": "1.25rem"
-      },
-      "layout": {
-        "borderRadius": "0px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "3rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "sidebar"
-      },
-      "hero": {
-        "layout": "rolodex"
-      },
-      "links": {
-        "style": "bracket"
-      },
-      "background": {
-        "texture": "grid"
-      },
-      "images": {
-        "style": "muted",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "minimal"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#F5F0EA",
-          "#1A4E8A"
-        ]
-      },
-      "font": {
-        "name": "Space Grotesk",
-        "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-        "category": "sans-serif",
-        "stack": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "index",
-        "name": "System Index",
-        "dominantPrimitive": "grid"
-      },
-      "date": "2026-12-22",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Faience & Rule",
-              "subtitle": "2026-12-22"
-            },
-            "children": [
-              "s1"
-            ]
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "palette",
-              "s2",
-              "div1",
-              "s3",
-              "meta",
-              "div2",
-              "s4",
-              "apply"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Every tile a proof. Every margin a verdict. Zellige logic pressed into a Swiss grid — mineral white holds the structure, oxblood marks the exception, cobalt traces the index.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#F5F0EA",
-                  "label": "Mineral White"
-                },
-                {
-                  "hex": "#EDE6DC",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#1C1410",
-                  "label": "Inkwell"
-                },
-                {
-                  "hex": "#1A4E8A",
-                  "label": "Cobalt"
-                },
-                {
-                  "hex": "#B03020",
-                  "label": "Oxblood"
-                },
-                {
-                  "hex": "#746556",
-                  "label": "Grout"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "center"
-            },
-            "children": [
-              "heading",
-              "s_badges"
-            ]
-          },
-          "heading": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Index & Proof",
-              "variant": "heading",
-              "weight": "700"
-            },
-            "children": []
-          },
-          "s_badges": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "end"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "sans-serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "outlined card",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "lg",
-              "align": "start"
-            },
-            "children": [
-              "hero",
-              "shader"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "rolodex",
-              "label": "Rolodex Hero"
-            },
-            "children": []
-          },
-          "shader": {
-            "type": "ShaderPreview",
-            "props": {
-              "type": "none",
-              "colors": [
-                "#F5F0EA",
-                "#1A4E8A"
-              ]
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Sidebar"
-                },
-                {
-                  "label": "Hero",
-                  "value": "Rolodex"
-                },
-                {
-                  "label": "Link Style",
-                  "value": "[bracket]"
-                },
-                {
-                  "label": "Border Radius",
-                  "value": "0px — hard edge"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grid"
-                },
-                {
-                  "label": "Image",
-                  "value": "Muted / Hover Colorize"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div2": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "caption",
-              "b4"
-            ]
-          },
-          "caption": {
-            "type": "TypeSample",
-            "props": {
-              "text": "Space Grotesk / IBM Plex Mono — complementary scheme",
-              "variant": "caption"
-            },
-            "children": []
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "monospace body",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "apply": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Faience & Rule",
-              "action": "apply-theme",
-              "date": "2026-12-22"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-28"
+  "currentDate": "2026-12-29"
 }
