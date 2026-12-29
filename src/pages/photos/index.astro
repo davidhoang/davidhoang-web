@@ -156,6 +156,12 @@ const formatPhotoMeta = (photo: Photo) =>
       return `translate3d(0, ${offset}, 0) scale(${scale})`;
     }
 
+    function upgradeViewerResolution(previewUrl: string, fullUrl: string) {
+      if (!fullUrl || fullUrl === previewUrl || image.src === fullUrl) return;
+      image.src = fullUrl;
+      void image.decode().catch(() => {});
+    }
+
     function prepareTransition(source: HTMLButtonElement, target: DOMRect, src: string, captionOpacity: string) {
       const sourceImage = source.querySelector<HTMLImageElement>('img');
       if (!sourceImage) return null;
@@ -278,25 +284,18 @@ const formatPhotoMeta = (photo: Photo) =>
         const sourceRect = button.getBoundingClientRect();
         const sourceCaption = button.closest('figure')?.querySelector<HTMLElement>('.photo-feed__caption');
         const captionOpacity = sourceCaption ? getComputedStyle(sourceCaption).opacity : '0';
-        const preview = sourceImage.currentSrc;
+        const preview = sourceImage.currentSrc || sourceImage.src;
         const fullImage = button.dataset.photoSrc || '';
-        image.src = preview || fullImage;
+        image.src = preview;
         image.alt = button.dataset.photoAlt || '';
         caption.textContent = button.dataset.photoCaption || '';
         meta.textContent = button.dataset.photoMeta || '';
         const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (animate) viewer.dataset.transitioning = 'true';
         dialog.showModal();
-        if (fullImage && fullImage !== preview) {
-          const highResolutionImage = new window.Image();
-          highResolutionImage.src = fullImage;
-          void highResolutionImage.decode().then(() => {
-            if (dialog.open && trigger === button) image.src = fullImage;
-          }).catch(() => {});
-        }
         if (animate) {
           const target = photoRect(sourceImage);
-          const moving = prepareTransition(button, target, preview || fullImage, captionOpacity);
+          const moving = prepareTransition(button, target, preview, captionOpacity);
           if (moving) {
             const background = getComputedStyle(viewer).backgroundColor;
             const finished = await runTransition(
@@ -310,10 +309,16 @@ const formatPhotoMeta = (photo: Photo) =>
               background,
               true,
             );
-            if (finished && !closing) clearTransition();
+            if (finished && !closing) {
+              clearTransition();
+              if (trigger === button) upgradeViewerResolution(preview, fullImage);
+            }
           } else {
             clearTransition();
+            upgradeViewerResolution(preview, fullImage);
           }
+        } else {
+          upgradeViewerResolution(preview, fullImage);
         }
       });
     });
