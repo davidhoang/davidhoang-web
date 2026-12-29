@@ -7,6 +7,26 @@
   pointer-events: none;
 }
 
+::highlight(stylus-text-marks) {
+  background-color: color-mix(in srgb, var(--color-highlighter) 46%, transparent);
+}
+
+::highlight(stylus-text-preview) {
+  background-color: color-mix(in srgb, var(--color-highlighter) 64%, transparent);
+}
+
+:root[data-theme='dark'] ::highlight(stylus-text-marks) {
+  background-color: color-mix(in srgb, var(--color-highlighter) 32%, transparent);
+}
+
+:root[data-e-ink='true'] ::highlight(stylus-text-marks) {
+  background-color: color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+:root[data-e-ink='true'] ::highlight(stylus-text-preview) {
+  background-color: color-mix(in srgb, var(--color-text) 24%, transparent);
+}
+
 .stylus-kit {
   position: fixed;
   left: 0;

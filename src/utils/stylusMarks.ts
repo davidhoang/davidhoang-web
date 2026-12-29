@@ -13,8 +13,28 @@ export interface StylusStroke {
   anchor?: { path: number[]; x: number; y: number };
 }
 
-export const MAX_STROKES = 100;
+export interface StylusTextHighlight {
+  tool: 'highlight';
+  text: {
+    /** Structural path from #main-content to the prose container. */
+    path: number[];
+    start: number;
+    end: number;
+    quote: string;
+    prefix: string;
+    suffix: string;
+  };
+}
+
+export type StylusMark = StylusStroke | StylusTextHighlight;
+
+export function isTextHighlight(mark: StylusMark): mark is StylusTextHighlight {
+  return 'text' in mark;
+}
+
+export const MAX_MARKS = 100;
 export const MAX_POINTS_PER_STROKE = 1200;
+export const MAX_HIGHLIGHT_LENGTH = 3000;
 const STORAGE_PREFIX = 'dh-stylus-marks:v1:';
 
 export function marksStorageKey(pathname: string): string {
@@ -22,16 +42,55 @@ export function marksStorageKey(pathname: string): string {
   return `${STORAGE_PREFIX}${encodeURIComponent(path)}`;
 }
 
-export function readStylusMarks(storage: Pick<Storage, 'getItem'>, pathname: string): StylusStroke[] {
+export function findTextQuote(
+  content: string,
+  anchor: StylusTextHighlight['text'],
+): { start: number; end: number } | null {
+  const { start, end, quote, prefix, suffix } = anchor;
+  if (!quote) return null;
+  if (content.slice(start, end) === quote) return { start, end };
+  let best: { start: number; end: number; context: number; distance: number } | null = null;
+  for (let at = content.indexOf(quote); at !== -1; at = content.indexOf(quote, at + 1)) {
+    const before = content.slice(Math.max(0, at - prefix.length), at);
+    const after = content.slice(at + quote.length, at + quote.length + suffix.length);
+    let prefixMatch = 0;
+    while (prefixMatch < prefix.length && prefix[prefix.length - 1 - prefixMatch] === before[before.length - 1 - prefixMatch]) prefixMatch += 1;
+    let suffixMatch = 0;
+    while (suffixMatch < suffix.length && suffix[suffixMatch] === after[suffixMatch]) suffixMatch += 1;
+    const context = prefixMatch + suffixMatch;
+    const distance = Math.abs(at - start);
+    if (!best || context > best.context || (context === best.context && distance < best.distance)) {
+      best = { start: at, end: at + quote.length, context, distance };
+    }
+  }
+  return best && { start: best.start, end: best.end };
+}
+
+export function readStylusMarks(storage: Pick<Storage, 'getItem'>, pathname: string): StylusMark[] {
   try {
     const raw = storage.getItem(marksStorageKey(pathname));
     if (!raw || raw.length > 5_000_000) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
 
-    return parsed.slice(-MAX_STROKES).flatMap((value): StylusStroke[] => {
+    return parsed.slice(-MAX_MARKS).flatMap((value): StylusMark[] => {
       if (!value || typeof value !== 'object') return [];
       const stroke = value as Record<string, unknown>;
+      if (stroke.tool === 'highlight' && stroke.text && typeof stroke.text === 'object') {
+        const text = stroke.text as Record<string, unknown>;
+        if (!Array.isArray(text.path) || text.path.length > 24 ||
+            !text.path.every((index) => Number.isInteger(index) && index >= 0 && index < 10_000) ||
+            !Number.isSafeInteger(text.start) || !Number.isSafeInteger(text.end) ||
+            (text.start as number) < 0 || (text.end as number) <= (text.start as number) ||
+            (text.end as number) > 2_000_000 ||
+            typeof text.quote !== 'string' || !text.quote.length || text.quote.length > MAX_HIGHLIGHT_LENGTH ||
+            typeof text.prefix !== 'string' || text.prefix.length > 64 ||
+            typeof text.suffix !== 'string' || text.suffix.length > 64) return [];
+        return [{ tool: 'highlight', text: {
+          path: text.path as number[], start: text.start as number, end: text.end as number,
+          quote: text.quote, prefix: text.prefix, suffix: text.suffix,
+        } }];
+      }
       if ((stroke.tool !== 'sketch' && stroke.tool !== 'highlight') || !Array.isArray(stroke.points)) return [];
       const points = stroke.points.slice(0, MAX_POINTS_PER_STROKE).flatMap((point): StylusPoint[] => {
         if (!point || typeof point !== 'object') return [];
@@ -64,11 +123,11 @@ export function readStylusMarks(storage: Pick<Storage, 'getItem'>, pathname: str
 export function saveStylusMarks(
   storage: Pick<Storage, 'setItem' | 'removeItem'>,
   pathname: string,
-  strokes: StylusStroke[],
+  strokes: StylusMark[],
 ): boolean {
   try {
     const key = marksStorageKey(pathname);
-    if (strokes.length) storage.setItem(key, JSON.stringify(strokes.slice(-MAX_STROKES)));
+    if (strokes.length) storage.setItem(key, JSON.stringify(strokes.slice(-MAX_MARKS)));
     else storage.removeItem(key);
     return true;
   } catch {
