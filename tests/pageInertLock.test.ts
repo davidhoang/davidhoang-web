@@ -15,6 +15,7 @@ describe('modal surfaces (PCD-276)', () => {
     expect(pageInertLock).toMatch(/modalChromeExclusions/);
     expect(pageInertLock).toMatch(/pushPageBackgroundInert/);
     expect(pageInertLock).toMatch(/popPageBackgroundInert/);
+    expect(pageInertLock).toMatch(/getPageBackgroundInertDepth/);
   });
 
   it('wires command palette dialog semantics, background inert, and route teardown', () => {
@@ -38,9 +39,13 @@ describe('modal surfaces (PCD-276)', () => {
   });
 
   it('wires photo viewer dialog inert lock and Tab focus wrap', () => {
+    expect(photosPage).toMatch(/viewerLockedBackground/);
+    expect(photosPage).toMatch(/getPageBackgroundInertDepth/);
     expect(photosPage).toMatch(/pushPageBackgroundInert/);
     expect(photosPage).toMatch(/modalChromeExclusions/);
     expect(photosPage).toMatch(/trapPhotoViewerFocus/);
+    expect(photosPage).toMatch(/keepPhotoViewerFocus/);
+    expect(photosPage).toMatch(/dismissOpenCommandPalette/);
     expect(photosPage).toMatch(/astro:before-swap/);
   });
 });

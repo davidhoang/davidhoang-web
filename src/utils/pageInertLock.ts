@@ -45,6 +45,10 @@ export function releasePageInertLock(lock: PageInertLock): void {
 let pageBackgroundInertDepth = 0;
 let pageBackgroundInertSnapshot: PageInertLock = [];
 
+export function getPageBackgroundInertDepth(): number {
+  return pageBackgroundInertDepth;
+}
+
 /** Nested modal support — only the first opener snapshots; last closer restores. */
 export function pushPageBackgroundInert(...exclude: HTMLElement[]): void {
   if (pageBackgroundInertDepth === 0) {
