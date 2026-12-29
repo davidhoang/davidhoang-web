@@ -39,6 +39,7 @@ export const SEARCH_INDEX_EXCLUDE_PATHS = [
   '/projects',
   '/404',
   '/default-layout',
+  '/games/super-c',
 ] as const;
 
 /**

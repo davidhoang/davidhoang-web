@@ -36,7 +36,7 @@ describe('daily themes CSP (Zod jitless)', () => {
     const root = join(process.cwd(), 'dist/client');
     const vercel = JSON.parse(readFileSync(join(process.cwd(), 'vercel.json'), 'utf8'));
     const csp = vercel.headers
-      .find((rule: { source: string }) => rule.source === '/(.*)')
+      .find((rule: { source: string }) => rule.source.includes('?!games/super-c$'))
       .headers.find((header: { key: string }) => header.key === 'Content-Security-Policy').value;
 
     const mime: Record<string, string> = {

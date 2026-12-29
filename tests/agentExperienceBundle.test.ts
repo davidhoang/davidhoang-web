@@ -39,7 +39,9 @@ describe('agent-experience bundle (poteto-mode perf)', () => {
 
     const layoutAgent = readdirSync(astroDir).find(
       (name) =>
-        name.startsWith('MainLayout.astro_astro_type_script_index_4_lang.') && name.endsWith('.js'),
+        name.startsWith('MainLayout.astro_astro_type_script_index_') &&
+        name.endsWith('.js') &&
+        readFileSync(join(astroDir, name), 'utf8').includes('agent-experience.'),
     );
     expect(layoutAgent).toBeTruthy();
 

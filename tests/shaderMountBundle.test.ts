@@ -17,6 +17,14 @@ function clientAstroDir(): string | null {
   return astroDir;
 }
 
+function findLayoutScript(astroDir: string, marker: string): string | undefined {
+  return readdirSync(astroDir).find((name) =>
+    name.startsWith('MainLayout.astro_astro_type_script_index_') &&
+    name.endsWith('.js') &&
+    readFileSync(join(astroDir, name), 'utf8').includes(marker),
+  );
+}
+
 /**
  * When data-shader is "none", shader mounts must not static-import react-vendor
  * (Vite preload helper used to live in career-components).
@@ -64,10 +72,7 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     const astroDir = clientAstroDir();
     if (!astroDir) return;
 
-    const layoutShader = readdirSync(astroDir).find(
-      (name) =>
-        name.startsWith('MainLayout.astro_astro_type_script_index_2_lang.') && name.endsWith('.js'),
-    );
+    const layoutShader = findLayoutScript(astroDir, 'shader-bootstrap.');
     expect(layoutShader).toBeTruthy();
 
     const source = readFileSync(join(astroDir, layoutShader!), 'utf8');
@@ -107,10 +112,7 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     const astroDir = clientAstroDir();
     if (!astroDir) return;
 
-    const layoutWebMcp = readdirSync(astroDir).find(
-      (name) =>
-        name.startsWith('MainLayout.astro_astro_type_script_index_5_lang.') && name.endsWith('.js'),
-    );
+    const layoutWebMcp = findLayoutScript(astroDir, 'webmcp.');
     expect(layoutWebMcp).toBeTruthy();
 
     const source = readFileSync(join(astroDir, layoutWebMcp!), 'utf8');

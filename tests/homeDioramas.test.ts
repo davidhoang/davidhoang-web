@@ -17,7 +17,7 @@ function readGlb(name: string) {
 describe('web-ready clay homes', () => {
   it('permits the Meshopt WebAssembly decoder without enabling JavaScript eval', () => {
     const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-    const globalHeaders = config.headers.find((rule: { source: string }) => rule.source === '/(.*)').headers;
+    const globalHeaders = config.headers.find((rule: { source: string }) => rule.source.includes('?!games/super-c$')).headers;
     const policy = globalHeaders.find((header: { key: string }) => header.key.toLowerCase() === 'content-security-policy').value;
     const scriptSources = policy.split(';').map((directive: string) => directive.trim().split(/\s+/))
       .find((directive: string[]) => directive[0] === 'script-src');

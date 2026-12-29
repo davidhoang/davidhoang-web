@@ -1,0 +1,120 @@
+.konami-arcade {
+  position: fixed;
+  inset: 0;
+  width: min(100% - var(--spacing-xl), 720px);
+  max-width: none;
+  max-height: calc(100dvh - var(--spacing-xl));
+  margin: auto;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-hover);
+  font-family: var(--font-body);
+}
+
+.konami-arcade::backdrop {
+  background: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+
+.konami-arcade__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.konami-arcade__label {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--color-muted);
+  font-size: var(--text-caption-size);
+}
+
+.konami-arcade h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--h2-size-mobile);
+}
+
+.konami-arcade__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.konami-arcade__close:hover {
+  background: var(--color-sidebar-bg);
+  border-color: var(--color-text);
+}
+
+.konami-arcade__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.konami-arcade :is(button, iframe):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.konami-arcade__description {
+  margin: var(--spacing-md) 0;
+}
+
+.konami-arcade__screen {
+  width: 100%;
+  height: min(55dvh, 500px);
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+}
+
+.konami-arcade__screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.konami-arcade__status {
+  min-height: 1.5em;
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-caption-size);
+}
+
+.konami-arcade__controls {
+  margin: var(--spacing-md) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-caption-size);
+}
+
+@media (max-width: 520px) {
+  .konami-arcade {
+    width: calc(100% - var(--spacing-md));
+    max-height: calc(100dvh - var(--spacing-md));
+    padding: var(--spacing-md);
+  }
+
+  .konami-arcade__screen {
+    height: min(55dvh, 380px);
+    min-height: 260px;
+  }
+}
+
+@media print {
+  .konami-arcade {
+    display: none;
+  }
+}

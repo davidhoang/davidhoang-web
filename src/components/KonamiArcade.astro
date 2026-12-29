@@ -1,0 +1,28 @@
+<dialog class="konami-arcade" data-konami-arcade aria-labelledby="konami-arcade-title" aria-describedby="konami-arcade-description">
+  <div class="konami-arcade__header">
+    <div>
+      <p class="konami-arcade__label">Secret unlocked</p>
+      <h2 id="konami-arcade-title">Super C</h2>
+    </div>
+    <button type="button" class="konami-arcade__close" data-arcade-close aria-label="Close game">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M5 5 19 19M19 5 5 19" />
+      </svg>
+    </button>
+  </div>
+
+  <p id="konami-arcade-description" class="konami-arcade__description">
+    Your reward: a little 8-bit chaos.
+  </p>
+
+  <div class="konami-arcade__screen">
+    <iframe
+      data-arcade-frame
+      title="Super C game"
+      allow="autoplay; fullscreen; gamepad"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <p class="konami-arcade__status" data-arcade-status role="status" aria-live="polite"></p>
+  <p class="konami-arcade__controls">Move: arrow keys · Jump: Z · Fire: X · Start: Enter · Gamepad supported</p>
+</dialog>
