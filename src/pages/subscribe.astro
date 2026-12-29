@@ -2,6 +2,8 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { getImage } from 'astro:assets';
+import subscribeHeaderImage from '../assets/images/header-images/img-header-subscribe.webp';
 import {
   absoluteUrl,
   buildBreadcrumbListJsonLd,
@@ -30,14 +32,28 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Subscribe', item: subscribeCanonicalUrl },
 ]);
 const pocArchive = getProofOfConceptIssuesArchive();
+const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload1800] =
+  await Promise.all(
+    [600, 1200, 1800].map((width) =>
+      getImage({ src: subscribeHeaderImage, width, format: 'webp' }),
+    ),
+  );
 ---
 
-<MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage}>
+<MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage} imageLedLcp>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(subscribePageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={`${subscribeHeroPreload600.src} 600w, ${subscribeHeroPreload1200.src} 1200w, ${subscribeHeroPreload1800.src} 1800w`}
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
   <PageHeader
     title="Subscribe"
-    image="/images/header-images/img-header-subscribe.webp"
+    image={subscribeHeaderImage}
     alt="Subscribe to Proof of Concept"
   />
   <div class="container container-narrow subscribe-page">
