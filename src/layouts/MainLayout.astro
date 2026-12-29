@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import FooterLandmark from '../components/FooterLandmark.astro';
 import DailyThemeToggle from '../components/DailyThemeToggle.astro';
 import StylusKit from '../components/StylusKit.astro';
+import KonamiArcade from '../components/KonamiArcade.astro';
 import FontPreloader from '../components/FontPreloader.astro';
 import Analytics from '@vercel/analytics/astro';
 import { ClientRouter } from 'astro:transitions';
@@ -773,8 +774,12 @@ const ogImageSecureUrl = ogImageUrl.startsWith('https://') ? ogImageUrl : undefi
       <DailyThemeToggle />
     </div>
     <StylusKit />
+    <KonamiArcade />
     <script>
       import '../scripts/stylus-kit';
+    </script>
+    <script>
+      import '../scripts/konami-arcade';
     </script>
 
     <script>
