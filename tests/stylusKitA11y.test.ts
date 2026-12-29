@@ -1,16 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { accessibleNameWithVisibleLabel } from '../src/utils/accessibleName';
 
 describe('stylus kit touch and naming (poteto-mode a11y)', () => {
-  it('gives tool buttons explicit aria-labels when narrow CSS hides span labels', () => {
+  it('wires label-in-name compliant aria-labels for tool buttons', () => {
     const markup = readFileSync(join(process.cwd(), 'src/components/StylusKit.astro'), 'utf8');
-    for (const tool of ['sketch', 'highlight'] as const) {
-      const block = markup.match(
-        new RegExp(`data-stylus-tool="${tool}"[\\s\\S]*?>[\\s\\S]*?</button>`, 'm'),
-      )?.[0];
-      expect(block, `${tool} button`).toBeTruthy();
-      expect(block).toMatch(/aria-label="/);
-    }
+    expect(markup).toMatch(/accessibleNameWithVisibleLabel/);
+    expect(accessibleNameWithVisibleLabel('Highlight', 'Drag over words with your pencil')).toBe(
+      'Highlight, Drag over words with your pencil',
+    );
+    expect(accessibleNameWithVisibleLabel('Sketch', 'Sketch on this page')).toBe(
+      'Sketch on this page',
+    );
   });
 });

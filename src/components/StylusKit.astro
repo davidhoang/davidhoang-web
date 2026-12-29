@@ -1,3 +1,13 @@
+---
+import { accessibleNameWithVisibleLabel } from '../utils/accessibleName';
+
+const sketchToolLabel = accessibleNameWithVisibleLabel('Sketch', 'Sketch on this page');
+const highlightToolLabel = accessibleNameWithVisibleLabel(
+  'Highlight',
+  'Drag over words with your pencil',
+);
+---
+
 <div class="stylus-kit" data-stylus-kit hidden>
   <div class="stylus-kit__tools" role="group" aria-label="Page annotation tools">
     <button
@@ -5,7 +15,7 @@
       class="stylus-kit__tool"
       data-stylus-tool="sketch"
       aria-pressed="false"
-      aria-label="Sketch on this page"
+      aria-label={sketchToolLabel}
       title="Sketch on this page"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -19,7 +29,7 @@
       class="stylus-kit__tool"
       data-stylus-tool="highlight"
       aria-pressed="false"
-      aria-label="Drag over words with your pencil"
+      aria-label={highlightToolLabel}
       title="Drag over words with your pencil"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
