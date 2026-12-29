@@ -98,6 +98,17 @@ const formatPhotoMeta = (photo: Photo) =>
 </MainLayout>
 
 <script>
+  import {
+    clearModalDialogSurface,
+    modalChromeExclusions,
+    popPageBackgroundInert,
+    pushPageBackgroundInert,
+    setModalDialogSurface,
+  } from '../../utils/pageInertLock';
+
+  const PHOTO_VIEWER_FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   function initPhotoViewer() {
     const dialog = document.querySelector<HTMLDialogElement>('#photo-viewer');
     if (!dialog || dialog.dataset.initialized === 'true') return;
@@ -229,6 +240,31 @@ const formatPhotoMeta = (photo: Photo) =>
       return id === transitionId;
     }
 
+    function lockPageBehindViewer() {
+      setModalDialogSurface(viewer, { label: 'Full-screen photo viewer' });
+      pushPageBackgroundInert(...modalChromeExclusions(viewer));
+    }
+
+    function unlockPageBehindViewer() {
+      clearModalDialogSurface(viewer);
+      popPageBackgroundInert();
+    }
+
+    function trapPhotoViewerFocus(event: KeyboardEvent) {
+      if (event.key !== 'Tab' || !viewer.open) return;
+      const focusable = Array.from(viewer.querySelectorAll<HTMLElement>(PHOTO_VIEWER_FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
     async function closeViewer() {
       if (!viewer.open || closing) return;
       closing = true;
@@ -287,6 +323,8 @@ const formatPhotoMeta = (photo: Photo) =>
         const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (animate) viewer.dataset.transitioning = 'true';
         dialog.showModal();
+        lockPageBehindViewer();
+        closeButton.focus();
         if (fullImage && fullImage !== preview) {
           const highResolutionImage = new window.Image();
           highResolutionImage.src = fullImage;
@@ -326,11 +364,16 @@ const formatPhotoMeta = (photo: Photo) =>
       event.preventDefault();
       void closeViewer();
     });
+    dialog.addEventListener('keydown', trapPhotoViewerFocus);
     dialog.addEventListener('close', () => {
       transitionId++;
       clearTransition();
       image.removeAttribute('src');
+      unlockPageBehindViewer();
       if (trigger?.isConnected) trigger.focus();
+    });
+    document.addEventListener('astro:before-swap', () => {
+      if (viewer.open) viewer.close();
     });
   }
 

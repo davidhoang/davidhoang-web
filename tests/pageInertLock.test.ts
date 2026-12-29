@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 const pageInertLock = readFileSync(join(process.cwd(), 'src/utils/pageInertLock.ts'), 'utf-8');
 const commandPalette = readFileSync(join(process.cwd(), 'src/scripts/command-palette.ts'), 'utf-8');
 const mobileMenu = readFileSync(join(process.cwd(), 'src/scripts/nav-mobile-menu.ts'), 'utf-8');
+const photosPage = readFileSync(join(process.cwd(), 'src/pages/photos/index.astro'), 'utf-8');
 
 describe('modal surfaces (PCD-276)', () => {
   it('exposes dialog + page inert helpers', () => {
@@ -34,5 +35,12 @@ describe('modal surfaces (PCD-276)', () => {
     expect(mobileMenu).toMatch(/clearModalDialogSurface\(mobileMenu\)/);
     expect(mobileMenu).toMatch(/astro:before-swap/);
     expect(mobileMenu).toMatch(/focusInitialMenuLink/);
+  });
+
+  it('wires photo viewer dialog inert lock and Tab focus wrap', () => {
+    expect(photosPage).toMatch(/pushPageBackgroundInert/);
+    expect(photosPage).toMatch(/modalChromeExclusions/);
+    expect(photosPage).toMatch(/trapPhotoViewerFocus/);
+    expect(photosPage).toMatch(/astro:before-swap/);
   });
 });
