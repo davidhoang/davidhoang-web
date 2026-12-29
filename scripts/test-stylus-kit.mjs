@@ -119,6 +119,9 @@ try {
 
   await kit.locator('[data-stylus-tool="highlight"]').click();
   assert.equal(await kit.locator('[data-stylus-tool="highlight"]').getAttribute('aria-pressed'), 'true');
+  await page.evaluate(() => document.dispatchEvent(new Event('astro:page-load')));
+  assert.equal(await kit.locator('[data-stylus-tool="highlight"]').getAttribute('aria-pressed'), 'true',
+    'a late page-load event must not reset the selected tool');
   const touchDefaults = await page.evaluate(() => {
     const paragraph = document.querySelector('#main-content p');
     const send = (touchType) => {

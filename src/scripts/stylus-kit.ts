@@ -590,10 +590,15 @@ class StylusKitController {
 }
 
 let controller: StylusKitController | null = null;
+let controllerKit: HTMLElement | null = null;
+let controllerPathname: string | null = null;
 function initStylusKit(): void {
+  const kit = document.querySelector<HTMLElement>('[data-stylus-kit]');
+  if (controller && kit === controllerKit && location.pathname === controllerPathname) return;
   controller?.destroy();
   controller = null;
-  const kit = document.querySelector<HTMLElement>('[data-stylus-kit]');
+  controllerKit = kit;
+  controllerPathname = location.pathname;
   if (kit) controller = new StylusKitController(kit);
 }
 
