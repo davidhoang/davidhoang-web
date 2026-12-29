@@ -57,6 +57,29 @@ async function selectArticlePassage() {
   });
 }
 
+async function selectWord(selector, word, pointerId) {
+  await page.locator(selector).first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  return page.evaluate(({ selector, word, pointerId }) => {
+    const target = document.querySelector(selector);
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode()) && !node.textContent.includes(word)) {}
+    if (!node) throw new Error('Missing test word: ' + word);
+    const offset = node.textContent.indexOf(word);
+    const range = document.createRange();
+    range.setStart(node, offset);
+    range.setEnd(node, offset + 1);
+    const rect = range.getBoundingClientRect();
+    const x = rect.left + 1;
+    const y = rect.top + rect.height / 2;
+    for (const type of ['pointerdown', 'pointerup']) {
+      target.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerType: 'pen', pointerId, clientX: x, clientY: y,
+      }));
+    }
+  }, { selector, word, pointerId });
+}
+
 async function highlightState() {
   return page.evaluate(() => {
     const range = [...(CSS.highlights.get('stylus-text-marks') || [])][0];
@@ -109,6 +132,15 @@ try {
   assert.deepEqual(touchDefaults, { finger: false, stylus: true });
   await dispatchStroke('touch', 6);
   assert.equal(await page.evaluate(() => localStorage.getItem('dh-stylus-marks:v1:%2Fabout')), null);
+  await page.evaluate(() => {
+    const passage = document.createElement('p');
+    passage.dataset.stylusTest = 'about';
+    passage.textContent = 'An ordinary page passage.';
+    document.getElementById('main-content').append(passage);
+  });
+  await selectWord('[data-stylus-test="about"]', 'ordinary', 7);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('dh-stylus-marks:v1:%2Fabout'))[0].text.quote), 'ordinary');
+  await page.locator('[data-stylus-clear]').click();
 
   await page.goto(base + articlePath, { waitUntil: 'domcontentloaded' });
   await page.locator('[data-stylus-kit]:visible').waitFor();
@@ -182,7 +214,50 @@ try {
   assert.match(linkSelection.quote, /The/);
   assert.equal(linkSelection.clickPrevented, true, 'highlighting link text must not open the link');
   await page.locator('[data-stylus-clear]').click();
-  console.log('PASS pen detection, touch isolation, text-bound highlights, reflow, reload, page scoping, sketch, undo, link text, and clear');
+
+  await page.evaluate(() => {
+    const prose = document.querySelector('.writing-post__prose');
+    const callout = document.createElement('div');
+    callout.dataset.writingTest = 'callout';
+    callout.textContent = 'A callout passage inside writing.';
+    const table = document.createElement('table');
+    table.innerHTML = '<tbody><tr><td data-writing-test="table">A tabular passage.</td></tr></tbody>';
+    const code = document.createElement('pre');
+    code.dataset.writingTest = 'code';
+    code.textContent = 'const readableCode = true;';
+    prose.append(callout, table, code);
+  });
+  for (const [selector, word, pointerId] of [
+    ['[data-writing-test="callout"]', 'callout', 13],
+    ['[data-writing-test="table"]', 'tabular', 14],
+    ['[data-writing-test="code"]', 'readableCode', 15],
+  ]) {
+    await selectWord(selector, word, pointerId);
+    const latest = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) || '[]').at(-1)?.text.quote, articleKey);
+    assert.equal(latest, word, selector + ' should be highlightable');
+  }
+  await page.locator('.writing-post__prose img').first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.evaluate(() => {
+    const image = document.querySelector('.writing-post__prose img');
+    const rect = image.getBoundingClientRect();
+    for (const type of ['pointerdown', 'pointerup']) {
+      image.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerType: 'pen', pointerId: 16,
+        clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2,
+      }));
+    }
+  });
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).length, articleKey), 3,
+    'tapping media must not select nearby text');
+  await page.locator('[data-stylus-clear]').click();
+
+  await page.goto(base + '/writing/career-reboot', { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-stylus-kit]:visible').waitFor();
+  await page.locator('[data-stylus-tool="highlight"]').click();
+  await selectWord('.writing-post__prose blockquote p', 'edge', 17);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('dh-stylus-marks:v1:%2Fwriting%2Fcareer-reboot'))[0].text.quote), 'edge');
+  await page.locator('[data-stylus-clear]').click();
+  console.log('PASS Pencil highlights across writing articles, paragraphs, callouts, tables, code, and quotes; media and touch stay isolated');
 } finally {
   await browser.close();
 }
