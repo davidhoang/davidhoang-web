@@ -66,7 +66,7 @@ try {
   await page.waitForFunction(() => !document.querySelector('[data-konami-arcade]')?.open);
 
   await page.locator('.site-nav a[href="/writing"]').click();
-  await page.waitForURL('**/writing');
+  await page.waitForURL(/\/writing\/?$/);
   await page.waitForLoadState('networkidle');
   await enterCode();
   assert.equal(await page.locator('[data-konami-arcade]').evaluate((element) => element.open), true);

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 function readProductionCsp(): string {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-  const globalHeaders = config.headers.find((rule: { source: string }) => rule.source === '/(.*)').headers;
+  const globalHeaders = config.headers.find((rule: { source: string }) => rule.source.includes('?!games/super-c$')).headers;
   return globalHeaders.find((header: { key: string }) => header.key.toLowerCase() === 'content-security-policy')
     .value as string;
 }
