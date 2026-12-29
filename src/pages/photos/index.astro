@@ -157,9 +157,14 @@ const formatPhotoMeta = (photo: Photo) =>
     }
 
     function upgradeViewerResolution(previewUrl: string, fullUrl: string) {
-      if (!fullUrl || fullUrl === previewUrl || image.src === fullUrl) return;
-      image.src = fullUrl;
-      void image.decode().catch(() => {});
+      if (!fullUrl || fullUrl === previewUrl) return;
+      const visible = image.currentSrc || image.src;
+      if (visible === fullUrl) return;
+      const loader = new Image();
+      loader.src = fullUrl;
+      void loader.decode().then(() => {
+        if (viewer.open && (image.currentSrc || image.src) !== fullUrl) image.src = fullUrl;
+      }).catch(() => {});
     }
 
     function prepareTransition(source: HTMLButtonElement, target: DOMRect, src: string, captionOpacity: string) {
