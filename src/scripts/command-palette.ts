@@ -264,7 +264,7 @@ export function initCommandPalette() {
   const dropdown = nav?.querySelector<HTMLElement>('.cmd-palette-dropdown');
 
   const liveRegion = document.getElementById('cmdPaletteLive');
-  const mobileMenu = document.getElementById('mobileMenu');
+  const menuButton = document.getElementById('menuButton');
 
   if (!nav || !input || !results || !desktopNav || !dropdown) return;
 
@@ -276,14 +276,32 @@ export function initCommandPalette() {
   let widthAnimation: Animation | null = null;
   let focusRestoreGeneration = 0;
 
+  function syncKeyboardHeight() {
+    const height = window.visualViewport?.height ?? window.innerHeight;
+    results!.style.setProperty('--search-viewport-height', `${height}px`);
+  }
+
   // Intrinsic nav width cannot interpolate through the search input swap.
   // Measure both states and retarget from the current width on interruptions.
   function changePaletteState(isOpen: boolean) {
     const fromWidth = nav!.offsetWidth;
     widthAnimation?.cancel();
     nav!.classList.toggle('cmd-palette-active', isOpen);
+    menuButton?.setAttribute('aria-label', isOpen ? 'Close search' : 'Open mobile menu');
+    menuButton?.querySelector('.hamburger-icon')?.classList.toggle('is-active', isOpen);
+    if (isOpen) {
+      menuButton?.removeAttribute('aria-expanded');
+      menuButton?.removeAttribute('aria-controls');
+      syncKeyboardHeight();
+      window.visualViewport?.addEventListener('resize', syncKeyboardHeight);
+    } else {
+      menuButton?.setAttribute('aria-expanded', 'false');
+      menuButton?.setAttribute('aria-controls', 'mobileMenu');
+      window.visualViewport?.removeEventListener('resize', syncKeyboardHeight);
+    }
     dropdown!.inert = !isOpen;
     if (isOpen) {
+      const mobileMenu = document.getElementById('mobileMenu');
       setModalDialogSurface(dropdown!, { labelledBy: 'cmdPaletteInput' });
       pushPageBackgroundInert(
         ...modalChromeExclusions(nav!, ...(mobileMenu ? [mobileMenu] : [])),
@@ -330,7 +348,12 @@ export function initCommandPalette() {
     focusRestoreGeneration++;
     // Remember what had focus when the palette opened (bootstrap may have captured early).
     const bootstrapOpener = consumeBootstrapOpener(input);
-    if (bootstrapOpener.kind === 'target') {
+    if (nav!.classList.contains('mobile-menu-active')) {
+      // The menu is replaced on Astro navigation, while the nav persists.
+      // Release its inert lock before taking the search lock.
+      document.getElementById('mobileMenu')?.dispatchEvent(new Event('dh:open-search'));
+      triggerElement = menuButton;
+    } else if (bootstrapOpener.kind === 'target') {
       triggerElement = bootstrapOpener.element;
     } else if (bootstrapOpener.kind === 'unset') {
       triggerElement = pickFocusRestoreTarget(document.activeElement, input);

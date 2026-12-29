@@ -44,8 +44,16 @@ npm run build
 
 ```bash
 npm run analyze   # Build and write dist/bundle-stats.html
-npm run budget    # Check built JS assets against bundle budgets
+npm run budget    # Check JS bundle sizes and mobile performance on a production build
+npm run budget:mobile  # Run only the mobile checks with Playwright Chromium
 ```
+
+The mobile check runs three fresh visits per route at 390 × 844. It counts each requested
+local file once, with gzip for text and the original sizes for images, media, and fonts.
+The largest initial load must stay within 850 KiB on the homepage and 550 KiB on Notes
+and the sample essay. Median largest contentful paint must stay within 2.5 seconds and
+median time from a tap to the first open menu frame within 200 ms. These measurements
+use local build output and exclude external requests and network latency.
 
 ### Preview Production Build
 

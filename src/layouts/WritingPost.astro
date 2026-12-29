@@ -22,7 +22,9 @@ import { formatWritingTagLabel, writingTagPath } from '../utils/writingTags';
 import '../styles/pages/writing-post.css';
 
 const { data, relatedContent = [], headings = [], readingTime } = Astro.props;
-const tocHeadings = headings.filter((h: { depth: number }) => h.depth >= 1 && h.depth <= 3);
+const tocHeadings: { depth: number; slug: string; text: string }[] =
+  headings.filter((h: { depth: number }) => h.depth >= 1 && h.depth <= 3);
+const showProgress = tocHeadings.length >= 3 || Number.parseInt(readingTime, 10) >= 5;
 
 const blogContent = {
   forwards: {
@@ -106,6 +108,9 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   )}
   <BlogMeta slot="head" publishDate={publishDate} tags={tags} />
 
+  {showProgress && (
+    <progress class="writing-post__progress" max="100" value="0" aria-label="Reading progress" hidden />
+  )}
   <article class="writing-post" data-has-toc={tocHeadings.length > 0 ? '' : undefined} transition:animate={blogContent}>
     {coverImage && (
       <div class="writing-post__hero layout-breakout">
@@ -159,6 +164,16 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     <div class="writing-post__grid">
       {tocHeadings.length > 0 && <SidebarWriting headings={headings} variant="toc-left" />}
       <div class="writing-post__main">
+        {tocHeadings.length >= 3 && (
+          <details class="writing-post__contents">
+            <summary>Contents</summary>
+            <nav aria-label="Article contents">
+              {tocHeadings.map(({ slug, text, depth }) => (
+                <a href={`#${slug}`} data-depth={depth} data-astro-reload>{text}</a>
+              ))}
+            </nav>
+          </details>
+        )}
         {data.companionPrototype && <CompanionPrototype slug={data.companionPrototype} />}
         <div class="prose-content writing-post__prose">
           <slot />
@@ -182,35 +197,72 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     </div>
   </article>
 
-  <button class="back-to-top" aria-label="Back to top" id="back-to-top">
+  <button type="button" class="back-to-top" aria-label="Back to top" id="back-to-top" inert>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M8 3L3 8.5M8 3l5 5.5M8 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
 
   <script>
-    function initBackToTop() {
+    function initReadingControls() {
       const btn = document.getElementById('back-to-top');
-      if (!btn) return;
+      const prose = document.querySelector<HTMLElement>('.writing-post__prose');
+      const progress = document.querySelector<HTMLProgressElement>('.writing-post__progress');
+      const contents = document.querySelector<HTMLDetailsElement>('.writing-post__contents');
+      if (!btn || !prose || btn.dataset.ready) return;
+      btn.dataset.ready = 'true';
+      const controller = new AbortController();
+      const { signal } = controller;
+      const compact = matchMedia('(max-width: 1024px)');
 
-      let visible = false;
-      const toggle = () => {
+      contents?.addEventListener('click', event => {
+        const link = event.target instanceof Element && event.target.closest('a');
+        if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (!target) return;
+        // Collapse before native fragment navigation measures the target.
+        contents.open = false;
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }, { signal });
+
+      let frame = 0;
+      const update = () => {
+        frame = 0;
         const show = window.scrollY > 400;
-        if (show !== visible) {
-          visible = show;
-          btn.classList.toggle('visible', show);
+        if (progress && compact.matches) {
+          // Count only prose, excluding cover, comments and related posts.
+          const { top, height } = prose.getBoundingClientRect();
+          const distance = Math.max(1, height - innerHeight);
+          const value = Math.max(0, Math.min(100, Math.round(-top / distance * 100)));
+          if (progress.value !== value) {
+            progress.value = value;
+            progress.hidden = value === 0;
+          }
         }
+        btn.classList.toggle('visible', show);
+        if (btn.inert === show) btn.inert = !show;
       };
-
-      window.addEventListener('scroll', toggle, { passive: true });
-      toggle();
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      window.addEventListener('scroll', schedule, { passive: true, signal });
+      window.addEventListener('resize', schedule, { signal });
+      const observer = new ResizeObserver(schedule);
+      observer.observe(prose);
+      update();
 
       btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+        document.getElementById('main-content')?.focus({ preventScroll: true });
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }, { signal });
+      document.addEventListener('astro:before-swap', () => {
+        controller.abort();
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      }, { once: true });
     }
 
-    initBackToTop();
-    document.addEventListener('astro:after-swap', initBackToTop);
+    initReadingControls();
+    document.addEventListener('astro:page-load', initReadingControls);
   </script>
 </WritingLayout>

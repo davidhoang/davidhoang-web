@@ -1,4 +1,5 @@
 import { BREAKPOINT_TABLET_MIN } from './breakpoints';
+import { isLowDataMode } from './lowData';
 
 /** Viewport width band for iPad Pro portrait/landscape and similar tablets (768–1440px). */
 export function isTabletClassViewport(width = typeof window !== 'undefined' ? window.innerWidth : 0): boolean {
@@ -64,7 +65,7 @@ export function syncHybridPointerAttribute(root: HTMLElement = document.document
  * Solid `card.color` on `.card-pattern` is the fallback — no layout shift.
  */
 export function shouldLoadHeroCardShaders(): boolean {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined' || isLowDataMode()) return false;
   if (document.documentElement.getAttribute('data-e-ink') === 'true') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   return true;

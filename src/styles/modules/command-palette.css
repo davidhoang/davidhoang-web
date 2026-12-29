@@ -443,8 +443,16 @@
     display: flex !important;
   }
 
+  .site-nav.cmd-palette-active #cmdPaletteInput {
+    font-size: max(16px, var(--text-ui-size));
+    min-height: 44px;
+    padding-inline: var(--spacing-sm);
+  }
+
   .site-nav.cmd-palette-active .nav-container {
     height: auto !important;
+    padding-inline: 0;
+    gap: var(--spacing-sm);
   }
 
   .cmd-palette-dropdown {
@@ -461,7 +469,7 @@
   }
 
   .cmd-palette-results {
-    height: min(50vh, 360px);
+    height: min(50vh, 360px, max(88px, var(--search-viewport-height, 100dvh) - 88px - env(safe-area-inset-top, 0px)));
     padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
   }
 

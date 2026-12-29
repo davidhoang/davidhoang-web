@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { isLowDataMode } from '../../utils/lowData';
 import { homeDescription, homeInstructions, homePeekLabel } from './homeCopy';
 import type { HomeKind, HomeView } from './types';
 import './homes.css';
@@ -24,8 +25,7 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
   const [revision, setRevision] = useState(0);
   const [view, setView] = useState<HomeView>('home');
   useEffect(() => {
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    setRequested(!saveData && !window.matchMedia('(max-width: 767px)').matches);
+    setRequested(!isLowDataMode() && !window.matchMedia('(max-width: 767px)').matches);
     setMounted(true);
   }, []);
   useEffect(() => {

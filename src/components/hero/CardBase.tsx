@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useSharedInView } from '../../hooks/useSharedInView';
+import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { useMediaActivity } from '../../hooks/useMediaActivity';
 import { type Card, cardHasHeroLayout } from './types';
 import { CardCopy, HeroCardFace } from './CardFace';
 import { HeroCardShaderDeferred } from './HeroCardShaderDeferred';
@@ -11,6 +14,7 @@ interface CardBaseProps {
   onLinkClick: (e: React.MouseEvent) => void;
   /** Hero image / video: play drift or video when hovered (fan) or in expanded detail. */
   isHeroMediaActive?: boolean;
+  covered?: boolean;
 }
 
 function LinkChevron() {
@@ -32,13 +36,15 @@ function videoMimeType(src: string): string | undefined {
 
 function CardHeroMedia({
   card,
-  isHeroMediaActive,
+  isHeroMediaActive: requested,
 }: {
   card: Card & { heroImage: string };
   isHeroMediaActive: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotionPreference();
+  const { ref, isInView } = useSharedInView<HTMLDivElement>();
+  const isHeroMediaActive = useMediaActivity() && requested && isInView && !prefersReducedMotion;
   // Defer heavy animated WebPs / video until first activate so idle cards only pay for the still.
   // Keep the active layer mounted after that — remounting on every hover restart causes flicker
   // (especially on iPad + Magic Keyboard trackpad where hover can thrash).
@@ -51,16 +57,12 @@ function CardHeroMedia({
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !card.heroVideo || !loadActiveMedia) return;
-    if (prefersReducedMotion) {
-      el.pause();
-      return;
-    }
     if (isHeroMediaActive) {
       void el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [isHeroMediaActive, card.heroVideo, prefersReducedMotion, loadActiveMedia]);
+  }, [isHeroMediaActive, card.heroVideo, loadActiveMedia]);
 
   const useVideo = Boolean(card.heroVideo);
   const idleImgSrc = card.heroImageStill ?? card.heroImage;
@@ -69,6 +71,7 @@ function CardHeroMedia({
 
   return (
     <div
+      ref={ref}
       className={[
         'card-hero-image-wrap',
         isHeroMediaActive ? 'card-hero-image-wrap--active' : '',
@@ -120,12 +123,12 @@ function CardHeroMedia({
             <img
               className={[
                 'card-hero-image card-hero-image--layer',
-                // Drift runs continuously once loaded — visibility via opacity, not class remount.
                 showDrift ? 'card-hero-image--drift' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
               src={card.heroImage}
+              style={{ animationPlayState: isHeroMediaActive ? 'running' : 'paused' }}
               alt=""
               width={600}
               height={338}
@@ -157,6 +160,7 @@ export function CardBaseContent({
   isGlass,
   onLinkClick,
   isHeroMediaActive = false,
+  covered = false,
 }: CardBaseProps) {
   if (cardHasHeroLayout(card)) {
     return (
@@ -219,7 +223,7 @@ export function CardBaseContent({
         </div>
       ) : (
         <div className="card-pattern" style={{ backgroundColor: card.color }}>
-          <HeroCardShaderDeferred cardId={card.id} pattern={card.pattern} color={card.color} />
+          {!covered && <HeroCardShaderDeferred cardId={card.id} pattern={card.pattern} color={card.color} />}
         </div>
       )}
 
