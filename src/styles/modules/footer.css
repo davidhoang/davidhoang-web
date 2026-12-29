@@ -149,14 +149,6 @@
   padding-bottom: var(--spacing-sm);
 }
 
-.footer-col__heading::-webkit-details-marker {
-  display: none;
-}
-
-.footer-col__heading::marker {
-  content: '';
-}
-
 .footer-col__heading::after {
   content: '';
   position: absolute;
@@ -171,10 +163,6 @@
     transparent
   );
   opacity: 0.85;
-}
-
-.footer-col__details > ul {
-  margin: 0;
 }
 
 .footer-col ul {
@@ -291,27 +279,6 @@
   }
 }
 
-@media (min-width: 768px) {
-  /* Keep columns expanded on desktop while <details> stays closed in the DOM
-     (so mobile can still accordion). Chrome 131+ slots content into
-     ::details-content with content-visibility:hidden when closed — the old
-     display:block on the <ul> no longer reveals the links. */
-  .footer-col__details::details-content {
-    content-visibility: visible;
-    height: auto;
-    overflow: visible;
-  }
-
-  .footer-col__details > ul {
-    display: block !important;
-  }
-
-  .footer-col__heading {
-    pointer-events: none;
-    cursor: default;
-  }
-}
-
 @media (max-width: 767px) {
   /* PCD-370: scroll clearance for the fixed daily-theme FAB on all standard footers */
   .site-footer:not(.site-footer--landmark-minimal) {
@@ -324,59 +291,15 @@
 
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-
-  .footer-col__details {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
-  }
-
-  .footer-col__details:last-of-type {
-    border-bottom: none;
+    gap: var(--spacing-xl);
   }
 
   .footer-col__heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-sm);
-    margin-bottom: 0;
-    padding: var(--spacing-sm) 0;
-    min-height: 44px;
-    cursor: pointer;
-  }
-
-  .footer-col__heading::after {
-    position: static;
-    flex-shrink: 0;
-    width: 0.45em;
-    height: 0.45em;
-    margin-right: 0.15em;
-    border: 0;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    background: none;
-    border-radius: 0;
-    opacity: 0.55;
-    transform: rotate(45deg);
-    transition: transform var(--duration-fast) var(--ease-inertia-smooth);
-  }
-
-  .footer-col__details[open] .footer-col__heading::after {
-    transform: rotate(-135deg);
-  }
-
-  .footer-col__details > ul {
-    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
   }
 
   .footer-email-link {
     padding: var(--spacing-xs) 0;
-  }
-
-  .footer-col__heading {
-    font-size: var(--text-caption-size);
-    margin-bottom: 0;
   }
 
   .footer-col li {
