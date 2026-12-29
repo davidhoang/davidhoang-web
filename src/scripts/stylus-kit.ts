@@ -21,6 +21,7 @@ const INTERACTIVE_TARGETS =
 const HIGHLIGHT_EXCLUDED =
   'button, input, textarea, select, summary, iframe, [contenteditable], [role="button"], [role="tab"], [data-writing-graph], .co-canvas, .poc-infinite-grid';
 const HIGHLIGHT_BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption';
+const NON_TEXT_MEDIA = 'img, picture, svg, video, audio, canvas, object, embed';
 const MARKS_HIGHLIGHT = 'stylus-text-marks';
 const PREVIEW_HIGHLIGHT = 'stylus-text-preview';
 
@@ -94,6 +95,14 @@ function textRange(root: Element, start: number, end: number): Range | null {
   range.setStart(startNode, startOffset);
   range.setEnd(endNode, endOffset);
   return range;
+}
+
+function isTextAtPoint(root: Element, offset: number, x: number, y: number): boolean {
+  const length = root.textContent?.length ?? 0;
+  if (!length) return false;
+  const range = textRange(root, Math.max(0, offset - 1), Math.min(length, offset + 1));
+  return !!range && Array.from(range.getClientRects()).some((rect) =>
+    x >= rect.left - 8 && x <= rect.right + 8 && y >= rect.top - 5 && y <= rect.bottom + 5);
 }
 
 function expandedTextSelection(content: string, first: number, last: number): { start: number; end: number } {
@@ -275,10 +284,12 @@ class StylusKitController {
     const main = document.getElementById('main-content');
     if (!(target instanceof Element) || !main?.contains(target)) return;
     if (this.tool === 'highlight') {
-      if (target.closest(HIGHLIGHT_EXCLUDED) || !target.closest(HIGHLIGHT_BLOCKS)) return;
-      const root = target.closest('.prose-content, .note-content') ?? main;
+      if (target.closest(HIGHLIGHT_EXCLUDED) || target.closest(NON_TEXT_MEDIA)) return;
+      const writingBody = target.closest('.writing-post__prose');
+      if (!writingBody && !target.closest(HIGHLIGHT_BLOCKS)) return;
+      const root = writingBody ?? target.closest('.prose-content, .note-content') ?? main;
       const anchor = textOffsetAtPoint(root, event.clientX, event.clientY);
-      if (anchor === null) return;
+      if (anchor === null || !isTextAtPoint(root, anchor, event.clientX, event.clientY)) return;
       event.preventDefault();
       event.stopPropagation();
       this.suppressPenClickUntil = performance.now() + 500;
