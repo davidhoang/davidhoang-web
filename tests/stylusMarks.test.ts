@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { marksStorageKey, readStylusMarks, saveStylusMarks } from '../src/utils/stylusMarks';
+import { findTextQuote, marksStorageKey, readStylusMarks, saveStylusMarks, type StylusTextHighlight } from '../src/utils/stylusMarks';
 
 function memoryStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
   const values = new Map<string, string>();
@@ -42,5 +42,36 @@ describe('stylus marks', () => {
     };
     expect(readStylusMarks(blocked, '/')).toEqual([]);
     expect(saveStylusMarks(blocked, '/', [])).toBe(false);
+  });
+
+  it('stores text highlights alongside older ink marks and ignores malformed selections', () => {
+    const storage = memoryStorage();
+    const text: StylusTextHighlight = {
+      tool: 'highlight',
+      text: { path: [1, 2], start: 8, end: 21, quote: 'selected text', prefix: 'before ', suffix: ' after' },
+    };
+    const ink = { tool: 'highlight' as const, points: [{ x: 10, y: 20, pressure: 0.5 }] };
+    expect(saveStylusMarks(storage, '/writing/example', [ink, text])).toBe(true);
+    expect(readStylusMarks(storage, '/writing/example')).toEqual([ink, text]);
+    storage.setItem(marksStorageKey('/writing/example'), JSON.stringify([
+      text,
+      { tool: 'highlight', text: { ...text.text, start: -1 } },
+      { tool: 'highlight', text: { ...text.text, path: [1, -1] } },
+    ]));
+    expect(readStylusMarks(storage, '/writing/example')).toEqual([text]);
+  });
+
+  it('reattaches a selected quote after earlier article text changes', () => {
+    const anchor: StylusTextHighlight['text'] = {
+      path: [], start: 14, end: 28, quote: 'important text', prefix: 'Before this: ', suffix: ' continues.',
+    };
+    expect(findTextQuote('Before this: important text continues.', anchor)).toEqual({ start: 13, end: 27 });
+    const changed = 'Another important text appears. Before this: important text continues.';
+    expect(findTextQuote(changed, anchor)).toEqual({ start: 45, end: 59 });
+    const movedFar = 'Another important text appears. ' + 'filler '.repeat(2000) +
+      'Before this: important text continues.';
+    const movedStart = movedFar.lastIndexOf('important text');
+    expect(findTextQuote(movedFar, anchor)).toEqual({ start: movedStart, end: movedStart + 14 });
+    expect(findTextQuote('The passage was removed.', anchor)).toBeNull();
   });
 });
