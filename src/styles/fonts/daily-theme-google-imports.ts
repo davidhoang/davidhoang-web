@@ -3,13 +3,13 @@
  * CSS strings for Google Fonts families vendored under public/fonts/daily-theme/.
  */
 import raw_archivo_black_0 from './daily-theme-google/archivo-black.css?raw';
-import raw_bebas_neue_1 from './daily-theme-google/bebas-neue.css?raw';
-import raw_bricolage_grotesque_2 from './daily-theme-google/bricolage-grotesque.css?raw';
-import raw_dm_sans_3 from './daily-theme-google/dm-sans.css?raw';
-import raw_ibm_plex_mono_4 from './daily-theme-google/ibm-plex-mono.css?raw';
-import raw_ibm_plex_sans_5 from './daily-theme-google/ibm-plex-sans.css?raw';
-import raw_karla_6 from './daily-theme-google/karla.css?raw';
-import raw_literata_7 from './daily-theme-google/literata.css?raw';
+import raw_bricolage_grotesque_1 from './daily-theme-google/bricolage-grotesque.css?raw';
+import raw_dm_sans_2 from './daily-theme-google/dm-sans.css?raw';
+import raw_ibm_plex_mono_3 from './daily-theme-google/ibm-plex-mono.css?raw';
+import raw_ibm_plex_sans_4 from './daily-theme-google/ibm-plex-sans.css?raw';
+import raw_karla_5 from './daily-theme-google/karla.css?raw';
+import raw_literata_6 from './daily-theme-google/literata.css?raw';
+import raw_newsreader_7 from './daily-theme-google/newsreader.css?raw';
 import raw_nunito_sans_8 from './daily-theme-google/nunito-sans.css?raw';
 import raw_oswald_9 from './daily-theme-google/oswald.css?raw';
 import raw_syne_10 from './daily-theme-google/syne.css?raw';
@@ -17,13 +17,13 @@ import raw_unbounded_11 from './daily-theme-google/unbounded.css?raw';
 
 export const dailyThemeGoogleFontCss: Record<string, string> = {
   "Archivo Black": raw_archivo_black_0,
-  "Bebas Neue": raw_bebas_neue_1,
-  "Bricolage Grotesque": raw_bricolage_grotesque_2,
-  "DM Sans": raw_dm_sans_3,
-  "IBM Plex Mono": raw_ibm_plex_mono_4,
-  "IBM Plex Sans": raw_ibm_plex_sans_5,
-  "Karla": raw_karla_6,
-  "Literata": raw_literata_7,
+  "Bricolage Grotesque": raw_bricolage_grotesque_1,
+  "DM Sans": raw_dm_sans_2,
+  "IBM Plex Mono": raw_ibm_plex_mono_3,
+  "IBM Plex Sans": raw_ibm_plex_sans_4,
+  "Karla": raw_karla_5,
+  "Literata": raw_literata_6,
+  "Newsreader": raw_newsreader_7,
   "Nunito Sans": raw_nunito_sans_8,
   "Oswald": raw_oswald_9,
   "Syne": raw_syne_10,
