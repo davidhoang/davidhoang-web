@@ -91,6 +91,49 @@ async function highlightState() {
   });
 }
 
+async function tapSavedHighlight(pointerId) {
+  await page.evaluate((id) => {
+    const range = [...CSS.highlights.get('stylus-text-marks')][0];
+    const rect = range.getClientRects()[0];
+    const x = rect.left + Math.min(8, rect.width / 2);
+    const y = rect.top + rect.height / 2;
+    const target = document.elementFromPoint(x, y);
+    for (const type of ['pointerdown', 'pointerup']) {
+      target.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerType: 'pen', pointerId: id,
+        clientX: x, clientY: y,
+      }));
+    }
+  }, pointerId);
+}
+
+async function dragHandleToWord(side, word, pointerId, characterIndex = Math.floor(word.length / 2)) {
+  await page.evaluate(({ side, word, pointerId, characterIndex }) => {
+    const paragraph = document.querySelector('.writing-post__prose p');
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode()) && !node.textContent.includes(word)) {}
+    if (!node) throw new Error('Missing handle target: ' + word);
+    const offset = node.textContent.indexOf(word) + characterIndex;
+    const range = document.createRange();
+    range.setStart(node, offset);
+    range.setEnd(node, offset + 1);
+    const rect = range.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const handle = document.querySelector(`[data-stylus-handle="${side}"]`);
+    handle.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true, cancelable: true, pointerType: 'pen', pointerId,
+    }));
+    for (const type of ['pointermove', 'pointerup']) {
+      paragraph.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, pointerType: 'pen', pointerId,
+        clientX: x, clientY: y,
+      }));
+    }
+  }, { side, word, pointerId, characterIndex });
+}
+
 try {
   await page.goto(base + '/about', { waitUntil: 'domcontentloaded' });
   const kit = page.locator('[data-stylus-kit]');
@@ -150,11 +193,77 @@ try {
   await page.locator('[data-stylus-tool="highlight"]').click();
   await selectArticlePassage();
   await page.waitForFunction((key) => Boolean(localStorage.getItem(key)), articleKey);
-  const marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), articleKey);
+  let marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), articleKey);
   assert.equal(marks.length, 1);
   assert.equal(marks[0].tool, 'highlight');
   assert.match(marks[0].text.quote, /^underneath: a robot/);
   assert.match(marks[0].text.quote, /brain patterns$/);
+  await tapSavedHighlight(18);
+  assert.equal(await page.locator('[data-stylus-highlight-editor]').isVisible(), true,
+    'Pencil tap on a saved passage opens its editor');
+  if (process.env.STYLUS_EDITOR_SCREENSHOT) await page.screenshot({ path: process.env.STYLUS_EDITOR_SCREENSHOT });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.locator('.writing-post__prose p').first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const editorBounds = await page.locator('[data-stylus-highlight-menu]').boundingBox();
+  assert.ok(editorBounds.x >= 0 && editorBounds.x + editorBounds.width <= 320,
+    'the highlight editor stays within a narrow viewport');
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.locator('.writing-post__prose p').first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await dragHandleToWord('end', 'robot', 19);
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.quote, articleKey),
+    'underneath: a robot');
+  await dragHandleToWord('start', 'a robot', 20, 0);
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.quote, articleKey),
+    'a robot');
+  await page.locator('[data-stylus-note]').click();
+  await page.locator('[data-stylus-note-input]').fill('The reveal matters.');
+  if (process.env.STYLUS_NOTE_SCREENSHOT) await page.screenshot({ path: process.env.STYLUS_NOTE_SCREENSHOT });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.locator('.writing-post__prose p').first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const noteBounds = await page.locator('[data-stylus-highlight-menu]').boundingBox();
+  assert.ok(noteBounds.x >= 0 && noteBounds.x + noteBounds.width <= 320,
+    'the note editor stays within a narrow viewport');
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.locator('.writing-post__prose p').first().evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.locator('[data-stylus-save-note]').click();
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.note, articleKey),
+    'The reveal matters.');
+  await page.locator('[data-stylus-handle="end"]').focus();
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.quote, articleKey),
+    'a', 'keyboard arrow shortens the selected highlight by one word');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.quote, articleKey),
+    'a robot', 'keyboard arrow extends the selected highlight by one word');
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.note, articleKey),
+    'The reveal matters.', 'adjusting a highlight keeps its note');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => CSS.highlights.get('stylus-text-marks')?.size === 1);
+  assert.equal((await highlightState()).text, 'a robot', 'adjusted highlight persists after reload');
+  assert.equal(await page.evaluate((key) => JSON.parse(localStorage.getItem(key))[0].text.note, articleKey),
+    'The reveal matters.', 'the note persists after reload');
+  await tapSavedHighlight(21);
+  await page.locator('[data-stylus-note]').click();
+  assert.equal(await page.locator('[data-stylus-note-input]').inputValue(), 'The reveal matters.');
+  const handleTouch = await page.evaluate(() => {
+    const handle = document.querySelector('[data-stylus-handle="end"]');
+    const send = (touchType) => {
+      const event = new Event('touchstart', { bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'changedTouches', { value: [{ touchType }] });
+      handle.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    return { finger: send('direct'), stylus: send('stylus') };
+  });
+  assert.deepEqual(handleTouch, { finger: false, stylus: true },
+    'Pencil handle drag blocks page panning while finger input remains available');
+  await page.locator('[data-stylus-delete]').click();
+  assert.equal(await page.evaluate((key) => localStorage.getItem(key), articleKey), null,
+    'Delete removes only the selected highlight');
+  assert.equal((await highlightState()).text, '');
+  await page.locator('[data-stylus-tool="highlight"]').click();
+  await selectArticlePassage();
+  marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), articleKey);
   const painted = await highlightState();
   assert.equal(painted.text, marks[0].text.quote);
   assert.ok(painted.rects.length > 1, 'the passage wraps across article lines');
@@ -216,6 +325,14 @@ try {
   const linkQuote = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) || '[]')[0]?.text.quote, articleKey);
   assert.match(linkQuote, /The/);
   assert.equal(new URL(page.url()).hash, '', 'holding the pencil on link text must not open the link');
+  const savedLinkPen = await context.newCDPSession(page);
+  await savedLinkPen.send('Input.dispatchMouseEvent', { ...penEvent, type: 'mousePressed', buttons: 1 });
+  await page.waitForTimeout(600);
+  await savedLinkPen.send('Input.dispatchMouseEvent', { ...penEvent, type: 'mouseReleased', buttons: 0 });
+  await savedLinkPen.detach();
+  assert.equal(await page.locator('[data-stylus-highlight-editor]').isVisible(), true,
+    'Pencil hold on a saved linked highlight opens the editor');
+  assert.equal(new URL(page.url()).hash, '', 'editing a saved linked highlight must not open its link');
   await articleLink.press('Enter');
   await page.waitForURL(/#stylus-test-link$/);
   await page.evaluate(() => history.replaceState(history.state, '', location.pathname));
@@ -263,7 +380,7 @@ try {
   await selectWord('.writing-post__prose blockquote p', 'edge', 17);
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('dh-stylus-marks:v1:%2Fwriting%2Fcareer-reboot'))[0].text.quote), 'edge');
   await page.locator('[data-stylus-clear]').click();
-  console.log('PASS Pencil highlights across writing articles, paragraphs, callouts, tables, code, and quotes; media and touch stay isolated');
+  console.log('PASS Pencil highlights and editable notes across writing articles; handles, keyboard, persistence, media, and touch checks');
 } finally {
   await browser.close();
 }

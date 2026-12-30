@@ -23,6 +23,7 @@ export interface StylusTextHighlight {
     quote: string;
     prefix: string;
     suffix: string;
+    note?: string;
   };
 }
 
@@ -35,6 +36,7 @@ export function isTextHighlight(mark: StylusMark): mark is StylusTextHighlight {
 export const MAX_MARKS = 100;
 export const MAX_POINTS_PER_STROKE = 1200;
 export const MAX_HIGHLIGHT_LENGTH = 3000;
+export const MAX_HIGHLIGHT_NOTE_LENGTH = 2000;
 const STORAGE_PREFIX = 'dh-stylus-marks:v1:';
 
 export function marksStorageKey(pathname: string): string {
@@ -89,6 +91,8 @@ export function readStylusMarks(storage: Pick<Storage, 'getItem'>, pathname: str
         return [{ tool: 'highlight', text: {
           path: text.path as number[], start: text.start as number, end: text.end as number,
           quote: text.quote, prefix: text.prefix, suffix: text.suffix,
+          ...(typeof text.note === 'string' && text.note.length <= MAX_HIGHLIGHT_NOTE_LENGTH
+            ? { note: text.note } : {}),
         } }];
       }
       if ((stroke.tool !== 'sketch' && stroke.tool !== 'highlight') || !Array.isArray(stroke.points)) return [];
