@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { isLowDataMode } from '../../utils/lowData';
+import { isPageActive, subscribePageActivity } from '../../utils/pageActivity';
 import { homeDescription, homeInstructions, homePeekLabel } from './homeCopy';
 import type { HomeKind, HomeView } from './types';
 import './homes.css';
@@ -32,7 +33,7 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
     const stage = stageRef.current;
     if (!stage) return;
     let onscreen = true;
-    const update = () => setActive(onscreen && document.visibilityState === 'visible');
+    const update = () => setActive(onscreen && isPageActive());
     const io = new IntersectionObserver(([entry]) => {
       onscreen = entry.isIntersecting;
       if (entry.isIntersecting) {
@@ -41,10 +42,10 @@ export default function HomeViewer({ kind, modelUrl, posterUrl, name }: Props) {
       update();
     }, { threshold: 0.05 });
     io.observe(stage);
-    document.addEventListener('visibilitychange', update);
+    const unsubscribe = subscribePageActivity(update);
     return () => {
       io.disconnect();
-      document.removeEventListener('visibilitychange', update);
+      unsubscribe();
     };
   }, [posterUrl]);
   const onReady = useCallback(() => setReady(true), []);

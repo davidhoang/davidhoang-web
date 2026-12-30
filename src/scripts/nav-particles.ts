@@ -1,3 +1,5 @@
+import { isPageActive, subscribePageActivity } from '../utils/pageActivity';
+
 interface Particle {
   x: number;
   y: number;
@@ -201,24 +203,19 @@ export function initParticleTrail(): (() => void) | undefined {
   }
 
   // Resize handler
-  window.addEventListener('resize', () => {
+  const handleResize = () => {
     resize();
     refreshNavRect();
-    if (window.innerWidth <= 767) {
-      canvas.style.display = 'none';
-      if (animationFrame) cancelAnimationFrame(animationFrame);
-    } else {
-      canvas.style.display = 'block';
-      if (!animationFrame) animationFrame = requestAnimationFrame(animate);
-    }
-  });
+    canvas.style.display = window.innerWidth <= 767 ? 'none' : 'block';
+    handleVisibilityChange();
+  };
 
+  window.addEventListener('resize', handleResize);
   document.addEventListener('mousemove', handleMouseMove, { passive: true });
   window.addEventListener('scroll', handleScroll, { passive: true });
 
-  // Pause animation when tab is not visible
   function handleVisibilityChange() {
-    if (document.hidden) {
+    if (!isPageActive() || window.innerWidth <= 767) {
       if (animationFrame) {
         cancelAnimationFrame(animationFrame);
         animationFrame = null;
@@ -230,16 +227,17 @@ export function initParticleTrail(): (() => void) | undefined {
     }
   }
 
-  document.addEventListener('visibilitychange', handleVisibilityChange);
+  const unsubscribe = subscribePageActivity(handleVisibilityChange);
 
   // Initialize
   resize();
-  animationFrame = requestAnimationFrame(animate);
+  handleVisibilityChange();
 
   // Cleanup function
   return () => {
     document.removeEventListener('mousemove', handleMouseMove);
-    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    unsubscribe();
+    window.removeEventListener('resize', handleResize);
     window.removeEventListener('scroll', handleScroll);
     if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);
     if (animationFrame) cancelAnimationFrame(animationFrame);

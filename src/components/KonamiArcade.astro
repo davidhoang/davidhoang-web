@@ -1,28 +1,58 @@
-<dialog class="konami-arcade" data-konami-arcade aria-labelledby="konami-arcade-title" aria-describedby="konami-arcade-description">
-  <div class="konami-arcade__header">
-    <div>
-      <p class="konami-arcade__label">Secret unlocked</p>
+<dialog class="konami-arcade" data-konami-arcade aria-labelledby="konami-arcade-title" aria-describedby="konami-arcade-controls">
+  <svg class="konami-arcade__aerial" viewBox="0 0 300 82" fill="none" aria-hidden="true" focusable="false">
+    <path d="M5 5L144 82M295 5L156 82" stroke="currentColor" stroke-width="4" />
+    <path d="M5 4L144 81M295 4L156 81" stroke="var(--color-tv-highlight)" />
+    <path d="M75 44L144 82M225 44L156 82" stroke="currentColor" stroke-width="7" />
+    <path d="M75 43L144 81M225 43L156 81" stroke="var(--color-tv-highlight)" stroke-width="2" />
+    <circle cx="5" cy="5" r="5" fill="currentColor" />
+    <circle cx="295" cy="5" r="5" fill="currentColor" />
+    <path d="M113 82Q115 61 150 61T187 82" fill="var(--color-tv-ink)" stroke="currentColor" stroke-width="2" />
+  </svg>
+
+  <div class="konami-arcade__cabinet">
+    <div class="konami-arcade__picture">
+      <div class="konami-arcade__bezel">
+        <div class="konami-arcade__screen">
+          <iframe
+            data-arcade-frame
+            title="Super C game"
+            allow="autoplay; fullscreen; gamepad"
+            allowfullscreen
+          ></iframe>
+          <span class="konami-arcade__status" data-arcade-status role="status" aria-live="polite"></span>
+        </div>
+      </div>
       <h2 id="konami-arcade-title">Super C</h2>
     </div>
-    <button type="button" class="konami-arcade__close" data-arcade-close aria-label="Close game">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
-        <path d="M5 5 19 19M19 5 5 19" />
-      </svg>
-    </button>
+
+    <div class="konami-arcade__panel">
+      <div class="konami-arcade__channel" aria-hidden="true">
+        CH
+        <svg viewBox="0 0 42 32" fill="none" stroke="currentColor" stroke-width="3" focusable="false">
+          <path d="M4 2H16M3 4V14M17 4V14M3 18V28M17 18V28M4 30H16M25 2H37M38 4V14M25 16H37M38 18V28M25 30H37" />
+        </svg>
+      </div>
+      <label class="konami-arcade__volume" title="Drag left or right to adjust volume">
+        <span class="konami-arcade__dial">
+          <input data-arcade-volume type="range" min="0" max="100" value="50" disabled aria-label="Game volume" />
+        </span>
+        <span aria-hidden="true">− Vol +</span>
+      </label>
+      <div class="konami-arcade__speaker" aria-hidden="true"></div>
+      <button type="button" class="konami-arcade__close" data-arcade-close aria-label="Close game" title="Power off (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M12 3v9M6.4 5.8a8.5 8.5 0 1 0 11.2 0" />
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <p id="konami-arcade-description" class="konami-arcade__description">
-    Your reward: a little 8-bit chaos.
-  </p>
-
-  <div class="konami-arcade__screen">
-    <iframe
-      data-arcade-frame
-      title="Super C game"
-      allow="autoplay; fullscreen; gamepad"
-      allowfullscreen
-    ></iframe>
+  <div id="konami-arcade-controls" class="konami-arcade__controls">
+    <span><kbd><span aria-hidden="true">← ↑ ↓ →</span><span class="sr-only">Arrow keys</span></kbd> Move</span>
+    <span><kbd>Z</kbd> Jump</span>
+    <span><kbd>X</kbd> Fire</span>
+    <span><kbd>Enter</kbd> Start</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <span class="sr-only">Gamepads supported.</span>
   </div>
-  <p class="konami-arcade__status" data-arcade-status role="status" aria-live="polite"></p>
-  <p class="konami-arcade__controls">Move: arrow keys · Jump: Z · Fire: X · Start: Enter · Gamepad supported</p>
 </dialog>

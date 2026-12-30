@@ -1,4 +1,5 @@
 import { shouldEnableSentientNav } from '../utils/viewport-capabilities';
+import { isPageActive, subscribePageActivity } from '../utils/pageActivity';
 
 export function initSentientNav(): (() => void) | undefined {
   const nav = document.querySelector('.site-nav') as HTMLElement | null;
@@ -183,7 +184,7 @@ export function initSentientNav(): (() => void) | undefined {
   resizeObserver?.observe(nav);
 
   function handleVisibilityChange() {
-    if (document.hidden) {
+    if (!isPageActive()) {
       if (animationFrame) {
         cancelAnimationFrame(animationFrame);
         animationFrame = null;
@@ -195,16 +196,16 @@ export function initSentientNav(): (() => void) | undefined {
     }
   }
 
-  document.addEventListener('visibilitychange', handleVisibilityChange);
+  const unsubscribe = subscribePageActivity(handleVisibilityChange);
 
   nav.style.setProperty('--nav-glow-x', '50%');
   nav.style.setProperty('--nav-glow-y', '50%');
 
-  animationFrame = requestAnimationFrame(animate);
+  handleVisibilityChange();
 
   return () => {
     document.removeEventListener('mousemove', handleMouseMove);
-    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    unsubscribe();
     window.removeEventListener('resize', refreshNavRect);
     window.removeEventListener('scroll', handleScroll);
     if (scrollRaf !== null) cancelAnimationFrame(scrollRaf);

@@ -41,8 +41,8 @@ const MANUAL_CHUNKS = [
   ],
   ['motion', ['node_modules/motion/', 'node_modules/framer-motion/', 'node_modules/motion-dom/', 'node_modules/motion-utils/']],
   ['paper-shaders', ['node_modules/@paper-design/shaders-react/', 'node_modules/@paper-design/shaders/']],
-  // Navigation imports this on every page; keep it out of hero-components or the motion chunk loads site-wide.
-  ['viewport-capabilities', ['src/utils/viewport-capabilities.ts', 'src/utils/breakpoints.ts']],
+  // Navigation and arcade listeners run on every page. Keep them out of the hero and motion bundles.
+  ['viewport-capabilities', ['src/utils/viewport-capabilities.ts', 'src/utils/breakpoints.ts', 'src/utils/pageActivity.ts']],
   // Shared with the server preview and loaded before motion.
   ['hero-headline', ['src/components/hero/HeroTitle.tsx', 'src/components/hero/CardFace.tsx']],
   ['career-components', ['src/components/CareerOdysseyWrapper.tsx']],
