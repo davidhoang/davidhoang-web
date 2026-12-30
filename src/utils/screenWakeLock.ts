@@ -1,8 +1,18 @@
+const NOOP_WAKE_LOCK_SENTINEL = Symbol('noopWakeLockSentinel');
+
 export type WakeLockRequester = {
   wakeLock?: {
     request(type: 'screen'): Promise<WakeLockSentinel>;
   };
 };
+
+export function isNoopWakeLockSentinel(sentinel: WakeLockSentinel): boolean {
+  return (
+    (sentinel as WakeLockSentinel & { [NOOP_WAKE_LOCK_SENTINEL]?: boolean })[
+      NOOP_WAKE_LOCK_SENTINEL
+    ] === true
+  );
+}
 
 type VisibilityDocument = Pick<
   Document,
@@ -11,7 +21,7 @@ type VisibilityDocument = Pick<
 
 export function createNoopWakeLockSentinel(): WakeLockSentinel {
   let released = false;
-  return {
+  const sentinel = {
     get released() {
       return released;
     },
@@ -32,7 +42,9 @@ export function createNoopWakeLockSentinel(): WakeLockSentinel {
     dispatchEvent() {
       return false;
     },
-  } as WakeLockSentinel;
+    [NOOP_WAKE_LOCK_SENTINEL]: true as const,
+  };
+  return sentinel as WakeLockSentinel;
 }
 
 /**
@@ -78,7 +90,12 @@ export function createManagedScreenWakeLock(options: {
 
     await release();
     try {
-      sentinel = await nav.wakeLock.request('screen');
+      const next = await nav.wakeLock.request('screen');
+      if (isNoopWakeLockSentinel(next)) {
+        sentinel = null;
+        return;
+      }
+      sentinel = next;
       sentinel.addEventListener(
         'release',
         () => {

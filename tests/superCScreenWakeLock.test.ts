@@ -21,6 +21,26 @@ async function flushWakeLockWork() {
   });
 }
 
+function createTestWakeLockSentinel(): WakeLockSentinel {
+  let released = false;
+  return {
+    get released() {
+      return released;
+    },
+    type: 'screen',
+    release() {
+      released = true;
+      return Promise.resolve();
+    },
+    onrelease: null,
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() {
+      return false;
+    },
+  } as WakeLockSentinel;
+}
+
 describe('screen wake lock guard (PCD-376)', () => {
   it('resolves a noop sentinel when wake lock request rejects', async () => {
     const request = vi.fn(() =>
@@ -66,9 +86,28 @@ describe('screen wake lock guard (PCD-376)', () => {
 });
 
 describe('createManagedScreenWakeLock', () => {
+  it('does not cache noop sentinels from a guarded request failure', async () => {
+    const request = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException('The requesting page is not visible', 'NotAllowedError'))
+      .mockResolvedValueOnce(createTestWakeLockSentinel());
+    const doc = { visibilityState: 'visible' as DocumentVisibilityState };
+    const nav = mockNavigator(request);
+    installNavigatorWakeLockRequestGuard(nav);
+    const managed = createManagedScreenWakeLock({
+      nav,
+      document: doc as VisibilityDocument,
+    });
+
+    await managed.acquire();
+    await managed.acquire();
+
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
   it('releases a held sentinel before requesting again', async () => {
-    const first = createNoopWakeLockSentinel();
-    const second = createNoopWakeLockSentinel();
+    const first = createTestWakeLockSentinel();
+    const second = createTestWakeLockSentinel();
     const releaseFirst = vi.spyOn(first, 'release');
     const request = vi
       .fn()
@@ -104,7 +143,7 @@ describe('bindWakeLockVisibilityRetry', () => {
         listeners.delete(type);
       },
     };
-    const request = vi.fn(() => Promise.resolve(createNoopWakeLockSentinel()));
+    const request = vi.fn(() => Promise.resolve(createTestWakeLockSentinel()));
     const nav = mockNavigator(request);
     installNavigatorWakeLockRequestGuard(nav);
 
@@ -127,7 +166,7 @@ describe('bindWakeLockVisibilityRetry', () => {
   });
 
   it('runs an initial sync when the document is already visible', async () => {
-    const request = vi.fn(() => Promise.resolve(createNoopWakeLockSentinel()));
+    const request = vi.fn(() => Promise.resolve(createTestWakeLockSentinel()));
     const doc = {
       visibilityState: 'visible' as DocumentVisibilityState,
       addEventListener: vi.fn(),
