@@ -7,15 +7,19 @@ import { HeroTitle } from './hero/HeroTitle';
 // Render the same face, crop and starting pose as the first card in the deal.
 // Keep motion, shaders and the rest of the deck out of the preview bundle.
 function CardStackHeroPreview({ card }: { card?: Card }) {
+  const external = card?.link?.startsWith('http');
   return (
     <div className="card-stack-hero card-stack-hero--stacked-fan card-stack-hero-skeleton">
       <div className="card-stack-container">
         <header className="card-stack-hero__intro">
           <HeroTitle />
         </header>
-        <div className="cards-wrapper card-stack-hero-skeleton__cards" aria-hidden="true">
+        <div className="cards-wrapper card-stack-hero-skeleton__cards">
           {card?.heroImage && (
-            <div
+            <a
+              href={card.link}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
               className="hero-card card-has-hero-layout card-stack-hero-skeleton__card"
               style={{ backgroundColor: card.color }}
             >
@@ -35,7 +39,8 @@ function CardStackHeroPreview({ card }: { card?: Card }) {
                   </div>
                 }
               />
-            </div>
+              {external && <span className="sr-only"> (opens in a new tab)</span>}
+            </a>
           )}
         </div>
         <div className="card-stack-hero-skeleton__deck-space" aria-hidden="true" />

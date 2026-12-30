@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { contrastRatio } from './lib/contrast.mjs';
+import { testMobileJourneys } from './lib/mobile-journeys.mjs';
 
 // Run against an already-started local or preview server.
 const base = process.env.UI_TEST_URL || 'http://127.0.0.1:4321';
@@ -67,19 +68,22 @@ try {
     assert.equal(await calendar.getAttribute('aria-modal'), 'true');
     assert.equal(await page.getByRole('dialog', { name: 'Theme calendar' }).count(), 1);
     assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
-    assert.ok(await focused('#close-calendar'));
+    // Entry focus is scheduled on the next frame after the sheet opens.
+    await page.locator('#close-calendar:focus').waitFor();
     await page.keyboard.press('Escape');
     assert.equal(await calendar.getAttribute('aria-hidden'), 'true');
     assert.ok(await focused('#daily-theme-toggle'));
     await themeToggle.focus();
     await page.keyboard.press('Enter');
     await page.locator('#theme-calendar.open').waitFor();
+    await page.locator('#close-calendar:focus').waitFor();
     await page.keyboard.press('Tab');
     assert.ok(await page.locator('#theme-calendar').evaluate((cal) => cal.contains(document.activeElement)));
     await page.keyboard.press('Escape');
     assert.ok(await focused('#daily-theme-toggle'));
     await themeToggle.click();
     await page.locator('#theme-calendar.open').waitFor();
+    await page.locator('#close-calendar:focus').waitFor();
     await page.keyboard.press('Meta+k');
     await page.locator('#cmdPaletteResults .cmd-palette-item').first().waitFor();
     assert.ok(await page.locator('.content-filter-wrapper').evaluate((el) => el.inert));
@@ -159,11 +163,11 @@ try {
   assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), 'true');
   assert.equal(await page.locator('#mobileMenu').getAttribute('aria-label'), 'Mobile menu');
   assert.ok(await page.locator('.content-filter-wrapper').evaluate(el => el.inert));
-  assert.ok(await focused('#mobileMenu .mobile-menu__links > li:first-child > a'));
+  await page.locator('#mobileMenu .mobile-menu__links > li:first-child > a:focus').waitFor();
   await page.keyboard.press('Shift+Tab');
   assert.ok(await focused('#menuButton'));
   await page.keyboard.press('Shift+Tab');
-  assert.ok(await page.locator('#mobileMenu a').last().evaluate(el => el === document.activeElement));
+  assert.ok(await focused('#mobileMenu [data-open-command-palette]'));
   await page.keyboard.press('Tab');
   assert.ok(await focused('#menuButton'));
   await page.keyboard.press('Escape');
@@ -231,17 +235,7 @@ try {
   });
   const touchPage = await touchContext.newPage();
   touchPage.on('pageerror', (error) => errors.push(error.message));
-  await touchPage.goto(`${base}/notes`);
-  await touchPage.locator('#notes-grid[data-initialized=true]').waitFor();
-  const targets = await touchPage.locator('#notes-grid').locator('.filter-pill').evaluateAll(els =>
-    els.map(el => el.getBoundingClientRect().height));
-  assert.ok(targets.every(height => height >= 44));
-  await touchPage.locator('#menuButton').tap();
-  await touchPage.locator('#mobileMenu.is-open').waitFor();
-  await touchPage.locator('#menuButton').tap();
-  await touchPage.locator('#mobileMenu').waitFor({ state: 'hidden' });
-  assert.equal(await touchPage.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
-  check('Touch targets and animated mobile-menu dismissal');
+  await testMobileJourneys(touchPage, base, check);
 
   // Exercise a live fold. Reloading between widths misses stale focus and menu locks.
   await touchPage.emulateMedia({ reducedMotion: 'reduce' });

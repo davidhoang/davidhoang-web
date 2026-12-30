@@ -3,6 +3,7 @@
  * Avoids pulling react-vendor onto long-form writing/notes pages on no-shader days.
  */
 import { afterLcpOrTimeout } from './deferUntilAfterLcp';
+import { isLowDataMode, subscribeLowDataMode } from './lowData';
 
 const MOUNTED_ATTR = 'data-shader-background-root';
 
@@ -11,7 +12,7 @@ export function shaderTypeNeedsBackground(shaderType: string | null | undefined)
 }
 
 function shouldMountShaderBackground(): boolean {
-  if (typeof document === 'undefined') return false;
+  if (typeof document === 'undefined' || isLowDataMode()) return false;
   const root = document.documentElement;
   if (root.getAttribute('data-e-ink') === 'true') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -72,6 +73,7 @@ export function scheduleShaderBackgroundMount(): void {
 
 export function initShaderBackgroundMounting(): void {
   scheduleShaderBackgroundMount();
+  subscribeLowDataMode(scheduleShaderBackgroundMount);
 
   document.addEventListener('theme-selected', () => {
     scheduleShaderBackgroundMount();

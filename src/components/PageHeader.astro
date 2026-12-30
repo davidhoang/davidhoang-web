@@ -11,7 +11,7 @@
  */
 
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { resolveAssetImage } from '../utils/assetImages';
 
 interface Props {
@@ -47,6 +47,10 @@ const imageSrc = typeof image === 'string' ? image : image?.src;
 const optimizedImage = isImageVariant
   ? typeof image === 'string' ? resolveAssetImage(image) : image
   : undefined;
+
+const shaderHeroSrc = optimizedImage
+  ? (await getImage({ src: optimizedImage, width: 1200, format: 'webp' })).src
+  : imageSrc;
 ---
 
 <header class:list={['page-header', { 'page-header--image': isImageVariant, 'page-header--text': !isImageVariant, 'page-header--no-copy-scrim': !copyScrim }, className]}>
@@ -82,7 +86,7 @@ const optimizedImage = isImageVariant
       <div
         class="page-header__hero-shader-mount"
         data-hero-shader-mount
-        data-hero-src={imageSrc}
+        data-hero-src={shaderHeroSrc}
         data-hero-alt={alt}
         data-hero-priority={priority ? '' : undefined}
         aria-hidden="true"

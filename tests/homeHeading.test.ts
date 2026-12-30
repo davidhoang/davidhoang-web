@@ -26,6 +26,8 @@ describe('homepage heading', () => {
   it('paints the front card with its live copy and crop before the deal', () => {
     const preview = renderToStaticMarkup(createElement(CardStackHeroLazy, { cards }));
     expect(preview).toContain('class="card-hero-image-wrap"');
+    expect(preview).toContain(`<a href="${cards[0].link}" target="_blank" rel="noopener noreferrer"`);
+    expect(preview).not.toContain('card-stack-hero-skeleton__cards" aria-hidden="true"');
     expect(preview).toContain(`src="${cards[0].heroImage}"`);
     expect(preview).toContain(`card-presentation--${cards[0].variant}`);
     expect(preview).toContain(`class="card-title">${cards[0].title}</h2>`);

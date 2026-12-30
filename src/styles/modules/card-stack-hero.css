@@ -711,7 +711,7 @@
   }
 }
 
-/* Drift runs continuously on the active layer — visibility toggles via opacity, not class remount. */
+/* Keep the animation's position when the active layer pauses offscreen. */
 .card-hero-image--drift {
   animation: card-hero-drift 9s ease-in-out infinite alternate;
 }
@@ -1433,7 +1433,17 @@
 }
 
 .card-stack-hero-skeleton__card {
-  cursor: default;
+  text-decoration: none;
+  border: none;
+}
+
+.card-stack-hero-skeleton__card::after {
+  display: none;
+}
+
+.card-stack-hero-skeleton__card:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 @media (prefers-reduced-motion: no-preference) {
