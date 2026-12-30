@@ -241,7 +241,8 @@ function FanCard({
         card={card}
         isSelected={false}
         isGlass={isGlass}
-        isHeroMediaActive={hasAnimatedIn && (isFocused || (isMobileStack && isFront))}
+        covered={isMobileStack && !isFront}
+        isHeroMediaActive={hasAnimatedIn && (isMobileStack ? isFront : isFocused)}
         onLinkClick={(e) => e.stopPropagation()}
       />
     </motion.div>

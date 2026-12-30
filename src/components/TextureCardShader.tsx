@@ -5,6 +5,7 @@
  */
 
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from 'react';
+import { useMediaActivity } from '../hooks/useMediaActivity';
 import type {
   DitheringOverrides,
   TextureCardDitheringLayerProps,
@@ -36,9 +37,7 @@ export default function TextureCardShader({ shader, speed = 0.85 }: Props) {
   const [Layer, setLayer] = useState<ComponentType<TextureCardDitheringLayerProps> | null>(null);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => setNearViewport(entry.isIntersecting), {
-      rootMargin: '240px 0px',
-    });
+    const io = new IntersectionObserver(([entry]) => setNearViewport(entry.isIntersecting));
     io.observe(hostRef.current!);
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -70,7 +69,7 @@ export default function TextureCardShader({ shader, speed = 0.85 }: Props) {
     };
   }, []);
 
-  const shouldRender = nearViewport && !eInk;
+  const shouldRender = useMediaActivity() && nearViewport && !eInk;
 
   useEffect(() => {
     if (!shouldRender) {

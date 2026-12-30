@@ -128,6 +128,10 @@ export function initMobileMenu(): (() => void) | undefined {
     if (!isMobile()) return;
     event.preventDefault();
     event.stopPropagation();
+    if (nav?.classList.contains('cmd-palette-active')) {
+      window.__cmdPaletteClose?.();
+      return;
+    }
     toggle();
   }
 
@@ -142,7 +146,7 @@ export function initMobileMenu(): (() => void) | undefined {
       close();
     }
     if (event.key === 'Tab') {
-      const targets = [menuButton, ...mobileMenu.querySelectorAll<HTMLAnchorElement>('a[href]')];
+      const targets = [menuButton, ...mobileMenu.querySelectorAll<HTMLElement>('a[href], button')];
       const current = targets.indexOf(document.activeElement as HTMLElement);
       const next = event.shiftKey ? current - 1 : current + 1;
       event.preventDefault();
@@ -167,6 +171,7 @@ export function initMobileMenu(): (() => void) | undefined {
   }
 
   menuButton.addEventListener('click', handleMenuClick);
+  mobileMenu.addEventListener('dh:open-search', handleMenuLinkClick);
   mobileMenu.addEventListener('transitionend', handleTransitionEnd);
   mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', handleMenuLinkClick);
@@ -177,6 +182,7 @@ export function initMobileMenu(): (() => void) | undefined {
 
   return () => {
     menuButton.removeEventListener('click', handleMenuClick);
+    mobileMenu.removeEventListener('dh:open-search', handleMenuLinkClick);
     mobileMenu.removeEventListener('transitionend', handleTransitionEnd);
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.removeEventListener('click', handleMenuLinkClick);

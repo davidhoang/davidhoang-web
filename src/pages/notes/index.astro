@@ -67,6 +67,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(notesBreadcrumbJsonLd)} />
   <PageHeader
     title="Notes"
+    class="notes-header"
     image="/images/highlights/img-highlights-play.webp"
     alt="Abstract sketch representing notes and ideas"
     priority={true}
@@ -89,36 +90,43 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
   </section>
 
   <div class="notes-toolbar">
-    <nav class="filter-panel" aria-label="Filter by topic">
-      <h3 class="filter-panel__title">Topics</h3>
-      <div class="filter-pills filter-pills--scroll" id="topic-chips">
-        <button type="button" class="filter-pill active" data-tag="all" aria-pressed="true">All topics</button>
-        {allTags.map((tag) => (
-          <button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
-            {tag}
-          </button>
-        ))}
-      </div>
-    </nav>
-
-    <nav class="filter-panel" aria-label="Filter by note stage">
-      <h3 class="filter-panel__title">Stage</h3>
-      <div class="filter-pills" id="stage-chips">
-        <button type="button" class="filter-pill active" data-stage="all" aria-pressed="true">All stages</button>
-        {NOTE_STAGE_VALUES.map((s) => (
-          <button type="button" class="filter-pill" data-stage={s} aria-pressed="false">
-            <span class="filter-pill__glyph" aria-hidden="true">{noteStageInfo[s].icon}</span>
-            {noteStageInfo[s].label}
-          </button>
-        ))}
-      </div>
-    </nav>
-
     <div class="notes-search-row">
       <div class="notes-search-wrap">
         <SearchInput id="notes-search" label="Search notes" placeholder="Search notes…" />
       </div>
-      <p class="notes-results-count" id="notes-results-count" role="status" aria-live="polite" aria-atomic="true">{notes.length} {notes.length === 1 ? 'note' : 'notes'}</p>
+      <button type="button" id="notes-filter-toggle" aria-expanded="false" aria-controls="notes-filter-options">
+        Filters<span id="notes-filter-count"></span>
+      </button>
+      <div class="notes-results">
+        <p class="notes-results-count" id="notes-results-count" role="status" aria-live="polite" aria-atomic="true">{notes.length} {notes.length === 1 ? 'note' : 'notes'}</p>
+        <button type="button" id="notes-clear" hidden>Clear filters</button>
+      </div>
+    </div>
+    <div id="notes-filter-options">
+      <nav class="filter-panel" aria-label="Filter by topic">
+        <h3 class="filter-panel__title">Topics</h3>
+        <div class="filter-pills filter-pills--scroll" id="topic-chips">
+          <button type="button" class="filter-pill active" data-tag="all" aria-pressed="true">All topics</button>
+          {allTags.map((tag) => (
+            <button type="button" class="filter-pill" data-tag={tag} aria-pressed="false">
+              {tag}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <nav class="filter-panel" aria-label="Filter by note stage">
+        <h3 class="filter-panel__title">Stage</h3>
+        <div class="filter-pills" id="stage-chips">
+          <button type="button" class="filter-pill active" data-stage="all" aria-pressed="true">All stages</button>
+          {NOTE_STAGE_VALUES.map((s) => (
+            <button type="button" class="filter-pill" data-stage={s} aria-pressed="false">
+              <span class="filter-pill__glyph" aria-hidden="true">{noteStageInfo[s].icon}</span>
+              {noteStageInfo[s].label}
+            </button>
+          ))}
+        </div>
+      </nav>
     </div>
   </div>
 
@@ -220,9 +228,17 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     max-width: var(--container-max-width, 72rem);
     margin: 0 auto var(--spacing-xl);
     padding: 0 var(--content-padding, 1.25rem);
+  }
+
+  .notes-toolbar,
+  #notes-filter-options {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
+  }
+
+  #notes-filter-toggle {
+    display: none;
   }
 
   .filter-pill__glyph {
@@ -258,6 +274,28 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     color: var(--color-muted);
   }
 
+  .notes-results {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+  }
+
+  #notes-clear {
+    min-height: 44px;
+    background: transparent;
+    color: var(--color-link);
+    border: none;
+    font: inherit;
+    font-size: var(--text-caption-size);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  #notes-clear:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
   .notes-grid {
     max-width: var(--container-max-width, 72rem);
     margin: 0 auto;
@@ -287,9 +325,77 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
   }
 
   @media (max-width: 767px) {
+    :global(.notes-header) {
+      --hero-height-mobile: min(34svh, 19rem);
+      --section-spacing: var(--spacing-lg);
+    }
+
+    .notes-intro,
+    .notes-toolbar {
+      margin-bottom: var(--spacing-md);
+    }
+
     .notes-intro__lede {
       font-size: var(--body-size);
       line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .stage-legend,
+    .notes-toolbar:has(#notes-filter-toggle[aria-expanded="false"]) #notes-filter-options {
+      display: none;
+    }
+
+    .notes-toolbar,
+    #notes-filter-options {
+      gap: var(--spacing-md);
+    }
+
+    .notes-search-row {
+      gap: var(--spacing-sm);
+    }
+
+    .notes-search-wrap {
+      flex: 1 1 10rem;
+      max-width: none;
+    }
+
+    .notes-search-wrap :global(input) {
+      font-size: max(16px, var(--text-ui-size));
+      padding-right: var(--spacing-md);
+    }
+
+    .notes-search-wrap :global(input:not(:placeholder-shown)) {
+      padding-right: var(--spacing-2xl);
+    }
+
+    .notes-results {
+      flex-basis: 100%;
+      justify-content: space-between;
+    }
+
+    #notes-filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding-inline: calc(var(--spacing-sm) + var(--spacing-xs));
+      min-height: 48px;
+      background: var(--color-sidebar-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-ui-size);
+      border: var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    #notes-filter-toggle[aria-expanded="true"] {
+      border-color: var(--color-link);
+    }
+
+    #notes-filter-toggle:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-ring-offset);
     }
   }
 </style>
@@ -305,13 +411,40 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     const noResults = document.getElementById('notes-no-results');
     const resultCount = document.getElementById('notes-results-count');
     const resetButton = document.getElementById('notes-reset-filters');
+    const clearFilters = document.getElementById('notes-clear');
     const clearBtn = searchInput?.parentElement?.querySelector('.search-clear') as HTMLElement;
 
-    let activeTag = 'all';
-    let activeStage = 'all';
+    const toggle = document.getElementById('notes-filter-toggle');
+    const filterCount = document.getElementById('notes-filter-count');
+    toggle?.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+
+    const params = new URLSearchParams(location.search);
+    const topic = params.get('topic');
+    const stage = params.get('stage');
+    let activeTag = topic && [...tagBtns].some(btn => btn.getAttribute('data-tag') === topic) ? topic : 'all';
+    let activeStage = stage && [...stageBtns].some(btn => btn.getAttribute('data-stage') === stage) ? stage : 'all';
+    searchInput.value = params.get('q') ?? '';
 
     function applyFilters() {
       const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      const count = Number(activeTag !== 'all') + Number(activeStage !== 'all');
+      if (filterCount) filterCount.textContent = count ? `(${count})` : '';
+
+      // Store a single shareable entry so Back returns to these results
+      // without walking through every keystroke. Preserve Astro's history state.
+      const url = new URL(location.href);
+      const choices = {
+        topic: activeTag === 'all' ? '' : activeTag,
+        stage: activeStage === 'all' ? '' : activeStage,
+        q: searchInput.value.trim(),
+      };
+      for (const [key, value] of Object.entries(choices)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
       let visibleCount = 0;
 
       tagBtns.forEach((btn) => {
@@ -350,6 +483,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
       if (noResults) {
         noResults.hidden = visibleCount > 0 || noteCards.length === 0;
       }
+      if (clearFilters) clearFilters.hidden = !count || !visibleCount;
       if (resultCount) resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'note' : 'notes'}`;
     }
 
@@ -381,13 +515,15 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
       });
     }
 
-    resetButton?.addEventListener('click', () => {
+    function resetFilters() {
       activeTag = 'all';
       activeStage = 'all';
       searchInput.value = '';
       applyFilters();
       searchInput.focus();
-    });
+    }
+    resetButton?.addEventListener('click', resetFilters);
+    clearFilters?.addEventListener('click', resetFilters);
     applyFilters();
     grid.dataset.initialized = 'true';
   }

@@ -61,6 +61,14 @@ const hasThemes = themes.length > 0;
         </div>
       </div>
 
+      <label class="appearance-row low-data-setting">
+        <span>
+          Use less data
+          <small id="low-data-description">Use still artwork for videos and effects</small>
+        </span>
+        <input id="low-data-mode" type="checkbox" />
+      </label>
+
       <div class="calendar-grid">
         <button id="default-theme-btn" class="calendar-day default-day" title="Use default theme">
           <span class="day-number">
@@ -122,6 +130,26 @@ const hasThemes = themes.length > 0;
 
 <script>
   import '../scripts/daily-theme-calendar-page-inert';
+  import { deviceRequestsLowData, isLowDataMode, setLowDataMode, subscribeLowDataMode } from '../utils/lowData';
+
+  function syncDataPreference() {
+    const input = document.querySelector<HTMLInputElement>('#low-data-mode');
+    const description = document.getElementById('low-data-description');
+    if (!input || !description) return;
+    input.checked = isLowDataMode();
+    input.disabled = deviceRequestsLowData();
+    description.textContent = input.disabled
+      ? 'On automatically for this connection or device'
+      : 'Use still artwork for videos and effects';
+  }
+  document.addEventListener('change', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.id === 'low-data-mode') {
+      setLowDataMode(event.target.checked);
+    }
+  });
+  subscribeLowDataMode(syncDataPreference);
+  document.addEventListener('astro:page-load', syncDataPreference);
+  syncDataPreference();
 </script>
 
 <script is:inline define:vars={{ currentDate, googleVendedFontNames }}>

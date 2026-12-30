@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useState, type ComponentType } from 'react';
+import { useMediaActivity } from '../hooks/useMediaActivity';
 import type { ShaderBackgroundLayersProps } from '../shaders/lazy/ShaderBackgroundLayers';
 
 interface ShaderBackgroundProps {
@@ -94,7 +95,7 @@ export default function ShaderBackground({
   }, []);
 
   const shouldRenderShader =
-    mounted && currentShader !== 'none' && !isEInkMode && !prefersReducedMotion;
+    useMediaActivity() && mounted && currentShader !== 'none' && !isEInkMode && !prefersReducedMotion;
 
   useEffect(() => {
     if (!shouldRenderShader) {

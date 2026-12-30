@@ -24,6 +24,8 @@ button#daily-theme-toggle {
     color var(--duration-slower) var(--ease-standard),
     background-color var(--duration-slower) var(--ease-standard),
     border-color var(--duration-slower) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard),
     transform var(--duration-slower) var(--ease-standard),
     box-shadow var(--duration-slower) var(--ease-standard);
   box-shadow: var(--shadow-default);
@@ -220,6 +222,26 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
   letter-spacing: 0.05em;
 }
 
+.low-data-setting {
+  min-height: 44px;
+  gap: var(--spacing-sm);
+  font-size: var(--text-ui-size);
+  cursor: pointer;
+}
+
+.low-data-setting small {
+  display: block;
+  font-size: var(--text-caption-size);
+  color: var(--color-muted);
+}
+
+.low-data-setting input {
+  flex: none;
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+  accent-color: var(--color-link);
+}
+
 .appearance-toggle {
   display: flex;
   background: var(--color-sidebar-bg);
@@ -396,6 +418,13 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
     display: none;
   }
 
+  /* Keep the target at least 44px wide, including on the smaller 48px control. */
+  body:has(.site-nav.is-scrolling) button#daily-theme-toggle[aria-expanded="false"]:not(:focus-visible, :active) {
+    opacity: 0.62;
+    box-shadow: none;
+    scale: 0.92;
+  }
+
   button#daily-theme-toggle {
     padding: calc(var(--spacing-sm) + var(--spacing-xs));
     border-radius: 50%;
@@ -468,6 +497,7 @@ button#daily-theme-toggle[aria-pressed="true"] .palette-icon {
   .calendar-day {
     transition: none !important;
     transform: none !important;
+    scale: none !important;
   }
 
   .theme-calendar {

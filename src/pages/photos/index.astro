@@ -18,6 +18,7 @@ const formatPhotoMeta = (photo: Photo) =>
 <MainLayout title="Photos | David Hoang" description={pageDescription} ogImage={heroImage}>
   <PageHeader
     title="Photos"
+    class="photos-header"
     image={heroImage}
     alt="Desert boulders beneath a clouded sky and a faint moon"
     priority={true}
@@ -638,6 +639,48 @@ const formatPhotoMeta = (photo: Photo) =>
 
   .photos-empty p + p {
     margin-top: var(--spacing-sm);
+  }
+
+  /* Match the hero and feed gaps to the main container's safe gutters.
+     A short, wide touch viewport includes an unfolded phone in landscape. */
+  @media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) and (max-height: 767px) {
+    :global(.photos-header),
+    .photos-content {
+      --section-spacing: var(--container-padding);
+    }
+
+    .photo-feed {
+      gap: var(--section-spacing);
+    }
+
+    .photo-feed__item,
+    .photo-feed__item + .photo-feed__item {
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+    }
+
+    /* Leave room for the floating theme control in the caption only. */
+    .photo-feed__caption {
+      padding-inline-end: calc(var(--daily-theme-fab-inline-reserve) + var(--spacing-2xl));
+      flex-wrap: wrap;
+      row-gap: var(--spacing-xs);
+    }
+  }
+
+  @media (max-width: 767px) {
+    :global(.photos-header),
+    .photos-content {
+      --section-spacing: max(var(--spacing-md), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    }
+
+    .photos-content {
+      padding-inline: 0;
+    }
+
+    .photo-feed__caption {
+      padding-inline-end: var(--daily-theme-fab-inline-reserve);
+    }
   }
 
   @media (max-width: 768px) {
