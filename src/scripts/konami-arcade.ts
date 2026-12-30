@@ -12,6 +12,7 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
   const abort = new AbortController();
   const { signal } = abort;
   const recent: string[] = [];
+  let returnFocus: HTMLElement | null = null;
 
   function closeGame() {
     frame.removeAttribute('src');
@@ -21,6 +22,8 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
 
   function openGame() {
     if (dialog.open) return;
+    const active = document.activeElement;
+    returnFocus = active instanceof HTMLElement ? active : null;
     dialog.showModal();
     closeButton.focus();
     status.textContent = 'Loading game…';
@@ -48,7 +51,12 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   }, { signal });
-  dialog.addEventListener('close', closeGame, { signal });
+  dialog.addEventListener('close', () => {
+    const target = returnFocus;
+    returnFocus = null;
+    closeGame();
+    if (target?.isConnected) target.focus({ preventScroll: true });
+  }, { signal });
   window.addEventListener('message', (event) => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow || !dialog.open) return;
     if (event.data === 'super-c-arcade-close') dialog.close();

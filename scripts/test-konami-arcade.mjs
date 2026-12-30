@@ -37,6 +37,10 @@ try {
   await dialog.waitFor({ state: 'attached' });
   assert.equal(await dialog.evaluate((element) => element.open), false);
 
+  const focusLink = page.locator('.site-nav a[href="/writing"]');
+  await focusLink.focus();
+  const openerHref = await focusLink.evaluate((el) => el.getAttribute('href'));
+
   await enterCode();
   assert.equal(await dialog.evaluate((element) => element.open), true);
   assert.equal(await dialog.locator('h2').textContent(), 'Super C');
@@ -55,6 +59,10 @@ try {
 
   await dialog.locator('[data-arcade-close]').click();
   assert.equal(await dialog.evaluate((element) => element.open), false);
+  await page.waitForFunction(
+    (href) => document.activeElement?.getAttribute?.('href') === href,
+    openerHref,
+  );
   await page.waitForFunction(() => {
     const frame = document.querySelector('[data-arcade-frame]');
     return frame && !frame.hasAttribute('src') && frame.contentWindow?.location.href === 'about:blank';
@@ -62,8 +70,14 @@ try {
 
   await enterCode();
   await frame.locator('#game canvas').first().waitFor({ state: 'visible', timeout: 30000 });
+  await focusLink.focus();
+  const escapeOpenerHref = await focusLink.evaluate((el) => el.getAttribute('href'));
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('[data-konami-arcade]')?.open);
+  await page.waitForFunction(
+    (href) => document.activeElement?.getAttribute?.('href') === href,
+    escapeOpenerHref,
+  );
 
   await page.locator('.site-nav a[href="/writing"]').click();
   await page.waitForURL(/\/writing\/?$/);
