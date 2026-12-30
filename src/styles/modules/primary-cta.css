@@ -1,0 +1,123 @@
+/* Primary call to action. See /design-guide#buttons. */
+.primary-cta {
+  --cta-edge-color: var(--color-text);
+  --cta-edge-opacity: 18%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--color-link);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  line-height: normal;
+  letter-spacing: normal;
+  text-decoration: none;
+  font-size: var(--prose-size);
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    transform var(--duration-normal) var(--ease-emphasized),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    background var(--duration-normal) var(--ease-standard);
+  /* slop-ok: slop-hard-offset-shadow — the newsletter pill has a crisp lower edge that compresses on press. */
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--cta-edge-color) var(--cta-edge-opacity), transparent);
+}
+
+/* Override the global visited and focus styles without changing the pill. */
+a.primary-cta:any-link {
+  color: var(--color-bg);
+  border-radius: var(--radius-full);
+}
+
+a.primary-cta::before,
+a.primary-cta::after {
+  content: none;
+}
+
+.primary-cta__icon {
+  flex-shrink: 0;
+  display: flex;
+  transition: transform var(--duration-slower) var(--ease-emphasized);
+}
+
+@media (hover: hover) {
+  .primary-cta:hover:not(:disabled, :active) {
+    background: var(--color-link-hover);
+    box-shadow: 0 5px 10px color-mix(in srgb, var(--color-text) 16%, transparent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .primary-cta:hover:not(:disabled, :active) {
+    transform: translateY(-1px);
+  }
+
+  .primary-cta:hover:not(:disabled, :active) .primary-cta__icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+[data-theme='dark'] .primary-cta {
+  --cta-edge-color: var(--color-bg);
+  --cta-edge-opacity: 25%;
+}
+
+.primary-cta:active:not(:disabled) {
+  /* slop-ok: slop-hard-offset-shadow — compress the newsletter pill edge to half its height on press. */
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-text) 15%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary-cta:active:not(:disabled) .primary-cta__icon {
+    transform: translate(1px, -1px);
+  }
+}
+
+.primary-cta:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.primary-cta.is-loading {
+  position: relative;
+  color: transparent;
+}
+
+.primary-cta.is-loading .primary-cta__icon {
+  opacity: 0;
+}
+
+.primary-cta.is-loading::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 2px solid var(--color-bg);
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary-cta.is-loading::after {
+    animation: primary-cta-spin var(--duration-slowest) linear infinite;
+  }
+}
+
+@keyframes primary-cta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.primary-cta:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

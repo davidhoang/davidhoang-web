@@ -134,6 +134,21 @@ The canonical site structure. Themes cannot override anything in this section.
 
 ### Navigation
 
+#### Primary navigation
+
+Keep the same four primary links in this order on desktop and in the mobile menu.
+
+| Label | Destination |
+| --- | --- |
+| About | `/about` |
+| Writing | `/writing` |
+| Featured | `/featured` |
+| Subscribe | `/subscribe` |
+
+Use `navItems` in [navigation.ts](src/data/navigation.ts) for both lists. DH links home separately. Keep the bar free of Search, RSS, shortcut hints, and additional destinations. Search remains available through ⌘K or Ctrl+K and the 404 page. Use the secondary mobile menu and [footer](docs/footer-navigation.md) for other links. Daily themes and new pages must preserve this order.
+
+#### Navigation layout
+
 The nav is a fixed floating-pill defined in `src/components/Navigation.astro`. Theme JSON cannot vary nav style, height, or padding — the generator strips any `navigation` field from theme output (`scripts/generate-daily-theme.mjs`).
 
 | Viewport | Max / width | `.site-nav` padding |
@@ -171,6 +186,12 @@ All `padding`, `margin`, and `gap` declarations must come from one of two token 
 | `--container-padding` | clamp(1rem, 3vw, 2rem) | (fluid) | Container outer padding |
 
 **Picking the right tier:** if a theme should be able to tune the value (e.g., dramatic vs dense layouts), use the theme-variable tokens. If it's purely local (a button's internal gap, a metadata row), use `--spacing-*`. When in doubt, `--spacing-*` is the safer default — it doesn't drift across themes.
+
+### Primary call to action
+
+Use `.primary-cta` for the single action a section emphasizes. The homepage newsletter signup is the reference. The pill has a semibold, prose-sized label, an optional trailing icon and a solid 4px shadow. This crisp lower edge is specific to the primary CTA. Use the theme link color for the fill and the page background for the label. Keep the keyboard focus ring visible and the target at least 44px tall. Hover and press never change its dimensions. Respect reduced motion.
+
+See [button examples](src/design-guide.md#primary-call-to-action) and [the live pattern](/design-guide#buttons). The shared styles live in `src/styles/modules/primary-cta.css`.
 
 ### Hover state hygiene
 

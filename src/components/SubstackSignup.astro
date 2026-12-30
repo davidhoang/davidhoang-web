@@ -1,4 +1,6 @@
 ---
+import SendIcon from './SendIcon.astro';
+
 interface Props {
   title?: string;
   description?: string;
@@ -69,18 +71,9 @@ const showHeader = showTitle || Boolean(description?.trim());
       </div>
 
       <div class="form-actions">
-        <button type="submit" class="subscribe-button">
+        <button type="submit" class="primary-cta subscribe-button">
           <span class="subscribe-button-label">Subscribe</span>
-          <span class="subscribe-button-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </span>
+          <span class="primary-cta__icon"><SendIcon /></span>
         </button>
       </div>
     </div>
@@ -194,21 +187,14 @@ const showHeader = showTitle || Boolean(description?.trim());
     letter-spacing: -0.02em;
     background: transparent;
     color: var(--color-text);
-    transition: transform var(--duration-slower) var(--ease-emphasized);
     box-sizing: border-box;
   }
 
-  .email-input-shell:focus-within .email-input {
-    transform: translateY(-2px);
-  }
-
-  .email-input:focus {
-    outline: none;
-  }
-
-  .email-input:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+  /* The underline carries focus. Keep the system ring in high contrast modes. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    .email-input:focus-visible {
+      outline: none;
+    }
   }
 
   .email-input::placeholder {
@@ -218,8 +204,8 @@ const showHeader = showTitle || Boolean(description?.trim());
   }
 
   .email-input-rail {
-    height: 4px;
-    border-radius: 999px;
+    height: calc(var(--focus-ring-width) + 1px);
+    border-radius: var(--radius-full);
     margin-top: var(--spacing-xs);
     background: color-mix(in srgb, var(--color-border) 85%, transparent);
     position: relative;
@@ -241,111 +227,16 @@ const showHeader = showTitle || Boolean(description?.trim());
       background-color var(--duration-slow) var(--ease-standard);
   }
 
+  @media (hover: hover) {
+    .email-input-shell:hover:not(:focus-within) .email-input-rail::after {
+      transform: scaleX(0.3);
+    }
+  }
+
   .email-input-shell:focus-within .email-input-rail::after {
     transform: scaleX(1);
-    opacity: 1;
-    background: var(--color-link-hover);
-  }
-
-  .subscribe-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md) var(--spacing-xl);
-    background: var(--color-link);
-    color: var(--color-bg);
-    border: none;
-    border-radius: 999px;
-    font-size: var(--prose-size);
-    font-weight: 600;
-    font-family: var(--font-primary);
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      transform var(--duration-normal) var(--ease-emphasized),
-      box-shadow var(--duration-normal) var(--ease-standard),
-      background var(--duration-normal) var(--ease-standard);
-    flex-shrink: 0;
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 14%, transparent);
-  }
-
-  .subscribe-button-icon {
-    display: flex;
-    transition: transform var(--duration-slower) var(--ease-emphasized);
-  }
-
-  @media (hover: hover) {
-    .subscribe-button:hover {
-      background: var(--color-link-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--color-text) 28%, transparent);
-    }
-  }
-
-  @media (hover: hover) {
-    .subscribe-button:hover .subscribe-button-icon {
-      transform: translate(2px, -2px);
-    }
-  }
-
-  [data-theme='dark'] .subscribe-button {
-    box-shadow: 0 1px 2px color-mix(in srgb, black 40%, transparent);
-  }
-
-  @media (hover: hover) {
-    [data-theme='dark'] .subscribe-button:hover {
-      box-shadow: 0 8px 20px -6px color-mix(in srgb, black 55%, transparent);
-    }
-  }
-
-  .subscribe-button:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 14%, transparent);
-  }
-
-  .subscribe-button:active .subscribe-button-icon {
-    transform: translate(1px, -1px);
-  }
-
-  .subscribe-button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .subscribe-button.is-loading {
-    position: relative;
-    color: transparent;
-  }
-
-  .subscribe-button.is-loading .subscribe-button-icon {
-    opacity: 0;
-  }
-
-  .subscribe-button.is-loading::after {
-    content: '';
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    border: 2px solid var(--color-bg);
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: btn-spin var(--duration-slowest) linear infinite;
-  }
-
-  @keyframes btn-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .subscribe-button:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+    opacity: 0.85;
+    background: var(--focus-ring-color);
   }
 
   .substack-signup.compact {
@@ -384,8 +275,8 @@ const showHeader = showTitle || Boolean(description?.trim());
     width: 100%;
   }
 
-  @media (hover: hover) {
-    .substack-signup.compact .subscribe-button:hover {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .substack-signup.compact .subscribe-button:hover:not(:disabled, :active) {
       transform: translateY(-1px);
       box-shadow: var(--card-shadow);
     }
@@ -414,28 +305,10 @@ const showHeader = showTitle || Boolean(description?.trim());
 
     .subscribe-button {
       width: 100%;
-      justify-content: center;
     }
 
     .email-input {
       font-size: clamp(1.5rem, 6.5vw, 2.25rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .email-input,
-    .subscribe-button,
-    .subscribe-button-icon {
-      transition: none;
-    }
-
-    .subscribe-button:hover,
-    .subscribe-button:hover .subscribe-button-icon {
-      transform: none;
-    }
-
-    .email-input-shell:focus-within .email-input {
-      transform: none;
     }
   }
 </style>
