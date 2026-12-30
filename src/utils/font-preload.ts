@@ -86,7 +86,6 @@ export function homeIndexHeroBodyPreloadPath(
   typography?: { headingWeight?: unknown; bodyWeight?: unknown } | null,
 ): string | undefined {
   if (!bodyFontName || latinPaths.length === 0) return undefined;
-  const weights = [HOME_HERO_TITLE_WEIGHT, 700, 600, 500, 400];
   const uniquePaths = [...new Set(latinPaths)];
   if (uniquePaths.length === 1) return uniquePaths[0];
   void typography;
