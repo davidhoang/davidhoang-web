@@ -15,8 +15,16 @@
   background-color: color-mix(in srgb, var(--color-highlighter) 64%, transparent);
 }
 
+::highlight(stylus-text-selected) {
+  background-color: color-mix(in srgb, var(--color-highlighter) 72%, transparent);
+}
+
 :root[data-theme='dark'] ::highlight(stylus-text-marks) {
   background-color: color-mix(in srgb, var(--color-highlighter) 32%, transparent);
+}
+
+:root[data-theme='dark'] ::highlight(stylus-text-selected) {
+  background-color: color-mix(in srgb, var(--color-highlighter) 52%, transparent);
 }
 
 :root[data-e-ink='true'] ::highlight(stylus-text-marks) {
@@ -25,6 +33,10 @@
 
 :root[data-e-ink='true'] ::highlight(stylus-text-preview) {
   background-color: color-mix(in srgb, var(--color-text) 24%, transparent);
+}
+
+:root[data-e-ink='true'] ::highlight(stylus-text-selected) {
+  background-color: color-mix(in srgb, var(--color-text) 32%, transparent);
 }
 
 .stylus-kit {
@@ -105,7 +117,137 @@
   background: var(--color-border);
 }
 
+.stylus-highlight-editor {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-daily-theme-ui) - 1);
+  pointer-events: none;
+  font-family: var(--font-primary);
+  font-size: var(--text-caption-size);
+  color: var(--color-text);
+}
+
+.stylus-highlight-editor[hidden] {
+  display: none;
+}
+
+.stylus-highlight-editor__menu {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  max-width: calc(100vw - var(--spacing-xl));
+  padding: var(--spacing-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-sidebar-bg);
+  box-shadow: var(--shadow-hover);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.stylus-highlight-editor__menu.is-note-open {
+  width: min(20rem, calc(100vw - var(--spacing-xl)));
+}
+
+.stylus-highlight-editor__menu button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--spacing-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stylus-highlight-editor__menu button:hover {
+  background: var(--color-card-bg);
+}
+
+.stylus-highlight-editor__menu button:focus-visible,
+.stylus-highlight-editor__handle:focus-visible,
+.stylus-highlight-editor__note textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.stylus-highlight-editor__note {
+  flex: 1 0 100%;
+  display: grid;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-sm);
+  white-space: normal;
+}
+
+.stylus-highlight-editor__note[hidden] {
+  display: none;
+}
+
+.stylus-highlight-editor__note label {
+  color: var(--color-muted);
+}
+
+.stylus-highlight-editor__note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.stylus-highlight-editor__note button {
+  justify-self: end;
+}
+
+.stylus-highlight-editor__handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, calc(-1 * var(--spacing-sm)));
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.stylus-highlight-editor__handle::before,
+.stylus-highlight-editor__handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-link);
+}
+
+.stylus-highlight-editor__handle::before {
+  top: var(--spacing-xs);
+  width: var(--focus-ring-width);
+  height: var(--spacing-lg);
+}
+
+.stylus-highlight-editor__handle::after {
+  top: calc(var(--spacing-xs) + var(--spacing-lg));
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+  border-radius: var(--radius-full);
+}
+
 body.mobile-menu-open .stylus-kit {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.mobile-menu-open .stylus-highlight-editor {
   visibility: hidden;
   pointer-events: none;
 }
@@ -124,6 +266,7 @@ body.mobile-menu-open .stylus-kit {
 
 @media print {
   .stylus-kit,
+  .stylus-highlight-editor,
   .stylus-ink-layer {
     display: none !important;
   }

@@ -52,3 +52,18 @@ const highlightToolLabel = accessibleNameWithVisibleLabel(
   </button>
   <span class="sr-only" role="status" data-stylus-status></span>
 </div>
+<div class="stylus-highlight-editor" data-stylus-highlight-editor hidden>
+  <span id="stylus-highlight-adjust-help" class="sr-only">Drag a handle with your pencil or use the left and right arrow keys to adjust it.</span>
+  <div class="stylus-highlight-editor__menu" data-stylus-highlight-menu role="group" aria-label="Selected highlight">
+    <button type="button" data-stylus-note aria-expanded="false" aria-controls="stylus-highlight-note-panel">Note</button>
+    <button type="button" data-stylus-delete aria-label="Delete selected highlight">Delete</button>
+    <button type="button" data-stylus-done aria-label="Finish editing highlight">Done</button>
+    <div class="stylus-highlight-editor__note" data-stylus-note-panel id="stylus-highlight-note-panel" hidden>
+      <label for="stylus-highlight-note-input">Note for this passage</label>
+      <textarea id="stylus-highlight-note-input" data-stylus-note-input rows="3" maxlength="2000"></textarea>
+      <button type="button" data-stylus-save-note>Save note</button>
+    </div>
+  </div>
+  <button type="button" class="stylus-highlight-editor__handle stylus-highlight-editor__handle--start" data-stylus-handle="start" aria-label="Adjust highlight start" aria-describedby="stylus-highlight-adjust-help" title="Drag to adjust highlight start"></button>
+  <button type="button" class="stylus-highlight-editor__handle stylus-highlight-editor__handle--end" data-stylus-handle="end" aria-label="Adjust highlight end" aria-describedby="stylus-highlight-adjust-help" title="Drag to adjust highlight end"></button>
+</div>

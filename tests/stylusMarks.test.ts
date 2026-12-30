@@ -48,7 +48,7 @@ describe('stylus marks', () => {
     const storage = memoryStorage();
     const text: StylusTextHighlight = {
       tool: 'highlight',
-      text: { path: [1, 2], start: 8, end: 21, quote: 'selected text', prefix: 'before ', suffix: ' after' },
+      text: { path: [1, 2], start: 8, end: 21, quote: 'selected text', prefix: 'before ', suffix: ' after', note: 'Remember this.' },
     };
     const ink = { tool: 'highlight' as const, points: [{ x: 10, y: 20, pressure: 0.5 }] };
     expect(saveStylusMarks(storage, '/writing/example', [ink, text])).toBe(true);
