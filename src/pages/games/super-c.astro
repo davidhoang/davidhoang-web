@@ -32,6 +32,27 @@ export const prerender = true;
         if (event.key === 'Escape') parent.postMessage('super-c-arcade-close', location.origin);
       }, { capture: true });
     </script>
+    <script is:inline>
+      (function installSuperCWakeLockGuard() {
+        var wakeLock = navigator.wakeLock;
+        if (!wakeLock || !wakeLock.request) return;
+        var request = wakeLock.request.bind(wakeLock);
+        wakeLock.request = function (type) {
+          return request(type).catch(function () {
+            return {
+              released: false,
+              release: function () {
+                this.released = true;
+                return Promise.resolve();
+              },
+              addEventListener: function () {},
+              removeEventListener: function () {},
+            };
+          });
+        };
+      })();
+    </script>
+    <script src="../../scripts/super-c-screen-wake-lock.ts"></script>
     <script is:inline src="/vendor/emulatorjs/loader.js"></script>
   </body>
 </html>
