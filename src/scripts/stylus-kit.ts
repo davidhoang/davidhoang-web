@@ -30,6 +30,7 @@ interface TextGesture {
   path: number[];
   anchor: number;
   focus: number;
+  link: HTMLAnchorElement | null;
 }
 
 function supportsTextHighlights(): boolean {
@@ -174,7 +175,7 @@ class StylusKitController {
   private activeTextRange: Range | null = null;
   private frame = 0;
   private seen = false;
-  private suppressPenClickUntil = 0;
+  private suppressedPenClick: { link: HTMLAnchorElement; until: number } | null = null;
 
   constructor(kit: HTMLElement) {
     this.kit = kit;
@@ -266,20 +267,21 @@ class StylusKitController {
   };
 
   private onClick = (event: MouseEvent): void => {
-    if (performance.now() > this.suppressPenClickUntil || !(event.target instanceof Element)) return;
-    const main = document.getElementById('main-content');
-    if (!main?.contains(event.target) || !event.target.closest('a')) return;
+    const suppression = this.suppressedPenClick;
+    if (!suppression || performance.now() > suppression.until || !(event.target instanceof Element)) return;
+    if (event.target.closest('a') !== suppression.link) return;
     const pointerType = (event as PointerEvent).pointerType;
-    if (pointerType && pointerType !== 'pen') return;
+    if (pointerType ? pointerType !== 'pen' : event.detail === 0) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    this.suppressPenClickUntil = 0;
+    this.suppressedPenClick = null;
   };
 
   private onPointerDown = (event: PointerEvent): void => {
     if (event.pointerType !== 'pen') return;
     this.onPointerSeen(event);
     if (!this.tool || this.pointerId !== null) return;
+    this.suppressedPenClick = null;
     const target = event.target;
     const main = document.getElementById('main-content');
     if (!(target instanceof Element) || !main?.contains(target)) return;
@@ -292,9 +294,8 @@ class StylusKitController {
       if (anchor === null || !isTextAtPoint(root, anchor, event.clientX, event.clientY)) return;
       event.preventDefault();
       event.stopPropagation();
-      this.suppressPenClickUntil = performance.now() + 500;
       this.pointerId = event.pointerId;
-      this.activeText = { root, path: elementPath(main, root), anchor, focus: anchor };
+      this.activeText = { root, path: elementPath(main, root), anchor, focus: anchor, link: target.closest('a') };
       return;
     }
     if (target.closest(INTERACTIVE_TARGETS)) return;
@@ -340,6 +341,8 @@ class StylusKitController {
       event.preventDefault();
       event.stopPropagation();
       if (event.type === 'pointerup') {
+        const { link } = this.activeText;
+        if (link) this.suppressedPenClick = { link, until: performance.now() + 500 };
         this.updateTextGesture(event);
         this.finishTextGesture();
       } else {
