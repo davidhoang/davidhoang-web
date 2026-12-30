@@ -197,25 +197,28 @@ try {
   assert.equal((await highlightState()).text, '');
 
   await page.locator('[data-stylus-tool="highlight"]').click();
-  const linkSelection = await page.evaluate((key) => {
-    const link = document.querySelector('.writing-post__prose p a');
+  const articleLink = page.locator('.writing-post__prose p a').first();
+  await articleLink.evaluate((link) => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const linkPoint = await articleLink.evaluate((link) => {
+    link.href = '#stylus-test-link';
     const range = document.createRange();
     range.setStart(link.firstChild, 1);
     range.setEnd(link.firstChild, 2);
     const rect = range.getBoundingClientRect();
-    const x = rect.left + 1;
-    const y = rect.top + rect.height / 2;
-    for (const type of ['pointerdown', 'pointerup']) {
-      link.dispatchEvent(new PointerEvent(type, {
-        bubbles: true, cancelable: true, pointerType: 'pen', pointerId: 12, clientX: x, clientY: y,
-      }));
-    }
-    const click = new PointerEvent('click', { bubbles: true, cancelable: true, pointerType: 'pen' });
-    link.dispatchEvent(click);
-    return { quote: JSON.parse(localStorage.getItem(key))[0].text.quote, clickPrevented: click.defaultPrevented };
-  }, articleKey);
-  assert.match(linkSelection.quote, /The/);
-  assert.equal(linkSelection.clickPrevented, true, 'highlighting link text must not open the link');
+    return { x: rect.left + 1, y: rect.top + rect.height / 2 };
+  });
+  const pen = await context.newCDPSession(page);
+  const penEvent = { ...linkPoint, button: 'left', clickCount: 1, pointerType: 'pen' };
+  await pen.send('Input.dispatchMouseEvent', { ...penEvent, type: 'mousePressed', buttons: 1 });
+  await page.waitForTimeout(600);
+  await pen.send('Input.dispatchMouseEvent', { ...penEvent, type: 'mouseReleased', buttons: 0 });
+  await pen.detach();
+  const linkQuote = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) || '[]')[0]?.text.quote, articleKey);
+  assert.match(linkQuote, /The/);
+  assert.equal(new URL(page.url()).hash, '', 'holding the pencil on link text must not open the link');
+  await articleLink.press('Enter');
+  await page.waitForURL(/#stylus-test-link$/);
+  await page.evaluate(() => history.replaceState(history.state, '', location.pathname));
   await page.locator('[data-stylus-clear]').click();
 
   await page.evaluate(() => {

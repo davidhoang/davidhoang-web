@@ -18,6 +18,7 @@ const formatPhotoMeta = (photo: Photo) =>
 <MainLayout title="Photos | David Hoang" description={pageDescription} ogImage={heroImage}>
   <PageHeader
     title="Photos"
+    class="photos-header"
     image={heroImage}
     alt="Desert boulders beneath a clouded sky and a faint moon"
     priority={true}
@@ -130,6 +131,7 @@ const formatPhotoMeta = (photo: Photo) =>
     let trigger: HTMLButtonElement | null = null;
     let activeAnimations: Animation[] = [];
     let transitionId = 0;
+    let upgradeId = 0;
     let closing = false;
     let viewerLockedBackground = false;
 
@@ -173,6 +175,21 @@ const formatPhotoMeta = (photo: Photo) =>
       const offset = sourceImage.style.getPropertyValue('--photo-parallax-y') || '0%';
       const scale = getComputedStyle(sourceImage).getPropertyValue('--photo-parallax-scale').trim() || '1';
       return `translate3d(0, ${offset}, 0) scale(${scale})`;
+    }
+
+    function upgradeViewerResolution(previewUrl: string, fullUrl: string) {
+      if (!fullUrl || fullUrl === previewUrl) return;
+      const visible = image.currentSrc || image.src;
+      if (visible === fullUrl) return;
+      const id = ++upgradeId;
+      const loader = new Image();
+      loader.src = fullUrl;
+      void loader.decode().then(() => {
+        if (id !== upgradeId || !viewer.open) return;
+        const current = image.currentSrc || image.src;
+        if (current !== previewUrl || current === fullUrl) return;
+        image.src = fullUrl;
+      }).catch(() => {});
     }
 
     function prepareTransition(source: HTMLButtonElement, target: DOMRect, src: string, captionOpacity: string) {
@@ -341,9 +358,9 @@ const formatPhotoMeta = (photo: Photo) =>
         const sourceRect = button.getBoundingClientRect();
         const sourceCaption = button.closest('figure')?.querySelector<HTMLElement>('.photo-feed__caption');
         const captionOpacity = sourceCaption ? getComputedStyle(sourceCaption).opacity : '0';
-        const preview = sourceImage.currentSrc;
+        const preview = sourceImage.currentSrc || sourceImage.src;
         const fullImage = button.dataset.photoSrc || '';
-        image.src = preview || fullImage;
+        image.src = preview;
         image.alt = button.dataset.photoAlt || '';
         caption.textContent = button.dataset.photoCaption || '';
         meta.textContent = button.dataset.photoMeta || '';
@@ -353,16 +370,9 @@ const formatPhotoMeta = (photo: Photo) =>
         dialog.showModal();
         lockPageBehindViewer();
         closeButton.focus();
-        if (fullImage && fullImage !== preview) {
-          const highResolutionImage = new window.Image();
-          highResolutionImage.src = fullImage;
-          void highResolutionImage.decode().then(() => {
-            if (dialog.open && trigger === button) image.src = fullImage;
-          }).catch(() => {});
-        }
         if (animate) {
           const target = photoRect(sourceImage);
-          const moving = prepareTransition(button, target, preview || fullImage, captionOpacity);
+          const moving = prepareTransition(button, target, preview, captionOpacity);
           if (moving) {
             const background = getComputedStyle(viewer).backgroundColor;
             const finished = await runTransition(
@@ -376,10 +386,16 @@ const formatPhotoMeta = (photo: Photo) =>
               background,
               true,
             );
-            if (finished && !closing) clearTransition();
+            if (finished && !closing) {
+              clearTransition();
+              if (trigger === button) upgradeViewerResolution(preview, fullImage);
+            }
           } else {
             clearTransition();
+            upgradeViewerResolution(preview, fullImage);
           }
+        } else {
+          upgradeViewerResolution(preview, fullImage);
         }
       });
     });
@@ -396,6 +412,7 @@ const formatPhotoMeta = (photo: Photo) =>
     document.addEventListener('focusin', keepPhotoViewerFocus);
     dialog.addEventListener('close', () => {
       transitionId++;
+      upgradeId++;
       clearTransition();
       image.removeAttribute('src');
       unlockPageBehindViewer();
@@ -710,6 +727,48 @@ const formatPhotoMeta = (photo: Photo) =>
 
   .photos-empty p + p {
     margin-top: var(--spacing-sm);
+  }
+
+  /* Match the hero and feed gaps to the main container's safe gutters.
+     A short, wide touch viewport includes an unfolded phone in landscape. */
+  @media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) and (max-height: 767px) {
+    :global(.photos-header),
+    .photos-content {
+      --section-spacing: var(--container-padding);
+    }
+
+    .photo-feed {
+      gap: var(--section-spacing);
+    }
+
+    .photo-feed__item,
+    .photo-feed__item + .photo-feed__item {
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+    }
+
+    /* Leave room for the floating theme control in the caption only. */
+    .photo-feed__caption {
+      padding-inline-end: calc(var(--daily-theme-fab-inline-reserve) + var(--spacing-2xl));
+      flex-wrap: wrap;
+      row-gap: var(--spacing-xs);
+    }
+  }
+
+  @media (max-width: 767px) {
+    :global(.photos-header),
+    .photos-content {
+      --section-spacing: max(var(--spacing-md), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    }
+
+    .photos-content {
+      padding-inline: 0;
+    }
+
+    .photo-feed__caption {
+      padding-inline-end: var(--daily-theme-fab-inline-reserve);
+    }
   }
 
   @media (max-width: 768px) {

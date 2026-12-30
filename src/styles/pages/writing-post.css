@@ -207,12 +207,18 @@
   font-style: normal;
 }
 
-.writing-post .back-to-top {
+.writing-post__progress,
+.writing-post__contents {
+  display: none;
+}
+
+.writing-editorial .back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 40px;
-  height: 40px;
+  bottom: calc(var(--daily-theme-fab-block-reserve) + var(--spacing-sm));
+  right: var(--spacing-lg);
+  width: 44px;
+  height: 44px;
+  touch-action: manipulation;
   border-radius: 50%;
   border: 1px solid var(--color-border);
   background: var(--color-bg);
@@ -231,24 +237,29 @@
   z-index: 100;
 }
 
-.writing-post .back-to-top.visible {
+.writing-editorial .back-to-top.visible {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
-.writing-post .back-to-top:hover {
+.writing-editorial .back-to-top:hover {
   background-color: var(--color-text);
   color: var(--color-bg);
   border-color: var(--color-text);
 }
 
-.writing-post .back-to-top:focus-visible {
+.writing-editorial .back-to-top:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
 @media (max-width: 767px) {
+  .writing-editorial .back-to-top {
+    right: max(var(--spacing-md), env(safe-area-inset-right, 0px));
+    bottom: var(--daily-theme-fab-block-reserve);
+  }
+
   /* PCD-370: one reserve on header + grid (covers prose, share, tags, comments) without nesting */
   .writing-post :is(.writing-post__header, .writing-post__grid) {
     padding-inline-end: var(--daily-theme-fab-inline-reserve);
@@ -260,6 +271,50 @@
 }
 
 @media (max-width: 1024px) {
+  .writing-post__contents {
+    display: block;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: var(--border-default);
+    font-size: var(--text-ui-size);
+  }
+
+  .writing-post__contents summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 44px;
+    padding-block: calc(var(--spacing-sm) + var(--spacing-xs));
+  }
+
+  .writing-post__contents a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--spacing-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .writing-post__contents a[data-depth="3"] {
+    padding-inline-start: var(--spacing-md);
+  }
+
+  .writing-post__progress {
+    display: block;
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) 0 auto;
+    width: 100%;
+    height: 2px;
+    z-index: calc(var(--z-nav) - 2);
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--color-link);
+    pointer-events: none;
+  }
+
+  .writing-post__progress::-webkit-progress-bar { background: transparent; }
+  .writing-post__progress::-webkit-progress-value { background: currentColor; }
+  .writing-post__progress::-moz-progress-bar { background: currentColor; }
+
   .writing-post__grid,
   .writing-post[data-has-toc] .writing-post__grid {
     grid-template-columns: 1fr;
@@ -282,15 +337,14 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .writing-post .back-to-top {
-    transition: none;
+@media (max-width: 639px) {
+  .writing-post__progress {
+    top: calc(56px + env(safe-area-inset-top, 0px));
   }
 }
 
-
-[data-theme='dark'] .writing-post .back-to-top:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  border-color: var(--color-text);
+@media (prefers-reduced-motion: reduce) {
+  .writing-editorial .back-to-top {
+    transition: none;
+  }
 }

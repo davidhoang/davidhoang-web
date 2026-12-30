@@ -1,6 +1,362 @@
 {
   "themes": [
     {
+      "name": "Fired & Faded",
+      "description": "An evening journal steeped in the warmth of hand-painted ceramics — mineral blues, sunbaked terracotta, and tin-glaze white arranged with the unhurried confidence of a courtyard at golden hour.",
+      "colors": {
+        "colorScheme": "split-complementary",
+        "contrastMode": "standard",
+        "light": {
+          "--color-text": "#2C1F14",
+          "--color-bg": "#FAF4EC",
+          "--color-link": "#7B3B2A",
+          "--color-link-hover": "#A34D38",
+          "--color-border": "#D9C9B2",
+          "--color-muted": "#716456",
+          "--color-sidebar-bg": "#F3EAD8",
+          "--color-nav-bg": "#FAF4EC",
+          "--color-nav-text": "#2C1F14",
+          "--color-card-bg": "#F5EDE0"
+        },
+        "dark": {
+          "--color-text": "#EDE4D4",
+          "--color-bg": "#1C1410",
+          "--color-link": "#C47A5C",
+          "--color-link-hover": "#D9977A",
+          "--color-border": "#3A2D22",
+          "--color-muted": "#948678",
+          "--color-sidebar-bg": "#231A13",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#EDE4D4",
+          "--color-card-bg": "#261D16"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "Newsreader",
+          "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "Karla",
+          "url": "https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700;800&display=swap",
+          "category": "sans-serif",
+          "stack": "'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        }
+      },
+      "typography": {
+        "headingWeight": "700",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.75",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.414",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "elevated",
+        "shadow": "0 8px 32px rgba(0,0,0,0.12)",
+        "borderWidth": "0px",
+        "padding": "1.5rem"
+      },
+      "layout": {
+        "borderRadius": "6px",
+        "containerMaxWidth": "1140px",
+        "sectionSpacing": "4rem",
+        "contentPadding": "1.75rem",
+        "gridStyle": "magazine"
+      },
+      "hero": {
+        "layout": "stacked-fan"
+      },
+      "links": {
+        "style": "animated-underline"
+      },
+      "background": {
+        "texture": "grain"
+      },
+      "images": {
+        "style": "muted",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "6px"
+      },
+      "footer": {
+        "style": "editorial"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#FAF4EC",
+          "#D9C9B2"
+        ]
+      },
+      "font": {
+        "name": "Newsreader",
+        "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'Newsreader', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "journal",
+        "name": "Editorial Journal",
+        "dominantPrimitive": "type"
+      },
+      "date": "2026-12-30",
+      "showcase": {
+        "root": "card",
+        "elements": {
+          "card": {
+            "type": "ThemeCard",
+            "props": {
+              "title": "Fired & Faded",
+              "subtitle": "December 30, 2026"
+            },
+            "children": [
+              "s-outer"
+            ]
+          },
+          "s-outer": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "md",
+              "align": "stretch"
+            },
+            "children": [
+              "manifesto",
+              "palette",
+              "s-badges",
+              "s-mid",
+              "div1",
+              "s-bottom",
+              "apply-btn"
+            ]
+          },
+          "manifesto": {
+            "type": "ThemeManifesto",
+            "props": {
+              "text": "Mineral blue. Sunbaked terracotta. The kind of stillness that settles over a courtyard when the kiln has cooled and the light goes amber.",
+              "emphasis": "quiet"
+            }
+          },
+          "palette": {
+            "type": "ColorPalette",
+            "props": {
+              "colors": [
+                {
+                  "hex": "#FAF4EC",
+                  "label": "Parchment"
+                },
+                {
+                  "hex": "#F5EDE0",
+                  "label": "Card"
+                },
+                {
+                  "hex": "#7B3B2A",
+                  "label": "Terracotta"
+                },
+                {
+                  "hex": "#A34D38",
+                  "label": "Ember"
+                },
+                {
+                  "hex": "#D9C9B2",
+                  "label": "Bisque"
+                },
+                {
+                  "hex": "#2C1F14",
+                  "label": "Inkwell"
+                }
+              ]
+            }
+          },
+          "s-badges": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          "b1": {
+            "type": "Badge",
+            "props": {
+              "text": "serif headline",
+              "variant": "outlined"
+            }
+          },
+          "b2": {
+            "type": "Badge",
+            "props": {
+              "text": "elevated cards",
+              "variant": "filled"
+            }
+          },
+          "b3": {
+            "type": "Badge",
+            "props": {
+              "text": "magazine grid",
+              "variant": "outlined"
+            }
+          },
+          "b4": {
+            "type": "Badge",
+            "props": {
+              "text": "split-complementary",
+              "variant": "outlined"
+            }
+          },
+          "s-mid": {
+            "type": "Stack",
+            "props": {
+              "direction": "horizontal",
+              "gap": "md",
+              "align": "start"
+            },
+            "children": [
+              "s-left",
+              "s-right"
+            ]
+          },
+          "s-left": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "heading-sample",
+              "body-sample",
+              "caption-sample"
+            ]
+          },
+          "heading-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Evening in Earthenware",
+              "variant": "heading",
+              "weight": "400"
+            }
+          },
+          "body-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Karla carries the footnotes — unpretentious, airy, made for the margins of an unhurried page.",
+              "variant": "body"
+            }
+          },
+          "caption-sample": {
+            "type": "TypeSample",
+            "props": {
+              "text": "Tin-glaze white · animated underline · grain texture",
+              "variant": "caption"
+            }
+          },
+          "s-right": {
+            "type": "Stack",
+            "props": {
+              "direction": "vertical",
+              "gap": "sm",
+              "align": "stretch"
+            },
+            "children": [
+              "hero-prev",
+              "meta"
+            ]
+          },
+          "hero-prev": {
+            "type": "HeroLayoutPreview",
+            "props": {
+              "layout": "stacked-fan",
+              "label": "Stacked Fan Hero"
+            }
+          },
+          "meta": {
+            "type": "ThemeMeta",
+            "props": {
+              "items": [
+                {
+                  "label": "Hero",
+                  "value": "stacked-fan"
+                },
+                {
+                  "label": "Grid",
+                  "value": "magazine"
+                },
+                {
+                  "label": "Link",
+                  "value": "animated-underline"
+                },
+                {
+                  "label": "Texture",
+                  "value": "grain"
+                },
+                {
+                  "label": "Images",
+                  "value": "muted / hover colorize"
+                },
+                {
+                  "label": "Footer",
+                  "value": "editorial"
+                }
+              ]
+            }
+          },
+          "div1": {
+            "type": "Divider",
+            "props": {
+              "style": "dashed"
+            }
+          },
+          "s-bottom": {
+            "type": "TokenGrid",
+            "props": {
+              "tokens": [
+                {
+                  "name": "--color-text",
+                  "value": "#2C1F14"
+                },
+                {
+                  "name": "--color-bg",
+                  "value": "#FAF4EC"
+                },
+                {
+                  "name": "--color-link",
+                  "value": "#7B3B2A"
+                },
+                {
+                  "name": "--color-border",
+                  "value": "#D9C9B2"
+                },
+                {
+                  "name": "--border-radius",
+                  "value": "6px"
+                }
+              ]
+            }
+          },
+          "apply-btn": {
+            "type": "ThemeActionButton",
+            "props": {
+              "label": "Apply Fired & Faded",
+              "action": "apply-theme",
+              "date": "2026-12-30"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "Plasma Siesta",
       "description": "Palm Springs meets Y2K optimism — acid aqua poolside geometry blazing under full afternoon sun, with chrome-edged type cutting through the glare.",
       "colors": {
@@ -2069,333 +2425,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Fault Line",
-      "description": "Tectonic tension between dense typographic mass and sudden open breathing room — a playground of structural rhythm and saturated release.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "high",
-        "light": {
-          "--color-text": "#1A1410",
-          "--color-bg": "#FCF3CF",
-          "--color-link": "#D6001C",
-          "--color-link-hover": "#CC3700",
-          "--color-border": "#1A1410",
-          "--color-muted": "#746537",
-          "--color-sidebar-bg": "#F5E9A0",
-          "--color-nav-bg": "#FCF3CF",
-          "--color-nav-text": "#1A1410",
-          "--color-card-bg": "#FFF8DC"
-        },
-        "dark": {
-          "--color-text": "#F5E9A0",
-          "--color-bg": "#1A1200",
-          "--color-link": "#FF4500",
-          "--color-link-hover": "#FF6B35",
-          "--color-border": "#F5E9A0",
-          "--color-muted": "#9A8A50",
-          "--color-sidebar-bg": "#231A00",
-          "--color-nav-bg": "#1A1200",
-          "--color-nav-text": "#F5E9A0",
-          "--color-card-bg": "#231A00"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Bebas Neue",
-          "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-          "category": "display",
-          "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-        },
-        "body": {
-          "name": "Karla",
-          "url": "https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700;800&display=swap",
-          "category": "sans-serif",
-          "stack": "'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "0.06em",
-        "headingTransform": "uppercase",
-        "scaleRatio": "1.618",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "filled",
-        "shadow": "none",
-        "borderWidth": "3px",
-        "padding": "1.75rem"
-      },
-      "layout": {
-        "borderRadius": "8px",
-        "containerMaxWidth": "1100px",
-        "sectionSpacing": "5rem",
-        "contentPadding": "1.5rem",
-        "gridStyle": "standard"
-      },
-      "hero": {
-        "layout": "scattered"
-      },
-      "links": {
-        "style": "highlight"
-      },
-      "background": {
-        "texture": "dots"
-      },
-      "images": {
-        "style": "vivid",
-        "hover": "zoom",
-        "opacity": "1",
-        "borderRadius": "0px"
-      },
-      "footer": {
-        "style": "retro"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#FCF3CF",
-          "#D6001C"
-        ]
-      },
-      "font": {
-        "name": "Bebas Neue",
-        "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&display=swap",
-        "category": "display",
-        "stack": "'Bebas Neue', 'Helvetica Neue', Arial, sans-serif"
-      },
-      "artDirection": {
-        "recipe": "playground",
-        "name": "Color Playground",
-        "dominantPrimitive": "surface"
-      },
-      "date": "2026-12-23",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Fault Line",
-              "subtitle": "2026-12-23"
-            },
-            "children": [
-              "s1"
-            ]
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "manifesto",
-              "h1",
-              "palette",
-              "s2",
-              "meta",
-              "s3",
-              "div1",
-              "action"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Compression meets rupture. Dense type slams against sudden white silence — then a vein of saturated red tears everything open.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "h1": {
-            "type": "TypeSample",
-            "props": {
-              "text": "FAULT LINE",
-              "variant": "heading",
-              "weight": "900"
-            },
-            "children": []
-          },
-          "palette": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#1A1410",
-                  "label": "Obsidian"
-                },
-                {
-                  "hex": "#FCF3CF",
-                  "label": "Parchment"
-                },
-                {
-                  "hex": "#D6001C",
-                  "label": "Fault Red"
-                },
-                {
-                  "hex": "#CC3700",
-                  "label": "Magma"
-                },
-                {
-                  "hex": "#F5E9A0",
-                  "label": "Sidebar"
-                },
-                {
-                  "hex": "#746537",
-                  "label": "Muted Earth"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "sm",
-              "align": "center"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3",
-              "b4"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "display / sans",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "split-complementary",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "high contrast",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b4": {
-            "type": "Badge",
-            "props": {
-              "text": "highlight links",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Hero",
-                  "value": "Scattered"
-                },
-                {
-                  "label": "Grid",
-                  "value": "Standard"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Dot Grid"
-                },
-                {
-                  "label": "Footer",
-                  "value": "Retro"
-                },
-                {
-                  "label": "Cards",
-                  "value": "Filled / r:8px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "stretch"
-            },
-            "children": [
-              "hero",
-              "tokens"
-            ]
-          },
-          "hero": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "scattered",
-              "label": "Scattered Hero"
-            },
-            "children": []
-          },
-          "tokens": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--color-link",
-                  "value": "#D6001C"
-                },
-                {
-                  "name": "--color-bg",
-                  "value": "#FCF3CF"
-                },
-                {
-                  "name": "--color-text",
-                  "value": "#1A1410"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "8px"
-                }
-              ]
-            },
-            "children": []
-          },
-          "div1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "action": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Fault Line — Dec 23, 2026",
-              "action": "apply-theme",
-              "date": "2026-12-23"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-29"
+  "currentDate": "2026-12-30"
 }

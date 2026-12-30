@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
+import { useMediaActivity } from '../../hooks/useMediaActivity';
+import { useSharedInView } from '../../hooks/useSharedInView';
+import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
 import { afterLcpOrTimeout, scheduleIdleWork } from '../../utils/deferUntilAfterLcp';
 import { shouldLoadHeroCardShaders } from '../../utils/viewport-capabilities';
 import type { Card } from './types';
@@ -15,74 +18,39 @@ type HeroCardShaderPatternProps = {
  * visible until the shader mounts (no CLS).
  */
 export function HeroCardShaderDeferred({ cardId, pattern, color }: HeroCardShaderPatternProps) {
-  const hostRef = useRef<HTMLDivElement>(null);
+  // Keep observing via the shared IntersectionObserver pool after first paint.
+  const { ref: hostRef, isInView } = useSharedInView<HTMLDivElement>();
   const [Pattern, setPattern] = useState<ComponentType<HeroCardShaderPatternProps> | null>(null);
+  const [eInk, setEInk] = useState(false);
+  const reducedMotion = useReducedMotionPreference();
+  const active = useMediaActivity() && isInView && !eInk && !reducedMotion && pattern !== 'none';
 
   useEffect(() => {
-    if (pattern === 'none') return;
+    const sync = () => setEInk(document.documentElement.getAttribute('data-e-ink') === 'true');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-e-ink'] });
+    return () => observer.disconnect();
+  }, []);
 
+  useEffect(() => {
+    if (!active || Pattern || !shouldLoadHeroCardShaders()) return;
     let cancelled = false;
     let cancelIdle: (() => void) | undefined;
-    let cancelLcpWait: (() => void) | undefined;
-    let observer: IntersectionObserver | undefined;
-
-    const tryLoad = () => {
-      if (cancelled || !shouldLoadHeroCardShaders()) return;
-      cancelLcpWait = afterLcpOrTimeout(() => {
+    const cancelWait = afterLcpOrTimeout(() => {
+      cancelIdle = scheduleIdleWork(() => {
         if (cancelled || !shouldLoadHeroCardShaders()) return;
-        cancelIdle = scheduleIdleWork(() => {
-          if (cancelled || !shouldLoadHeroCardShaders()) return;
-          void import('./HeroCardShaderPattern').then((mod) => {
-            if (!cancelled) setPattern(() => mod.HeroCardShaderPattern);
-          });
+        void import('./HeroCardShaderPattern').then((mod) => {
+          if (!cancelled) setPattern(() => mod.HeroCardShaderPattern);
         });
       });
-    };
-
-    const host = hostRef.current;
-    if (!host) return;
-
-    const onIntersect: IntersectionObserverCallback = (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer?.disconnect();
-      observer = undefined;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(tryLoad);
-      });
-    };
-
-    if (typeof IntersectionObserver === 'undefined') {
-      tryLoad();
-    } else {
-      observer = new IntersectionObserver(onIntersect, { rootMargin: '120px', threshold: 0 });
-      observer.observe(host);
-    }
-
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotionChange = () => {
-      if (!shouldLoadHeroCardShaders()) {
-        cancelled = true;
-        cancelIdle?.();
-        setPattern(null);
-      }
-    };
-    motionQuery.addEventListener('change', onMotionChange);
-
-    const themeObs = new MutationObserver(onMotionChange);
-    themeObs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-e-ink'],
     });
-
     return () => {
       cancelled = true;
-      observer?.disconnect();
-      cancelLcpWait?.();
+      cancelWait();
       cancelIdle?.();
-      motionQuery.removeEventListener('change', onMotionChange);
-      themeObs.disconnect();
     };
-  }, [cardId, pattern, color]);
+  }, [active, Pattern]);
 
   if (pattern === 'none') return null;
 
@@ -93,7 +61,7 @@ export function HeroCardShaderDeferred({ cardId, pattern, color }: HeroCardShade
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
       aria-hidden
     >
-      {Pattern ? <Pattern cardId={cardId} pattern={pattern} color={color} /> : null}
+      {active && Pattern ? <Pattern cardId={cardId} pattern={pattern} color={color} /> : null}
     </div>
   );
 }

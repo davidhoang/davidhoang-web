@@ -4,11 +4,12 @@
  */
 import { afterLcpOrTimeout } from './deferUntilAfterLcp';
 import { heroShaderTypeNeedsOverlay } from './heroShaderOverlay';
+import { isLowDataMode, subscribeLowDataMode } from './lowData';
 
 const MOUNTED_ATTR = 'data-hero-shader-root';
 
 export function shouldMountHeroImageShader(): boolean {
-  if (typeof document === 'undefined') return false;
+  if (typeof document === 'undefined' || isLowDataMode()) return false;
   const root = document.documentElement;
   if (root.getAttribute('data-e-ink') === 'true') return false;
   if (localStorage.getItem('daily-theme-mode') !== 'true') return false;
@@ -38,7 +39,7 @@ async function mountHeroShadersForPage(): Promise<void> {
   if (!shouldMountHeroImageShader()) return;
 
   for (const host of pending) {
-    if (hostHasMount(host)) continue;
+    if (!host.isConnected || hostHasMount(host)) continue;
     if (!shouldMountHeroImageShader()) break;
 
     const src = host.getAttribute('data-hero-src');
@@ -49,14 +50,23 @@ async function mountHeroShadersForPage(): Promise<void> {
     const mountEl = document.createElement('div');
     mountEl.setAttribute(MOUNTED_ATTR, '');
     host.appendChild(mountEl);
-    createRoot(mountEl).render(
-      React.createElement(HeroImageShader, {
-        src,
-        alt,
-        priority,
-        withStaticHeroImage: true,
-      }),
-    );
+    const root = createRoot(mountEl);
+    const overlay = React.createElement(HeroImageShader, { src, alt, priority, withStaticHeroImage: true });
+    let visible = false;
+    const sync = () => root.render(visible && !document.hidden && !isLowDataMode() ? overlay : null);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(host);
+    const unsubscribe = subscribeLowDataMode(sync);
+    document.addEventListener('visibilitychange', sync);
+    document.addEventListener('astro:before-swap', () => {
+      observer.disconnect();
+      unsubscribe();
+      document.removeEventListener('visibilitychange', sync);
+      root.unmount();
+    }, { once: true });
   }
 }
 
@@ -89,6 +99,7 @@ export function scheduleHeroImageShaderMount(): void {
 
 export function initHeroImageShaderMounting(): void {
   scheduleHeroImageShaderMount();
+  subscribeLowDataMode(scheduleHeroImageShaderMount);
 
   document.addEventListener('theme-selected', () => {
     scheduleHeroImageShaderMount();
