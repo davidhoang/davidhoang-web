@@ -2,9 +2,9 @@ import { fetchOpenGraphPreview, type OpenGraphPreview } from './openGraph';
 
 export type FeaturedMediaSource = {
   url: string;
-  kicker: string;
+  kicker?: string;
   fallbackTitle: string;
-  fallbackDescription: string;
+  fallbackDescription?: string;
   fallbackImage?: string | null;
 };
 
@@ -39,12 +39,12 @@ export async function resolveFeaturedMedia(items: FeaturedMediaSource[]): Promis
     /* Many hosts set og:title to the site name; prefer a curated line when OG is too terse */
     const title =
       ogTitle && !(ogWords <= 2 && fbWords >= 4) ? ogTitle : fb;
-    let description = (og.description || '').trim() || item.fallbackDescription;
+    let description = (og.description || '').trim() || item.fallbackDescription || '';
     if (description.length > 280) {
       description = `${description.slice(0, 277).trim()}…`;
     }
 
-    // Featured media cards are text-only; skip resolving OG / fallback images.
+    // Featured media links are text-only.
     out.push({
       ...item,
       title,
