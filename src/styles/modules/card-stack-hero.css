@@ -759,6 +759,51 @@
   opacity: 0.88;
 }
 
+/* Keep the newsletter name and envelope on the exposed side of the fan. */
+.card-hero-body[data-card-id='poc'] .card-unified-panel .card-subtitle {
+  margin: 0 0 var(--spacing-xs);
+}
+
+@media (min-width: 640px) {
+  .card-stack-hero--stacked-fan .cards-wrapper .hero-card.card-has-hero-layout [data-card-id='poc'] {
+    .card-hero-image-wrap {
+      height: 44%;
+    }
+
+    .card-hero-image {
+      transform: scale(1.85);
+      transform-origin: right 18%;
+    }
+
+    .card-unified-panel {
+      justify-content: flex-start;
+      text-align: end;
+    }
+
+    .card-title {
+      font-size: var(--prose-size);
+    }
+  }
+}
+
+@media (max-width: 639px) {
+  .card-stack-hero--stacked-fan .cards-wrapper .hero-card.card-has-hero-layout [data-card-id='poc'] {
+    .card-hero-image-wrap {
+      height: auto;
+      aspect-ratio: 960 / 675;
+    }
+
+    .card-unified-panel {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: var(--lead-size);
+    }
+  }
+}
+
 .card-unified-details {
   margin-top: 10px;
   flex: 1;

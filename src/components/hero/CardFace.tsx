@@ -2,6 +2,21 @@ import type { ReactNode } from 'react';
 import type { Card } from './types';
 
 export function CardCopy({ card }: { card: Card }) {
+  // Keep the masthead in the same place when the daily selection changes.
+  if (card.id === 'poc') {
+    return (
+      <>
+        <p className="card-subtitle">{card.subtitle}</p>
+        <h2 className="card-title">{card.title}</h2>
+        {card.variant !== 'brief' && (
+          <p className="card-editorial-summary">
+            {card.variant === 'feature' ? card.kicker : card.summary}
+          </p>
+        )}
+      </>
+    );
+  }
+
   switch (card.variant) {
     case 'spotlight':
       return (
@@ -39,7 +54,7 @@ export function HeroCardFace({
   children?: ReactNode;
 }) {
   return (
-    <div className={`card-hero-body card-hero-body--${card.variant}`}>
+    <div className={`card-hero-body card-hero-body--${card.variant}`} data-card-id={card.id}>
       {media}
       <div className={`card-unified-panel card-presentation--${card.variant}`}>
         <CardCopy card={card} />

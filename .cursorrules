@@ -263,24 +263,23 @@ Navigation is split between the **top nav** (primary pages) and the **footer** (
 ### Top nav (`src/data/navigation.ts` → `navItems`)
 - About, Writing, Featured, Subscribe
 - Rendered in `src/components/Navigation.astro`
-- Keep this list short — do **not** add Notes or Advising here
+- Keep exactly these four primary links in order. No visible Search button, shortcut hint, or RSS icon in the bar. See [Primary navigation](design.md#primary-navigation).
 
-### Experiments (`src/pages/experiments/index.astro`, `src/data/experiments.ts`)
-- `/experiments` is the single listed entry point for daily themes, the Jev router, WebGL scenes, and prototypes
-- Add a new experiment to `src/data/experiments.ts` — do **not** add its own footer/nav link
+### Projects (`src/pages/projects.astro`, `src/data/projects.ts`)
+- `/projects` lists software built in public and on-site demos. `/experiments` redirects there.
+- Add software to `projects` and on-site demos to `siteProjects`. Keep individual demos out of the footer and navigation.
 
-### Footer only (`src/components/Footer.astro`)
-- **Notes** and **Advising** live in the footer, not the top nav
-- Practice column: About, Advising, Career Odyssey, etc.
-- Writing column: Writing, Notes, Now, RSS feeds, etc.
-- Add secondary or niche pages here rather than cluttering the top nav
+### Footer (`src/data/navigation.ts` → `footerSections`)
+- Follow [the footer guide](docs/footer-navigation.md) for grouping, ordering, and responsive layouts.
+- Keep Notes under Writing, Advising under Work, and Blogroll under Resources.
+- Personal pages stay in the primary navigation, mobile menu, and search.
 
 ### Command palette (`commandPalettePages` in `src/data/navigation.ts`)
 - Includes all discoverable pages (Notes, Advising, Now, Career Odyssey, etc.)
 - Individual notes and writing posts are indexed at build time in `Navigation.astro`
 - No ⌘K button in the nav. Keep it an easter egg: ⌘K / Ctrl+K, or a click on empty desktop nav space. Documented in `.agents/skills/product-design/references/surfaces-nav.md`
 
-When adding a new page, decide: primary destination → `navItems`; secondary → footer links in `Footer.astro`; always add to `commandPalettePages` if users should find it via ⌘K search.
+Keep `navItems` fixed. Use `footerSections` for footer links. Add searchable pages to `commandPalettePages`.
 
 ## Common Tasks
 
@@ -288,7 +287,7 @@ When adding a new page, decide: primary destination → `navItems`; secondary �
 
 1. Create `src/pages/new-page.astro`
 2. Use existing layout: `import MainLayout from '../layouts/MainLayout.astro'`
-3. Add to top nav (`navItems`), footer (`Footer.astro`), and/or command palette (`commandPalettePages`) as appropriate — see **Site Navigation** above
+3. Consider the secondary mobile menu, footer, and command palette in `src/data/navigation.ts`.
 
 ### Adding a New Component
 

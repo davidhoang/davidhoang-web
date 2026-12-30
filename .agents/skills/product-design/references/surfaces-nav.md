@@ -2,6 +2,10 @@
 
 Themes **cannot** vary nav style, height, or padding. The generator strips `navigation` from theme JSON.
 
+## Primary navigation
+
+Keep exactly **About**, **Writing**, **Featured**, and **Subscribe** in that order. Both primary lists render `navItems` from `src/data/navigation.ts`. DH links home. Keep Search, shortcut hints, and RSS out of the bar. See the [navigation contract](../../../../design.md#primary-navigation).
+
 ## Source of truth
 
 | Concern | File |
@@ -31,6 +35,10 @@ Cursor rule with full contract: `.cursor/rules/site-nav-css.mdc` (always applied
 
 Read `site-nav-css.mdc` first. Do not refactor global `.container` or unscoped `nav` selectors without checking nav at both breakpoints.
 
+## Footer
+
+Edit `footerSections` in `src/data/navigation.ts` for both desktop columns and stacked mobile lists. The [footer guide](../../../../docs/footer-navigation.md) covers group order, link placement, and responsive checks.
+
 ## Command palette
 
 Keep the closed navigation bar and desktop pill free of search buttons and ⌘K hints.
@@ -39,6 +47,6 @@ Search still opens from `src/scripts/command-palette.ts`:
 
 - **⌘K** or **Ctrl+K** toggles the palette on desktop and mobile.
 - Clicking empty space on the desktop nav pill opens it. Links and the menu button keep their own actions.
-- The phone menu keeps Search within thumb reach below the scrolling links. It and the 404 page use `[data-open-command-palette]`.
+- The 404 page uses `[data-open-command-palette]`.
 
 Escape closes it. Results come from `/search-index.json` (pages, writing, and notes).

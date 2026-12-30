@@ -65,7 +65,7 @@ describe('sitemap indexing policy', () => {
       '/llms.txt',
       '/default-layout',
       '/labs',
-      '/projects',
+      '/experiments',
       '/experiments/greco-diorama',
       '/404',
     ];

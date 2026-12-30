@@ -58,7 +58,7 @@ describe('search index policy (PC-40)', () => {
 
   it('excludes utility, deprecated, feed, and machine endpoints', () => {
     expect(isExcludedFromSearchIndex('/labs')).toBe(true);
-    expect(isExcludedFromSearchIndex('/projects')).toBe(true);
+    expect(isExcludedFromSearchIndex('/experiments')).toBe(true);
     expect(isExcludedFromSearchIndex('/experiments/greco-diorama')).toBe(true);
     expect(isExcludedFromSearchIndex('/experiments/jev-editorial-router')).toBe(true);
     expect(isExcludedFromSearchIndex('/404')).toBe(true);
@@ -74,16 +74,16 @@ describe('search index policy (PC-40)', () => {
     expect(isExcludedFromSearchIndex('/bio.md')).toBe(true);
   });
 
-  it('indexes the experiments hub while its children stay unlisted', () => {
-    expect(isExcludedFromSearchIndex('/experiments')).toBe(false);
-    expect(isIndexedSitemapPage('https://www.davidhoang.com/experiments')).toBe(true);
+  it('indexes Projects while the previous URL and individual demos stay unlisted', () => {
+    expect(isExcludedFromSearchIndex('/projects')).toBe(false);
+    expect(isIndexedSitemapPage('https://www.davidhoang.com/experiments')).toBe(false);
     expect(isIndexedSitemapPage('https://www.davidhoang.com/experiments/greco-diorama')).toBe(false);
   });
 
   it('aligns sitemap filtering with the same exclude contract', () => {
     expect(isIndexedSitemapPage('https://www.davidhoang.com/about')).toBe(true);
     expect(isIndexedSitemapPage('https://www.davidhoang.com/labs')).toBe(false);
-    expect(isIndexedSitemapPage('https://www.davidhoang.com/projects')).toBe(false);
+    expect(isIndexedSitemapPage('https://www.davidhoang.com/projects')).toBe(true);
     expect(isIndexedSitemapPage('https://www.davidhoang.com/default-layout')).toBe(false);
   });
 

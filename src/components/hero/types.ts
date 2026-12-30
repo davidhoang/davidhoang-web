@@ -136,6 +136,8 @@ export const heroCardSources: readonly HeroCardSource[] = [
     pattern: 'lines',
     link: 'https://www.proofofconcept.pub',
     linkText: 'Subscribe',
+    // Cover drawing from https://www.proofofconcept.pub/p/my-newsletter-production-cycle
+    heroImage: '/images/hero/proof-of-concept-newsletter.webp',
     editorial: {
       eyebrow: 'Weekly dispatch',
       spotlightSummary: 'Notes on design, technology, and experiments worth sharing.',

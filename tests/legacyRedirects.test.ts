@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const LEGACY_REDIRECTS = [
+  { source: '/experiments', destination: '/projects' },
   { source: '/rss/notes', destination: '/rss/notes.xml' },
   { source: '/rss/writing', destination: '/rss/writing.xml' },
   {
