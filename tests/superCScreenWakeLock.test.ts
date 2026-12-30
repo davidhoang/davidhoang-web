@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import {
   bindWakeLockVisibilityRetry,
+  createManagedScreenWakeLock,
   createNoopWakeLockSentinel,
   installNavigatorWakeLockRequestGuard,
   type WakeLockRequester,
@@ -12,6 +13,12 @@ function mockNavigator(
   request: (type: 'screen') => Promise<WakeLockSentinel>,
 ): WakeLockRequester {
   return { wakeLock: { request } };
+}
+
+async function flushWakeLockWork() {
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 0);
+  });
 }
 
 describe('screen wake lock guard (PCD-376)', () => {
@@ -52,12 +59,38 @@ describe('screen wake lock guard (PCD-376)', () => {
     expect(moduleIndex).toBeLessThan(loaderIndex);
     expect(page).toMatch(/wakeLock\.request = function/);
     expect(retry).toMatch(/bindWakeLockVisibilityRetry/);
+    expect(retry).toMatch(/createManagedScreenWakeLock/);
+    expect(retry).toMatch(/EJS_onGameStart/);
     expect(retry).toMatch(/EJS_emulator\?\.started/);
   });
 });
 
+describe('createManagedScreenWakeLock', () => {
+  it('releases a held sentinel before requesting again', async () => {
+    const first = createNoopWakeLockSentinel();
+    const second = createNoopWakeLockSentinel();
+    const releaseFirst = vi.spyOn(first, 'release');
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(first)
+      .mockResolvedValueOnce(second);
+    const doc = { visibilityState: 'visible' as DocumentVisibilityState };
+    const managed = createManagedScreenWakeLock({
+      nav: mockNavigator(request),
+      document: doc as VisibilityDocument,
+    });
+
+    await managed.acquire();
+    await managed.release();
+    await managed.acquire();
+
+    expect(releaseFirst).toHaveBeenCalledOnce();
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('bindWakeLockVisibilityRetry', () => {
-  it('retries wake lock when the tab becomes visible again', () => {
+  it('retries wake lock when the tab becomes visible again', async () => {
     let visible = false;
     const listeners = new Map<string, EventListener>();
     const doc = {
@@ -75,16 +108,42 @@ describe('bindWakeLockVisibilityRetry', () => {
     const nav = mockNavigator(request);
     installNavigatorWakeLockRequestGuard(nav);
 
+    visible = true;
     const teardown = bindWakeLockVisibilityRetry({
       nav,
       document: doc,
       shouldAcquire: () => true,
     });
 
-    visible = true;
+    await flushWakeLockWork();
+    expect(request).toHaveBeenCalledTimes(1);
+
+    request.mockClear();
     listeners.get('visibilitychange')?.(new Event('visibilitychange'));
-    expect(request).toHaveBeenCalled();
+    await flushWakeLockWork();
+    expect(request).not.toHaveBeenCalled();
 
     teardown();
   });
+
+  it('runs an initial sync when the document is already visible', async () => {
+    const request = vi.fn(() => Promise.resolve(createNoopWakeLockSentinel()));
+    const doc = {
+      visibilityState: 'visible' as DocumentVisibilityState,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    };
+    bindWakeLockVisibilityRetry({
+      nav: mockNavigator(request),
+      document: doc,
+      shouldAcquire: () => true,
+    });
+    await flushWakeLockWork();
+    expect(request).toHaveBeenCalled();
+  });
 });
+
+type VisibilityDocument = Pick<
+  Document,
+  'visibilityState' | 'addEventListener' | 'removeEventListener'
+>;

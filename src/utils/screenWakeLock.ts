@@ -4,6 +4,11 @@ export type WakeLockRequester = {
   };
 };
 
+type VisibilityDocument = Pick<
+  Document,
+  'visibilityState' | 'addEventListener' | 'removeEventListener'
+>;
+
 export function createNoopWakeLockSentinel(): WakeLockSentinel {
   let released = false;
   return {
@@ -49,25 +54,70 @@ export function installNavigatorWakeLockRequestGuard(
   return true;
 }
 
-type VisibilityDocument = Pick<
-  Document,
-  'visibilityState' | 'addEventListener' | 'removeEventListener'
->;
+export function createManagedScreenWakeLock(options: {
+  nav?: WakeLockRequester;
+  document?: VisibilityDocument;
+} = {}) {
+  const nav = options.nav ?? globalThis.navigator;
+  const doc = options.document ?? globalThis.document;
+  let sentinel: WakeLockSentinel | null = null;
+
+  async function release(): Promise<void> {
+    try {
+      await sentinel?.release();
+    } catch {
+      /* platform may already have released */
+    }
+    sentinel = null;
+  }
+
+  async function acquire(): Promise<void> {
+    if (doc.visibilityState !== 'visible') return;
+    if (!nav.wakeLock?.request) return;
+    if (sentinel && !sentinel.released) return;
+
+    await release();
+    try {
+      sentinel = await nav.wakeLock.request('screen');
+      sentinel.addEventListener(
+        'release',
+        () => {
+          sentinel = null;
+        },
+        { once: true },
+      );
+    } catch {
+      sentinel = null;
+    }
+  }
+
+  return { acquire, release };
+}
 
 export function bindWakeLockVisibilityRetry(options: {
   shouldAcquire: () => boolean;
+  wakeLock?: ReturnType<typeof createManagedScreenWakeLock>;
   nav?: WakeLockRequester;
   document?: VisibilityDocument;
 }): () => void {
-  const nav = options.nav ?? globalThis.navigator;
   const doc = options.document ?? globalThis.document;
+  const wakeLock =
+    options.wakeLock ??
+    createManagedScreenWakeLock({ nav: options.nav, document: doc });
 
-  const onVisibility = () => {
-    if (doc.visibilityState !== 'visible' || !options.shouldAcquire()) return;
-    if (!nav.wakeLock?.request) return;
-    void nav.wakeLock.request('screen').catch(() => {});
+  const sync = () => {
+    if (doc.visibilityState === 'hidden' || !options.shouldAcquire()) {
+      void wakeLock.release();
+      return;
+    }
+    void wakeLock.acquire();
   };
 
-  doc.addEventListener('visibilitychange', onVisibility);
-  return () => doc.removeEventListener('visibilitychange', onVisibility);
+  doc.addEventListener('visibilitychange', sync);
+  sync();
+
+  return () => {
+    doc.removeEventListener('visibilitychange', sync);
+    void wakeLock.release();
+  };
 }
