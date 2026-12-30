@@ -99,6 +99,18 @@ const formatPhotoMeta = (photo: Photo) =>
 </MainLayout>
 
 <script>
+  import {
+    clearModalDialogSurface,
+    getPageBackgroundInertDepth,
+    modalChromeExclusions,
+    popPageBackgroundInert,
+    pushPageBackgroundInert,
+    setModalDialogSurface,
+  } from '../../utils/pageInertLock';
+
+  const PHOTO_VIEWER_FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   function initPhotoViewer() {
     const dialog = document.querySelector<HTMLDialogElement>('#photo-viewer');
     if (!dialog || dialog.dataset.initialized === 'true') return;
@@ -121,6 +133,13 @@ const formatPhotoMeta = (photo: Photo) =>
     let transitionId = 0;
     let upgradeId = 0;
     let closing = false;
+    let viewerLockedBackground = false;
+
+    function dismissOpenCommandPalette() {
+      const nav = document.querySelector<HTMLElement>('.site-nav');
+      if (!nav?.classList.contains('cmd-palette-active')) return;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }
 
     function motionSettings() {
       const styles = getComputedStyle(document.documentElement);
@@ -246,6 +265,50 @@ const formatPhotoMeta = (photo: Photo) =>
       return id === transitionId;
     }
 
+    function lockPageBehindViewer() {
+      setModalDialogSurface(viewer, { label: 'Full-screen photo viewer' });
+      if (getPageBackgroundInertDepth() === 0) {
+        pushPageBackgroundInert(...modalChromeExclusions(viewer));
+        viewerLockedBackground = true;
+      }
+    }
+
+    function unlockPageBehindViewer() {
+      clearModalDialogSurface(viewer);
+      if (viewerLockedBackground) {
+        popPageBackgroundInert();
+        viewerLockedBackground = false;
+      }
+    }
+
+    function trapPhotoViewerFocus(event: KeyboardEvent) {
+      if (event.key !== 'Tab' || !viewer.open) return;
+      const focusable = Array.from(viewer.querySelectorAll<HTMLElement>(PHOTO_VIEWER_FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!(active instanceof Node) || !viewer.contains(active)) {
+        event.preventDefault();
+        first.focus();
+        return;
+      }
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    function keepPhotoViewerFocus(event: FocusEvent) {
+      if (!viewer.open) return;
+      const target = event.target;
+      if (target instanceof Node && viewer.contains(target)) return;
+      closeButton.focus();
+    }
+
     async function closeViewer() {
       if (!viewer.open || closing) return;
       closing = true;
@@ -303,7 +366,10 @@ const formatPhotoMeta = (photo: Photo) =>
         meta.textContent = button.dataset.photoMeta || '';
         const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (animate) viewer.dataset.transitioning = 'true';
+        dismissOpenCommandPalette();
         dialog.showModal();
+        lockPageBehindViewer();
+        closeButton.focus();
         if (animate) {
           const target = photoRect(sourceImage);
           const moving = prepareTransition(button, target, preview, captionOpacity);
@@ -342,12 +408,18 @@ const formatPhotoMeta = (photo: Photo) =>
       event.preventDefault();
       void closeViewer();
     });
+    document.addEventListener('keydown', trapPhotoViewerFocus);
+    document.addEventListener('focusin', keepPhotoViewerFocus);
     dialog.addEventListener('close', () => {
       transitionId++;
       upgradeId++;
       clearTransition();
       image.removeAttribute('src');
+      unlockPageBehindViewer();
       if (trigger?.isConnected) trigger.focus();
+    });
+    document.addEventListener('astro:before-swap', () => {
+      if (viewer.open) viewer.close();
     });
   }
 
