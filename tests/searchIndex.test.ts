@@ -51,6 +51,7 @@ describe('discoverableStaticPages', () => {
     expect(paths.has('/thesis')).toBe(true);
     expect(paths.has('/cv')).toBe(true);
     expect(paths.has('/prototypes')).toBe(true);
+    expect(paths.has('/projects')).toBe(true);
   });
 
   it('excludes utility and deprecated destinations', () => {
@@ -58,7 +59,7 @@ describe('discoverableStaticPages', () => {
     expect(paths).not.toContain('/fund');
     expect(paths).not.toContain('/default-layout');
     expect(paths).not.toContain('/labs');
-    expect(paths).not.toContain('/projects');
+    expect(paths).not.toContain('/experiments');
     expect(paths).not.toContain('/404');
   });
 });

@@ -5,6 +5,7 @@ export type BlogrollEntry = {
 };
 
 export const blogroll: readonly BlogrollEntry[] = [
+  { name: 'Aileen Villanueva', url: 'https://www.aileenvl.com/#' },
   { name: 'Amelia Wattenberger', url: 'https://wattenberger.com' },
   { name: 'Brian Lovin', url: 'https://brianlovin.com' },
   { name: 'Ehsan Noursalehi', url: 'https://thisisehsan.com' },

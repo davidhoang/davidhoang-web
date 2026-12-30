@@ -23,7 +23,8 @@ const MANUAL_CHUNKS = [
   // Reached only through dynamic imports, from the /now homes island and the
   // /experiments/greco-diorama island. Scene modules belong here too: left in a
   // page chunk they would statically link this bundle and defeat the boundary.
-  ['homes-3d', ['node_modules/three/', 'node_modules/three-stdlib/', 'node_modules/@react-three/', 'src/components/homes/HomeScene.tsx', 'src/components/diorama/DioramaScene.tsx']],
+  ['homes-3d.engine', ['node_modules/three/']],
+  ['homes-3d', ['node_modules/three-stdlib/', 'node_modules/@react-three/', 'src/components/homes/HomeScene.tsx', 'src/components/diorama/DioramaScene.tsx']],
   // json-render + Zod for /daily-themes only — ThemesExplorerMount must stay out of this graph.
   [
     'themes-explorer',

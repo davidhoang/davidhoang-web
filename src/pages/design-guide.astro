@@ -1,4 +1,5 @@
 ---
+import SendIcon from '../components/SendIcon.astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import ThemeCard from '../components/eval/ThemeCard.astro';
 import ContentsNav from '../components/ContentsNav.astro';
@@ -167,7 +168,17 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     <!-- Buttons -->
     <section id="buttons" class="guide-section">
       <h2 class="text-heading">Buttons</h2>
-      <p class="text-body mb-lg">Button variants that adapt to theme colors and border radius.</p>
+      <h3 class="text-heading text-lg mt-xl mb-md">Primary call to action</h3>
+      <p class="text-body mb-lg">
+        Use <code class="text-mono">.primary-cta</code> for the main action in a section.
+        Start with a verb and add a trailing icon only when it helps explain the action.
+      </p>
+      <a class="primary-cta" href="/subscribe">
+        Subscribe
+        <span class="primary-cta__icon"><SendIcon /></span>
+      </a>
+
+      <h3 class="text-heading text-lg mt-xl mb-md">Standard buttons</h3>
 
       <div class="button-grid">
         <div class="button-sample">
@@ -191,14 +202,14 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
         </div>
       </div>
 
-      <h3 class="text-heading mt-xl mb-md">Sizes</h3>
+      <h3 class="text-heading text-lg mt-xl mb-md">Sizes</h3>
       <div class="flex gap-md items-center flex-wrap">
         <button class="btn btn-primary btn-sm">Small</button>
         <button class="btn btn-primary">Default</button>
         <button class="btn btn-primary btn-lg">Large</button>
       </div>
 
-      <h3 class="text-heading mt-xl mb-md">States</h3>
+      <h3 class="text-heading text-lg mt-xl mb-md">States</h3>
       <div class="flex gap-md items-center flex-wrap">
         <button class="btn btn-primary">Normal</button>
         <button class="btn btn-primary" disabled>Disabled</button>

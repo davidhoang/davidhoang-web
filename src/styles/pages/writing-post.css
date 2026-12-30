@@ -2,19 +2,7 @@
 @import '../modules/tag-list.css';
 
 .writing-post {
-  /* Three-column editorial: TOC | prose | meta sidebar */
-  --writing-toc: 10rem;
   --writing-prose: min(44rem, 100%);
-  --writing-sidebar: 16rem;
-  --writing-gap: clamp(1.5rem, 2.5vw, 2.5rem);
-  --writing-max: calc(var(--writing-prose) + var(--writing-gap) + var(--writing-sidebar));
-}
-
-.writing-post[data-has-toc] {
-  --writing-max: calc(
-    var(--writing-toc) + var(--writing-gap) + var(--writing-prose) + var(--writing-gap) +
-      var(--writing-sidebar)
-  );
 }
 
 .writing-post__hero {
@@ -35,21 +23,10 @@
 }
 
 .writing-post__header {
-  max-width: var(--writing-max);
+  max-width: var(--writing-prose);
   margin-inline: auto;
-  padding-bottom: 0.875rem;
+  padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--color-border);
-}
-
-.writing-post[data-has-toc] .writing-post__header {
-  display: grid;
-  grid-template-columns: var(--writing-toc) minmax(0, var(--writing-prose)) var(--writing-sidebar);
-  column-gap: var(--writing-gap);
-  row-gap: 0;
-}
-
-.writing-post[data-has-toc] .writing-post__header > * {
-  grid-column: 2;
 }
 
 .writing-post__header .writing-post__title {
@@ -91,11 +68,6 @@
   gap: var(--spacing-sm);
 }
 
-/* Align share actions with the right sidebar edge */
-.writing-post[data-has-toc] .writing-post__meta {
-  grid-column: 2 / -1;
-}
-
 .writing-post__tags {
   padding: var(--spacing-lg) 0 0;
   margin: calc(var(--spacing-xl) + var(--spacing-sm)) 0 0;
@@ -111,49 +83,53 @@
 }
 
 .writing-post__grid {
-  max-width: var(--writing-max);
-  width: 100%;
+  max-width: var(--writing-prose);
   margin-inline: auto;
-  padding-top: clamp(1.25rem, 2.5vw, 2rem);
-  display: grid;
-  grid-template-columns: minmax(0, var(--writing-prose)) var(--writing-sidebar);
-  gap: var(--writing-gap);
-  align-items: start;
+  padding-top: var(--spacing-xl);
 }
 
-.writing-post[data-has-toc] .writing-post__grid {
-  grid-template-columns: var(--writing-toc) minmax(0, var(--writing-prose)) var(--writing-sidebar);
-}
-
+/* Keep the article centered while the sticky contents use the left margin. */
 @media (min-width: 1025px) {
-  .writing-post {
-    --writing-toc: 11rem;
-    --writing-sidebar: 17rem;
-    --writing-gap: var(--spacing-xl);
+  .writing-post[data-has-toc] {
+    --writing-prose: min(44rem, 60vw);
+  }
+
+  .writing-post[data-has-toc] .writing-post__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--writing-prose) minmax(0, 1fr);
+    column-gap: var(--spacing-lg);
+    max-width: none;
+    margin-inline: calc(var(--spacing-lg) - var(--container-padding));
+  }
+
+  .writing-post__grid > .contents-nav {
+    width: 100%;
+    max-width: 14rem;
+  }
+
+  .writing-post[data-has-toc] .writing-post__main {
+    grid-column: 2;
   }
 }
 
-@media (min-width: 1280px) {
-  .writing-post {
-    --writing-toc: 11.5rem;
-    --writing-sidebar: 17.5rem;
-    --writing-gap: calc(var(--spacing-xl) + var(--spacing-xs));
-  }
+.writing-post > .sidebar.sidebar--meta-inline {
+  max-width: var(--writing-prose);
+  margin: var(--spacing-2xl) auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
 }
 
-@media (min-width: 1536px) {
-  .writing-post {
-    --writing-toc: 12rem;
-    --writing-sidebar: 18rem;
-  }
+.writing-post .sidebar--meta-inline .sidebar-section {
+  margin: 0;
 }
 
-@media (min-width: 1920px) {
-  .writing-post {
-    --writing-toc: 12.5rem;
-    --writing-sidebar: 18.75rem;
-    --writing-gap: calc(var(--spacing-xl) + var(--spacing-sm));
-  }
+.writing-post .sidebar--meta-inline .sidebar-section h2 {
+  font-size: var(--text-ui-size);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-text);
 }
 
 .writing-post__main {
@@ -164,7 +140,7 @@
   max-width: var(--writing-prose);
 }
 
-/* Keep images inside the prose column — no bleed into the meta sidebar */
+/* Keep images inside the prose column */
 .writing-post__prose :is(img, picture, figure, video) {
   max-width: 100%;
 }
@@ -314,27 +290,6 @@
   .writing-post__progress::-webkit-progress-bar { background: transparent; }
   .writing-post__progress::-webkit-progress-value { background: currentColor; }
   .writing-post__progress::-moz-progress-bar { background: currentColor; }
-
-  .writing-post__grid,
-  .writing-post[data-has-toc] .writing-post__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .writing-post[data-has-toc] .writing-post__header {
-    display: block;
-  }
-
-  .writing-post[data-has-toc] .writing-post__header > * {
-    grid-column: auto;
-  }
-
-  .contents-nav {
-    display: none;
-  }
-
-  .writing-meta-sidebar-slot {
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  }
 }
 
 @media (max-width: 639px) {

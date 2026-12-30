@@ -274,4 +274,22 @@ describe('registerWebMcpTools', () => {
     ).resolves.toBe(false);
     expect(registerTool).not.toHaveBeenCalled();
   });
+
+  it('stops registering tools when navigation cancels the current page', async () => {
+    const { ctx, registerTool } = mockModelContext();
+    const doc = { modelContext: ctx } as Document;
+    const controller = new AbortController();
+    registerTool.mockImplementationOnce(async () => {
+      controller.abort();
+      throw controller.signal.reason;
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      await expect(registerWebMcpTools({ doc, signal: controller.signal })).resolves.toBe(false);
+      expect(registerTool).toHaveBeenCalledTimes(1);
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      warn.mockRestore();
+    }
+  });
 });

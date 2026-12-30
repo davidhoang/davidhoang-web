@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useCallback, forwardRef, useState, useMemo } from 'react';
-import { cn } from '@/lib/utils';
+import { clsx } from 'clsx';
 import { createCoverLoadRegistry, type CoverLoadRegistry } from '@/utils/coverLoadRegistry';
 
 export interface GridItem {
@@ -215,7 +215,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
     return (
       <div
         ref={ref}
-        className={cn('group flex flex-col items-center gap-[18px] w-full select-none', className)}
+        className={clsx('group flex flex-col items-center gap-[18px] w-full select-none', className)}
         {...props}
       >
         {item.customContent ? (
@@ -235,7 +235,7 @@ const LiquidGlassCard = forwardRef<HTMLDivElement, LiquidGlassCardProps>(
                   coverLoadRegistry={coverLoadRegistry}
                   width={coverIntrinsicWidth}
                   height={coverIntrinsicHeight}
-                  className={cn(
+                  className={clsx(
                     'w-full h-full object-contain object-center select-none pointer-events-none transition-transform duration-200 ease-out group-hover:scale-105',
                     imageClassName,
                   )}
@@ -501,7 +501,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
     return (
       <div
         ref={ref}
-        className={cn('infinite-grid-root relative h-full min-h-dvh w-full overflow-hidden bg-white', className)}
+        className={clsx('infinite-grid-root relative h-full min-h-dvh w-full overflow-hidden bg-white', className)}
       >
         <style>{`
           @keyframes fluidBlob1 {
@@ -588,7 +588,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
                           userSelect: 'none',
                           WebkitUserSelect: 'none',
                         }}
-                        className={cn('select-none', itemClassName)}
+                        className={clsx('select-none', itemClassName)}
                       >
                         <LiquidGlassCard
                           item={item}

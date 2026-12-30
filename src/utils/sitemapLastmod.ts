@@ -135,7 +135,7 @@ const staticContentSources: Record<string, string[]> = {
   '/career-odyssey': ['src/data/career-odyssey.json'],
   '/daily-themes': ['src/data/daily-themes.json'],
   '/design-resources': ['src/data/layout-inspiration.ts'],
-  '/experiments': ['src/data/experiments.ts'],
+  '/projects': ['src/data/projects.ts'],
   '/featured': ['src/data/featuredMedia.ts', 'src/data/featuredSpeaking.ts'],
   '/subscribe': ['src/data/proof-of-concept-issues.json'],
   '/thesis': [

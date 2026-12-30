@@ -144,7 +144,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     )}
 
     <header class="writing-post__header">
-      <a href="/writing" class="text-eyebrow text-eyebrow--link link-plain">Writing</a>
       <h1 class="writing-post__title" transition:name={`title-${slug}`}>{title}</h1>
       {description && <p class="writing-post__deck">{description}</p>}
       <div class="writing-post__meta">
@@ -193,8 +192,8 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
         <RelatedContentSection items={relatedContent} heading="Keep reading" />
         <CommentsSection />
       </div>
-      <SidebarWriting variant="meta-sidebar" />
     </div>
+    <SidebarWriting variant="meta-only" />
   </article>
 
   <button type="button" class="back-to-top" aria-label="Back to top" id="back-to-top" inert>

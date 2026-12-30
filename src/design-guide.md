@@ -113,9 +113,25 @@ Article headings use `--prose-h2-size`, `--prose-h3-size`, and `--prose-h4-size`
 
 ## Buttons
 
-Buttons automatically adapt to theme colors and border radius.
+### Primary call to action
 
-### Usage
+Use the homepage Subscribe pattern once per section for its most important action. A short verb works best. Use a button for an action and a link for navigation. The label stands on its own, so an optional trailing icon is decorative.
+
+```astro
+<button class="primary-cta" type="submit">
+  Subscribe
+  <span class="primary-cta__icon" aria-hidden="true"><SendIcon /></span>
+</button>
+<a class="primary-cta" href="/subscribe">Subscribe</a>
+```
+
+Import `SendIcon` from `src/components/SendIcon.astro` for the newsletter example. Use `.primary-cta` on its own. For a pending submission, set `disabled` and `.is-loading` together, keep the label in the DOM and announce progress in a status region. The form controls width on narrow screens.
+
+The pill uses `--radius-full`, `--prose-size` at weight 600, `--spacing-md` by `--spacing-xl` padding and a `--spacing-sm` gap. Its 4px shadow compresses to 2px when pressed. Keyboard focus uses the shared focus ring. The [live example](/design-guide#buttons) shares its styles with the signup.
+
+### Standard buttons
+
+Standard buttons adapt to theme colors and border radius.
 
 ```html
 <!-- Primary (filled) -->

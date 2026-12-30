@@ -439,11 +439,14 @@ export async function registerWebMcpTools(
   if (signal?.aborted) return false;
 
   const register = async (tool: WebMcpToolDefinition) => {
+    // Astro can replace the page while the previous registration is pending.
+    if (signal?.aborted) return;
     try {
       await Promise.resolve(
         ctx.registerTool(tool, signal ? { signal } : undefined),
       );
     } catch (error) {
+      if (signal?.aborted && error === signal.reason) return;
       console.warn('[webmcp] registerTool failed:', tool.name, error);
     }
   };
@@ -518,5 +521,5 @@ export async function registerWebMcpTools(
       ),
   });
 
-  return true;
+  return !signal?.aborted;
 }

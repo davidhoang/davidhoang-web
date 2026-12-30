@@ -1,4 +1,4 @@
-/** Primary top nav links — keep this list short; see Footer.astro for footer-only pages. */
+/** Primary navigation is fixed to these four links, in this order. See design.md. */
 export const navItems = [
   { path: '/about', label: 'About' },
   { path: '/writing', label: 'Writing' },
@@ -19,7 +19,7 @@ export const mobileSecondaryNavItems = [
   { path: '/investing', label: 'Investing' },
   { path: '/advising', label: 'Advising' },
   { path: '/design-resources', label: 'Design Resources' },
-  { path: '/experiments', label: 'Experiments' },
+  { path: '/projects', label: 'Projects' },
   { path: '/design-guide', label: 'Design Guide' },
 ] as const;
 
@@ -74,9 +74,9 @@ export const commandPalettePages = [
     type: 'page',
   },
   {
-    title: 'Experiments',
-    description: 'Daily themes, typed model output, WebGL scenes, and editorial prototypes.',
-    path: '/experiments',
+    title: 'Projects',
+    description: 'Software and experiments I’m building in public, from Tapestry to daily themes.',
+    path: '/projects',
     type: 'page',
   },
   {
@@ -111,76 +111,65 @@ export const discoverableStaticPages = [
 ] as const;
 
 export const footerBrand = {
-  tagline: 'Design, writing, and experiments.',
-  emailHref: 'mailto:david@davidhoang.com',
+  tagline: 'Design, writing, and projects.',
 } as const;
 
+/** Shared desktop and mobile footer, in display order. See docs/footer-navigation.md. */
 export const footerSections = [
   {
-    title: 'Practice',
+    title: 'Work',
     links: [
-      { href: '/about', label: 'About', ariaLabel: 'About David Hoang', external: false },
-      { href: '/featured', label: 'Featured', ariaLabel: 'Featured work and press', external: false },
-      { href: '/works', label: 'Works', ariaLabel: 'Selected work', external: false },
-      { href: '/cv', label: 'CV', ariaLabel: 'Curriculum vitae', external: false },
-      { href: '/thesis', label: 'Thesis', ariaLabel: 'Thesis hub: convictions with further reading', external: false },
+      { href: '/works', label: 'Selected work', ariaLabel: 'Selected work', external: false },
+      { href: '/projects', label: 'Projects', ariaLabel: 'Projects I’m building in public', external: false },
+      { href: '/featured', label: 'Speaking & media', ariaLabel: 'Speaking & media appearances', external: false },
+      { href: '/photos', label: 'Photos', ariaLabel: 'Photographs by David Hoang', external: false },
       { href: '/advising', label: 'Advising', ariaLabel: 'Advising for design leaders', external: false },
-      { href: '/career-odyssey', label: 'Career Odyssey', ariaLabel: 'Career Odyssey', external: false },
-      { href: '/experiments', label: 'Experiments', ariaLabel: 'Experiments running on this site', external: false },
-      {
-        href: 'https://curius.app/david-hoang',
-        label: 'Curius',
-        ariaLabel: 'David Hoang on Curius (opens in new tab)',
-        external: true,
-      },
-      { href: '/design-resources', label: 'Design Resources', ariaLabel: 'Design resources and tools', external: false },
-      { href: '/design-guide', label: 'Design Guide', ariaLabel: 'Design system guide', external: false },
-      { href: '/uses', label: 'Uses', ariaLabel: 'Tools and setup', external: false },
     ],
   },
   {
     title: 'Writing',
     links: [
-      { href: '/writing', label: 'Writing', ariaLabel: 'Writing', external: false },
+      { href: '/writing', label: 'Essays', ariaLabel: 'Essays and articles', external: false },
       { href: '/notes', label: 'Notes', ariaLabel: 'Digital garden notes', external: false },
-      { href: '/photos', label: 'Photos', ariaLabel: 'Photographs by David Hoang', external: false },
-      { href: '/blogroll', label: 'Blogroll', ariaLabel: 'Blogroll of sites I read', external: false },
-      { href: '/now', label: 'Now', ariaLabel: 'What David is doing now', external: false },
-      { href: '/subscribe', label: 'Subscribe', ariaLabel: 'Subscribe to updates', external: false },
-      { href: '/rss.xml', label: 'RSS', ariaLabel: 'Writing RSS feed', external: false },
+      { href: '/thesis', label: 'Thesis', ariaLabel: 'Thesis hub: convictions with further reading', external: false },
       {
         href: 'https://www.proofofconcept.pub',
         label: 'Newsletter',
         ariaLabel: 'Proof of Concept newsletter (opens in new tab)',
         external: true,
       },
+      { href: '/subscribe', label: 'Subscribe', ariaLabel: 'Subscribe to updates', external: false },
+      { href: '/rss.xml', label: 'RSS', ariaLabel: 'Writing RSS feed', external: false },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { href: '/design-resources', label: 'Design resources', ariaLabel: 'Design resources and tools', external: false },
+      { href: '/design-guide', label: 'Design guide', ariaLabel: 'Design system guide', external: false },
+      { href: '/uses', label: 'Uses', ariaLabel: 'Tools and setup', external: false },
+      { href: '/blogroll', label: 'Blogroll', ariaLabel: 'Blogroll of sites I read', external: false },
       {
-        href: 'https://blog.davidhoang.com',
-        label: 'Personal Blog',
-        ariaLabel: "David Hoang's personal blog (opens in new tab)",
+        href: 'https://curius.app/david-hoang',
+        label: 'Curius',
+        ariaLabel: 'David Hoang on Curius (opens in new tab)',
         external: true,
       },
       {
-        href: 'https://substack.com/@davidhoang/notes',
-        label: 'Substack Notes',
-        ariaLabel: "David Hoang's Substack Notes (opens in new tab)",
+        href: 'https://sublime.app/davidhoang',
+        label: 'Sublime',
+        ariaLabel: 'David Hoang on Sublime (opens in new tab)',
         external: true,
       },
     ],
   },
   {
-    title: 'Connect',
+    title: 'Elsewhere',
     links: [
       {
         href: 'https://linkedin.com/in/dhoang2',
         label: 'LinkedIn',
         ariaLabel: 'David Hoang on LinkedIn (opens in new tab)',
-        external: true,
-      },
-      {
-        href: 'https://twitter.com/davidhoang',
-        label: 'Twitter',
-        ariaLabel: 'David Hoang on Twitter (opens in new tab)',
         external: true,
       },
       {
@@ -190,9 +179,21 @@ export const footerSections = [
         external: true,
       },
       {
-        href: 'https://sublime.app/davidhoang',
-        label: 'Sublime',
-        ariaLabel: 'David Hoang on Sublime (opens in new tab)',
+        href: 'https://twitter.com/davidhoang',
+        label: 'Twitter',
+        ariaLabel: 'David Hoang on Twitter (opens in new tab)',
+        external: true,
+      },
+      {
+        href: 'https://blog.davidhoang.com',
+        label: 'Personal blog',
+        ariaLabel: "David Hoang's personal blog (opens in new tab)",
+        external: true,
+      },
+      {
+        href: 'https://substack.com/@davidhoang/notes',
+        label: 'Substack Notes',
+        ariaLabel: "David Hoang's Substack Notes (opens in new tab)",
         external: true,
       },
     ],

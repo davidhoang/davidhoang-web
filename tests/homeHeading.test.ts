@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import CardStackHeroLazy from '../src/components/CardStackHeroLazy';
-import { cards } from '../src/components/hero/types';
+import { CardCopy } from '../src/components/hero/CardFace';
+import { cards, heroCardSources, presentHeroCard } from '../src/components/hero/types';
 
 const pageTitle = 'David Hoang — Designer, Investor & Builder';
 
@@ -33,5 +34,20 @@ describe('homepage heading', () => {
     expect(preview).toContain(`class="card-title">${cards[0].title}</h2>`);
     expect(preview.match(/<img /g)).toHaveLength(1);
     expect(preview).not.toContain('<video');
+  });
+
+  it('keeps the illustrated newsletter masthead first in each daily presentation', () => {
+    const source = heroCardSources.find((card) => card.id === 'poc')!;
+    expect(existsSync(`src/assets${source.heroImage}`)).toBe(true);
+    for (const presentation of [
+      { variant: 'brief' },
+      { variant: 'feature' },
+      { variant: 'spotlight', usePersonalContext: true },
+    ] as const) {
+      const card = presentHeroCard(source, presentation);
+      const copy = renderToStaticMarkup(createElement(CardCopy, { card }));
+      const text = copy.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      expect(text).toMatch(/^Newsletter Proof of Concept/);
+    }
   });
 });

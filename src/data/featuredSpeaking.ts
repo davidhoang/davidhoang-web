@@ -23,7 +23,7 @@ export function speakingMonthLabel(meta: string): string {
 }
 
 export type SpeakingEntry = {
-  /** Month only, shown beside the year. Days are omitted. e.g. "May" */
+  /** Month shown with the talk under its year heading. Days are omitted. */
   meta: string;
   title: string;
   href?: string;

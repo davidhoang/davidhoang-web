@@ -7,7 +7,6 @@ import {
   buildWebPageJsonLd,
   CANONICAL_SITE,
 } from '../utils/structuredData';
-import EditorialMediaCard from '../components/EditorialMediaCard.astro';
 import SpeakingEntryTitle from '../components/SpeakingEntryTitle.astro';
 import FeaturedSpeakingPreviewPanel from '../components/FeaturedSpeakingPreviewPanel.tsx';
 import { featuredSpeaking, speakingMonthLabel } from '../data/featuredSpeaking';
@@ -52,10 +51,8 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
         {
           featuredSpeaking.map((block) => (
             <section class="speaking-chronicle__year" aria-labelledby={`speaking-${block.year}`}>
-              <h3 class="speaking-chronicle__year-label" id={`speaking-${block.year}`}>
-                <span class="speaking-chronicle__year-num">{block.year}</span>
-              </h3>
-              <ul class="speaking-chronicle__list">
+              <h3 class="speaking-chronicle__year-label" id={`speaking-${block.year}`}>{block.year}</h3>
+              <ul class="speaking-chronicle__list" role="list">
                 {block.entries.map((entry) => {
                   const month = speakingMonthLabel(entry.meta);
                   return (
@@ -84,9 +81,20 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 
     <aside class="featured-editorial__media" aria-label="Media and publications">
       <h2 class="featured-editorial__section-title featured-editorial__section-title--media">Media &amp; publications</h2>
-      <div class="media-stack">
-        {mediaResolved.map((item) => <EditorialMediaCard {...item} />)}
-      </div>
+      <ul class="media-list" role="list">
+        {mediaResolved.map((item) => (
+          <li class="media-list__item">
+            <a class="media-list__link" href={item.url} target="_blank" rel="noopener noreferrer">
+              <span>
+                {item.title}
+                <span class="media-list__source">{item.kicker || item.hostname}</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </aside>
     <FeaturedSpeakingPreviewPanel client:idle />
   </div>
@@ -96,13 +104,13 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
   .featured-editorial {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1.12fr);
-    gap: clamp(2rem, 5vw, 3.5rem);
+    gap: clamp(var(--spacing-xl), 5vw, calc(var(--spacing-2xl) + var(--spacing-sm)));
     margin: calc(var(--spacing-md) + var(--spacing-xs)) 0 var(--spacing-2xl);
     align-items: start;
   }
 
   .featured-editorial__section-title {
-    margin: 0 0 calc(var(--spacing-xs) + 0.1rem);
+    margin: 0 0 calc(var(--spacing-md) + var(--spacing-xs));
     font-size: var(--h2-size);
     line-height: var(--h2-line-height);
     letter-spacing: var(--h2-letter-spacing);
@@ -114,14 +122,10 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
     max-width: 22ch;
   }
 
-  .featured-editorial__speaking .featured-editorial__section-title {
-    margin-bottom: 1.25rem;
-  }
-
   .speaking-chronicle {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.75rem, 4vw, 2.5rem);
+    gap: var(--spacing-xl);
   }
 
   .speaking-inquiry {
@@ -146,32 +150,29 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
     border-bottom-color: color-mix(in srgb, var(--color-link-hover) 55%, transparent);
   }
 
-  .speaking-chronicle__year {
-    display: grid;
-    grid-template-columns: minmax(3.25rem, 4.25rem) minmax(0, 1fr);
-    gap: 0 clamp(1rem, 2.8vw, 1.5rem);
-    align-items: start;
-  }
-
   .speaking-chronicle__year-label {
-    margin: 0;
-    position: sticky;
-    top: calc(var(--nav-height, 48px) + var(--nav-offset-top, 24px) + 1rem);
-  }
-
-  .speaking-chronicle__year-num {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: 0 0 var(--spacing-sm);
     font-family: var(--font-heading);
-    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-size: var(--section-heading-size);
     font-weight: var(--heading-weight);
     line-height: 1;
     letter-spacing: var(--letter-spacing-display);
     font-variant-numeric: tabular-nums;
     color: color-mix(in srgb, var(--color-muted) 58%, var(--color-text));
-    transform: translateY(0.08em);
   }
 
-  .speaking-chronicle__list {
+  .speaking-chronicle__year-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .speaking-chronicle__list,
+  .media-list {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -179,16 +180,17 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 
   .speaking-chronicle__entry {
     display: grid;
-    grid-template-columns: minmax(4.75rem, 6.25rem) minmax(0, 1fr);
-    gap: 0.65rem clamp(0.85rem, 2vw, 1.25rem);
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    gap: var(--spacing-md);
+    margin: 0;
     padding: calc(var(--spacing-sm) + 0.22rem) 0;
     align-items: baseline;
   }
 
   .speaking-chronicle__entry--linked {
     position: relative;
-    margin-inline: calc(-1 * clamp(0.45rem, 1.4vw, 0.65rem));
-    padding-inline: clamp(0.45rem, 1.4vw, 0.65rem);
+    margin-inline: calc(-1 * var(--spacing-sm));
+    padding-inline: var(--spacing-sm);
     border-radius: var(--radius-sm);
     transition:
       background-color var(--duration-normal) var(--ease-standard),
@@ -200,23 +202,20 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
     transform: translateX(2px);
   }
 
-  .speaking-chronicle__when {
-    font-size: var(--text-meta-size);
-    line-height: 1.35;
-    letter-spacing: var(--letter-spacing-caption);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-muted);
-  }
-
-  .speaking-chronicle__when--empty {
-    visibility: hidden;
-  }
-
+  .speaking-chronicle__when,
   .speaking-chronicle__title {
     font-size: clamp(0.94rem, 1.6vw, 1rem);
     line-height: 1.45;
     letter-spacing: var(--letter-spacing-body);
     color: var(--color-text);
+  }
+
+  .speaking-chronicle__when {
+    font-weight: var(--heading-weight);
+  }
+
+  .speaking-chronicle__when--empty {
+    visibility: hidden;
   }
 
   .featured-editorial .speaking-chronicle__title a.speaking-entry__link {
@@ -250,68 +249,73 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
     transform: translate(0, 0);
   }
 
-  .featured-editorial__media {
-    overflow: visible;
+  .media-list__item {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .media-list__item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .media-list__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--spacing-md);
+    padding-block: var(--spacing-md);
+    border-bottom: none;
+    color: var(--color-text);
+    font-size: var(--text-ui-size);
+    line-height: 1.45;
+    letter-spacing: var(--letter-spacing-body);
+    overflow-wrap: anywhere;
+  }
+
+  .media-list__link::before,
+  .media-list__link::after {
+    content: none;
+  }
+
+  .media-list__source {
+    display: block;
+    margin-top: var(--spacing-xs);
+    color: var(--color-muted);
+    font-size: var(--text-meta-size);
+    letter-spacing: var(--letter-spacing-caption);
+  }
+
+  @media (hover: hover) {
+    .media-list__link:hover {
+      color: var(--color-link-hover);
+    }
   }
 
   @media (max-width: 767px) {
     .speaking-chronicle__entry {
       grid-template-columns: 1fr;
       gap: calc(var(--spacing-xs) - 0.05rem);
-      padding-block: 0.85rem;
+      padding-block: var(--spacing-md);
       align-items: start;
-    }
-
-    .speaking-chronicle__when {
-      font-size: var(--text-xs-size);
-      line-height: 1.3;
     }
 
     .speaking-chronicle__when--empty {
       display: none;
     }
 
+    .speaking-chronicle__when,
     .speaking-chronicle__title {
       font-size: var(--text-ui-size);
       line-height: 1.5;
     }
 
-    .speaking-chronicle__entry--linked {
-      padding-block: 0.95rem;
-    }
-
     .featured-editorial .speaking-chronicle__title a.speaking-entry__link {
       display: block;
-      padding-block: 0.125rem;
+      padding-block: var(--spacing-xs);
     }
 
     .speaking-chronicle__entry--linked:hover {
-      transform: none;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .speaking-chronicle__year {
-      grid-template-columns: 1fr;
-      gap: calc(var(--spacing-sm) + calc(var(--spacing-xs) - 0.2rem));
-    }
-
-    .speaking-chronicle__year-label {
-      position: static;
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-md);
-    }
-
-    .speaking-chronicle__year-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--color-border);
-    }
-
-    .speaking-chronicle__year-num {
-      font-size: var(--prose-size);
       transform: none;
     }
   }
@@ -326,19 +330,13 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
     }
   }
 
-  .media-stack {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--spacing-md) + var(--spacing-sm));
-  }
-
   @media (max-width: 900px) {
     .featured-editorial {
       grid-template-columns: 1fr;
     }
 
     .featured-editorial__media {
-      padding-top: 0.5rem;
+      padding-top: var(--spacing-lg);
       border-top: 1px solid var(--color-border);
     }
   }

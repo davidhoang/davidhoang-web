@@ -123,6 +123,17 @@ function siteHost(url: string): string {
     line-height: 1;
   }
 
+  @media (max-width: 480px) {
+    .blogroll-link {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--spacing-xs);
+    }
+
+    .blogroll-host {
+      justify-self: start;
+    }
+  }
+
   @media (hover: hover) {
     .blogroll-link:hover .blogroll-name,
     .blogroll-link:hover .blogroll-host,

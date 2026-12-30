@@ -165,7 +165,16 @@ describe('resolveFeaturedMedia', () => {
     expect(resolved.image).toBeNull();
   });
 
-  it('never resolves an image (cards are text-only)', async () => {
+  it('supports a media link with just a URL and fallback title', async () => {
+    vi.spyOn(global, 'fetch').mockRejectedValue(new Error('network down'));
+    const [item] = await resolveFeaturedMedia([
+      { url: 'https://www.example.com/interview', fallbackTitle: 'A conversation about design' },
+    ]);
+    expect(item.title).toBe('A conversation about design');
+    expect(item.hostname).toBe('example.com');
+  });
+
+  it('never resolves an image (links are text-only)', async () => {
     vi.spyOn(global, 'fetch').mockResolvedValue(
       new Response(
         `<meta property="og:image" content="https://example.com/img.png">`,

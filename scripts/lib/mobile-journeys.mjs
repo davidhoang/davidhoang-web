@@ -43,11 +43,9 @@ export async function testMobileJourneys(page, base, check) {
   await menu.waitFor({ state: 'hidden' });
   assert.equal(await contentInert(), false);
   await menuButton.tap();
-  const searchButton = menu.locator('[data-open-command-palette]');
-  await searchButton.waitFor();
-  const rect = await searchButton.boundingBox();
-  assert.ok(rect.y >= 700 && rect.height >= 44 && rect.y + rect.height <= 844);
-  await searchButton.tap();
+  assert.equal(await menu.locator('[data-open-command-palette]').count(), 0);
+  await menu.locator('.mobile-menu__links a:focus').waitFor();
+  await page.keyboard.press('Control+k');
   await page.locator('#cmdPaletteInput:focus').waitFor();
   assert.equal(await menu.getAttribute('aria-hidden'), 'true');
   assert.equal(await contentInert(), true);
@@ -56,7 +54,7 @@ export async function testMobileJourneys(page, base, check) {
   await page.getByRole('button', { name: 'Close search' }).tap();
   await page.locator('#menuButton:focus').waitFor();
   assert.equal(await contentInert(), false);
-  check('Thumb-reachable menu search, usable results, focus and background restored');
+  check('Search shortcut with the mobile menu open, usable results, focus and background restored');
 
   await page.goto(`${base}/writing/crafting-a-leadership-portfolio`);
   const contents = page.locator('details.writing-post__contents');
@@ -130,7 +128,10 @@ export async function testMobileJourneys(page, base, check) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForFunction(playing);
   await page.locator('.mobile-deck-dot[aria-label^="Proof of Concept"]').tap();
-  await page.locator('.hero-card[tabindex="0"] .hero-card-shader-deferred-host').waitFor();
+  const cover = page.locator('.hero-card[tabindex="0"] img[src*="proof-of-concept-newsletter"]');
+  await cover.waitFor();
+  await cover.evaluate(img => img.decode());
+  assert.equal(await page.locator('.hero-card[tabindex="0"] .card-subtitle').textContent(), 'Newsletter');
   await page.waitForFunction(() => [...document.querySelectorAll('.card-hero-video')].every(video => video.paused));
   await talk.tap();
   await page.waitForFunction(playing);

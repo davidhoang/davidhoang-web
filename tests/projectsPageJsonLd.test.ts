@@ -9,27 +9,27 @@ import {
   buildWebPageJsonLd,
 } from '../src/utils/structuredData';
 
-const experimentsPage = readFileSync(
-  join(process.cwd(), 'src/pages/experiments/index.astro'),
+const projectsPage = readFileSync(
+  join(process.cwd(), 'src/pages/projects.astro'),
   'utf8',
 );
 
 const pageDescription =
-  'Live experiments on davidhoang.com — the daily theme generator, typed model output, WebGL scenes, and editorial prototypes.';
+  'Software and experiments David Hoang is building in public, from Tapestry to the daily themes on this site.';
 
-describe('/experiments structured data wiring', () => {
+describe('/projects structured data wiring', () => {
   it('emits page-scoped WebPage and BreadcrumbList JSON-LD in head slot', () => {
-    expect(experimentsPage).toMatch(/buildWebPageJsonLd/);
-    expect(experimentsPage).toMatch(/buildBreadcrumbListJsonLd/);
-    expect(experimentsPage).toMatch(/slot="head"/);
-    expect(experimentsPage).toMatch(/type="application\/ld\+json"/);
-    expect(experimentsPage).toContain(pageDescription);
+    expect(projectsPage).toMatch(/buildWebPageJsonLd/);
+    expect(projectsPage).toMatch(/buildBreadcrumbListJsonLd/);
+    expect(projectsPage).toMatch(/slot="head"/);
+    expect(projectsPage).toMatch(/type="application\/ld\+json"/);
+    expect(projectsPage).toContain(pageDescription);
   });
 
   it('builds graph nodes linked to the site WebSite and Person entities', () => {
-    const canonicalUrl = `${CANONICAL_SITE}/experiments`;
+    const canonicalUrl = `${CANONICAL_SITE}/projects`;
     const page = buildWebPageJsonLd({
-      name: 'Experiments',
+      name: 'Projects',
       description: pageDescription,
       canonicalUrl,
     });
@@ -39,7 +39,7 @@ describe('/experiments structured data wiring', () => {
 
     const crumbs = buildBreadcrumbListJsonLd([
       { name: 'Home', item: CANONICAL_SITE },
-      { name: 'Experiments', item: canonicalUrl },
+      { name: 'Projects', item: canonicalUrl },
     ]);
     const items = crumbs.itemListElement as Array<{ position: number; name: string; item: string }>;
     expect(items).toHaveLength(2);

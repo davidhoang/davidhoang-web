@@ -1,5 +1,5 @@
 /**
- * Thin site-wide bootstrap for search (⌘K, phone menu, empty nav click,
+ * Thin site-wide bootstrap for search (⌘K, empty nav click,
  * 404 hint). Loads the full palette module on first use so the ~12 KiB
  * handler is not on every page's critical path.
  */
@@ -51,11 +51,6 @@ function bindBootstrapListeners(): () => void {
   const desktopNav = document.querySelector<HTMLElement>('.desktop-nav');
   if (!nav || !desktopNav) return () => {};
 
-  // iOS needs the input to take focus during the actual Search tap. Prepare
-  // the handler when the phone menu opens, keeping the index lazy until use.
-  const menuButton = nav.querySelector('#menuButton');
-  const prepareSearch = () => { void loadCommandPaletteModule().catch(() => {}); };
-
   const onGlobalKeydown = (e: KeyboardEvent) => {
     if (!(e.metaKey || e.ctrlKey) || e.key !== 'k') return;
     e.preventDefault();
@@ -90,14 +85,12 @@ function bindBootstrapListeners(): () => void {
   };
 
   document.addEventListener('keydown', onGlobalKeydown);
-  menuButton?.addEventListener('click', prepareSearch);
   document.addEventListener('click', onDocumentClick);
   nav.addEventListener('click', onNavClick);
   desktopNav.addEventListener('click', onDesktopNavClick);
 
   return () => {
     document.removeEventListener('keydown', onGlobalKeydown);
-    menuButton?.removeEventListener('click', prepareSearch);
     document.removeEventListener('click', onDocumentClick);
     nav.removeEventListener('click', onNavClick);
     desktopNav.removeEventListener('click', onDesktopNavClick);

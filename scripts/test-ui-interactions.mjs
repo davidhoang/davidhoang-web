@@ -151,6 +151,13 @@ try {
   assert.equal(await visible('[data-share-native]'), 0);
   check('Persistent navigation updates on article routes; unsupported native sharing stays hidden');
 
+  assert.equal(await page.locator('.writing-post__header .text-eyebrow').count(), 0);
+  const article = await page.locator('.writing-post__prose').boundingBox();
+  const newsletter = await page.locator('.writing-post > .sidebar--meta-inline').boundingBox();
+  assert.ok(Math.abs(article.x + article.width / 2 - page.viewportSize().width / 2) <= 1);
+  assert.ok(newsletter.y >= article.y + article.height);
+  check('Writing keeps the article centered with newsletter and social links below');
+
   const topicLinks = page.locator('.writing-post__tags .tag-link');
   assert.ok(await topicLinks.count() > 0);
   assert.match(await topicLinks.first().getAttribute('href'), /^\/writing\/tag\/.+/);
@@ -159,6 +166,10 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
+  const primaryLinks = ['About', 'Writing', 'Featured', 'Subscribe'];
+  assert.deepEqual(await page.locator('.desktop-nav a').allTextContents(), primaryLinks);
+  assert.deepEqual(await page.locator('.mobile-menu__links a').allInnerTexts(), primaryLinks);
+  assert.equal(await page.locator('.site-nav [data-open-command-palette], #mobileMenu [data-open-command-palette]').count(), 0);
   assert.equal(await page.locator('#mobileMenu').getAttribute('role'), 'dialog');
   assert.equal(await page.locator('#mobileMenu').getAttribute('aria-modal'), 'true');
   assert.equal(await page.locator('#mobileMenu').getAttribute('aria-label'), 'Mobile menu');
@@ -167,7 +178,7 @@ try {
   await page.keyboard.press('Shift+Tab');
   assert.ok(await focused('#menuButton'));
   await page.keyboard.press('Shift+Tab');
-  assert.ok(await focused('#mobileMenu [data-open-command-palette]'));
+  assert.ok(await page.locator('#mobileMenu a').last().evaluate(el => el === document.activeElement));
   await page.keyboard.press('Tab');
   assert.ok(await focused('#menuButton'));
   await page.keyboard.press('Escape');
@@ -185,17 +196,23 @@ try {
 
   await page.locator('form[data-substack-signup][data-initialized=true]').waitFor();
   const signup = page.locator('form[data-substack-signup]');
+  const submit = signup.getByRole('button', { name: 'Subscribe' });
+  assert.ok(await submit.evaluate(el => el.classList.contains('primary-cta') && el.offsetHeight >= 44));
   assert.equal(await signup.locator('input').getAttribute('placeholder'), 'you@example.com');
   assert.equal(await signup.locator('input').evaluate(el => el.checkValidity()), false);
-  // Exercise the actual submit handler while canceling only the external navigation.
-  await signup.evaluate(form => form.addEventListener('submit', event => event.preventDefault()));
+  // Hold the response while we check the busy state. Never send test addresses to Substack.
+  const { promise: pendingSignup, resolve: captureSignup } = Promise.withResolvers();
+  await page.route('**/api/newsletter-subscribe', captureSignup, { times: 1 });
   await signup.locator('input').fill('ui-check@example.com');
-  await signup.getByRole('button', { name: 'Subscribe' }).click();
+  const initialSize = await submit.evaluate(el => [el.offsetWidth, el.offsetHeight]);
+  await submit.click();
+  assert.deepEqual(await submit.evaluate(el => [el.offsetWidth, el.offsetHeight]), initialSize);
   assert.equal(await signup.getAttribute('aria-busy'), 'true');
   assert.ok(await signup.getByRole('button').isDisabled());
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
   assert.equal(await signup.getByRole('button').isDisabled(), false);
   assert.equal(await signup.getAttribute('aria-busy'), null);
+  await (await pendingSignup).fulfill({ json: { ok: true } });
   check('Newsletter validation, loading feedback, and back/forward-cache recovery without external submission');
 
   for (const width of [320, 390, 639, 640, 669, 767, 768, 1024, 1025, 1440, 1920]) {
