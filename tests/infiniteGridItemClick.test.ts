@@ -89,6 +89,32 @@ describe('infinite grid item click', () => {
       };
     });
 
+    const touchResult = await page.locator('.poc-infinite-grid section').evaluate(async (grid) => {
+      const card = grid.querySelector<HTMLElement>('[data-grid-item-id]')!;
+      const touch = (type: string, x: number, y: number, id = 1) =>
+        card.dispatchEvent(new PointerEvent(type, {
+          bubbles: true, pointerId: id, pointerType: 'touch', isPrimary: id === 1,
+          clientX: x, clientY: y,
+        }));
+      const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+      await frame();
+      const before = card.getBoundingClientRect();
+      touch('pointerdown', 100, 100);
+      touch('pointermove', 101, 128);
+      await frame();
+      const duringScroll = card.getBoundingClientRect();
+      touch('pointercancel', 101, 128);
+      touch('pointerdown', 100, 100);
+      touch('pointerdown', 120, 100, 2);
+      touch('pointerup', 120, 100, 2);
+      touch('pointerup', 100, 100);
+      return {
+        dx: duringScroll.x - before.x, dy: duringScroll.y - before.y,
+        opened: (window as unknown as { __gridOpenUrl: string | null }).__gridOpenUrl,
+      };
+    });
+    expect(touchResult).toEqual({ dx: 0, dy: 0, opened: null });
+
     const clickPoint = await page.evaluate(() => {
       const stage = document.querySelector('.subscribe-poc-canvas__stage');
       if (!stage) return null;
