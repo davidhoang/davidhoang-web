@@ -57,6 +57,8 @@
 
 .index-card__meta {
   display: flex;
+  align-content: start;
+  line-height: 1.4;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
@@ -168,6 +170,13 @@
 
   .index-card:hover .index-card__title {
     color: var(--color-link);
+  }
+}
+
+/* Reserve two lines for wrapping dates in multi-column rows. */
+@media (min-width: 768px) {
+  .index-card:not(.index-card--spotlight) .index-card__meta {
+    min-block-size: calc(2.8em + var(--spacing-xs) + 0.1rem);
   }
 }
 
