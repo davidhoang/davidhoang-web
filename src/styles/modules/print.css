@@ -60,7 +60,9 @@
   }
 
   main#main-content {
+    min-height: auto !important;
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 
   .content-grid {
@@ -71,9 +73,18 @@
     filter: none !important;
   }
 
+  .content-filter-wrapper,
+  .page-transition-shell {
+    min-height: 0 !important;
+  }
+
+  /* Set the named page on the root so the CV cannot start a second page. */
+  html:has(.cv-container) {
+    page: cv;
+  }
+
   /* --- CV: compact, one-page PDF/print layout --- */
   .cv-container {
-    page: cv;
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
