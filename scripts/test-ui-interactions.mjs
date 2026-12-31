@@ -246,6 +246,23 @@ try {
   assert.equal(attempts, 3);
   check('Newsletter form before recommendations, loading, browser Back, retry and confirmation');
 
+  await page.goto(`${base}/notes/ai-creativity-tools`);
+  await page.locator('[data-share-controls][data-initialized=true]').waitFor();
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: () => new Promise(resolve => { window.finishCopy = resolve; }) },
+    });
+  });
+  const copyLink = page.locator('[data-share-copy]');
+  await copyLink.press('Enter');
+  assert.equal(await copyLink.getAttribute('data-copy-state'), 'pending');
+  assert.ok(await focused('[data-share-copy]'));
+  await page.evaluate(() => window.finishCopy());
+  await page.locator('[data-copy-state=copied]').waitFor();
+  assert.ok(await focused('[data-share-copy]'));
+  check('Copy link retains keyboard focus during and after the clipboard write');
+
   await page.goto(`${base}/bookshelf`);
   await page.getByRole('button', { name: 'Fiction', exact: true }).click();
   const iliad = page.getByRole('link', { name: 'The Iliad by Homer' });

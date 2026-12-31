@@ -51,9 +51,9 @@ const { url, title, description = '' } = Astro.props;
 
       let resetTimer: ReturnType<typeof setTimeout> | undefined;
       copyButton?.addEventListener('click', async () => {
-        if (copyButton.disabled) return;
+        if (copyButton.dataset.copyState === 'pending') return;
         clearTimeout(resetTimer);
-        copyButton.disabled = true;
+        copyButton.setAttribute('aria-disabled', 'true');
         copyButton.dataset.copyState = 'pending';
         copyButton.setAttribute('aria-label', 'Copying…');
         if (status) status.textContent = '';
@@ -72,7 +72,7 @@ const { url, title, description = '' } = Astro.props;
           copyButton.setAttribute('aria-label', 'Copy link');
           if (status) status.textContent = 'Copy failed. Use the address bar.';
         } finally {
-          copyButton.disabled = false;
+          copyButton.removeAttribute('aria-disabled');
         }
       });
 
