@@ -137,6 +137,14 @@ describe('infinite grid item click', () => {
       () => (window as unknown as { __gridOpenUrl?: string }).__gridOpenUrl ?? null,
     );
 
+    const stage = page.locator('.subscribe-poc-canvas__stage');
+    await stage.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    await stage.hover();
+    await page.mouse.wheel(0, 240);
+    await page.waitForFunction(y => window.scrollY > y, scrollBefore, { timeout: 3000 });
+    expect(await stage.locator('section').evaluate(el => getComputedStyle(el).touchAction)).toContain('pan-y');
+
     await browser.close();
     server.close();
 
