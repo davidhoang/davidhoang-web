@@ -9,6 +9,12 @@ export const prerender = true;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Super C</title>
+    <!-- Only the game frame loads these. Let EmulatorJS pick the cached or compatible WASM core. -->
+    <link rel="preload" href="/vendor/emulatorjs/emulator.min.js" as="script" fetchpriority="high" />
+    <link rel="preload" href="/vendor/emulatorjs/emulator.min.css" as="style" />
+    <link rel="preload" href="/vendor/emulatorjs/cores/reports/fceumm.json" as="fetch" crossorigin />
+    <link rel="preload" href="/vendor/emulatorjs/compression/extract7z.js" as="fetch" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/games/super-c.nes" as="fetch" crossorigin fetchpriority="low" />
     <style>
       html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
       html { color-scheme: dark; }
@@ -26,7 +32,7 @@ export const prerender = true;
       window.EJS_startOnLoaded = true;
       window.EJS_threads = false;
       window.EJS_disableAutoLang = false;
-      window.EJS_ready = () => parent.postMessage('super-c-arcade-ready', location.origin);
+      // The "ready" event fires before the core and game are loaded.
       window.EJS_onGameStart = () => parent.postMessage('super-c-arcade-start', location.origin);
       window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') parent.postMessage('super-c-arcade-close', location.origin);
@@ -53,6 +59,6 @@ export const prerender = true;
       })();
     </script>
     <script src="../../scripts/super-c-screen-wake-lock.ts"></script>
-    <script is:inline src="/vendor/emulatorjs/loader.js"></script>
+    <script is:inline src="/vendor/emulatorjs/loader.js" fetchpriority="high"></script>
   </body>
 </html>

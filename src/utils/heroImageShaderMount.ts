@@ -5,6 +5,7 @@
 import { afterLcpOrTimeout } from './deferUntilAfterLcp';
 import { heroShaderTypeNeedsOverlay } from './heroShaderOverlay';
 import { isLowDataMode, subscribeLowDataMode } from './lowData';
+import { isPageActive, subscribePageActivity } from './pageActivity';
 
 const MOUNTED_ATTR = 'data-hero-shader-root';
 
@@ -53,18 +54,18 @@ async function mountHeroShadersForPage(): Promise<void> {
     const root = createRoot(mountEl);
     const overlay = React.createElement(HeroImageShader, { src, alt, priority, withStaticHeroImage: true });
     let visible = false;
-    const sync = () => root.render(visible && !document.hidden && !isLowDataMode() ? overlay : null);
+    const sync = () => root.render(visible && isPageActive() && !isLowDataMode() ? overlay : null);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
     observer.observe(host);
     const unsubscribe = subscribeLowDataMode(sync);
-    document.addEventListener('visibilitychange', sync);
+    const unsubscribeActivity = subscribePageActivity(sync);
     document.addEventListener('astro:before-swap', () => {
       observer.disconnect();
       unsubscribe();
-      document.removeEventListener('visibilitychange', sync);
+      unsubscribeActivity();
       root.unmount();
     }, { once: true });
   }

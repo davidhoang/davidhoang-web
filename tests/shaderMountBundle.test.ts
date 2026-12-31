@@ -90,6 +90,16 @@ describe('shader-mount bundle (poteto-mode perf)', () => {
     expect(bootstrapSource).not.toMatch(/from"\.\/react-vendor/);
   });
 
+  it('keeps the arcade keyboard listener independent of the animated hero', () => {
+    const astroDir = clientAstroDir();
+    if (!astroDir) return;
+
+    const arcade = findLayoutScript(astroDir, 'data-konami-arcade');
+    expect(arcade).toBeTruthy();
+    const source = readFileSync(join(astroDir, arcade!), 'utf8');
+    expect(source).not.toMatch(/from"\.\/(?:hero-components|react-vendor|motion)\./);
+  });
+
   it('keeps Navigation nav-FX script off career-components preload', () => {
     const astroDir = clientAstroDir();
     if (!astroDir) return;

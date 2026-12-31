@@ -1,120 +1,352 @@
 .konami-arcade {
+  --tv-rim: clamp(var(--spacing-sm), 2vw, var(--spacing-lg));
+  --tv-shadow: color-mix(in srgb, var(--color-media-chrome) 58%, transparent);
+  --tv-panel: color-mix(in srgb, var(--color-tv-shell) 80%, var(--color-tv-edge));
+  --focus-ring-color: var(--color-tv-ink);
   position: fixed;
   inset: 0;
-  width: min(100% - var(--spacing-xl), 720px);
+  width: min(880px, 100% - var(--spacing-xl), 130dvh - 9rem);
   max-width: none;
-  max-height: calc(100dvh - var(--spacing-xl));
+  max-height: calc(100dvh - var(--spacing-md));
   margin: auto;
-  padding: var(--spacing-xl);
-  overflow-y: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-card-bg);
-  color: var(--color-text);
-  box-shadow: var(--shadow-hover);
-  font-family: var(--font-body);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--color-tv-ink);
+  line-height: 1;
 }
 
 .konami-arcade::backdrop {
-  background: color-mix(in srgb, var(--color-text) 65%, transparent);
+  background: color-mix(in srgb, var(--color-photo-scrim) 95%, transparent);
 }
 
-.konami-arcade__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--spacing-md);
+.konami-arcade__aerial {
+  display: block;
+  width: 35%;
+  margin: auto;
+  color: var(--color-tv-edge);
+  pointer-events: none;
 }
 
-.konami-arcade__label {
-  margin: 0 0 var(--spacing-xs);
-  color: var(--color-muted);
-  font-size: var(--text-caption-size);
-}
-
-.konami-arcade h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--h2-size-mobile);
-}
-
-.konami-arcade__close {
+/* Moulded case and two rubber feet. */
+.konami-arcade__cabinet {
+  position: relative;
   display: grid;
-  place-items: center;
-  flex: none;
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--spacing-sm);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
-  color: var(--color-text);
-  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) 16%;
+  gap: var(--tv-rim);
+  padding: var(--tv-rim);
+  border-radius: calc(var(--tv-rim) + var(--radius-md));
+  background: linear-gradient(125deg, var(--color-tv-highlight) -30%, var(--color-tv-shell) 45%, var(--tv-panel));
+  box-shadow:
+    inset 0 3px 3px var(--color-tv-highlight),
+    inset 0 -5px 5px var(--color-tv-edge),
+    inset 0 0 2px 1px var(--color-tv-edge),
+    0 26px 48px var(--tv-shadow);
 }
 
-.konami-arcade__close:hover {
-  background: var(--color-sidebar-bg);
-  border-color: var(--color-text);
+.konami-arcade__cabinet::before,
+.konami-arcade__cabinet::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 98%;
+  left: 9%;
+  width: 12%;
+  height: 4.5%;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: linear-gradient(var(--color-media-chrome) 38%, var(--color-tv-bezel) 68%, var(--color-tv-ink));
 }
 
-.konami-arcade__close svg {
-  width: 20px;
-  height: 20px;
+.konami-arcade__cabinet::after {
+  left: auto;
+  right: 9%;
 }
 
-.konami-arcade :is(button, iframe):focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.konami-arcade__description {
-  margin: var(--spacing-md) 0;
+.konami-arcade__bezel {
+  padding: var(--tv-rim);
+  border: 2px solid var(--color-tv-ink);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--color-tv-ink), var(--color-tv-bezel) 85%);
+  box-shadow:
+    0 2px 2px var(--color-tv-highlight),
+    inset 0 3px 7px var(--tv-shadow);
 }
 
 .konami-arcade__screen {
-  width: 100%;
-  height: min(55dvh, 500px);
-  min-height: 240px;
+  position: relative;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-text);
+  border-radius: 7% / 10%;
+  background: var(--color-media-chrome);
+  box-shadow:
+    0 1px 1px var(--color-tv-edge),
+    0 -2px 3px var(--color-media-chrome);
+}
+
+/* Static glass edge, with no filter or animated layer over the game. */
+.konami-arcade__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 3px 16px var(--tv-shadow);
+  background: radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--color-tv-highlight) 9%, transparent), transparent 49%);
+  pointer-events: none;
 }
 
 .konami-arcade__screen iframe {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
 .konami-arcade__status {
-  min-height: 1.5em;
-  margin: var(--spacing-sm) 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-caption-size);
+  position: absolute;
+  top: 9%;
+  left: 8%;
+  font: 600 var(--text-ui-size)/1.25 var(--font-mono);
+  color: var(--color-tv-channel);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.konami-arcade h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0 0;
+  font: italic 800 var(--section-heading-size)/1 var(--font-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--color-tv-ink);
+  text-shadow: 0 1px 1px var(--color-tv-highlight);
+}
+
+.konami-arcade h2::before {
+  content: '';
+  width: 1.15em;
+  height: 0.7em;
+  transform: skew(-18deg);
+  background: linear-gradient(90deg,
+    var(--color-tv-power) 27%, transparent 27% 36%,
+    var(--color-tv-edge) 36% 63%, transparent 63% 72%,
+    var(--color-tv-ink) 72%);
+}
+
+/* Tuner, volume and speaker share one recessed control panel. */
+.konami-arcade__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tv-rim);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background: var(--tv-panel);
+  box-shadow: inset 0 2px 5px var(--color-tv-edge), 0 1px 1px var(--color-tv-highlight);
+}
+
+.konami-arcade__channel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 11%;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(150deg, var(--color-tv-ink) 45%, var(--color-media-chrome));
+  box-shadow: inset 0 2px 6px var(--color-media-chrome), 0 1px 1px var(--color-tv-highlight);
+  color: var(--tv-panel);
+  font: 600 var(--text-eyebrow-size)/1 var(--font-mono);
+}
+
+.konami-arcade__channel svg {
+  width: 45%;
+  color: var(--color-tv-channel);
+}
+
+.konami-arcade__volume {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  text-transform: uppercase;
+  cursor: ew-resize;
+}
+
+.konami-arcade__volume > span:last-child {
+  font: 700 var(--text-xs-size)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.konami-arcade__dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 136deg, var(--tv-panel) 0deg 88deg, transparent 88deg),
+    repeating-conic-gradient(from -136deg, transparent, var(--color-tv-bezel) 0.6deg 1.4deg, transparent 2deg 15deg);
+}
+
+.konami-arcade__dial::before,
+.konami-arcade__dial::after {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+}
+
+.konami-arcade__dial::before {
+  background: radial-gradient(closest-side at center, var(--color-tv-bezel) 64%, var(--color-tv-ink) 84%, transparent 87%),
+    repeating-conic-gradient(var(--color-tv-bezel) 0deg 3deg, var(--color-tv-ink) 3deg 6deg);
+  box-shadow: inset 0 2px 3px var(--color-tv-edge), 0 4px 6px var(--tv-shadow);
+}
+
+.konami-arcade__dial::after {
+  background: linear-gradient(var(--color-tv-highlight), var(--color-tv-shell)) center 14% / 5% 25% no-repeat;
+  transform: rotate(calc((var(--volume, 50) - 50) * 2.7deg));
+}
+
+.konami-arcade__dial input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.konami-arcade__speaker {
+  flex: 1;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(
+    var(--color-tv-ink) 0, var(--color-tv-bezel) 3px,
+    var(--color-tv-highlight) 4px, var(--tv-panel) 5px 8px, var(--color-tv-edge) 9px
+  );
+}
+
+.konami-arcade__close {
+  display: grid;
+  place-items: center;
+  width: 52%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  padding: var(--spacing-sm);
+  border: 2px solid var(--color-tv-ink);
+  border-radius: 50%;
+  background: var(--color-tv-power);
+  color: var(--color-tv-ink);
+  box-shadow: inset 0 2px 3px var(--tv-panel), inset 0 -3px 4px var(--tv-shadow), 0 2px 3px var(--tv-shadow);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.konami-arcade__close svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (hover: hover) {
+  .konami-arcade__close:hover { transform: scale(1.05); }
+}
+
+.konami-arcade__close:active { transform: scale(0.96); }
+
+.konami-arcade__close:focus-visible,
+.konami-arcade__dial:has(:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.konami-arcade__screen iframe:focus-visible {
+  --focus-ring-color: var(--color-tv-highlight);
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-offset));
 }
 
 .konami-arcade__controls {
-  margin: var(--spacing-md) 0 0;
-  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  margin: calc(var(--spacing-xl) + var(--spacing-sm)) 0 0;
+  color: var(--color-tv-highlight);
   font-size: var(--text-caption-size);
 }
 
-@media (max-width: 520px) {
-  .konami-arcade {
-    width: calc(100% - var(--spacing-md));
-    max-height: calc(100dvh - var(--spacing-md));
-    padding: var(--spacing-md);
-  }
+.konami-arcade__controls > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
 
-  .konami-arcade__screen {
-    height: min(55dvh, 380px);
-    min-height: 260px;
+.konami-arcade__controls kbd {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-tv-edge);
+  border-radius: var(--radius-sm);
+  font: 500 var(--text-meta-size)/1.2 var(--font-mono);
+}
+
+@media (max-width: 767px), (max-height: 620px) {
+  .konami-arcade__panel { padding: var(--spacing-sm); }
+  .konami-arcade__controls {
+    gap: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--text-meta-size);
   }
 }
 
-@media print {
+@media (max-height: 620px) {
   .konami-arcade {
-    display: none;
+    --tv-rim: var(--spacing-sm);
+    --h2-size-mobile: var(--text-ui-size);
+    width: min(100% - var(--spacing-md), 130dvh - 3rem);
   }
+  .konami-arcade__cabinet { grid-template-columns: minmax(0, 1fr) max(76px, 16%); }
+  .konami-arcade__aerial { display: none; }
+  .konami-arcade h2 { margin-top: var(--spacing-sm); font-size: var(--text-ui-size); }
+  .konami-arcade__controls {
+    margin-top: var(--spacing-lg);
+    font-size: var(--text-xs-size);
+    gap: var(--spacing-sm);
+  }
+  .konami-arcade__controls > span { gap: var(--spacing-xs); }
+  .konami-arcade__controls kbd { padding: var(--spacing-xs); font-size: inherit; }
+}
+
+@media (max-width: 639px) and (min-height: 500px) {
+  .konami-arcade {
+    --h2-size-mobile: var(--text-ui-size);
+    width: min(100% - var(--spacing-md), 120dvh - 13rem);
+  }
+  .konami-arcade__cabinet { grid-template-columns: minmax(0, 1fr); }
+  .konami-arcade__panel { flex-direction: row; gap: var(--spacing-md); }
+  .konami-arcade__channel { width: 72px; min-height: 38px; }
+  .konami-arcade__volume { width: 52px; order: 1; }
+  .konami-arcade__volume > span:last-child { display: none; }
+  .konami-arcade__close { width: 44px; order: 2; }
+  .konami-arcade__speaker { height: 40px; }
+  .konami-arcade h2 { margin-top: var(--spacing-sm); font-size: var(--text-ui-size); }
+  .konami-arcade__controls {
+    max-width: 21rem;
+    margin: var(--spacing-xl) auto 0;
+  }
+}
+
+@media (max-height: 319px) {
+  .konami-arcade { width: calc(100% - var(--spacing-md)); overflow-y: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .konami-arcade__close { transition: none; }
+}
+
+@media print {
+  .konami-arcade { display: none; }
 }

@@ -1,3 +1,5 @@
+import { setArcadeOpen } from '../utils/pageActivity';
+
 const CODE = [
   'arrowup', 'arrowup', 'arrowdown', 'arrowdown',
   'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a',
@@ -5,17 +7,49 @@ const CODE = [
 
 const GAME_URL = '/games/super-c';
 
+// Use the player's own slider so the TV dial and the in-game mute/volume controls agree.
+function connectVolume(frame: HTMLIFrameElement, dial: HTMLInputElement) {
+  const slider = frame.contentDocument?.querySelector<HTMLInputElement>('[data-range="volume"]');
+  if (!slider) return;
+
+  const syncDial = () => {
+    dial.valueAsNumber = Math.round(slider.valueAsNumber * 100);
+    dial.parentElement!.style.setProperty('--volume', dial.value);
+  };
+  const adjustVolume = () => {
+    slider.valueAsNumber = dial.valueAsNumber / 100;
+    slider.dispatchEvent(new Event('change'));
+    syncDial();
+  };
+
+  const observer = new MutationObserver(syncDial);
+  observer.observe(slider, { attributes: true, attributeFilter: ['aria-valuenow'] });
+  dial.disabled = false;
+  syncDial();
+  dial.addEventListener('input', adjustVolume);
+  return () => {
+    dial.disabled = true;
+    dial.removeEventListener('input', adjustVolume);
+    observer.disconnect();
+  };
+}
+
 function initKonamiArcade(dialog: HTMLDialogElement): () => void {
   const closeButton = dialog.querySelector<HTMLButtonElement>('[data-arcade-close]')!;
   const frame = dialog.querySelector<HTMLIFrameElement>('[data-arcade-frame]')!;
   const status = dialog.querySelector<HTMLElement>('[data-arcade-status]')!;
+  const volume = dialog.querySelector<HTMLInputElement>('[data-arcade-volume]')!;
   const abort = new AbortController();
   const { signal } = abort;
   const recent: string[] = [];
   let returnFocus: HTMLElement | null = null;
+  let disconnectVolume: (() => void) | undefined;
 
   function closeGame() {
+    disconnectVolume?.();
+    disconnectVolume = undefined;
     frame.removeAttribute('src');
+    setArcadeOpen(false);
     status.textContent = '';
     recent.length = 0;
   }
@@ -25,9 +59,10 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
     const active = document.activeElement;
     returnFocus = active instanceof HTMLElement ? active : null;
     dialog.showModal();
-    closeButton.focus();
+    setArcadeOpen(true);
     status.textContent = 'Loading game…';
     frame.src = GAME_URL;
+    frame.focus();
   }
 
   document.addEventListener('keydown', (event) => {
@@ -48,6 +83,9 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
   }, { signal });
 
   closeButton.addEventListener('click', () => dialog.close(), { signal });
+  volume.addEventListener('pointerup', () => {
+    frame.contentDocument?.getElementById('game')?.focus({ preventScroll: true });
+  }, { signal });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   }, { signal });
@@ -57,14 +95,17 @@ function initKonamiArcade(dialog: HTMLDialogElement): () => void {
     closeGame();
     if (target?.isConnected) target.focus({ preventScroll: true });
   }, { signal });
+  // Chrome can return focus to about:blank after Escape if the opener was the body.
+  frame.addEventListener('load', () => {
+    if (!dialog.open && document.activeElement === frame) frame.blur();
+  }, { signal });
   window.addEventListener('message', (event) => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow || !dialog.open) return;
     if (event.data === 'super-c-arcade-close') dialog.close();
-    if (event.data === 'super-c-arcade-ready') {
-      status.textContent = 'Press Enter to start. The game has its own controls and settings.';
-      frame.focus();
+    if (event.data === 'super-c-arcade-start') {
+      status.textContent = '';
+      disconnectVolume = connectVolume(frame, volume);
     }
-    if (event.data === 'super-c-arcade-start') status.textContent = '';
   }, { signal });
 
   return () => {
