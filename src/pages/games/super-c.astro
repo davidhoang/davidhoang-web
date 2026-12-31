@@ -32,8 +32,49 @@ export const prerender = true;
       window.EJS_startOnLoaded = true;
       window.EJS_threads = false;
       window.EJS_disableAutoLang = false;
-      // The "ready" event fires before the core and game are loaded.
-      window.EJS_onGameStart = () => parent.postMessage('super-c-arcade-start', location.origin);
+      // Pace the NES with its audio clock even when the display only paints at 30 Hz.
+      window.EJS_defaultOptions = { vsync: 'disabled' };
+
+      function resumeAudio() {
+        if (document.hidden) return;
+        const audio = window.EJS_emulator?.Module?.AL?.currentCtx?.audioCtx;
+        if (!audio || audio.state === 'running' || audio.state === 'closed') return;
+        // A browser may require a fresh gesture after an interruption. The mixer
+        // still controls mute and volume, but the core needs a running clock.
+        audio.resume().catch(() => {});
+      }
+
+      // The bundled core's gesture handlers run only once. Retry on later input,
+      // including the change event forwarded by the TV's volume dial.
+      for (const type of ['keydown', 'pointerdown', 'pointerup', 'touchend', 'change']) {
+        document.addEventListener(type, resumeAudio, { capture: true, passive: true });
+      }
+      window.addEventListener('pageshow', resumeAudio);
+      window.addEventListener('focus', resumeAudio);
+      // EmulatorJS 4.2.3 saves before its slider updates the mute flag. Flush
+      // the final mixer state so turning up the TV stays audible on reopen.
+      window.addEventListener('pagehide', () => window.EJS_emulator?.saveSettings());
+
+      let pausedForVisibility = false;
+      function syncPlayback() {
+        const game = window.EJS_emulator;
+        if (!game?.started) return;
+        if (document.hidden) {
+          if (!game.paused) {
+            game.pause();
+            pausedForVisibility = true;
+          }
+          return;
+        }
+        if (pausedForVisibility) game.play();
+        pausedForVisibility = false;
+        resumeAudio();
+      }
+      document.addEventListener('visibilitychange', syncPlayback);
+      window.EJS_onGameStart = () => {
+        syncPlayback();
+        parent.postMessage('super-c-arcade-start', location.origin);
+      };
       window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') parent.postMessage('super-c-arcade-close', location.origin);
       }, { capture: true });
