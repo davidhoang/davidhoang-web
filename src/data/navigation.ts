@@ -12,6 +12,7 @@ export const mobileSecondaryNavItems = [
   { path: '/photos', label: 'Photos' },
   { path: '/notes', label: 'Notes' },
   { path: '/blogroll', label: 'Blogroll' },
+  { path: '/bookshelf', label: 'Bookshelf' },
   { path: '/works', label: 'Works' },
   { path: '/cv', label: 'CV' },
   { path: '/career-odyssey', label: 'Career Odyssey' },
@@ -36,6 +37,12 @@ export const commandPalettePages = [
     title: 'Blogroll',
     description: 'Sites I read, in the spirit of the old WordPress blogroll.',
     path: '/blogroll',
+    type: 'page',
+  },
+  {
+    title: 'Bookshelf',
+    description: 'Non-fiction, fiction, and comic books with links to Goodreads.',
+    path: '/bookshelf',
     type: 'page',
   },
   { title: 'Investing', description: 'Angel investments and advisory', path: '/investing', type: 'page' },
@@ -149,6 +156,7 @@ export const footerSections = [
       { href: '/design-guide', label: 'Design guide', ariaLabel: 'Design system guide', external: false },
       { href: '/uses', label: 'Uses', ariaLabel: 'Tools and setup', external: false },
       { href: '/blogroll', label: 'Blogroll', ariaLabel: 'Blogroll of sites I read', external: false },
+      { href: '/bookshelf', label: 'Bookshelf', ariaLabel: 'Bookshelf', external: false },
       {
         href: 'https://curius.app/david-hoang',
         label: 'Curius',

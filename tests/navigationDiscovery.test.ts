@@ -8,7 +8,7 @@ import {
   navItems,
 } from '../src/data/navigation';
 
-const secondaryPaths = ['/works', '/thesis', '/projects', '/design-resources', '/blogroll'];
+const secondaryPaths = ['/works', '/thesis', '/projects', '/design-resources', '/blogroll', '/bookshelf'];
 const profilePaths = ['/about', '/now', '/cv', '/career-odyssey'];
 
 /** Reachable from Projects instead of their own nav/footer entries. */

@@ -215,9 +215,63 @@ try {
   await (await pendingSignup).fulfill({ json: { ok: true } });
   check('Newsletter validation, loading feedback, and back/forward-cache recovery without external submission');
 
+  await page.goto(`${base}/bookshelf`);
+  await page.getByRole('button', { name: 'Fiction', exact: true }).click();
+  const iliad = page.getByRole('link', { name: 'The Iliad by Homer' });
+  const spine = await iliad.locator('.binding').boundingBox();
+  assert.ok(Math.abs(spine.height - spine.width * 46 / 213) < 0.1, 'Iliad spine proportions');
+  await page.getByRole('button', { name: 'Comic Books', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await focused('[data-book="the-iliad"]'));
+  assert.equal(await page.locator('.book-label:visible').textContent(), 'The Iliad');
+  await page.keyboard.press('Enter');
+  const reader = page.getByRole('dialog', { name: 'The Iliad' });
+  await reader.getByAltText('Cover of The Iliad').evaluate(image => image.decode());
+  const bookCover = await reader.locator('.book-stage').boundingBox();
+  const depth = await reader.locator('.book-edge').evaluate(el => parseFloat(getComputedStyle(el).height));
+  assert.ok(Math.abs(bookCover.width - bookCover.height * 145 / 213) < 0.1, 'Iliad cover proportions');
+  assert.ok(Math.abs(depth - bookCover.height * 46 / 213) < 0.1, 'Iliad page depth');
+  assert.equal(new URL(page.url()).hash, '#the-iliad');
+  assert.equal(await reader.getByRole('link').getAttribute('href'), 'https://www.goodreads.com/book/show/1371.The_Iliad');
+  await page.keyboard.press('ArrowRight');
+  await reader.waitFor({ state: 'hidden' });
+  assert.ok(await page.getByRole('dialog').isVisible());
+  await page.keyboard.press('Escape');
+  await page.waitForURL(`${base}/bookshelf`);
+  assert.ok(await focused('[data-book="the-iliad"]'));
+  await page.getByRole('button', { name: 'List view' }).click();
+  await page.getByRole('link', { name: /The Iliad/ }).click();
+  await reader.waitFor();
+  await page.goBack();
+  await reader.waitFor({ state: 'hidden' });
+  check('Bookshelf mobile selection, cover, Goodreads link, keyboard, list view, and history');
+
+  await page.setViewportSize({ width: 1056, height: 948 });
+  await page.getByRole('button', { name: 'Stack view' }).click();
+  const thin = page.locator('[data-book="batman-year-one"]');
+  const comic = await thin.boundingBox();
+  const epic = await iliad.boundingBox();
+  assert.ok(Math.abs(comic.height - epic.height * 6 / 46) < 0.1, 'Stacks share a physical scale');
+  await thin.hover();
+  assert.equal(await thin.locator('.binding').evaluate(el => getComputedStyle(el).transform), 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await iliad.hover();
+  await page.waitForFunction(() => {
+    const link = document.querySelector('[data-book="the-iliad"]');
+    return link.querySelector('.binding').getBoundingClientRect().x < link.getBoundingClientRect().x - 12;
+  });
+  const pulled = await iliad.locator('.binding').boundingBox();
+  // Chromium can round transformed bounding boxes by a fraction of a pixel.
+  for (const axis of ['width', 'height', 'y']) {
+    assert.ok(Math.abs(pulled[axis] - epic[axis]) < 0.01, `Pull preserves ${axis}`);
+  }
+  await page.mouse.move(0, 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  check('Bookshelf physical scale, reduced motion, and horizontal pull without zoom');
+
   for (const width of [320, 390, 639, 640, 669, 767, 768, 1024, 1025, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
-    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/subscribe']) {
+    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/subscribe', '/bookshelf']) {
       const response = await page.goto(`${base}${route}`);
       assert.equal(response.status(), 200, `${route} HTTP status`);
       await page.locator('main').waitFor();
@@ -243,7 +297,7 @@ try {
         assert.ok(metrics.hero.width >= metrics.width, `${route} hero width at ${width}`);
       }
     }
-    check(`Six main routes: viewport safety, fixed nav, and flush heroes at ${width}px`);
+    check(`Seven main routes: viewport safety, fixed nav, and flush heroes at ${width}px`);
   }
   const touchContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
