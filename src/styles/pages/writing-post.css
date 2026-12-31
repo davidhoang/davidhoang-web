@@ -236,6 +236,16 @@
     bottom: var(--daily-theme-fab-block-reserve);
   }
 
+  /* PCD-380: stylus kit shares the FAB row on narrow phones — lift Back to top above it */
+  @media (max-width: 420px) {
+    .writing-editorial .back-to-top {
+      bottom: calc(
+        var(--daily-theme-fab-offset-bottom) + var(--daily-theme-fab-size) + var(--spacing-sm)
+        + 44px + (2 * var(--spacing-xs)) + (2 * var(--card-border-width)) + var(--spacing-sm)
+      );
+    }
+  }
+
   /* PCD-370: one reserve on header + grid (covers prose, share, tags, comments) without nesting */
   .writing-post :is(.writing-post__header, .writing-post__grid) {
     padding-inline-end: var(--daily-theme-fab-inline-reserve);
