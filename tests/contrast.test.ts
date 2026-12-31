@@ -50,6 +50,32 @@ describe('validateThemeContrast', () => {
     return { ...base, ...overrides };
   };
 
+  it('corrects a pale hero marker behind white text without changing the text color', () => {
+    const theme = { colors: { dark: {
+      '--color-bg': '#101010',
+      '--color-text': '#FFFFFF',
+      '--color-highlighter': '#F4E76E',
+    } } };
+    expect(auditThemeContrast(theme)).toMatchObject([{ target: 3, background: '#F4E76E' }]);
+    validateThemeContrast(theme);
+    const dark = theme.colors.dark;
+    expect(dark['--color-text']).toBe('#FFFFFF');
+    expect(contrastRatio(dark['--color-text'], dark['--color-highlighter'])).toBeGreaterThanOrEqual(3);
+    expect(auditThemeContrast(theme)).toEqual([]);
+  });
+
+  it('checks the inherited marker and restores its default when switching back to light', () => {
+    const light = { '--color-text': '#111111' };
+    const dark = { '--color-text': '#EEEEEE' };
+    expect(auditThemeContrast({ colors: { light, dark } })).toMatchObject([
+      { mode: 'dark', target: 3, background: '#F4E76E' },
+    ]);
+    const guarded = guardThemeColorModes(light, dark);
+    expect(guarded.light['--color-highlighter']).toBe('#F4E76E');
+    expect(contrastRatio(dark['--color-text'], guarded.dark['--color-highlighter'])).toBeGreaterThanOrEqual(3);
+    expect(dark).not.toHaveProperty('--color-highlighter');
+  });
+
   it('leaves an already-compliant theme unchanged', () => {
     const theme = {
       colors: {
@@ -59,6 +85,7 @@ describe('validateThemeContrast', () => {
           '--color-card-bg': '#1a1a1a',
           '--color-nav-bg': '#111111',
           '--color-text': '#EEEEEE',
+          '--color-highlighter': '#666600',
           '--color-link': '#88CCFF',
           '--color-muted': '#BBBBBB',
           '--color-nav-text': '#EEEEEE',

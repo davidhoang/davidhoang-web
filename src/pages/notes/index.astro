@@ -412,7 +412,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
     const resultCount = document.getElementById('notes-results-count');
     const resetButton = document.getElementById('notes-reset-filters');
     const clearFilters = document.getElementById('notes-clear');
-    const clearBtn = searchInput?.parentElement?.querySelector('.search-clear') as HTMLElement;
+    const clearBtn = searchInput?.parentElement?.querySelector<HTMLButtonElement>('.search-clear');
 
     const toggle = document.getElementById('notes-filter-toggle');
     const filterCount = document.getElementById('notes-filter-count');
@@ -459,7 +459,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
       });
 
       if (clearBtn) {
-        clearBtn.style.display = query ? 'flex' : 'none';
+        clearBtn.disabled = searchInput.value.length === 0;
       }
 
       noteCards.forEach((card) => {

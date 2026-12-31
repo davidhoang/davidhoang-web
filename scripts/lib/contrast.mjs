@@ -32,6 +32,17 @@ export const CONTRAST_PAIRS = [
   ['--color-bg', '--color-link-hover', 4.5, 'button label on link hover', 'background'],
 ];
 
+// Match variables.css for themes created before the marker token was added.
+const COLOR_DEFAULTS = { '--color-highlighter': '#F4E76E' };
+
+/** The hero's large type needs 3:1. Adjust the marker without changing body text.
+ * @type {typeof CONTRAST_PAIRS}
+ */
+const ALL_PAIRS = [
+  ...CONTRAST_PAIRS,
+  ['--color-text', '--color-highlighter', 3, 'display text on hero marker', 'background'],
+];
+
 /** Last-resort foreground when lightness nudges cannot reach the target ratio. */
 const EXTREME_FG_CANDIDATES = ['#000000', '#FFFFFF'];
 
@@ -191,9 +202,9 @@ function auditMode(colors, modeName) {
   const failures = [];
   if (!colors) return failures;
 
-  for (const [fgVar, bgVar, minRatio, label] of CONTRAST_PAIRS) {
+  for (const [fgVar, bgVar, minRatio, label] of ALL_PAIRS) {
     const fg = colors[fgVar];
-    const bgColor = colors[bgVar];
+    const bgColor = colors[bgVar] ?? COLOR_DEFAULTS[bgVar];
     if (!fg || !bgColor) continue;
 
     const ratio = contrastRatio(fg, bgColor);
@@ -223,10 +234,10 @@ function validateMode(colors, modeName) {
 
   const fixed = { ...colors };
 
-  for (const entry of CONTRAST_PAIRS) {
+  for (const entry of ALL_PAIRS) {
     const [fgVar, bgVar, minRatio, label, adjustTarget = 'foreground'] = entry;
     const fg = fixed[fgVar];
-    const bgColor = fixed[bgVar];
+    const bgColor = fixed[bgVar] ?? COLOR_DEFAULTS[bgVar];
     if (!fg || !bgColor) continue;
 
     const ratio = contrastRatio(fg, bgColor);
@@ -271,8 +282,9 @@ function validateMode(colors, modeName) {
 export function guardThemeColorModes(lightColors, darkColors) {
   const themeData = {
     colors: {
-      light: { ...lightColors },
-      dark: { ...darkColors },
+      // Reset a previous mode's custom marker when switching back to the default.
+      light: { ...COLOR_DEFAULTS, ...lightColors },
+      dark: { ...COLOR_DEFAULTS, ...darkColors },
     },
   };
   validateThemeContrast(themeData);

@@ -10,6 +10,7 @@ import subscribeHeaderImage from '../assets/images/header-images/img-header-subs
 import {
   absoluteUrl,
   buildBreadcrumbListJsonLd,
+  buildPublicationJsonLd,
   buildWebPageJsonLd,
   CANONICAL_SITE,
 } from '../utils/structuredData';
@@ -25,16 +26,18 @@ const ogImage = buildOgImageUrl({
   type: 'page',
 });
 const subscribeCanonicalUrl = absoluteUrl('/subscribe');
+const pocArchive = getProofOfConceptIssuesArchive();
+const publicationJsonLd = buildPublicationJsonLd(pocArchive.publication, pageDescription);
 const subscribePageJsonLd = buildWebPageJsonLd({
   name: 'Subscribe',
   description: pageDescription,
   canonicalUrl: subscribeCanonicalUrl,
+  mainEntityId: publicationJsonLd['@id'],
 });
 const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Home', item: CANONICAL_SITE },
   { name: 'Subscribe', item: subscribeCanonicalUrl },
 ]);
-const pocArchive = getProofOfConceptIssuesArchive();
 const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload1800] =
   await Promise.all(
     [600, 1200, 1800].map((width) =>
@@ -66,6 +69,7 @@ const recommendedIssues = [
 
 <MainLayout title="Subscribe" description={pageDescription} ogImage={ogImage} imageLedLcp>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(subscribePageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(publicationJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <link
     slot="head"

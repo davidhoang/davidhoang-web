@@ -158,6 +158,7 @@ function theme(
   const light = {
     '--color-bg': options.bg,
     '--color-text': isLightBg ? '#222222' : '#F2F2F2',
+    '--color-highlighter': isLightBg ? '#F4E76E' : '#666600',
     '--color-link': isLightBg ? '#3355AA' : '#88AAFF',
     '--color-card-bg': options.bg,
     '--color-border': isLightBg ? '#CCCCCC' : '#333333',
@@ -182,6 +183,7 @@ function theme(
       dark: {
         '--color-bg': '#111111',
         '--color-text': '#EEEEEE',
+        '--color-highlighter': '#666600',
         '--color-link': '#88AAFF',
         '--color-card-bg': '#1A1A1A',
         '--color-border': '#333333',

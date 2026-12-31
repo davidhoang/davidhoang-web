@@ -134,6 +134,22 @@ export function buildNotesGardenJsonLd(): JsonLd {
   };
 }
 
+/** The external newsletter has its own identity, separate from the Writing blog. */
+export function buildPublicationJsonLd(publicationUrl: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Periodical',
+    '@id': new URL('/#publication', publicationUrl).href,
+    name: 'Proof of Concept',
+    url: publicationUrl,
+    description,
+    inLanguage: SITE_LANGUAGE,
+    author: idRef(PERSON_ID),
+    publisher: idRef(PERSON_ID),
+    mainEntityOfPage: idRef(absoluteUrl('/subscribe#webpage')),
+  };
+}
+
 export type CollectionHubPageInput = {
   name: string;
   description: string;
