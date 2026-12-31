@@ -27,6 +27,21 @@ describe('syncPublicImages', () => {
     expect(readFileSync(join(PUBLIC_IMAGES_DIR, 'README.md'), 'utf8')).toContain('Generated');
   });
 
+  it('reclaims an abandoned lock file from a dead PID', async () => {
+    const { syncPublicImages, PUBLIC_IMAGES_DIR } = await import(
+      '../scripts/lib/sync-public-images.mjs'
+    );
+    mkdirSync(PUBLIC_IMAGES_DIR, { recursive: true });
+    writeFileSync(
+      join(PUBLIC_IMAGES_DIR, '.sync.lock'),
+      JSON.stringify({ pid: 2_147_483_647, at: Date.now() - 60_000 }),
+      'utf8',
+    );
+
+    expect(() => syncPublicImages()).not.toThrow();
+    expect(existsSync(join(PUBLIC_IMAGES_DIR, '.sync.lock'))).toBe(false);
+  });
+
   it('survives concurrent mirror runs (ENOTEMPTY regression)', async () => {
     const workerUrl = new URL('./fixtures/sync-public-images-worker.mjs', import.meta.url);
     const workers = 16;

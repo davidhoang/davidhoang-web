@@ -5,7 +5,19 @@
  * optimize-images). public/images is generated so /images/... URLs keep working
  * for markdown, CSS backgrounds, and React cards.
  */
-import { closeSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, rmSync, unlinkSync } from 'fs';
+import {
+  closeSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  unlinkSync,
+  writeSync,
+} from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -17,6 +29,53 @@ export const PUBLIC_IMAGES_DIR = join(rootDir, 'public/images');
 const PRESERVE_IN_PUBLIC = new Set(['README.md']);
 const SYNC_LOCK_NAME = '.sync.lock';
 const LOCK_WAIT_MS = 120_000;
+/** Mirror should finish well under this; reclaimed when holder PID is gone. */
+const LOCK_MAX_HOLD_MS = 15 * 60 * 1000;
+/** Unparseable lock files left by crashes before metadata was written. */
+const LOCK_ORPHAN_MS = 60 * 1000;
+
+/**
+ * @param {number} pid
+ * @returns {boolean}
+ */
+function isProcessAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    const err = /** @type {NodeJS.ErrnoException} */ (e);
+    return err.code === 'EPERM';
+  }
+}
+
+/**
+ * @param {string} lockPath
+ * @returns {boolean} whether a stale lock was removed
+ */
+function tryReclaimStaleLock(lockPath) {
+  try {
+    const parsed = JSON.parse(readFileSync(lockPath, 'utf8'));
+    const pid = parsed?.pid;
+    const startedAt = parsed?.at;
+    const expired =
+      typeof startedAt === 'number' && Date.now() - startedAt > LOCK_MAX_HOLD_MS;
+    if (!isProcessAlive(pid) || expired) {
+      unlinkSync(lockPath);
+      return true;
+    }
+  } catch {
+    try {
+      if (Date.now() - statSync(lockPath).mtimeMs > LOCK_ORPHAN_MS) {
+        unlinkSync(lockPath);
+        return true;
+      }
+    } catch {
+      // ignore — another process may have released the lock
+    }
+  }
+  return false;
+}
 
 /** @param {number} ms */
 function sleepSync(ms) {
@@ -44,12 +103,14 @@ function withPublicImagesLock(fn) {
       fd = openSync(lockPath, 'wx');
     } catch (e) {
       if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'EEXIST') throw e;
+      if (tryReclaimStaleLock(lockPath)) continue;
       if (Date.now() - started > LOCK_WAIT_MS) {
         throw new Error(`syncPublicImages: timed out waiting for ${lockPath}`);
       }
       sleepSync(40 + Math.floor(Math.random() * 40));
     }
   }
+  writeSync(fd, JSON.stringify({ pid: process.pid, at: Date.now() }));
   try {
     return fn();
   } finally {
