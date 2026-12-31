@@ -35,8 +35,8 @@ describe('sitemapLastmod', () => {
     expect(resolveSitemapLastmod(absoluteUrl('/now'))?.toISOString().slice(0, 10)).toBe('2026-10-09');
   });
 
-  it('never lets PoC syncedAt downgrade /subscribe git-backed lastmod', () => {
-    const lastmod = resolveSitemapLastmod(absoluteUrl('/subscribe'));
+  it('never lets PoC syncedAt downgrade /newsletter git-backed lastmod', () => {
+    const lastmod = resolveSitemapLastmod(absoluteUrl('/newsletter'));
     expect(lastmod).toBeDefined();
     const { syncedAt } = JSON.parse(
       readFileSync(join(process.cwd(), 'src/data/proof-of-concept-issues.json'), 'utf8'),

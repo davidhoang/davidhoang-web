@@ -55,7 +55,7 @@ async function audit(t, page, selector, rules, state = 'resting') {
 
 for (const [colorScheme, width] of [['light', 1440], ['dark', 390]]) {
   test(`Subscribe labels, contrast and keyboard focus (${colorScheme}, ${width}px)`, { timeout: 30_000 }, async (t) => {
-    const page = await openPage(t, '/subscribe/', { colorScheme, width, touch: width < 768 });
+    const page = await openPage(t, '/newsletter/', { colorScheme, width, touch: width < 768 });
     const form = page.locator(signup);
     await form.waitFor();
     await audit(t, page, signup, ['button-name', 'label']);

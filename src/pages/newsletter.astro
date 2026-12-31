@@ -1,0 +1,534 @@
+---
+import { getImage } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import SubstackSignup from '../components/SubstackSignup.astro';
+import PageHeader from '../components/PageHeader.astro';
+import subscribeHeaderImage from '../assets/images/header-images/img-header-subscribe.webp';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildPublicationJsonLd,
+  buildWebPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
+import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConceptIssueCanvas';
+import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
+import { buildOgImageUrl } from '../utils/ogImage';
+import { NEWSLETTER_START_POSTS } from '../data/newsletterStartPosts';
+import {
+  NEWSLETTER_MEMBERS_BENEFITS,
+  NEWSLETTER_MEMBERS_INTRO_POST_URL,
+  NEWSLETTER_MEMBERS_SITE_URL,
+} from '../data/newsletterMembers';
+import {
+  getNewsletterPaidSubscribeHref,
+  NEWSLETTER_PAID_OFFER_CONFIGURED,
+  NEWSLETTER_PAID_SUBSCRIBE_BASE,
+} from '../data/newsletterPaidOffer';
+
+const PAGE_TITLE =
+  'Proof of Concept: a weekly newsletter on design, AI, and building products';
+const pageDescription =
+  'Proof of Concept is David Hoang’s weekly newsletter on design, AI, and building products — for designers, product builders, and leaders. Free every Sunday.';
+const ogImage = buildOgImageUrl({
+  title: 'Proof of Concept',
+  description: pageDescription,
+  type: 'page',
+});
+const newsletterCanonicalUrl = absoluteUrl('/newsletter');
+const pocArchive = getProofOfConceptIssuesArchive();
+const publicationJsonLd = buildPublicationJsonLd(
+  pocArchive.publication,
+  pageDescription,
+);
+const newsletterPageJsonLd = buildWebPageJsonLd({
+  name: PAGE_TITLE,
+  description: pageDescription,
+  canonicalUrl: newsletterCanonicalUrl,
+  mainEntityId: publicationJsonLd['@id'],
+});
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Newsletter', item: newsletterCanonicalUrl },
+]);
+const [newsletterHeroPreload600, newsletterHeroPreload1200, newsletterHeroPreload1800] =
+  await Promise.all(
+    [600, 1200, 1800].map((width) =>
+      getImage({ src: subscribeHeaderImage, width, format: 'webp' }),
+    ),
+  );
+
+const paidSubscribeHref = getNewsletterPaidSubscribeHref();
+---
+
+<MainLayout title={PAGE_TITLE} description={pageDescription} ogImage={ogImage} imageLedLcp>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(newsletterPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(publicationJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    imagesrcset={`${newsletterHeroPreload600.src} 600w, ${newsletterHeroPreload1200.src} 1200w, ${newsletterHeroPreload1800.src} 1800w`}
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+  <PageHeader
+    class="newsletter-cover"
+    title="Proof of Concept"
+    image={subscribeHeaderImage}
+    alt="Interface sketches spread across a table"
+  />
+  <div class="container-narrow newsletter-page content-page content-page--compact-top">
+    <section class="content-page__section newsletter-paid-offer" aria-labelledby="paid-offer-heading">
+      <h2 id="paid-offer-heading">Proof of Concept for paid subscribers</h2>
+      {
+        NEWSLETTER_PAID_OFFER_CONFIGURED ? (
+          <>
+            <p class="newsletter-paid-offer__lede">
+              Unlock the members site, paid-only writing, and supporter benefits on Substack.
+            </p>
+            <a
+              class="primary-cta newsletter-paid-offer__cta"
+              href={paidSubscribeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Subscribe with discount
+              <span class="sr-only"> (opens Substack in a new tab)</span>
+            </a>
+          </>
+        ) : (
+          <div class="newsletter-paid-offer__placeholder" role="status">
+            <p class="newsletter-paid-offer__placeholder-label">Paid offer placeholder</p>
+            <p>
+              A limited-time paid subscription discount will appear here once the Substack coupon URL
+              is configured. The free newsletter below is unchanged.
+            </p>
+            <p class="text-muted newsletter-paid-offer__placeholder-note">
+              Until then, paid plans are at{' '}
+              <a href={NEWSLETTER_PAID_SUBSCRIBE_BASE}>proofofconcept.pub/subscribe</a> without a
+              funnel-specific discount link.
+            </p>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="content-page__intro" aria-labelledby="newsletter-intro-heading">
+      <h2 id="newsletter-intro-heading" class="sr-only">About Proof of Concept</h2>
+      <p>
+        <strong>Proof of Concept</strong> is David Hoang’s weekly newsletter on{' '}
+        <a href="https://www.proofofconcept.pub">proofofconcept.pub</a> — for designers, product
+        builders, and leaders who care about design, AI, and building products. Expect practical
+        essays on craft, tools, and how teams ship thoughtful software.
+      </p>
+      <dl class="newsletter-stats">
+        <div>
+          <dt>Schedule</dt>
+          <dd>Weekly since September 13, 2020</dd>
+        </div>
+        <div>
+          <dt>Streak</dt>
+          <dd>329 straight weeks</dd>
+        </div>
+        <div>
+          <dt>Readers</dt>
+          <dd>About 13K+ subscribers</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="content-page__section" aria-labelledby="start-here-heading">
+      <h2 id="start-here-heading">Start here</h2>
+      <p class="content-page__lede">
+        Nine free favorites, ranked by reader likes on Substack — a sampler before you join.
+      </p>
+      <ul class="content-page__list newsletter-start-list" role="list">
+        {
+          NEWSLETTER_START_POSTS.map((issue) => (
+            <li>
+              <a class="issue-pick" href={issue.href} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={issue.coverImageUrl}
+                  alt=""
+                  width="112"
+                  height="63"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>
+                  <strong>{issue.title}</strong>
+                  <span class="content-page__list-note">{issue.subtitle}</span>
+                  {
+                    issue.requiresFreeSignup && (
+                      <span class="newsletter-start-list__signup-note">Free signup required to read</span>
+                    )
+                  }
+                  <span class="sr-only"> (opens on Substack in a new tab)</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="content-page__section newsletter-members" aria-labelledby="members-heading">
+      <h2 id="members-heading">Proof of Concept for Members</h2>
+      <p class="content-page__lede">
+        Paid subscribers get a private site at{' '}
+        <a href={NEWSLETTER_MEMBERS_SITE_URL}>members.proofofconcept.pub</a> — an experimental home
+        for extras beyond the free Sunday letter.{' '}
+        <a href={NEWSLETTER_MEMBERS_INTRO_POST_URL}>Read the intro issue</a>.
+      </p>
+      <ul class="content-page__list content-page__list--bullets">
+        {NEWSLETTER_MEMBERS_BENEFITS.map((benefit) => <li>{benefit}</li>)}
+      </ul>
+      <p>
+        <a
+          class="primary-cta"
+          href={NEWSLETTER_MEMBERS_SITE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Explore the members site
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+    </section>
+
+    {
+      pocArchive.count > 0 && (
+        <section
+          class="content-page__section newsletter-poc-canvas"
+          aria-labelledby="newsletter-poc-canvas-title"
+        >
+          <h2 id="newsletter-poc-canvas-title">Illustrated issues</h2>
+          <p class="newsletter-poc-canvas__lede">
+            Drag to explore the covers. Select one to read on Substack.
+          </p>
+          <ProofOfConceptSubscribeCanvas client:visible />
+          <details class="poc-canvas-issue-details">
+            <summary class="poc-canvas-issue-details__summary">
+              Browse all {pocArchive.count} issues by title
+            </summary>
+            <ul class="poc-canvas-issue-links">
+              {pocArchive.issues.map((issue) => (
+                <li>
+                  <a href={issue.url} target="_blank" rel="noopener noreferrer">
+                    {issue.title}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )
+    }
+
+    <section class="content-page__section newsletter-free-signup" aria-labelledby="free-signup-heading">
+      <SubstackSignup
+        headingId="free-signup-heading"
+        description="Get the free weekly letter in your inbox — design, AI, and building products, every Sunday."
+        showTitle={true}
+      />
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  :global(.newsletter-cover) {
+    --hero-height: min(38svh, 24rem);
+    --hero-height-mobile: 30svh;
+    --section-spacing: var(--spacing-xl);
+  }
+  @media (max-width: 767px) {
+    :global(#main-content .newsletter-cover .page-header__hero) {
+      min-height: 12rem;
+    }
+  }
+  .newsletter-page {
+    margin-inline: auto;
+    padding-bottom: var(--daily-theme-fab-block-reserve);
+  }
+
+  .newsletter-paid-offer__lede {
+    margin: 0 0 var(--spacing-md);
+    max-width: 52ch;
+    line-height: 1.55;
+  }
+
+  .newsletter-paid-offer__cta {
+    min-height: 44px;
+  }
+
+  .newsletter-paid-offer__placeholder {
+    padding: var(--spacing-md);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-card-bg, var(--color-bg));
+  }
+
+  .newsletter-paid-offer__placeholder-label {
+    margin: 0 0 var(--spacing-xs);
+    font-size: var(--text-caption-size);
+    font-weight: var(--body-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+  }
+
+  .newsletter-paid-offer__placeholder p {
+    margin: 0 0 var(--spacing-sm);
+    line-height: 1.55;
+  }
+
+  .newsletter-paid-offer__placeholder-note {
+    margin-bottom: 0;
+    font-size: var(--text-ui-size);
+  }
+
+  .newsletter-stats {
+    display: grid;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .newsletter-stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .newsletter-stats > div {
+    margin: 0;
+    padding: var(--spacing-sm) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .newsletter-stats dt {
+    margin: 0 0 var(--spacing-xs);
+    font-size: var(--text-caption-size);
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .newsletter-stats dd {
+    margin: 0;
+    font-size: var(--text-ui-size);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .newsletter-page :global(.substack-signup) {
+    border-top: 1px solid var(--color-border);
+    padding: var(--section-spacing) 0 0;
+  }
+
+  .newsletter-page :global(.signup-header) {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .newsletter-page .content-page__list,
+  .newsletter-page .content-page__list > li {
+    padding-inline-start: 0;
+  }
+
+  .newsletter-page .issue-pick {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 20vw, 7rem) 1fr;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding-block: var(--spacing-sm);
+    min-height: 44px;
+    line-height: 1.3;
+    border: 0;
+  }
+
+  .issue-pick::before,
+  .issue-pick::after {
+    content: none;
+  }
+
+  .issue-pick img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .issue-pick strong {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-color: var(--color-border);
+  }
+
+  @media (hover: hover) {
+    .issue-pick:hover strong {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .issue-pick .content-page__list-note {
+    font-size: var(--text-ui-size);
+    font-weight: var(--body-weight);
+  }
+
+  .newsletter-start-list__signup-note {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: var(--text-caption-size);
+    color: var(--color-muted);
+  }
+
+  .newsletter-members :global(.primary-cta) {
+    min-height: 44px;
+  }
+
+  @media (max-width: 480px) {
+    .newsletter-page .issue-pick {
+      align-items: start;
+    }
+    .issue-pick .content-page__list-note {
+      font-size: var(--text-caption-size);
+    }
+  }
+
+  .newsletter-poc-canvas__lede {
+    margin: 0 0 var(--spacing-md);
+    font-size: var(--text-ui-size);
+    line-height: 1.55;
+    color: var(--color-muted);
+    max-width: 52ch;
+  }
+
+  .newsletter-poc-canvas :global(.subscribe-poc-canvas__stage) {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    height: clamp(22rem, 62vh, 40rem);
+    border-block: 1px solid var(--color-border);
+    background: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .newsletter-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section) {
+    background-color: var(--color-bg) !important;
+    cursor: grab;
+  }
+
+  .newsletter-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible) {
+    outline: none;
+  }
+
+  .newsletter-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  }
+
+  @media (forced-colors: active) {
+    .newsletter-poc-canvas
+      :global(.subscribe-poc-canvas__stage .poc-infinite-grid section:focus-visible::after) {
+      box-shadow: none;
+      border: 2px solid Highlight;
+      box-sizing: border-box;
+    }
+  }
+
+  .newsletter-poc-canvas :global(.subscribe-poc-canvas__stage .poc-infinite-grid .font-mono) {
+    font-family: var(--font-body, inherit);
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--color-text);
+  }
+
+  @media (max-width: 767px) {
+    .newsletter-poc-canvas :global([data-grid-item-id]) {
+      min-width: 42vw;
+    }
+  }
+
+  .newsletter-poc-canvas
+    :global(.subscribe-poc-canvas__stage .poc-infinite-grid__card .text-center.flex-col.pointer-events-none) {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 6px;
+    background: var(--color-card-bg);
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-empty) {
+    margin: 0;
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details) {
+    margin-top: var(--spacing-md);
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details__summary) {
+    padding-block: var(--spacing-md);
+    min-height: 44px;
+    font-size: var(--text-ui-size);
+    line-height: 1.45;
+    color: var(--color-muted);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details__summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details__summary::before) {
+    content: '▸ ';
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details[open] .poc-canvas-issue-details__summary::before) {
+    content: '▾ ';
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details__summary:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-details .poc-canvas-issue-links) {
+    margin: var(--spacing-xs) 0 0;
+    padding: var(--spacing-sm);
+    max-height: min(40vh, 16rem);
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md, 8px);
+    background: var(--color-card-bg, var(--color-bg));
+    box-shadow: var(--card-shadow, 0 1px 0 color-mix(in srgb, var(--color-text) 6%, transparent));
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-links li + li) {
+    margin-top: var(--spacing-xs);
+  }
+
+  .newsletter-poc-canvas :global(.poc-canvas-issue-links a) {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: var(--spacing-xs);
+    font-size: var(--text-ui-size);
+    line-height: 1.45;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

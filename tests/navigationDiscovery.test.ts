@@ -20,7 +20,7 @@ describe('primary navigation', () => {
       { path: '/about', label: 'About' },
       { path: '/writing', label: 'Writing' },
       { path: '/featured', label: 'Featured' },
-      { path: '/subscribe', label: 'Subscribe' },
+      { path: '/newsletter', label: 'Subscribe' },
     ]);
   });
 });

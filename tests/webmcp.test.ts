@@ -18,7 +18,12 @@ import {
 
 const INDEX: SearchIndexItem[] = [
   { title: 'About', description: 'Bio and background', path: '/about', type: 'page' },
-  { title: 'Subscribe', description: 'Subscribe to updates', path: '/subscribe', type: 'page' },
+  {
+    title: 'Newsletter',
+    description: 'Proof of Concept weekly newsletter',
+    path: '/newsletter',
+    type: 'page',
+  },
   {
     title: 'The formlessness of AI agents',
     description: 'Finding the right vessel for new capabilities',
@@ -112,12 +117,12 @@ describe('tool executors', () => {
     expect(missing.error).toMatch(/query/i);
 
     const result = await executeSearchSite(
-      { query: 'subscribe', limit: 3 },
+      { query: 'newsletter', limit: 3 },
       async () => INDEX,
     );
     expect(result.ok).toBe(true);
     expect(result.count).toBeGreaterThan(0);
-    expect((result.results as SearchIndexItem[])[0]?.path).toBe('/subscribe');
+    expect((result.results as SearchIndexItem[])[0]?.path).toBe('/newsletter');
   });
 
   it('executeNavigateSite navigates indexed paths only', async () => {
@@ -201,7 +206,7 @@ describe('newsletter assist safety', () => {
     expect(result.message).toMatch(/human|Subscribe|submitted/i);
   });
 
-  it('opens /subscribe when the form is missing and does not claim submission', () => {
+  it('opens /newsletter when the form is missing and does not claim submission', () => {
     const navigate = vi.fn();
     const doc = {
       querySelector: () => null,

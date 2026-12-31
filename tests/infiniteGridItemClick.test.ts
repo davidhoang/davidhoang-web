@@ -4,7 +4,7 @@ import { extname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const distRoot = join(process.cwd(), 'dist/client');
-const subscribeHtml = join(distRoot, 'subscribe', 'index.html');
+const subscribeHtml = join(distRoot, 'newsletter', 'index.html');
 
 describe('infinite grid item click', () => {
   it('defers pointer capture until drag exceeds the click threshold', () => {
@@ -72,7 +72,7 @@ describe('infinite grid item click', () => {
     });
     const page = await context.newPage();
 
-    await page.goto(`${base}/subscribe`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    await page.goto(`${base}/newsletter`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     await page.locator('.subscribe-poc-canvas__stage').scrollIntoViewIfNeeded();
     await page.locator('.poc-infinite-grid section').waitFor({ timeout: 30_000 });
     await page.waitForFunction(

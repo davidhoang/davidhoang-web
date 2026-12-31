@@ -146,7 +146,7 @@ export function buildPublicationJsonLd(publicationUrl: string, description: stri
     inLanguage: SITE_LANGUAGE,
     author: idRef(PERSON_ID),
     publisher: idRef(PERSON_ID),
-    mainEntityOfPage: idRef(absoluteUrl('/subscribe#webpage')),
+    mainEntityOfPage: idRef(absoluteUrl('/newsletter#webpage')),
   };
 }
 

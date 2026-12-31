@@ -189,8 +189,8 @@ try {
   assert.equal(await page.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
-  await page.locator('#mobileMenu a[href="/subscribe"]').click();
-  await page.waitForURL('**/subscribe');
+  await page.locator('#mobileMenu a[href="/newsletter"]').click();
+  await page.waitForURL('**/newsletter');
   assert.equal(await page.locator('body').evaluate(el => el.classList.contains('mobile-menu-open')), false);
   check('Mobile menu focus loop, inert background, Escape, reduced motion, and route cleanup');
 
@@ -319,7 +319,7 @@ try {
 
   for (const width of [320, 390, 639, 640, 669, 767, 768, 1024, 1025, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
-    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/subscribe', '/bookshelf']) {
+    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/newsletter', '/bookshelf']) {
       const response = await page.goto(`${base}${route}`);
       assert.equal(response.status(), 200, `${route} HTTP status`);
       await page.locator('main').waitFor();
@@ -466,7 +466,7 @@ try {
   check('Shared Writing, topic, and Notes previews fit at 320px with custom text spacing');
 
   for (const [colorScheme, route, width] of [
-    ['dark', '/subscribe', 1440],
+    ['dark', '/newsletter', 1440],
     ['light', '/design-resources', 1025],
     ['dark', '/featured', 390],
   ]) {

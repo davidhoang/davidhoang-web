@@ -6,7 +6,7 @@
  */
 
 export const SEARCH_INDEX_URL = '/search-index.json';
-export const NEWSLETTER_SUBSCRIBE_PATH = '/subscribe';
+export const NEWSLETTER_SUBSCRIBE_PATH = '/newsletter';
 export const NEWSLETTER_FORM_SELECTOR = 'form[data-substack-signup]';
 
 export type SearchIndexItem = {
@@ -232,7 +232,7 @@ export function assistNewsletterSubscribe(
       ok: false,
       submitted: false,
       error:
-        'Newsletter signup form was not found on this page. Open /subscribe and try again.',
+        'Newsletter signup form was not found on this page. Open /newsletter and try again.',
     };
   }
 
@@ -500,7 +500,7 @@ export async function registerWebMcpTools(
     name: 'assist_newsletter_subscribe',
     title: 'Assist newsletter subscribe',
     description:
-      'Help the user subscribe to the Proof of Concept newsletter using the existing on-page signup form. May open /subscribe and fill an email, but NEVER submits — the human must press Subscribe to confirm.',
+      'Help the user subscribe to the Proof of Concept newsletter using the existing on-page signup form. May open /newsletter and fill an email, but NEVER submits — the human must press Subscribe to confirm.',
     inputSchema: {
       type: 'object',
       properties: {

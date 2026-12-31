@@ -21,7 +21,7 @@ const IMAGE_PAGE_HEADER_PATHS = new Set([
   '/notes',
   '/now',
   '/projects',
-  '/subscribe',
+  '/newsletter',
   '/thesis',
   '/works',
 ]);
