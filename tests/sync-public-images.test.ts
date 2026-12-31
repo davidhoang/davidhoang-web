@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'fs';
+import { fork } from 'child_process';
 import { join } from 'path';
+import { fileURLToPath } from 'url';
 
 /**
  * After sync, every source file exists under public/images and README.md is preserved.
@@ -23,5 +25,27 @@ describe('syncPublicImages', () => {
     expect(existsSync(join(PUBLIC_IMAGES_DIR, 'stale-should-be-removed.webp'))).toBe(false);
     expect(existsSync(join(PUBLIC_IMAGES_DIR, 'img-dh.webp'))).toBe(true);
     expect(readFileSync(join(PUBLIC_IMAGES_DIR, 'README.md'), 'utf8')).toContain('Generated');
+  });
+
+  it('survives concurrent mirror runs (ENOTEMPTY regression)', async () => {
+    const workerUrl = new URL('./fixtures/sync-public-images-worker.mjs', import.meta.url);
+    const workers = 16;
+    const results = await Promise.all(
+      Array.from({ length: workers }, () =>
+        new Promise<{ ok?: boolean; error?: string }>((resolve, reject) => {
+          const child = fork(fileURLToPath(workerUrl), [], {
+            cwd: join(fileURLToPath(new URL('..', import.meta.url))),
+            silent: true,
+          });
+          child.on('message', (msg) => resolve(msg as { ok?: boolean; error?: string }));
+          child.on('error', reject);
+          child.on('exit', (code) => {
+            if (code !== 0) resolve({ error: `exit ${code}` });
+          });
+        }),
+      ),
+    );
+    const failures = results.filter((r) => r.error);
+    expect(failures, failures.map((f) => f.error).join('\n')).toEqual([]);
   });
 });
