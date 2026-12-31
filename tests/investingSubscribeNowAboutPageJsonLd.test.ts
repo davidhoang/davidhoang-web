@@ -7,6 +7,7 @@ import {
   WEBSITE_ID,
   buildBreadcrumbListJsonLd,
   buildNowPageJsonLd,
+  buildPublicationJsonLd,
   buildWebPageJsonLd,
   NOW_LAST_UPDATED,
 } from '../src/utils/structuredData';
@@ -37,6 +38,21 @@ const webPages = [
 ] as const;
 
 describe('investing / subscribe / now / about structured data wiring', () => {
+  it('connects the subscribe page and the external newsletter in both directions', () => {
+    const url = 'https://www.proofofconcept.pub';
+    const publication = buildPublicationJsonLd(url, 'Sunday newsletter');
+    const page = buildWebPageJsonLd({
+      name: 'Subscribe',
+      description: publication.description,
+      canonicalUrl: `${CANONICAL_SITE}/subscribe`,
+      mainEntityId: publication['@id'],
+    });
+    expect(publication['@type']).toBe('Periodical');
+    expect(publication.author).toEqual({ '@id': PERSON_ID });
+    expect(publication.mainEntityOfPage).toEqual({ '@id': page['@id'] });
+    expect(page.mainEntity).toEqual({ '@id': `${url}/#publication` });
+  });
+
   for (const entry of webPages) {
     const { path, slug, name, description } = entry;
     const source = readFileSync(join(process.cwd(), path), 'utf8');
