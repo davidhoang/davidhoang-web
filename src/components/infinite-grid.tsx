@@ -401,8 +401,18 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       };
     }, [measureAndCenter]);
 
+    const cancelDrag = () => {
+      if (!isDragging.current) return;
+      targetPos.current = { ...dragStartTarget.current };
+      velocity.current = { vx: 0, vy: 0 };
+      isDragging.current = false;
+      pointerCaptured.current = false;
+      pointerDownItemId.current = null;
+    };
+
     const handlePointerDown = (e: React.PointerEvent) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.pointerType === 'touch' && !e.isPrimary) return cancelDrag();
 
       isDragging.current = true;
       pointerCaptured.current = false;
@@ -421,14 +431,22 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
 
       const dragMultiplier = 0.85;
       const dx = (e.clientX - dragStart.current.x) * dragMultiplier;
-      const dy = (e.clientY - dragStart.current.y) * dragMultiplier;
+      const touch = e.pointerType === 'touch';
+      if (touch && !pointerCaptured.current) {
+        // Wait for a horizontal swipe. A scroll or pinch belongs to the page.
+        const x = Math.abs(e.clientX - dragStart.current.x);
+        const y = Math.abs(e.clientY - dragStart.current.y);
+        if (Math.max(x, y) < CLICK_DRAG_THRESHOLD) return;
+        if (y >= x) return cancelDrag();
+      }
+      const dy = touch ? 0 : (e.clientY - dragStart.current.y) * dragMultiplier;
       dragDistance.current += Math.hypot(e.clientX - lastPointer.current.x, e.clientY - lastPointer.current.y);
 
       const now = performance.now();
       const dt = Math.max(now - lastPointer.current.time, 1);
 
       const vx = ((e.clientX - lastPointer.current.x) / dt) * 12;
-      const vy = ((e.clientY - lastPointer.current.y) / dt) * 12;
+      const vy = touch ? 0 : ((e.clientY - lastPointer.current.y) / dt) * 12;
 
       velocity.current = {
         vx: velocity.current.vx * 0.25 + vx * 0.75,
@@ -465,7 +483,6 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
       pointerCaptured.current = false;
       isDragging.current = false;
       pointerDownItemId.current = null;
-      if (e.type === 'pointercancel') velocity.current = { vx: 0, vy: 0 };
 
       if (openItem && onItemClick) {
         const clicked = items.find((entry) => String(entry.id) === itemId);
@@ -533,7 +550,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
+          onPointerCancel={cancelDrag}
           className="relative h-full w-full cursor-grab overflow-hidden select-none bg-white active:cursor-grabbing"
           style={{
             touchAction: 'pan-y pinch-zoom',
