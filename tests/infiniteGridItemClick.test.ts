@@ -89,6 +89,32 @@ describe('infinite grid item click', () => {
       };
     });
 
+    const touchResult = await page.locator('.poc-infinite-grid section').evaluate(async (grid) => {
+      const card = grid.querySelector<HTMLElement>('[data-grid-item-id]')!;
+      const touch = (type: string, x: number, y: number, id = 1) =>
+        card.dispatchEvent(new PointerEvent(type, {
+          bubbles: true, pointerId: id, pointerType: 'touch', isPrimary: id === 1,
+          clientX: x, clientY: y,
+        }));
+      const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+      await frame();
+      const before = card.getBoundingClientRect();
+      touch('pointerdown', 100, 100);
+      touch('pointermove', 101, 128);
+      await frame();
+      const duringScroll = card.getBoundingClientRect();
+      touch('pointercancel', 101, 128);
+      touch('pointerdown', 100, 100);
+      touch('pointerdown', 120, 100, 2);
+      touch('pointerup', 120, 100, 2);
+      touch('pointerup', 100, 100);
+      return {
+        dx: duringScroll.x - before.x, dy: duringScroll.y - before.y,
+        opened: (window as unknown as { __gridOpenUrl: string | null }).__gridOpenUrl,
+      };
+    });
+    expect(touchResult).toEqual({ dx: 0, dy: 0, opened: null });
+
     const clickPoint = await page.evaluate(() => {
       const stage = document.querySelector('.subscribe-poc-canvas__stage');
       if (!stage) return null;
@@ -136,6 +162,14 @@ describe('infinite grid item click', () => {
     const openedAfterDrag = await page.evaluate(
       () => (window as unknown as { __gridOpenUrl?: string }).__gridOpenUrl ?? null,
     );
+
+    const stage = page.locator('.subscribe-poc-canvas__stage');
+    await stage.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const scrollBefore = await page.evaluate(() => window.scrollY);
+    await stage.hover();
+    await page.mouse.wheel(0, 240);
+    await page.waitForFunction(y => window.scrollY > y, scrollBefore, { timeout: 3000 });
+    expect(await stage.locator('section').evaluate(el => getComputedStyle(el).touchAction)).toContain('pan-y');
 
     await browser.close();
     server.close();

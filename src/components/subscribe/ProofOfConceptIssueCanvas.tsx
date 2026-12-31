@@ -55,26 +55,6 @@ function CanvasPlaceholder() {
   );
 }
 
-export function ProofOfConceptIssueLinkList({ issues }: { issues: ProofOfConceptCanvasIssue[] }) {
-  return (
-    <details className="poc-canvas-issue-details">
-      <summary className="poc-canvas-issue-details__summary">
-        Browse issues by title (keyboard)
-      </summary>
-      <ul className="poc-canvas-issue-links">
-        {issues.map((issue) => (
-          <li key={issue.id}>
-            <a href={issue.url} target="_blank" rel="noopener noreferrer">
-              {issue.title}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
 function ProofOfConceptIssueCanvasStage({ issues }: Props) {
   const [LiquidGlassInfiniteGrid, setLiquidGlassInfiniteGrid] =
     useState<InfiniteGridComponent | null>(null);
@@ -144,14 +124,6 @@ function ProofOfConceptIssueCanvasStage({ issues }: Props) {
     [issues],
   );
 
-  if (items.length === 0) {
-    return (
-      <p className="poc-canvas-empty">
-        Cover art from recent issues will appear here after the next archive sync.
-      </p>
-    );
-  }
-
   // Infinite grid repeats issues in a 3×3 matrix; defer chunk + DOM until after LCP/idle.
   return (
     <div className="poc-canvas-shell relative h-full w-full">
@@ -170,14 +142,14 @@ function ProofOfConceptIssueCanvasStage({ issues }: Props) {
           onItemClick={onItemClick}
           className="poc-infinite-grid !min-h-0 !h-full !bg-[var(--color-bg)]"
           cardClassName="poc-infinite-grid__card"
-          aria-label="Proof of Concept issues with cover art — drag or scroll to explore"
+          aria-label="Proof of Concept covers. Drag to explore or browse by title below."
         />
       )}
     </div>
   );
 }
 
-/** One island for stage + keyboard link list. Issue data loads from public JSON so HTML stays small. */
+/** The title list lives in Astro so it remains usable if the gallery fails to load. */
 export default function ProofOfConceptSubscribeCanvas() {
   const [issues, setIssues] = useState<ProofOfConceptCanvasIssue[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -204,10 +176,10 @@ export default function ProofOfConceptSubscribeCanvas() {
     };
   }, []);
 
-  if (loadFailed) {
+  if (loadFailed || issues?.length === 0) {
     return (
       <p className="poc-canvas-empty">
-        Cover art from recent issues will appear here after the next archive sync.
+        The covers couldn’t load. You can still browse the issues by title below.
       </p>
     );
   }

@@ -196,24 +196,55 @@ try {
 
   await page.locator('form[data-substack-signup][data-initialized=true]').waitFor();
   const signup = page.locator('form[data-substack-signup]');
-  const submit = signup.getByRole('button', { name: 'Subscribe' });
-  assert.ok(await submit.evaluate(el => el.classList.contains('primary-cta') && el.offsetHeight >= 44));
-  assert.equal(await signup.locator('input').getAttribute('placeholder'), 'you@example.com');
-  assert.equal(await signup.locator('input').evaluate(el => el.checkValidity()), false);
-  // Hold the response while we check the busy state. Never send test addresses to Substack.
-  const { promise: pendingSignup, resolve: captureSignup } = Promise.withResolvers();
-  await page.route('**/api/newsletter-subscribe', captureSignup, { times: 1 });
-  await signup.locator('input').fill('ui-check@example.com');
-  const initialSize = await submit.evaluate(el => [el.offsetWidth, el.offsetHeight]);
-  await submit.click();
-  assert.deepEqual(await submit.evaluate(el => [el.offsetWidth, el.offsetHeight]), initialSize);
+  const email = signup.locator('input');
+  const subscribe = signup.getByRole('button', { name: 'Subscribe' });
+  assert.ok(await subscribe.evaluate(el => el.classList.contains('primary-cta') && el.offsetHeight >= 44));
+  const feedback = signup.locator('[data-signup-status]');
+  assert.equal(await email.getAttribute('placeholder'), 'you@example.com');
+  assert.equal(await email.evaluate(el => el.checkValidity()), false);
+  assert.ok(await email.evaluate(el =>
+    el.closest('main').querySelector('input, a, button, summary') === el
+  ), 'The email field should be the first interactive element in the page content');
+  assert.equal(await page.locator('.issue-pick').count(), 3);
+  assert.ok(await subscribe.evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight));
+
+  // Intercept fetch itself. Canceling the form's default action still sends a real request.
+  const pending = Promise.withResolvers();
+  let attempts = 0;
+  await page.route('**/api/newsletter-subscribe', async route => {
+    attempts++;
+    if (attempts === 1) {
+      await pending.promise;
+      return route.abort();
+    }
+    if (attempts === 2) {
+      return route.fulfill({ status: 400, json: { ok: false, errors: ['Check your email address.'] } });
+    }
+    return route.fulfill({ json: { ok: true } });
+  });
+  await email.fill('ui-check@example.com');
+  const initialSize = await subscribe.evaluate(el => [el.offsetWidth, el.offsetHeight]);
+  await Promise.all([page.waitForRequest('**/api/newsletter-subscribe'), subscribe.click()]);
+  assert.deepEqual(await subscribe.evaluate(el => [el.offsetWidth, el.offsetHeight]), initialSize);
   assert.equal(await signup.getAttribute('aria-busy'), 'true');
-  assert.ok(await signup.getByRole('button').isDisabled());
+  assert.ok(await subscribe.isDisabled());
+  assert.equal(await email.isEditable(), false);
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
-  assert.equal(await signup.getByRole('button').isDisabled(), false);
+  pending.resolve();
+  assert.ok(await subscribe.isEnabled());
+  assert.ok(await email.isEditable());
   assert.equal(await signup.getAttribute('aria-busy'), null);
-  await (await pendingSignup).fulfill({ json: { ok: true } });
-  check('Newsletter validation, loading feedback, and back/forward-cache recovery without external submission');
+  await subscribe.click();
+  await feedback.filter({ hasText: 'Check your email address.' }).waitFor();
+  assert.equal(await email.inputValue(), 'ui-check@example.com');
+  await email.fill('reader@example.com');
+  assert.equal(await feedback.textContent(), '');
+  await email.press('Enter');
+  await feedback.filter({ hasText: 'Check your inbox' }).waitFor();
+  assert.equal(await email.inputValue(), '');
+  assert.ok(await email.isEditable());
+  assert.equal(attempts, 3);
+  check('Newsletter form before recommendations, loading, browser Back, retry and confirmation');
 
   await page.goto(`${base}/bookshelf`);
   await page.getByRole('button', { name: 'Fiction', exact: true }).click();
