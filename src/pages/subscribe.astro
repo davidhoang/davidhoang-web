@@ -63,8 +63,8 @@ const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload18
         <p class="subscribe-page__lead">Weekly notes on design, tech, and building. Free every Sunday.</p>
       </header>
       {pocArchive.count > 0 && (
-        <section class="subscribe-poc-canvas" aria-labelledby="subscribe-poc-canvas-title">
-          <div class="subscribe-poc-canvas__copy">
+        <>
+        <div class="subscribe-poc-canvas__copy">
             <h3 class="subscribe-poc-canvas__title" id="subscribe-poc-canvas-title">
               Illustrated issues
             </h3>
@@ -72,7 +72,8 @@ const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload18
               {pocArchive.count} recent Proof of Concept posts with cover art — drag or scroll the canvas, then
               tap a cover to read on Substack. Keyboard users can open “Browse issues by title” below the canvas.
             </p>
-          </div>
+        </div>
+        <section class="subscribe-poc-canvas" aria-labelledby="subscribe-poc-canvas-title">
           <ProofOfConceptSubscribeCanvas client:visible />
           <details class="poc-canvas-issue-details">
             <summary class="poc-canvas-issue-details__summary">
@@ -90,6 +91,7 @@ const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload18
             </ul>
           </details>
         </section>
+        </>
       )}
       <section class="subscribe-page__panel" aria-labelledby="subscribe-form-title">
         <h3 class="subscribe-page__panel-title" id="subscribe-form-title">Email</h3>
@@ -163,9 +165,7 @@ const [subscribeHeroPreload600, subscribeHeroPreload1200, subscribeHeroPreload18
       max(var(--spacing-sm), env(safe-area-inset-right, 0px));
   }
   .subscribe-poc-canvas__copy {
-    max-width: var(--container-narrow, 42rem);
-    margin-inline: auto;
-    padding-inline: var(--spacing-sm);
+    max-width: var(--container-narrow-width, 720px);
   }
   .subscribe-poc-canvas__title {
     margin: 0 0 var(--spacing-xs);
