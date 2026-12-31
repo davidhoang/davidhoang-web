@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'fs';
+import { describe, expect, it, vi } from 'vitest';
+import { existsSync, mkdirSync, writeFileSync, readFileSync, renameSync } from 'fs';
 import { fork } from 'child_process';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
@@ -40,6 +40,31 @@ describe('syncPublicImages', () => {
 
     expect(() => syncPublicImages()).not.toThrow();
     expect(existsSync(join(PUBLIC_IMAGES_DIR, '.sync.lock'))).toBe(false);
+  });
+
+  it('checks the replacement owner if the lock changes during the PID probe', async () => {
+    const { syncPublicImages, PUBLIC_IMAGES_DIR } = await import(
+      '../scripts/lib/sync-public-images.mjs'
+    );
+    const lock = join(PUBLIC_IMAGES_DIR, '.sync.lock');
+    const first = 2_147_483_647;
+    const next = 2_147_483_646;
+    mkdirSync(lock);
+    writeFileSync(join(lock, first + '-images-first'), '');
+    const probe = vi.spyOn(process, 'kill').mockImplementation((pid) => {
+      if (pid === first) {
+        // Simulate another worker claiming the lock before the stale check returns.
+        renameSync(join(lock, first + '-images-first'), join(lock, next + '-images-next'));
+      }
+      throw Object.assign(new Error('Process exited'), { code: 'ESRCH' });
+    });
+    try {
+      syncPublicImages();
+      expect(probe).toHaveBeenCalledWith(next, 0);
+      expect(existsSync(lock)).toBe(false);
+    } finally {
+      probe.mockRestore();
+    }
   });
 
   it('survives concurrent mirror runs (ENOTEMPTY regression)', async () => {
