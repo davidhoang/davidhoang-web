@@ -6,19 +6,20 @@
  * for markdown, CSS backgrounds, and React cards.
  */
 import {
-  closeSync,
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
-  openSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
+  renameSync,
+  rmdirSync,
   rmSync,
-  statSync,
   unlinkSync,
-  writeSync,
+  writeFileSync,
 } from 'fs';
-import { dirname, join } from 'path';
+import { basename, dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -29,8 +30,6 @@ export const PUBLIC_IMAGES_DIR = join(rootDir, 'public/images');
 const PRESERVE_IN_PUBLIC = new Set(['README.md']);
 const SYNC_LOCK_NAME = '.sync.lock';
 const LOCK_WAIT_MS = 120_000;
-/** Mirror should finish well under this; reclaimed when holder PID is gone. */
-const LOCK_MAX_HOLD_MS = 15 * 60 * 1000;
 /** Unparseable lock files left by crashes before metadata was written. */
 const LOCK_ORPHAN_MS = 60 * 1000;
 
@@ -55,34 +54,42 @@ function isProcessAlive(pid) {
  */
 function tryReclaimStaleLock(lockPath) {
   try {
-    const parsed = JSON.parse(readFileSync(lockPath, 'utf8'));
-    const pid = parsed?.pid;
-    const startedAt = parsed?.at;
-    const expired =
-      typeof startedAt === 'number' && Date.now() - startedAt > LOCK_MAX_HOLD_MS;
-    if (!isProcessAlive(pid) || expired) {
-      unlinkSync(lockPath);
-      return true;
-    }
-  } catch {
-    try {
-      if (Date.now() - statSync(lockPath).mtimeMs > LOCK_ORPHAN_MS) {
-        unlinkSync(lockPath);
+    const lock = lstatSync(lockPath);
+    if (lock.isDirectory()) {
+      const [owner] = readdirSync(lockPath);
+      if (!owner) {
+        rmdirSync(lockPath);
         return true;
       }
-    } catch {
-      // ignore — another process may have released the lock
+      const match = /^(\d+)-images-[a-zA-Z0-9]+$/.exec(owner);
+      if (!match || isProcessAlive(Number(match[1]))) return false;
+      // A previous owner can exit during the PID check. Only unlink its
+      // unique marker, never the next owner's marker at the same lock path.
+      unlinkSync(join(lockPath, owner));
+      rmdirSync(lockPath);
+      return true;
     }
+
+    // Older builds used a plain JSON file. unlink cannot remove a new directory.
+    if (!lock.isFile()) return false;
+    try {
+      if (isProcessAlive(JSON.parse(readFileSync(lockPath, 'utf8')).pid)) return false;
+    } catch {
+      if (Date.now() - lock.mtimeMs < LOCK_ORPHAN_MS) return false;
+    }
+    unlinkSync(lockPath);
+    return true;
+  } catch {
+    // A concurrent release or acquisition won the race.
+    return false;
   }
-  return false;
 }
+
+const sleeper = new Int32Array(new SharedArrayBuffer(4));
 
 /** @param {number} ms */
 function sleepSync(ms) {
-  const end = Date.now() + ms;
-  while (Date.now() < end) {
-    // sync spin — short waits while another process holds the mirror lock
-  }
+  Atomics.wait(sleeper, 0, 0, ms);
 }
 
 /**
@@ -96,29 +103,41 @@ function withPublicImagesLock(fn) {
   mkdirSync(PUBLIC_IMAGES_DIR, { recursive: true });
   const lockPath = join(PUBLIC_IMAGES_DIR, SYNC_LOCK_NAME);
   const started = Date.now();
-  /** @type {number | undefined} */
-  let fd;
-  while (fd === undefined) {
-    try {
-      fd = openSync(lockPath, 'wx');
-    } catch (e) {
-      if (/** @type {NodeJS.ErrnoException} */ (e).code !== 'EEXIST') throw e;
-      if (tryReclaimStaleLock(lockPath)) continue;
-      if (Date.now() - started > LOCK_WAIT_MS) {
-        throw new Error(`syncPublicImages: timed out waiting for ${lockPath}`);
-      }
-      sleepSync(40 + Math.floor(Math.random() * 40));
-    }
-  }
-  writeSync(fd, JSON.stringify({ pid: process.pid, at: Date.now() }));
+  // Publish a nonempty directory atomically. A live owner's directory
+  // cannot be replaced by rename, even if several workers race to enter.
+  const tempDir = join(rootDir, '.tmp');
+  mkdirSync(tempDir, { recursive: true });
+  const claim = mkdtempSync(join(tempDir, 'images-'));
+  const owner = process.pid + '-' + basename(claim);
+  let acquired = false;
   try {
+    writeFileSync(join(claim, owner), '');
+    while (!acquired) {
+      try {
+        renameSync(claim, lockPath);
+        acquired = true;
+      } catch (e) {
+        const code = /** @type {NodeJS.ErrnoException} */ (e).code;
+        if (!['EEXIST', 'ENOTEMPTY', 'ENOTDIR', 'EPERM'].includes(code)) throw e;
+        if (Date.now() - started > LOCK_WAIT_MS) {
+          throw new Error(`syncPublicImages: timed out waiting for ${lockPath}`);
+        }
+        if (!tryReclaimStaleLock(lockPath)) sleepSync(40 + Math.floor(Math.random() * 40));
+      }
+    }
     return fn();
   } finally {
-    closeSync(fd);
-    try {
-      unlinkSync(lockPath);
-    } catch {
-      // Stale lock cleanup is best-effort; next acquirer uses wx again.
+    if (!acquired) {
+      rmSync(claim, { recursive: true, force: true });
+    } else {
+      unlinkSync(join(lockPath, owner));
+      try {
+        rmdirSync(lockPath);
+      } catch (e) {
+        // A waiting worker may already have replaced our now-empty directory.
+        const code = /** @type {NodeJS.ErrnoException} */ (e).code;
+        if (!['ENOENT', 'ENOTEMPTY', 'EEXIST'].includes(code)) throw e;
+      }
     }
   }
 }
