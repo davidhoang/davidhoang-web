@@ -12,6 +12,13 @@ const assetErrors = [];
 const pageErrors = [];
 const downloads = [];
 
+// Reproduce a low-power browser without throttling the parent page or audio.
+await page.addInitScript(() => {
+  if (location.pathname !== '/games/super-c') return;
+  window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 1000 / 30);
+  window.cancelAnimationFrame = id => clearTimeout(id);
+});
+
 page.on('request', (request) => {
   const { pathname } = new URL(request.url());
   if (request.method() === 'GET' && /^\/(games|vendor\/emulatorjs)\//.test(pathname)) downloads.push(pathname);
@@ -83,16 +90,60 @@ try {
     const game = document.querySelector('[data-arcade-frame]').contentWindow.EJS_emulator;
     return game.gameManager.getFrameNum() > 60;
   });
+  const gameBody = frame.locator('body');
+  // Skip the intro and consume the bundled core's one-time keyboard unlock.
+  await page.keyboard.press('Enter', { delay: 90 });
+  const fps = await gameBody.evaluate(async () => {
+    const manager = window.EJS_emulator.gameManager;
+    const start = performance.now();
+    const first = manager.getFrameNum();
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    return 1000 * (manager.getFrameNum() - first) / (performance.now() - start);
+  });
+  assert.ok(fps > 53 && fps < 67, `Expected normal NES speed with a 30 Hz display, got ${fps} fps`);
+
+  // Simulate a later browser interruption. Starting Area 1 should recover
+  // the actual mixer and produce sustained output after the silent intro.
+  const suspendAudio = () => gameBody.evaluate(() =>
+    window.EJS_emulator.Module.AL.currentCtx.audioCtx.suspend());
+  const waitForAudio = () => page.waitForFunction(() => {
+    const game = document.querySelector('[data-arcade-frame]').contentWindow.EJS_emulator;
+    return game.Module.AL.currentCtx.audioCtx.state === 'running';
+  }, undefined, { timeout: 3000 });
+  await suspendAudio();
+  await page.keyboard.press('Enter', { delay: 90 });
+  await waitForAudio();
+  const hasSound = await gameBody.evaluate(async () => {
+    const { audioCtx, gain } = window.EJS_emulator.Module.AL.currentCtx;
+    const meter = audioCtx.createAnalyser();
+    const samples = new Float32Array(meter.fftSize);
+    gain.connect(meter);
+    try {
+      let audible = 0;
+      for (let i = 0; i < 100; i++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        meter.getFloatTimeDomainData(samples);
+        if (samples.some(value => Math.abs(value) > 0.005)) audible++;
+        if (audible >= 6) return true;
+      }
+      return false;
+    } finally {
+      gain.disconnect(meter);
+    }
+  });
+  assert.ok(hasSound, 'Area 1 should produce audio samples at the mixer output');
+  console.log(`PASS ${fps.toFixed(1)} emulated fps at 30 Hz, keyboard recovery and Area 1 audio`);
   const volume = dialog.getByRole('slider', { name: 'Game volume' });
+  await suspendAudio();
   await volume.press('Home');
+  await waitForAudio();
   await page.waitForFunction(() => document.querySelector('[data-arcade-frame]').contentWindow.EJS_emulator.muted);
   await volume.click({ position: { x: 35, y: 25 } });
   await page.waitForFunction(() => {
     const game = document.querySelector('[data-arcade-frame]').contentWindow;
     return !game.EJS_emulator.muted && game.document.activeElement.id === 'game';
   });
-  await frame.locator('body').evaluate(() => window.EJS_emulator.setVolume(0.33));
-  await page.waitForFunction(() => document.querySelector('[data-arcade-volume]').value === '33');
+  const restoredVolume = await volume.inputValue();
   if (process.env.ARCADE_SCREENSHOT) await dialog.screenshot({ path: process.env.ARCADE_SCREENSHOT });
 
   await dialog.locator('[data-arcade-close]').click();
@@ -109,6 +160,11 @@ try {
 
   await enterCode();
   await frame.locator('#game canvas').first().waitFor({ state: 'visible', timeout: 30000 });
+  await page.waitForFunction(() => !document.querySelector('[data-arcade-volume]').disabled);
+  assert.equal(await volume.inputValue(), restoredVolume, 'turning up the TV should persist across games');
+  assert.equal(await gameBody.evaluate(() => window.EJS_emulator.muted), false);
+  await gameBody.evaluate(() => window.EJS_emulator.setVolume(0.33));
+  await page.waitForFunction(() => document.querySelector('[data-arcade-volume]').value === '33');
   await focusLink.focus();
   const escapeOpenerHref = await focusLink.evaluate((el) => el.getAttribute('href'));
   await page.keyboard.press('Escape');
