@@ -611,6 +611,12 @@ function normalizeThemeData(themeData, headingFonts, bodyFonts, context, recipe,
     themeData.colors.contrastMode = 'standard';
   }
 
+  // Start from the site's default marker, then tune it for each text color.
+  for (const mode of ['light', 'dark']) {
+    const colors = themeData.colors[mode];
+    if (colors) colors['--color-highlighter'] ||= '#F4E76E';
+  }
+
   const contrastFixes = validateThemeContrast(themeData);
   if (contrastFixes.length > 0) {
     console.log(`\nContrast fixes applied (${contrastFixes.length}):`);

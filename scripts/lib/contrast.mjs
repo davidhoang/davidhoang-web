@@ -32,6 +32,14 @@ export const CONTRAST_PAIRS = [
   ['--color-bg', '--color-link-hover', 4.5, 'button label on link hover', 'background'],
 ];
 
+/** The hero's large type needs 3:1. Adjust the marker without changing body text.
+ * @type {typeof CONTRAST_PAIRS}
+ */
+const ALL_PAIRS = [
+  ...CONTRAST_PAIRS,
+  ['--color-text', '--color-highlighter', 3, 'display text on hero marker', 'background'],
+];
+
 /** Last-resort foreground when lightness nudges cannot reach the target ratio. */
 const EXTREME_FG_CANDIDATES = ['#000000', '#FFFFFF'];
 
@@ -191,7 +199,7 @@ function auditMode(colors, modeName) {
   const failures = [];
   if (!colors) return failures;
 
-  for (const [fgVar, bgVar, minRatio, label] of CONTRAST_PAIRS) {
+  for (const [fgVar, bgVar, minRatio, label] of ALL_PAIRS) {
     const fg = colors[fgVar];
     const bgColor = colors[bgVar];
     if (!fg || !bgColor) continue;
@@ -223,7 +231,7 @@ function validateMode(colors, modeName) {
 
   const fixed = { ...colors };
 
-  for (const entry of CONTRAST_PAIRS) {
+  for (const entry of ALL_PAIRS) {
     const [fgVar, bgVar, minRatio, label, adjustTarget = 'foreground'] = entry;
     const fg = fixed[fgVar];
     const bgColor = fixed[bgVar];

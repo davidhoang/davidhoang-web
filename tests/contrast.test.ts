@@ -50,6 +50,20 @@ describe('validateThemeContrast', () => {
     return { ...base, ...overrides };
   };
 
+  it('corrects a pale hero marker behind white text without changing the text color', () => {
+    const theme = { colors: { dark: {
+      '--color-bg': '#101010',
+      '--color-text': '#FFFFFF',
+      '--color-highlighter': '#F4E76E',
+    } } };
+    expect(auditThemeContrast(theme)).toMatchObject([{ target: 3, background: '#F4E76E' }]);
+    validateThemeContrast(theme);
+    const dark = theme.colors.dark;
+    expect(dark['--color-text']).toBe('#FFFFFF');
+    expect(contrastRatio(dark['--color-text'], dark['--color-highlighter'])).toBeGreaterThanOrEqual(3);
+    expect(auditThemeContrast(theme)).toEqual([]);
+  });
+
   it('leaves an already-compliant theme unchanged', () => {
     const theme = {
       colors: {
