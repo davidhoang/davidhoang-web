@@ -97,7 +97,7 @@ export const NodeDetailModal: React.FC<NodeDetailModalProps> = ({
               rel="noopener noreferrer"
               className="node-card-link"
             >
-              Learn more →
+              {node.sourceLabel ?? 'Learn more'} →
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}

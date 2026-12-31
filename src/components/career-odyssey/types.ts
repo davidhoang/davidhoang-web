@@ -16,6 +16,7 @@ export interface CareerNode {
   connections?: string[];
   image?: string;
   link?: string;
+  sourceLabel?: string;
   iframe?: string;
   x?: number;
   y?: number;
