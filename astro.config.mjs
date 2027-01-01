@@ -20,11 +20,11 @@ const MANUAL_CHUNKS = [
   ['react-vendor', ['node_modules/react/', 'node_modules/react-dom/', 'node_modules/scheduler/']],
   // careerOdysseyLazy anchors Vite's shared import() helper off career-components; keep chunk early.
   ['lcp-defer', ['src/utils/deferUntilAfterLcp.ts', 'src/utils/observerPool.ts', 'src/components/careerOdysseyLazy.ts']],
-  // Reached only through dynamic imports, from the /now homes island and the
-  // /experiments/greco-diorama island. Scene modules belong here too: left in a
-  // page chunk they would statically link this bundle and defeat the boundary.
+  // The chart and scene share positions without pulling the renderer into the chart.
+  ['career-world', ['src/components/career-odyssey/archipelagoWorld.ts']],
+  // The home, diorama and career scenes load the renderer via dynamic imports.
   ['homes-3d.engine', ['node_modules/three/']],
-  ['homes-3d', ['node_modules/three-stdlib/', 'node_modules/@react-three/', 'src/components/homes/HomeScene.tsx', 'src/components/diorama/DioramaScene.tsx']],
+  ['homes-3d', ['node_modules/three-stdlib/', 'node_modules/@react-three/', 'src/components/homes/HomeScene.tsx', 'src/components/diorama/DioramaScene.tsx', 'src/components/career-odyssey/CareerArchipelagoScene.tsx']],
   // json-render + Zod for /daily-themes only — ThemesExplorerMount must stay out of this graph.
   [
     'themes-explorer',

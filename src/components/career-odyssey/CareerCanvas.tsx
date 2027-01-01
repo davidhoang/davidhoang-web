@@ -1,329 +1,277 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
-import type { CareerOdysseyData, PositionedNode, Connection } from './types';
-import { calculateLayout, buildConnections, getCanvasBounds, getYearRange, getYear } from './layout';
-import { CareerNode } from './CareerNode';
-import { ConnectionLine } from './ConnectionLine';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ErrorBoundary } from '../ErrorBoundary';
+import { ISLAND_POSITIONS } from './archipelagoWorld';
+import type { CareerOdysseyData } from './types';
 
-const NodeDetailModal = lazy(() =>
-  import('./NodeDetailModal').then((mod) => ({ default: mod.NodeDetailModal })),
-);
+const CareerArchipelagoScene = lazy(() => import('./CareerArchipelagoScene'));
 
-interface Props {
-  careerData: CareerOdysseyData;
-}
+type Direction = 'forward' | 'backward' | 'left' | 'right';
+type Controls = Record<Direction, boolean>;
+const idleControls: Controls = { forward: false, backward: false, left: false, right: false };
 
-const CareerCanvas: React.FC<Props> = ({ careerData }) => {
-  // ── Layout ─────────────────────────────────────────────────────────────────
-  const [nodePositions, setNodePositions] = useState<PositionedNode[]>([]);
-  const baseNodes = useMemo(() => calculateLayout(careerData.nodes), [careerData]);
-
-  // Initialize positions from layout
-  useEffect(() => {
-    setNodePositions(baseNodes);
-  }, [baseNodes]);
-
-  const nodeMap = useMemo(() => {
-    const m = new Map<string, PositionedNode>();
-    for (const n of nodePositions) m.set(n.id, n);
-    return m;
-  }, [nodePositions]);
-
-  const connections = useMemo(() => buildConnections(careerData.nodes), [careerData]);
-  const bounds = useMemo(() => getCanvasBounds(nodePositions), [nodePositions]);
-  const yearRange = useMemo(() => getYearRange(careerData.nodes), [careerData]);
-
-  // Year markers for the timeline ruler
-  const yearMarkers = useMemo(() => {
-    const markers: { year: number; x: number }[] = [];
-    if (nodePositions.length === 0) return markers;
-
-    // Group nodes by year to find average X position per year
-    const yearXs = new Map<number, number[]>();
-    for (const n of nodePositions) {
-      const year = getYear(n.date);
-      if (!yearXs.has(year)) yearXs.set(year, []);
-      yearXs.get(year)!.push(n.x);
-    }
-    for (const [year, xs] of yearXs) {
-      markers.push({ year, x: xs.reduce((a, b) => a + b, 0) / xs.length });
-    }
-    markers.sort((a, b) => a.year - b.year);
-    return markers;
-  }, [nodePositions]);
-
-  // ── Interaction state ──────────────────────────────────────────────────────
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [selectedNode, setSelectedNode] = useState<PositionedNode | null>(null);
-  const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ nodeId: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
-  const panRef = useRef<{ startX: number; startY: number; scrollLeft: number; scrollTop: number } | null>(null);
-  const [isPanning, setIsPanning] = useState(false);
-
-  // ── Canvas panning (drag on empty space) ───────────────────────────────────
-  const handleCanvasPointerDown = useCallback((e: React.PointerEvent) => {
-    // Only pan if clicking on empty canvas, not on a node
-    if ((e.target as HTMLElement).closest('.co-node')) return;
-    const el = containerRef.current;
-    if (!el) return;
-    el.focus({ preventScroll: true });
-    e.preventDefault();
-    panRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      scrollLeft: el.scrollLeft,
-      scrollTop: el.scrollTop,
-    };
-    setIsPanning(true);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-  }, []);
-
-  const handleCanvasPointerMove = useCallback((e: React.PointerEvent) => {
-    if (!panRef.current) return;
-    const el = containerRef.current;
-    if (!el) return;
-    const dx = e.clientX - panRef.current.startX;
-    const dy = e.clientY - panRef.current.startY;
-    el.scrollLeft = panRef.current.scrollLeft - dx;
-    el.scrollTop = panRef.current.scrollTop - dy;
-  }, []);
-
-  const handleCanvasPointerUp = useCallback(() => {
-    panRef.current = null;
-    setIsPanning(false);
-  }, []);
-
-  // ── Resize ─────────────────────────────────────────────────────────────────
-  useEffect(() => {
-    const onResize = () => {
-      if (containerRef.current) setIsMobile(containerRef.current.clientWidth < 640);
-    };
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  // Center viewport on active node on mount
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || nodePositions.length === 0) return;
-    const activeNode = nodePositions.find(n => n.active) || nodePositions[nodePositions.length - 1];
-    if (activeNode) {
-      const inner = el.querySelector('.co-canvas-inner');
-      const layoutInset =
-        inner instanceof HTMLElement
-          ? inner.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop
-          : 0;
-      const nodeCanvasX = activeNode.x - bounds.minX;
-      const nodeCanvasY = activeNode.y - bounds.minY;
-      el.scrollLeft = nodeCanvasX - el.clientWidth / 2;
-      el.scrollTop = nodeCanvasY + layoutInset - el.clientHeight / 2;
-    }
-  }, [nodePositions.length > 0]); // only on first render
-
-  // ── Node dragging ──────────────────────────────────────────────────────────
-  const handleDragStart = useCallback((e: React.PointerEvent, node: PositionedNode) => {
-    e.preventDefault();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    dragRef.current = {
-      nodeId: node.id,
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: node.x,
-      origY: node.y,
-    };
-    setDraggingId(node.id);
-  }, []);
-
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      if (!dragRef.current) return;
-      const dx = e.clientX - dragRef.current.startX;
-      const dy = e.clientY - dragRef.current.startY;
-      const newX = dragRef.current.origX + dx;
-      const newY = dragRef.current.origY + dy;
-
-      setNodePositions(prev =>
-        prev.map(n => n.id === dragRef.current!.nodeId ? { ...n, x: newX, y: newY } : n)
-      );
-    };
-
-    const onUp = (e: PointerEvent) => {
-      if (!dragRef.current) return;
-      const dx = Math.abs(e.clientX - dragRef.current.startX);
-      const dy = Math.abs(e.clientY - dragRef.current.startY);
-
-      // If barely moved, treat as click
-      if (dx < 4 && dy < 4) {
-        const node = nodePositions.find(n => n.id === dragRef.current!.nodeId);
-        if (node) setSelectedNode(node);
-      }
-
-      dragRef.current = null;
-      setDraggingId(null);
-    };
-
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-    };
-  }, [nodePositions]);
-
-  // ── Highlight connected nodes ──────────────────────────────────────────────
-  const connectedIds = useMemo(() => {
-    if (!hoveredId) return new Set<string>();
-    const ids = new Set<string>();
-    ids.add(hoveredId);
-    const hovered = nodeMap.get(hoveredId);
-    if (hovered?.connections) {
-      for (const c of hovered.connections) ids.add(c);
-    }
-    for (const n of nodePositions) {
-      if (n.connections?.includes(hoveredId)) ids.add(n.id);
-    }
-    return ids;
-  }, [hoveredId, nodeMap, nodePositions]);
-
-  const isConnectionHighlighted = useCallback(
-    (conn: Connection) => {
-      if (!hoveredId) return false;
-      return connectedIds.has(conn.sourceId) && connectedIds.has(conn.targetId);
-    },
-    [hoveredId, connectedIds],
-  );
-
-  // ── Navigate to node ───────────────────────────────────────────────────────
-  const navigateToNode = useCallback(
-    (node: PositionedNode) => {
-      setSelectedNode(node);
-      const el = containerRef.current;
-      if (!el) return;
-      const scrollX = node.x - el.clientWidth / 2 - bounds.minX;
-      el.scrollTo({ left: Math.max(0, scrollX), behavior: 'smooth' });
-    },
-    [bounds.minX],
-  );
-
-  // ── Canvas dimensions ──────────────────────────────────────────────────────
-  const canvasWidth = bounds.maxX - bounds.minX;
-  const canvasHeight = bounds.maxY - bounds.minY;
-
+function WorldFallback() {
   return (
-    <div className="career-odyssey-wrapper">
-      <h2 id="co-milestones-heading" className="sr-only">
-        Career milestones
-      </h2>
-      <div
-        ref={containerRef}
-        className={`career-odyssey-container${isPanning ? ' is-panning' : ''}`}
-        role="region"
-        tabIndex={0}
-        aria-labelledby="co-milestones-heading"
-        onPointerDown={handleCanvasPointerDown}
-        onPointerMove={handleCanvasPointerMove}
-        onPointerUp={handleCanvasPointerUp}
-        onPointerCancel={handleCanvasPointerUp}
-      >
-        <div
-          className="co-canvas"
-          style={{
-            width: canvasWidth,
-            minHeight: canvasHeight,
-            position: 'relative',
-          }}
-        >
-          <div
-            className="co-canvas-inner"
-            style={{
-              width: canvasWidth,
-              minHeight: canvasHeight,
-            }}
-          >
-          {/* Year markers (floating, subtle) */}
-          {yearMarkers.map(({ year, x }) => (
-            <div
-              key={year}
-              className="co-year-marker"
-              style={{
-                left: x - bounds.minX,
-              }}
-            >
-              {year}
-            </div>
-          ))}
-
-          {/* SVG connections */}
-          <svg
-            className="co-connections"
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              width: canvasWidth,
-              height: canvasHeight,
-              overflow: 'visible',
-              pointerEvents: 'none',
-            }}
-            viewBox={`${bounds.minX} ${bounds.minY} ${canvasWidth} ${canvasHeight}`}
-          >
-            {connections.map((conn) => (
-              <ConnectionLine
-                key={`${conn.sourceId}-${conn.targetId}`}
-                connection={conn}
-                nodes={nodeMap}
-                isHighlighted={isConnectionHighlighted(conn)}
-              />
-            ))}
-          </svg>
-
-          {/* Nodes */}
-          {nodePositions.map((node) => (
-            <CareerNode
-              key={node.id}
-              node={{
-                ...node,
-                x: node.x - bounds.minX,
-                y: node.y - bounds.minY,
-              }}
-              isHovered={hoveredId === node.id}
-              isConnected={hoveredId !== null && connectedIds.has(node.id)}
-              isDragging={draggingId === node.id}
-              onHover={setHoveredId}
-              onClick={setSelectedNode}
-              onDragStart={handleDragStart}
-            />
-          ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Timeline pill */}
-      <div className="timeline">
-        <div className="timeline-content">
-          <span className="timeline-year">{yearRange.min}</span>
-          <span className="timeline-separator">—</span>
-          <span className="timeline-year">{yearRange.max}</span>
-        </div>
-      </div>
-
-      {/* Detail panel — lazy so avatars/focus-trap stay off the initial canvas chunk */}
-      {selectedNode && (
-        <Suspense fallback={null}>
-          <NodeDetailModal
-            node={selectedNode}
-            allNodes={nodeMap}
-            onClose={() => setSelectedNode(null)}
-            onNavigate={navigateToNode}
-            isMobile={isMobile}
-          />
-        </Suspense>
-      )}
+    <div className="co-world-fallback" role="status">
+      <span className="co-world-fallback__sun" aria-hidden="true" />
+      <span className="co-world-fallback__island co-world-fallback__island--one" aria-hidden="true" />
+      <span className="co-world-fallback__island co-world-fallback__island--two" aria-hidden="true" />
+      <p>The sea view is unavailable. Choose an island to read its story.</p>
     </div>
   );
-};
+}
 
-export default CareerCanvas;
+function ArrowIcon({ direction }: { direction: Direction }) {
+  const rotation = { forward: 0, right: 90, backward: 180, left: 270 }[direction];
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" style={{ transform: 'rotate(' + rotation + 'deg)' }}>
+      <path d="m12 4-6 7m6-7 6 7M12 4v16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function MapIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CompassIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export default function CareerCanvas({ careerData }: { careerData: CareerOdysseyData }) {
+  const chapters = careerData.nodes;
+  const firstId = chapters[0]?.id ?? null;
+  const [activeId, setActiveId] = useState<string | null>(firstId);
+  const [destinationId, setDestinationId] = useState<string | null>(null);
+  const destinationRef = useRef<string | null>(null);
+  destinationRef.current = destinationId;
+  const [dockedId, setDockedId] = useState<string | null>(null);
+  const [showStory, setShowStory] = useState(false);
+  const [sceneFailed, setSceneFailed] = useState(false);
+  const [previewId, setPreviewId] = useState<string | null>(firstId);
+  const [viewMode, setViewMode] = useState<'follow' | 'map'>('follow');
+  const [controls, setControls] = useState<Controls>(idleControls);
+  const [boatPosition, setBoatPosition] = useState(() => {
+    const first = firstId ? ISLAND_POSITIONS[firstId] : undefined;
+    return { x: (first?.x ?? 0) - 8, z: (first?.z ?? 0) + 5 };
+  });
+  const positionUpdate = useRef(0);
+  const chapterById = useMemo(() => new Map(chapters.map((chapter) => [chapter.id, chapter])), [chapters]);
+  const activeChapter = activeId ? chapterById.get(activeId) : undefined;
+  const previewChapter = previewId ? chapterById.get(previewId) : activeChapter;
+  const activeIndex = chapters.findIndex((chapter) => chapter.id === activeId);
+  const visited = useRef(new Set<string>());
+  const [visitedCount, setVisitedCount] = useState(visited.current.size);
+  const statusText = destinationId && chapterById.has(destinationId)
+    ? 'Sailing to ' + chapterById.get(destinationId)?.label
+    : dockedId && chapterById.has(dockedId)
+      ? 'Near ' + chapterById.get(dockedId)?.label
+      : '';
+
+  const chooseIsland = useCallback((id: string) => {
+    setActiveId(id);
+    setPreviewId(id);
+    const readHere = sceneFailed || dockedId === id;
+    setShowStory(readHere);
+    setDestinationId(readHere ? null : id);
+    setViewMode('follow');
+  }, [dockedId, sceneFailed]);
+
+  const onSceneError = useCallback(() => {
+    setSceneFailed(true);
+    setViewMode('follow');
+    if (destinationRef.current) setShowStory(true);
+    setDestinationId(null);
+    setDockedId(null);
+  }, []);
+
+  const onArrive = useCallback((id: string) => {
+    if (destinationRef.current && destinationRef.current !== id) return;
+    setDockedId(id);
+    setActiveId(id);
+    setPreviewId(id);
+    setDestinationId((current) => current === id ? null : current);
+    setShowStory(true);
+    if (!visited.current.has(id)) {
+      visited.current.add(id);
+      setVisitedCount(visited.current.size);
+    }
+  }, []);
+
+  const onPosition = useCallback((x: number, z: number) => {
+    const now = Date.now();
+    if (now - positionUpdate.current < 120) return;
+    positionUpdate.current = now;
+    setBoatPosition({ x, z });
+    setDockedId((current) => {
+      const island = current ? ISLAND_POSITIONS[current] : undefined;
+      return island && Math.hypot(x - island.x, z - island.z) > 13 ? null : current;
+    });
+  }, []);
+  const onManual = useCallback(() => setDestinationId(null), []);
+
+  const setControl = useCallback((direction: Direction, pressed: boolean) => {
+    setControls((current) => current[direction] === pressed ? current : { ...current, [direction]: pressed });
+    if (pressed) setDestinationId(null);
+  }, []);
+
+  useEffect(() => {
+    const stop = () => setControls(idleControls);
+    window.addEventListener('blur', stop);
+    document.addEventListener('visibilitychange', stop);
+    return () => {
+      window.removeEventListener('blur', stop);
+      document.removeEventListener('visibilitychange', stop);
+    };
+  }, []);
+
+  const mapExtent = useMemo(() => {
+    const coordinates = chapters.map((chapter) => ISLAND_POSITIONS[chapter.id]).filter((value): value is { x: number; z: number } => Boolean(value));
+    const xs = coordinates.map((position) => position.x);
+    const zs = coordinates.map((position) => position.z);
+    return {
+      minX: Math.min(...xs, boatPosition.x) - 16,
+      maxX: Math.max(...xs, boatPosition.x) + 16,
+      minZ: Math.min(...zs, boatPosition.z) - 16,
+      maxZ: Math.max(...zs, boatPosition.z) + 16,
+    };
+  }, [chapters, boatPosition.x, boatPosition.z]);
+  const mapPoint = useCallback((x: number, z: number) => ({
+    left: (((x - mapExtent.minX) / (mapExtent.maxX - mapExtent.minX)) * 100) + '%',
+    top: (((z - mapExtent.minZ) / (mapExtent.maxZ - mapExtent.minZ)) * 100) + '%',
+  }), [mapExtent]);
+
+  return (
+    <div className={'career-odyssey-wrapper' + (viewMode === 'map' ? ' is-map-view' : '') + (showStory ? ' is-story-open' : '')}>
+      <div className="co-world" role="region" tabIndex={0} aria-labelledby="co-world-heading" aria-describedby="co-world-instructions">
+        <span id="co-world-heading" className="sr-only">Career archipelago</span>
+        <p id="co-world-instructions" className="sr-only">Steer the boat with W, A, S, D or the arrow keys while the sea is focused. Select an island to sail there and read its story.</p>
+        <ErrorBoundary fallback={<WorldFallback />} onError={onSceneError}>
+          <Suspense fallback={<div className="co-load-screen" role="status">Charting the archipelago…</div>}>
+            <CareerArchipelagoScene
+              destinationId={destinationId}
+              activeId={activeId}
+              viewMode={viewMode}
+              controls={controls}
+              onSelect={chooseIsland}
+              onArrive={onArrive}
+              onManual={onManual}
+              onPosition={onPosition}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+
+      <header className="co-header">
+        <div className="co-header__copy">
+          <h1>Career Odyssey</h1>
+          <p>Seven islands. One winding passage through design, teams, and the work of making things.</p>
+        </div>
+        {!sceneFailed && <div className="co-header__actions">
+          <button className="co-icon-button" type="button" onClick={() => setViewMode((current) => current === 'map' ? 'follow' : 'map')} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Return to boat view' : 'View the whole archipelago'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
+            {viewMode === 'map' ? <CompassIcon /> : <MapIcon />}
+            <span>{viewMode === 'map' ? 'Boat view' : 'Map view'}</span>
+          </button>
+        </div>}
+      </header>
+
+      <div className={'co-voyage-status' + (statusText ? '' : ' is-empty')} role="status" aria-live="polite">
+        {statusText && <span className="co-voyage-status__mark" aria-hidden="true" />}
+        {statusText}
+      </div>
+
+      <nav className="co-map" aria-label="Choose a career island">
+        <div className="co-map__top"><span>Chart the voyage</span>{!sceneFailed && <span>{visitedCount} / {chapters.length} visited</span>}</div>
+        <div className="co-map__field" onMouseLeave={() => setPreviewId(activeId)}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={chapters.map((chapter) => {
+              const position = ISLAND_POSITIONS[chapter.id];
+              if (!position) return '';
+              const mapped = mapPoint(position.x, position.z);
+              return parseFloat(mapped.left) + ',' + parseFloat(mapped.top);
+            }).join(' ')} />
+          </svg>
+          {chapters.map((chapter, index) => {
+            const position = ISLAND_POSITIONS[chapter.id];
+            if (!position) return null;
+            return <button
+              key={chapter.id}
+              type="button"
+              className={'co-map__island' + (activeId === chapter.id ? ' is-active' : '')}
+              style={mapPoint(position.x, position.z)}
+              onClick={() => chooseIsland(chapter.id)}
+              onMouseEnter={() => setPreviewId(chapter.id)}
+              onFocus={() => setPreviewId(chapter.id)}
+              onBlur={() => setPreviewId(activeId)}
+              aria-current={activeId === chapter.id ? 'location' : undefined}
+              aria-label={(sceneFailed ? 'Read about ' : 'Sail to ') + chapter.label + ', ' + chapter.dateRange}
+              title={chapter.label}
+            >{String(index + 1).padStart(2, '0')}</button>;
+          })}
+          {!sceneFailed && <span className="co-map__boat" style={mapPoint(boatPosition.x, boatPosition.z)} aria-hidden="true" />}
+        </div>
+        <div className="co-map__preview" aria-live="polite">
+          <span>{previewChapter?.label ?? 'Choose an island'}</span>
+          <span>{previewChapter?.dateRange ?? '2008–today'}</span>
+        </div>
+      </nav>
+
+      {!sceneFailed && <div className="co-pilot" aria-label="Boat controls">
+        <p className="sr-only">Steer with WASD or arrows</p>
+        <div className="co-pilot__buttons">
+          {(['left', 'forward', 'backward', 'right'] as Direction[]).map((direction) => (
+            <button
+              key={direction}
+              type="button"
+              className={'co-pilot__button co-pilot__button--' + direction}
+              aria-label={'Steer ' + direction}
+              onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); setControl(direction, true); }}
+              onPointerUp={() => setControl(direction, false)}
+              onPointerCancel={() => setControl(direction, false)}
+              onLostPointerCapture={() => setControl(direction, false)}
+              onBlur={() => setControl(direction, false)}
+            >
+              <ArrowIcon direction={direction} />
+            </button>
+          ))}
+        </div>
+      </div>}
+
+      {showStory && activeChapter ? (
+        <aside className="co-story" aria-labelledby="co-story-title">
+          <div className="co-story__topline">
+            <span>Island {String(activeIndex + 1).padStart(2, '0')} / {String(chapters.length).padStart(2, '0')}</span>
+            <button type="button" className="co-story__close" onClick={() => setShowStory(false)} aria-label="Close island story">×</button>
+          </div>
+          {activeChapter.image && (
+            <img className="co-story__image" src={activeChapter.image} alt="" loading="lazy" decoding="async" />
+          )}
+          <div className="co-story__body">
+            <div className="co-story__title-row"><h2 id="co-story-title">{activeChapter.label}</h2><span>{activeChapter.dateRange}</span></div>
+            {activeChapter.role && <p className="co-story__role">{activeChapter.role}</p>}
+            <p className="co-story__text">{activeChapter.story ?? activeChapter.description}</p>
+            {activeChapter.workedWith?.map(person => (
+              <p key={person.name} className="co-story__text">
+                Worked with {person.url ? <a href={person.url}>{person.name}</a> : person.name}
+              </p>
+            ))}
+            {activeChapter.motif && <p className="co-story__motif">{activeChapter.motif}</p>}
+            <div className="co-story__links">
+              {activeChapter.caseStudy && <a href={activeChapter.caseStudy}>Read the full story <span aria-hidden="true">↗</span></a>}
+              {activeChapter.link && <a href={activeChapter.link}>{activeChapter.sourceLabel ?? 'Learn more'} <span aria-hidden="true">↗</span></a>}
+              {activeIndex < chapters.length - 1 && <button type="button" onClick={() => chooseIsland(chapters[activeIndex + 1].id)}>Next island <span aria-hidden="true">→</span></button>}
+            </div>
+          </div>
+        </aside>
+      ) : null}
+    </div>
+  );
+}

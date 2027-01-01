@@ -12,7 +12,7 @@ import {
 const careerOdysseyPage = readFileSync(join(process.cwd(), 'src/pages/career-odyssey.astro'), 'utf8');
 
 const pageDescription =
-  'An interactive canvas exploring my 20-year career journey from art school to leading design teams at Atlassian, Replit, Webflow, and One Medical.';
+  'Sail a seven-island career archipelago, from early design work and founding a studio to leading teams at One Medical, Webflow, Replit, and Atlassian.';
 
 describe('/career-odyssey structured data wiring', () => {
   it('emits page-scoped WebPage and BreadcrumbList JSON-LD in head slot', () => {

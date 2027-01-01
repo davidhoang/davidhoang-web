@@ -12,7 +12,7 @@ import {
 import '../styles/modules/career-odyssey.css';
 
 const pageDescription =
-  'An interactive canvas exploring my 20-year career journey from art school to leading design teams at Atlassian, Replit, Webflow, and One Medical.';
+  'Sail a seven-island career archipelago, from early design work and founding a studio to leading teams at One Medical, Webflow, Replit, and Atlassian.';
 const careerOdysseyCanonicalUrl = absoluteUrl('/career-odyssey');
 const careerOdysseyPageJsonLd = buildWebPageJsonLd({
   name: 'Career Odyssey',
@@ -29,9 +29,18 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 <MainLayout title="Career Odyssey" description={pageDescription} hideFooter={true}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(careerOdysseyPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <h1 class="sr-only">Career Odyssey</h1>
-  {/* @ts-ignore - JSON import types don't match exactly */}
   <CareerOdysseyWrapper client:idle careerData={careerData} />
+  <noscript>
+    <div class="co-noscript">
+      <h1>Career Odyssey</h1>
+      <p>Seven islands across a career in design. Explore the interactive voyage with JavaScript, or read the chapters on the <a href="/work">Work page</a>.</p>
+      <ol>
+        {careerData.nodes.map((chapter) => (
+          <li><strong>{chapter.label}</strong> · {chapter.dateRange}<br />{chapter.description}</li>
+        ))}
+      </ol>
+    </div>
+  </noscript>
 </MainLayout>
 
 <style>
@@ -41,4 +50,12 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     padding: 0;
     margin: 0;
   }
+
+  .co-noscript {
+    max-width: 44rem;
+    padding: var(--content-top-padding) var(--spacing-lg) var(--spacing-3xl);
+    margin: 0 auto;
+  }
+
+  .co-noscript li { margin-bottom: var(--spacing-md); }
 </style>
