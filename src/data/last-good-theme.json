@@ -1,371 +1,111 @@
 {
-  "cachedAt": "2026-12-31T06:14:08.063Z",
-  "sourceDate": "2026-12-31",
+  "cachedAt": "2027-01-01T06:14:59.174Z",
+  "sourceDate": "2027-01-01",
   "theme": {
-    "name": "Molten Vigil",
-    "description": "Psychedelic screenprint energy filtered through night-gallery stillness — split-fountain hues vibrate against deep shadow, images burn through the dark like projected slides.",
+    "name": "Wet Folio",
+    "description": "A scholarly index through rain-washed glass — dark academia structure meets the charged stillness of a city street after a downpour, where candlelit amber meets the cool haze of reflected light.",
     "colors": {
-      "colorScheme": "triadic",
+      "colorScheme": "complementary",
       "contrastMode": "high",
       "light": {
-        "--color-text": "#1C1008",
-        "--color-bg": "#FDF2E9",
-        "--color-link": "#B7410D",
-        "--color-link-hover": "#7B1FA2",
-        "--color-border": "#D4A882",
-        "--color-muted": "#7D6043",
-        "--color-sidebar-bg": "#F7E4D0",
-        "--color-nav-bg": "#FDF2E9",
-        "--color-nav-text": "#1C1008",
-        "--color-card-bg": "#F5E6D5"
+        "--color-text": "#1C1410",
+        "--color-bg": "#F5EFE6",
+        "--color-link": "#8B2252",
+        "--color-link-hover": "#B8264A",
+        "--color-border": "#C4A882",
+        "--color-muted": "#705F4E",
+        "--color-sidebar-bg": "#EDE4D6",
+        "--color-nav-bg": "#F5EFE6",
+        "--color-nav-text": "#1C1410",
+        "--color-card-bg": "#EFE8DC"
       },
       "dark": {
-        "--color-text": "#F5E6CF",
+        "--color-text": "#E8DDD0",
         "--color-bg": "#1C1410",
-        "--color-link": "#FF7A2F",
-        "--color-link-hover": "#C87FFF",
-        "--color-border": "#3D2A1A",
-        "--color-muted": "#9B806A",
-        "--color-sidebar-bg": "#231810",
+        "--color-link": "#D4855A",
+        "--color-link-hover": "#E8A070",
+        "--color-border": "#3D2E1E",
+        "--color-muted": "#948471",
+        "--color-sidebar-bg": "#161009",
         "--color-nav-bg": "#1C1410",
-        "--color-nav-text": "#F5E6CF",
-        "--color-card-bg": "#261C12"
+        "--color-nav-text": "#E8DDD0",
+        "--color-card-bg": "#231710",
+        "--color-highlighter": "#867F3D"
       }
     },
     "fonts": {
       "heading": {
-        "name": "Fraunces",
-        "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
+        "name": "EB Garamond",
+        "url": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap",
         "category": "serif",
-        "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
+        "stack": "'EB Garamond', Georgia, 'Times New Roman', serif"
       },
       "body": {
-        "name": "IBM Plex Sans",
-        "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
-        "category": "sans-serif",
-        "stack": "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        "name": "IBM Plex Mono",
+        "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
+        "category": "monospace",
+        "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
       }
     },
     "typography": {
-      "headingWeight": "700",
+      "headingWeight": "600",
       "bodyWeight": "400",
       "bodyLineHeight": "1.65",
       "letterSpacing": "0.01em",
-      "headingLetterSpacing": "-0.03em",
+      "headingLetterSpacing": "-0.02em",
       "headingTransform": "none",
-      "scaleRatio": "1.618",
+      "scaleRatio": "1.333",
       "fontVariationSettings": "normal"
     },
     "cards": {
-      "style": "filled",
-      "shadow": "0 24px 48px rgba(0,0,0,0.2)",
-      "borderWidth": "0px",
-      "padding": "1.75rem"
+      "style": "outlined",
+      "shadow": "none",
+      "borderWidth": "1px",
+      "padding": "1.25rem"
     },
     "layout": {
-      "borderRadius": "20px",
-      "containerMaxWidth": "1180px",
-      "sectionSpacing": "5rem",
-      "contentPadding": "1.75rem",
-      "gridStyle": "asymmetric"
+      "borderRadius": "2px",
+      "containerMaxWidth": "1100px",
+      "sectionSpacing": "3rem",
+      "contentPadding": "1.5rem",
+      "gridStyle": "sidebar"
     },
     "hero": {
-      "layout": "cinematic"
+      "layout": "rolodex"
     },
     "links": {
-      "style": "color-only"
+      "style": "bracket"
     },
     "background": {
-      "texture": "none"
+      "texture": "grid"
     },
     "images": {
-      "style": "vivid",
-      "hover": "glow",
-      "opacity": "1",
-      "borderRadius": "16px"
+      "style": "grayscale",
+      "hover": "colorize",
+      "opacity": "0.9",
+      "borderRadius": "2px"
     },
     "footer": {
-      "style": "boxed"
+      "style": "retro"
     },
     "shader": {
       "type": "none",
       "colors": [
-        "#1C1410",
-        "#C1440E"
+        "#F5EFE6",
+        "#C4A882"
       ]
     },
     "font": {
-      "name": "Fraunces",
-      "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&display=swap",
+      "name": "EB Garamond",
+      "url": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap",
       "category": "serif",
-      "stack": "'Fraunces', Georgia, 'Times New Roman', serif"
+      "stack": "'EB Garamond', Georgia, 'Times New Roman', serif"
     },
     "artDirection": {
-      "recipe": "gallery",
-      "name": "Immersive Gallery",
-      "dominantPrimitive": "image"
+      "recipe": "index",
+      "name": "System Index",
+      "dominantPrimitive": "grid"
     },
-    "date": "2026-12-31",
-    "showcase": {
-      "root": "card",
-      "elements": {
-        "card": {
-          "type": "ThemeCard",
-          "props": {
-            "title": "Molten Vigil",
-            "subtitle": "2026-12-31"
-          },
-          "children": [
-            "s1",
-            "div1",
-            "s2",
-            "div2",
-            "s3",
-            "div3",
-            "s4"
-          ]
-        },
-        "s1": {
-          "type": "Stack",
-          "props": {
-            "direction": "horizontal",
-            "gap": "sm",
-            "align": "center"
-          },
-          "children": [
-            "b1",
-            "b2",
-            "b3"
-          ]
-        },
-        "b1": {
-          "type": "Badge",
-          "props": {
-            "text": "serif / fraunces",
-            "variant": "filled"
-          },
-          "children": []
-        },
-        "b2": {
-          "type": "Badge",
-          "props": {
-            "text": "triadic",
-            "variant": "outlined"
-          },
-          "children": []
-        },
-        "b3": {
-          "type": "Badge",
-          "props": {
-            "text": "high contrast",
-            "variant": "filled"
-          },
-          "children": []
-        },
-        "div1": {
-          "type": "Divider",
-          "props": {
-            "style": "solid"
-          },
-          "children": []
-        },
-        "s2": {
-          "type": "Stack",
-          "props": {
-            "direction": "vertical",
-            "gap": "sm",
-            "align": "stretch"
-          },
-          "children": [
-            "ht",
-            "mf"
-          ]
-        },
-        "ht": {
-          "type": "TypeSample",
-          "props": {
-            "text": "Split-fountain burns through dark",
-            "variant": "heading",
-            "weight": "700"
-          },
-          "children": []
-        },
-        "mf": {
-          "type": "ThemeManifesto",
-          "props": {
-            "text": "Psychedelic screenprint energy held perfectly still. These hues don't blend — they vibrate at the boundary, projected hot against gallery dark, every slide a final frame of a year on fire.",
-            "emphasis": "bold"
-          },
-          "children": []
-        },
-        "div2": {
-          "type": "Divider",
-          "props": {
-            "style": "dashed"
-          },
-          "children": []
-        },
-        "s3": {
-          "type": "Stack",
-          "props": {
-            "direction": "horizontal",
-            "gap": "md",
-            "align": "start"
-          },
-          "children": [
-            "col-left",
-            "col-right"
-          ]
-        },
-        "col-left": {
-          "type": "Stack",
-          "props": {
-            "direction": "vertical",
-            "gap": "sm",
-            "align": "stretch"
-          },
-          "children": [
-            "pal",
-            "tok"
-          ]
-        },
-        "pal": {
-          "type": "ColorPalette",
-          "props": {
-            "colors": [
-              {
-                "hex": "#1C1008",
-                "label": "Char"
-              },
-              {
-                "hex": "#B7410D",
-                "label": "Molten"
-              },
-              {
-                "hex": "#7B1FA2",
-                "label": "Vigil"
-              },
-              {
-                "hex": "#D4A882",
-                "label": "Ember"
-              },
-              {
-                "hex": "#FDF2E9",
-                "label": "Glow"
-              },
-              {
-                "hex": "#7D6043",
-                "label": "Ash"
-              }
-            ]
-          },
-          "children": []
-        },
-        "tok": {
-          "type": "TokenGrid",
-          "props": {
-            "tokens": [
-              {
-                "name": "radius",
-                "value": "20px"
-              },
-              {
-                "name": "card",
-                "value": "filled"
-              },
-              {
-                "name": "image",
-                "value": "vivid / hover glow"
-              },
-              {
-                "name": "link",
-                "value": "color-only"
-              }
-            ]
-          },
-          "children": []
-        },
-        "col-right": {
-          "type": "Stack",
-          "props": {
-            "direction": "vertical",
-            "gap": "sm",
-            "align": "stretch"
-          },
-          "children": [
-            "hero",
-            "meta"
-          ]
-        },
-        "hero": {
-          "type": "HeroLayoutPreview",
-          "props": {
-            "layout": "cinematic",
-            "label": "Cinematic hero"
-          },
-          "children": []
-        },
-        "meta": {
-          "type": "ThemeMeta",
-          "props": {
-            "items": [
-              {
-                "label": "grid",
-                "value": "asymmetric"
-              },
-              {
-                "label": "shader",
-                "value": "none"
-              },
-              {
-                "label": "footer",
-                "value": "boxed"
-              },
-              {
-                "label": "texture",
-                "value": "none"
-              }
-            ]
-          },
-          "children": []
-        },
-        "div3": {
-          "type": "Divider",
-          "props": {
-            "style": "solid"
-          },
-          "children": []
-        },
-        "s4": {
-          "type": "Stack",
-          "props": {
-            "direction": "horizontal",
-            "gap": "sm",
-            "align": "center"
-          },
-          "children": [
-            "cap",
-            "btn"
-          ]
-        },
-        "cap": {
-          "type": "TypeSample",
-          "props": {
-            "text": "New Year's Eve drop — the last UI of the year.",
-            "variant": "caption"
-          },
-          "children": []
-        },
-        "btn": {
-          "type": "ThemeActionButton",
-          "props": {
-            "label": "Apply Molten Vigil",
-            "action": "apply-theme",
-            "date": "2026-12-31"
-          },
-          "children": []
-        }
-      }
-    }
+    "date": "2027-01-01"
   }
 }

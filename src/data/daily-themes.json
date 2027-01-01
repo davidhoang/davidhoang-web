@@ -1,6 +1,113 @@
 {
   "themes": [
     {
+      "name": "Wet Folio",
+      "description": "A scholarly index through rain-washed glass — dark academia structure meets the charged stillness of a city street after a downpour, where candlelit amber meets the cool haze of reflected light.",
+      "colors": {
+        "colorScheme": "complementary",
+        "contrastMode": "high",
+        "light": {
+          "--color-text": "#1C1410",
+          "--color-bg": "#F5EFE6",
+          "--color-link": "#8B2252",
+          "--color-link-hover": "#B8264A",
+          "--color-border": "#C4A882",
+          "--color-muted": "#705F4E",
+          "--color-sidebar-bg": "#EDE4D6",
+          "--color-nav-bg": "#F5EFE6",
+          "--color-nav-text": "#1C1410",
+          "--color-card-bg": "#EFE8DC"
+        },
+        "dark": {
+          "--color-text": "#E8DDD0",
+          "--color-bg": "#1C1410",
+          "--color-link": "#D4855A",
+          "--color-link-hover": "#E8A070",
+          "--color-border": "#3D2E1E",
+          "--color-muted": "#948471",
+          "--color-sidebar-bg": "#161009",
+          "--color-nav-bg": "#1C1410",
+          "--color-nav-text": "#E8DDD0",
+          "--color-card-bg": "#231710",
+          "--color-highlighter": "#867F3D"
+        }
+      },
+      "fonts": {
+        "heading": {
+          "name": "EB Garamond",
+          "url": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap",
+          "category": "serif",
+          "stack": "'EB Garamond', Georgia, 'Times New Roman', serif"
+        },
+        "body": {
+          "name": "IBM Plex Mono",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
+          "category": "monospace",
+          "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
+        }
+      },
+      "typography": {
+        "headingWeight": "600",
+        "bodyWeight": "400",
+        "bodyLineHeight": "1.65",
+        "letterSpacing": "0.01em",
+        "headingLetterSpacing": "-0.02em",
+        "headingTransform": "none",
+        "scaleRatio": "1.333",
+        "fontVariationSettings": "normal"
+      },
+      "cards": {
+        "style": "outlined",
+        "shadow": "none",
+        "borderWidth": "1px",
+        "padding": "1.25rem"
+      },
+      "layout": {
+        "borderRadius": "2px",
+        "containerMaxWidth": "1100px",
+        "sectionSpacing": "3rem",
+        "contentPadding": "1.5rem",
+        "gridStyle": "sidebar"
+      },
+      "hero": {
+        "layout": "rolodex"
+      },
+      "links": {
+        "style": "bracket"
+      },
+      "background": {
+        "texture": "grid"
+      },
+      "images": {
+        "style": "grayscale",
+        "hover": "colorize",
+        "opacity": "0.9",
+        "borderRadius": "2px"
+      },
+      "footer": {
+        "style": "retro"
+      },
+      "shader": {
+        "type": "none",
+        "colors": [
+          "#F5EFE6",
+          "#C4A882"
+        ]
+      },
+      "font": {
+        "name": "EB Garamond",
+        "url": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&display=swap",
+        "category": "serif",
+        "stack": "'EB Garamond', Georgia, 'Times New Roman', serif"
+      },
+      "artDirection": {
+        "recipe": "index",
+        "name": "System Index",
+        "dominantPrimitive": "grid"
+      },
+      "date": "2027-01-01"
+    },
+    {
       "name": "Molten Vigil",
       "description": "Psychedelic screenprint energy filtered through night-gallery stillness — split-fountain hues vibrate against deep shadow, images burn through the dark like projected slides.",
       "colors": {
@@ -2092,353 +2199,7 @@
           }
         }
       }
-    },
-    {
-      "name": "Veranda Pressroom",
-      "description": "A Brazilian modernist reading room at midnight — broad eaves translated into generous column measure, rosewood warmth pressed into deep canopy ink.",
-      "colors": {
-        "colorScheme": "split-complementary",
-        "contrastMode": "standard",
-        "light": {
-          "--color-text": "#1E2B22",
-          "--color-bg": "#EEF2ED",
-          "--color-link": "#B04926",
-          "--color-link-hover": "#A03D1E",
-          "--color-border": "#C8D1C5",
-          "--color-muted": "#606E5C",
-          "--color-sidebar-bg": "#E6EDE4",
-          "--color-nav-bg": "#EEF2ED",
-          "--color-nav-text": "#1E2B22",
-          "--color-card-bg": "#E8EEE6"
-        },
-        "dark": {
-          "--color-text": "#DDE8D8",
-          "--color-bg": "#0D1F22",
-          "--color-link": "#E07A52",
-          "--color-link-hover": "#F0A07A",
-          "--color-border": "#1E3330",
-          "--color-muted": "#719088",
-          "--color-sidebar-bg": "#0F2429",
-          "--color-nav-bg": "#0D1F22",
-          "--color-nav-text": "#DDE8D8",
-          "--color-card-bg": "#112529",
-          "--color-highlighter": "#867F3D"
-        }
-      },
-      "fonts": {
-        "heading": {
-          "name": "Cormorant Garamond",
-          "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
-          "category": "serif",
-          "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
-        },
-        "body": {
-          "name": "IBM Plex Mono",
-          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap",
-          "category": "monospace",
-          "stack": "'IBM Plex Mono', 'SF Mono', Monaco, 'Courier New', monospace"
-        }
-      },
-      "typography": {
-        "headingWeight": "700",
-        "bodyWeight": "400",
-        "bodyLineHeight": "1.75",
-        "letterSpacing": "0.01em",
-        "headingLetterSpacing": "-0.02em",
-        "headingTransform": "none",
-        "scaleRatio": "1.414",
-        "fontVariationSettings": "normal"
-      },
-      "cards": {
-        "style": "flat",
-        "shadow": "none",
-        "borderWidth": "1px",
-        "padding": "1.5rem"
-      },
-      "layout": {
-        "borderRadius": "4px",
-        "containerMaxWidth": "1140px",
-        "sectionSpacing": "4rem",
-        "contentPadding": "1.75rem",
-        "gridStyle": "magazine"
-      },
-      "hero": {
-        "layout": "stacked-fan"
-      },
-      "links": {
-        "style": "animated-underline"
-      },
-      "background": {
-        "texture": "grain"
-      },
-      "images": {
-        "style": "muted",
-        "hover": "colorize",
-        "opacity": "0.9",
-        "borderRadius": "4px"
-      },
-      "footer": {
-        "style": "editorial"
-      },
-      "shader": {
-        "type": "none",
-        "colors": [
-          "#0D1F22",
-          "#1E3330"
-        ]
-      },
-      "font": {
-        "name": "Cormorant Garamond",
-        "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap",
-        "category": "serif",
-        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
-      },
-      "artDirection": {
-        "recipe": "journal",
-        "name": "Editorial Journal",
-        "dominantPrimitive": "type"
-      },
-      "date": "2026-12-25",
-      "showcase": {
-        "root": "card",
-        "elements": {
-          "card": {
-            "type": "ThemeCard",
-            "props": {
-              "title": "Veranda Pressroom",
-              "subtitle": "December 25, 2026"
-            },
-            "children": [
-              "manifesto",
-              "d1",
-              "s1",
-              "s2",
-              "d2",
-              "s3",
-              "s4",
-              "d3",
-              "s5"
-            ]
-          },
-          "manifesto": {
-            "type": "ThemeManifesto",
-            "props": {
-              "text": "Midnight in a Brazilian modernist reading room. Broad canopy eaves become generous column measure; rosewood warmth bleeds into deep jungle ink. The press is still running.",
-              "emphasis": "bold"
-            },
-            "children": []
-          },
-          "d1": {
-            "type": "Divider",
-            "props": {
-              "style": "dashed"
-            },
-            "children": []
-          },
-          "s1": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "md",
-              "align": "start"
-            },
-            "children": [
-              "hs",
-              "brow"
-            ]
-          },
-          "hs": {
-            "type": "TypeSample",
-            "props": {
-              "text": "The Late Edition",
-              "variant": "heading",
-              "weight": "600"
-            },
-            "children": []
-          },
-          "brow": {
-            "type": "Stack",
-            "props": {
-              "direction": "vertical",
-              "gap": "sm",
-              "align": "start"
-            },
-            "children": [
-              "b1",
-              "b2",
-              "b3"
-            ]
-          },
-          "b1": {
-            "type": "Badge",
-            "props": {
-              "text": "serif",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "b2": {
-            "type": "Badge",
-            "props": {
-              "text": "magazine",
-              "variant": "filled"
-            },
-            "children": []
-          },
-          "b3": {
-            "type": "Badge",
-            "props": {
-              "text": "flat card",
-              "variant": "outlined"
-            },
-            "children": []
-          },
-          "d2": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          },
-          "s2": {
-            "type": "Stack",
-            "props": {
-              "direction": "horizontal",
-              "gap": "lg",
-              "align": "stretch"
-            },
-            "children": [
-              "hl",
-              "vr",
-              "meta"
-            ]
-          },
-          "hl": {
-            "type": "HeroLayoutPreview",
-            "props": {
-              "layout": "stacked-fan",
-              "label": "Hero: Stacked Fan"
-            },
-            "children": []
-          },
-          "vr": {
-            "type": "Divider",
-            "props": {
-              "style": "dotted"
-            },
-            "children": []
-          },
-          "meta": {
-            "type": "ThemeMeta",
-            "props": {
-              "items": [
-                {
-                  "label": "Grid",
-                  "value": "Magazine"
-                },
-                {
-                  "label": "Shader",
-                  "value": "None"
-                },
-                {
-                  "label": "Texture",
-                  "value": "Grain"
-                },
-                {
-                  "label": "Links",
-                  "value": "Animated Underline"
-                },
-                {
-                  "label": "Scheme",
-                  "value": "Split-Complementary"
-                },
-                {
-                  "label": "Image",
-                  "value": "Muted / Hover Colorize"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s3": {
-            "type": "ColorPalette",
-            "props": {
-              "colors": [
-                {
-                  "hex": "#1E2B22",
-                  "label": "Canopy Ink"
-                },
-                {
-                  "hex": "#EEF2ED",
-                  "label": "Linen Press"
-                },
-                {
-                  "hex": "#B04926",
-                  "label": "Rosewood Link"
-                },
-                {
-                  "hex": "#606E5C",
-                  "label": "Muted Fern"
-                },
-                {
-                  "hex": "#E8EEE6",
-                  "label": "Card Wash"
-                },
-                {
-                  "hex": "#C8D1C5",
-                  "label": "Eave Border"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s4": {
-            "type": "TokenGrid",
-            "props": {
-              "tokens": [
-                {
-                  "name": "--font-heading",
-                  "value": "Cormorant Garamond"
-                },
-                {
-                  "name": "--font-body",
-                  "value": "IBM Plex Mono"
-                },
-                {
-                  "name": "--border-radius",
-                  "value": "4px"
-                },
-                {
-                  "name": "--color-link",
-                  "value": "#B04926"
-                },
-                {
-                  "name": "--footer-style",
-                  "value": "editorial"
-                }
-              ]
-            },
-            "children": []
-          },
-          "s5": {
-            "type": "ThemeActionButton",
-            "props": {
-              "label": "Apply Veranda Pressroom",
-              "action": "apply-theme",
-              "date": "2026-12-25"
-            },
-            "children": []
-          },
-          "d3": {
-            "type": "Divider",
-            "props": {
-              "style": "solid"
-            },
-            "children": []
-          }
-        }
-      }
     }
   ],
-  "currentDate": "2026-12-31"
+  "currentDate": "2027-01-01"
 }
