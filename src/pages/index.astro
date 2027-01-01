@@ -30,6 +30,7 @@ async function optimizePortfolioImage(src: ImageMetadata) {
     widths: [400, 800, 1200],
     sizes: PORTFOLIO_SIZES,
     format: 'webp',
+    quality: 65,
     width: displayWidth,
   });
   return {
