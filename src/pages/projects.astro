@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ProjectSketch from '../components/ProjectSketch.astro';
-import { projects, retiredProjects, siteProjects } from '../data/projects';
+import { projects } from '../data/projects';
 import { absoluteUrl, buildBreadcrumbListJsonLd, buildWebPageJsonLd, CANONICAL_SITE } from '../utils/structuredData';
 
 const pageDescription =
@@ -37,7 +37,11 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
                 <p>{project.summary}</p>
                 <span class="project-entry__action">Project details <span aria-hidden="true">→</span></span>
               </a>
-              {project.href && (
+              {project.href?.startsWith('/') ? (
+                <a class="project-entry__action project-entry__visit" href={project.href}>
+                  {project.linkLabel ?? 'Visit site'}<span aria-hidden="true">→</span>
+                </a>
+              ) : project.href && (
                 <a class="project-entry__action project-entry__visit" href={project.href} target="_blank" rel="noopener noreferrer">
                   Visit site<span aria-hidden="true">↗</span>
                   <span class="sr-only"> for {project.title} (opens in a new tab)</span>
@@ -51,22 +55,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
         </li>
       ))}
     </ul>
-    {[
-      { id: 'on-this-site', title: 'On this site', items: siteProjects },
-      { id: 'retired-projects', title: 'Retired', items: retiredProjects },
-    ].map(({ id, title, items }) => (
-      <section class="projects-hub" aria-labelledby={id}>
-        <h2 id={id}>{title}</h2>
-        <ul role="list">
-          {items.map((project) => (
-            <li id={project.id}>
-              <a href={project.href}>{project.title}</a>
-              <p>{project.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
   </div>
 </MainLayout>
 
@@ -172,39 +160,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     display: block;
   }
 
-  .projects-hub {
-    margin-top: var(--spacing-3xl);
-  }
-
-  .projects-hub h2 {
-    margin: 0 0 var(--spacing-lg);
-    font-size: var(--h2-size);
-  }
-
-  .projects-hub ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-xl);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .projects-hub li {
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--spacing-md);
-    scroll-margin-top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-md));
-  }
-
-  .projects-hub a {
-    font-weight: 600;
-  }
-
-  .projects-hub p {
-    margin: var(--spacing-sm) 0 0;
-    color: var(--color-muted);
-  }
-
   @media (max-width: 1024px) {
     .project-entry {
       gap: var(--spacing-xl);
@@ -213,10 +168,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   }
 
   @media (max-width: 767px) {
-    .projects-hub ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     .projects-page__lede {
       font-size: var(--prose-size);
       margin-bottom: var(--spacing-lg);

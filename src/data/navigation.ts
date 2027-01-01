@@ -115,6 +115,12 @@ export const discoverableStaticPages = [
   },
   ...commandPalettePages,
   {
+    title: 'Garage Studio build log',
+    description: 'Building a workspace in my garage.',
+    path: '/garage-studio',
+    type: 'page' as const,
+  },
+  {
     title: 'Tectonic Cross-Section',
     description:
       'Prototype: design leadership plate tectonics — uplift, thrust, and the new mountain range.',

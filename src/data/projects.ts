@@ -7,6 +7,7 @@ export type Project = {
   imageAlt: string;
   details: string[];
   href?: string;
+  linkLabel?: string;
   source?: string;
   writing: { title: string; href: string }[];
 };
@@ -52,6 +53,8 @@ export const projects: Project[] = [
       'I’m turning my garage into a studio and sharing how the space changes as I work in it.',
     image: '/images/projects/work-beyond-laptops-1280.webp',
     imageAlt: 'A studio desk with a notebook, loose cards, a camera on a stand, and two screens above it.',
+    href: '/garage-studio',
+    linkLabel: 'Studio log',
     details: [
       'A garage is close enough to the house that I can step into it for a few minutes. It’s also a place where I can leave a project spread out on a table and come back to it the next day.',
       'I’m exploring how to move between sketching on paper and working with software. In this sketch, a camera looks down at the desk. I can keep drawing while the screens above the table show what I’m building.',
@@ -60,54 +63,5 @@ export const projects: Project[] = [
       { title: 'Garage studios', href: 'https://www.proofofconcept.pub/p/garage-studios' },
       { title: 'Work beyond laptops', href: 'https://www.proofofconcept.pub/p/work-beyond-laptops' },
     ],
-  },
-];
-
-/** Smaller experiments and archived pages linked from the Projects hub. */
-export type SiteProject = {
-  id: string;
-  title: string;
-  href: string;
-  summary: string;
-};
-
-export const siteProjects: SiteProject[] = [
-  {
-    id: 'daily-themes',
-    title: 'Daily themes',
-    href: '/daily-themes',
-    summary:
-      'A new palette, type pairing, and surface treatment generated every morning, then checked against the layout and contrast rules before it ships. Browse the archive, or switch themes from the palette button in the corner of any page.',
-  },
-  {
-    id: 'jev-editorial-router',
-    title: 'Jev editorial router',
-    href: '/experiments/jev-editorial-router',
-    summary:
-      'Paste a rough idea and get a typed decision back — Writing, Notes, or Projects — with the full probability distribution, a readiness score, and a check for whether the idea makes a clear claim.',
-  },
-  {
-    id: 'greco-diorama',
-    title: 'Clay diorama',
-    href: '/experiments/greco-diorama',
-    summary:
-      'A soft-clay desert house you can spin, and the Blender-to-GLB pipeline behind the interactive homes on Now.',
-  },
-  {
-    id: 'prototypes',
-    title: 'Prototypes',
-    href: '/prototypes',
-    summary:
-      'Standalone proof-of-concept visuals built for Proof of Concept essays, starting with the plate tectonics of design leadership.',
-  },
-];
-
-export const retiredProjects: SiteProject[] = [
-  {
-    id: 'labs',
-    title: 'Labs',
-    href: '/labs',
-    summary:
-      'The original playground of interactive demos and generative previews. Paused — the page stays up for old links.',
   },
 ];

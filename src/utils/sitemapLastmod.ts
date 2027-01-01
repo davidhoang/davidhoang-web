@@ -138,6 +138,7 @@ const staticContentSources: Record<string, string[]> = {
   '/design-resources': ['src/data/layout-inspiration.ts'],
   '/projects': ['src/data/projects.ts'],
   '/featured': ['src/data/featuredMedia.ts', 'src/data/featuredSpeaking.ts'],
+  '/garage-studio': ['src/content/garage-studio.md'],
   '/newsletter': ['src/data/proof-of-concept-issues.json'],
   '/work': ['src/data/works.ts'],
   '/thesis': [
