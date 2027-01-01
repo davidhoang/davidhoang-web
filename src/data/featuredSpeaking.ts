@@ -41,6 +41,11 @@ export const featuredSpeaking: SpeakingYear[] = [
     year: '2026',
     entries: [
       {
+        meta: 'December',
+        title: 'Atlassian AI Talks: Unfiltered, Sydney',
+        href: 'https://luma.com/x3uqcp5l',
+      },
+      {
         meta: 'November',
         title:
           'UXDX San Francisco: When Everyone Can Build, What Happens to Product Teams?',
