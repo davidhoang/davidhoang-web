@@ -34,6 +34,8 @@ interface Props {
   stage?: string;
   stageTitle?: string;
   stageKey?: string;
+  /** Human-readable stage name for notes index client search */
+  stageLabel?: string;
 }
 
 const {
@@ -62,6 +64,7 @@ const {
   stage,
   stageTitle,
   stageKey,
+  stageLabel,
 } = Astro.props;
 
 const Tag = heading;
@@ -79,6 +82,7 @@ const titleTransitionName = writingTitleViewTransition ? writingTitleTransitionN
   data-stage={stageKey ?? stage}
   data-title={filterSearchText ? title.toLowerCase() : undefined}
   data-description={filterSearchText && description ? description.toLowerCase() : undefined}
+  data-stage-label={filterSearchText && stageLabel ? stageLabel.toLowerCase() : undefined}
 >
   <div class="index-card__media img-frame">
     {imageSrc ? (
