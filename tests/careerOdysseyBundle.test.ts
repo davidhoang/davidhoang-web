@@ -1,26 +1,31 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'fs';
-import { join } from 'path';
 
-describe('CareerOdyssey bundle (PC-26)', () => {
-  it('lazy-loads the detail modal instead of static import', () => {
-    const source = readFileSync(
-      join(process.cwd(), 'src/components/career-odyssey/CareerCanvas.tsx'),
-      'utf8',
-    );
+const readSource = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
-    expect(source).toMatch(/lazy\(\s*\(\)\s*=>\s*\n?\s*import\('\.\/NodeDetailModal'\)/);
-    expect(source).not.toMatch(/import\s+\{\s*NodeDetailModal\s*\}\s+from\s+'\.\/NodeDetailModal'/);
+describe('Career Odyssey bundle', () => {
+  it('loads the interactive page and 3D scene in separate chunks', () => {
+    const page = readSource('src/pages/career-odyssey.astro');
+    const wrapper = readSource('src/components/CareerOdysseyWrapper.tsx');
+    const canvas = readSource('src/components/career-odyssey/CareerCanvas.tsx');
+    const scene = readSource('src/components/career-odyssey/CareerArchipelagoScene.tsx');
+
+    expect(page).toContain('<CareerOdysseyWrapper client:idle');
+    expect(wrapper).toMatch(/lazy\(loadCareerCanvas\)/);
+    expect(wrapper).toContain('<Suspense fallback=');
+    expect(canvas).toMatch(/lazy\(\(\) => import\('\.\/CareerArchipelagoScene'\)\)/);
+    expect(canvas).toContain('<Suspense fallback=');
+    expect(canvas).not.toMatch(/from ['"]@react-three\/fiber['"]/);
+    expect(scene).toMatch(/from ['"]@react-three\/fiber['"]/);
   });
 
-  it('keeps CareerCanvas behind Suspense in the wrapper', () => {
-    const source = readFileSync(
-      join(process.cwd(), 'src/components/CareerOdysseyWrapper.tsx'),
-      'utf8',
-    );
+  it('provides readable content when JavaScript or the sea view is unavailable', () => {
+    const page = readSource('src/pages/career-odyssey.astro');
+    const canvas = readSource('src/components/career-odyssey/CareerCanvas.tsx');
 
-    expect(source).toMatch(/lazy\(loadCareerCanvas\)/);
-    expect(source).toMatch(/careerOdysseyLazy/);
-    expect(source).toMatch(/Suspense/);
+    expect(page).toContain('<noscript>');
+    expect(page).toContain('careerData.nodes.map');
+    expect(canvas).toContain('The sea view is unavailable. Choose an island to read its story.');
   });
 });

@@ -7,7 +7,10 @@ export interface WorkedWithPerson {
 export interface CareerNode {
   id: string;
   label: string;
+  role?: string;
   description?: string;
+  story?: string;
+  motif?: string;
   type: string;
   date?: string;
   dateRange?: string;
@@ -15,6 +18,7 @@ export interface CareerNode {
   pathTaken?: boolean;
   connections?: string[];
   image?: string;
+  caseStudy?: string;
   link?: string;
   sourceLabel?: string;
   iframe?: string;
