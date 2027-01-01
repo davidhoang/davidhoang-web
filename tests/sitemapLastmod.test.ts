@@ -50,6 +50,10 @@ describe('sitemapLastmod', () => {
     expect(resolveRouteSourceFiles('/work')).toContain('src/data/works.ts');
     expect(resolveRouteSourceFiles('/blogroll')).toContain('src/data/blogroll.ts');
     expect(resolveRouteSourceFiles('/featured')).toContain('src/data/featuredMedia.ts');
+    expect(resolveRouteSourceFiles('/garage-studio')).toEqual([
+      'src/pages/garage-studio.astro',
+      'src/content/garage-studio.md',
+    ]);
     expect(resolveRouteSourceFiles('/career-odyssey')).toContain('src/data/career-odyssey.json');
     expect(resolveRouteSourceFiles('/works/atlassian-ai-ecosystem')).toEqual([
       'src/pages/works/[slug].astro',

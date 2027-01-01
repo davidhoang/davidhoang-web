@@ -1,0 +1,34 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { Content, frontmatter } from '../content/garage-studio.md';
+import { absoluteUrl, buildBreadcrumbListJsonLd, CANONICAL_SITE } from '../utils/structuredData';
+
+const { title, description } = frontmatter;
+const breadcrumbs = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Projects', item: absoluteUrl('/projects') },
+  { name: title, item: absoluteUrl(Astro.url.pathname) },
+]);
+---
+
+<MainLayout title={title} description={description} containerClass="container container-narrow">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+  <PageHeader title={title} subtitle={description} variant="text-only" />
+  <article class="content-page content-page--compact-top prose-content">
+    <Content />
+    <a class="studio-back" href="/projects/garage-studio">
+      <span aria-hidden="true">←</span> Project details and related writing
+    </a>
+  </article>
+</MainLayout>
+
+<style>
+  .studio-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-height: 44px;
+    font-size: var(--text-ui-size);
+  }
+</style>

@@ -37,7 +37,11 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
                 <p>{project.summary}</p>
                 <span class="project-entry__action">Project details <span aria-hidden="true">→</span></span>
               </a>
-              {project.href && (
+              {project.href?.startsWith('/') ? (
+                <a class="project-entry__action project-entry__visit" href={project.href}>
+                  {project.linkLabel ?? 'Visit site'}<span aria-hidden="true">→</span>
+                </a>
+              ) : project.href && (
                 <a class="project-entry__action project-entry__visit" href={project.href} target="_blank" rel="noopener noreferrer">
                   Visit site<span aria-hidden="true">↗</span>
                   <span class="sr-only"> for {project.title} (opens in a new tab)</span>

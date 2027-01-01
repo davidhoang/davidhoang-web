@@ -7,6 +7,7 @@ export type Project = {
   imageAlt: string;
   details: string[];
   href?: string;
+  linkLabel?: string;
   source?: string;
   writing: { title: string; href: string }[];
 };
@@ -52,6 +53,8 @@ export const projects: Project[] = [
       'I’m turning my garage into a studio and sharing how the space changes as I work in it.',
     image: '/images/projects/work-beyond-laptops-1280.webp',
     imageAlt: 'A studio desk with a notebook, loose cards, a camera on a stand, and two screens above it.',
+    href: '/garage-studio',
+    linkLabel: 'Studio log',
     details: [
       'A garage is close enough to the house that I can step into it for a few minutes. It’s also a place where I can leave a project spread out on a table and come back to it the next day.',
       'I’m exploring how to move between sketching on paper and working with software. In this sketch, a camera looks down at the desk. I can keep drawing while the screens above the table show what I’m building.',

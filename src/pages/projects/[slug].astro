@@ -36,10 +36,14 @@ const breadcrumbs = buildBreadcrumbListJsonLd([
         <h1>{project.title}</h1>
         {project.href && (
           <div class="project-detail__links">
-            <a href={project.href} target="_blank" rel="noopener noreferrer">
-              {new URL(project.href).hostname}<span aria-hidden="true"> ↗</span>
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
+            {project.href.startsWith('/') ? (
+              <a href={project.href}>{project.linkLabel ?? 'Visit site'}<span aria-hidden="true"> →</span></a>
+            ) : (
+              <a href={project.href} target="_blank" rel="noopener noreferrer">
+                {new URL(project.href).hostname}<span aria-hidden="true"> ↗</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
             {project.source && (
               <a href={project.source} target="_blank" rel="noopener noreferrer">
                 GitHub<span aria-hidden="true"> ↗</span>
