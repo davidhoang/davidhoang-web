@@ -67,7 +67,7 @@ export const works: WorkEntry[] = [
     summary:
       'Leading design for Rovo, AI, and the Atlassian ecosystem — building AI teammates into the tools teams already live in.',
     kind: 'role',
-    when: '2024–',
+    when: '2024–Present',
     href: '/works/atlassian-ai-ecosystem',
     highlights: [
       'AI-native product experiences across Jira and the Teamwork Graph',

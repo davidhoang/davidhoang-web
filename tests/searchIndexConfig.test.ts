@@ -54,6 +54,7 @@ describe('search index policy (PC-40)', () => {
     for (const page of discoverableStaticPages) {
       expect(isExcludedFromSearchIndex(page.path)).toBe(false);
     }
+    expect(isExcludedFromSearchIndex('/projects')).toBe(false);
   });
 
   it('excludes utility, deprecated, feed, and machine endpoints', () => {

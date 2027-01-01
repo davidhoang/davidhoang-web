@@ -15,10 +15,9 @@ import '../styles/pages/home.css';
 import '../styles/modules/card-stack-hero.css';
 import dhWebLightAsset from '../assets/images/img-dh-web-light.webp';
 import imgAtlassian from '../assets/images/highlights/img-highlights-atlassian.webp';
-import imgHatch from '../assets/images/highlights/img-highlights-hatch-conference.webp';
 import imgReplit from '../assets/images/highlights/img-highlights-replit.webp';
-import imgPlay from '../assets/images/highlights/img-highlights-play.webp';
 import imgPoc from '../assets/images/highlights/img-highlights-proof-of-concept.webp';
+import imgWebflow from '../assets/images/odyssey/img-webflow.webp';
 
 const PORTFOLIO_SIZES = '(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 600px';
 const PORTFOLIO_MAX_WIDTH = 600;
@@ -31,6 +30,7 @@ async function optimizePortfolioImage(src: ImageMetadata) {
     widths: [400, 800, 1200],
     sizes: PORTFOLIO_SIZES,
     format: 'webp',
+    quality: 65,
     width: displayWidth,
   });
   return {
@@ -84,32 +84,40 @@ const philosophyItems = [
 // Render the full grid at build time, including responsive image candidates.
 const portfolioItems = [
   {
-    text: 'Sep 2024 ·',
-    link: 'https://www.youtube.com/watch?v=4lWYcr53kyI',
-    linkText: 'Hatch Conference: Design & (Blank)',
-    image: await optimizePortfolioImage(imgHatch),
-    imageAlt: 'David Hoang speaking at Hatch Conference 2024, presenting on stage',
+    company: 'Atlassian',
+    period: '2024–present',
+    role: 'VP of Design, Rovo & AI and Ecosystem',
+    summary: 'Leading design for Rovo, AI teammates, and the Atlassian ecosystem.',
+    link: '/works/atlassian-ai-ecosystem',
+    image: await optimizePortfolioImage(imgAtlassian),
+    imageAlt: 'Atlassian Rovo and AI product presentation',
   },
   {
-    text: 'Apr 2024 · Replit',
-    link: 'https://www.youtube.com/watch?v=T6R9nx89bY4',
-    linkText: 'Developer Day',
-    image: await optimizePortfolioImage(imgReplit),
-    imageAlt: 'Replit Developer Day 2024 event branding and visual identity',
-  },
-  {
-    text: 'Apr 2023 · Advisor',
-    link: 'https://play.design',
-    linkText: 'Play',
-    image: await optimizePortfolioImage(imgPlay),
-    imageAlt: 'Play app interface and branding design',
-  },
-  {
-    text: 'Dec 2019 · Newsletter',
-    link: 'https://www.proofofconcept.pub',
-    linkText: 'Proof of Concept',
+    company: 'Proof of Concept',
+    period: '2019–present',
+    role: 'Founder and writer',
+    summary: 'A weekly publication about design, technology, and building what comes next.',
+    link: '/newsletter',
     image: await optimizePortfolioImage(imgPoc),
-    imageAlt: 'Proof of Concept newsletter branding and design layout',
+    imageAlt: 'Proof of Concept editorial sketches and storyboards',
+  },
+  {
+    company: 'Replit',
+    period: '2022–2024',
+    role: 'VP of Marketing and Design',
+    summary: 'Led brand and design as Replit grew into an AI development platform.',
+    link: '/works/replit-marketing-design',
+    image: await optimizePortfolioImage(imgReplit),
+    imageAlt: 'Replit Developer Day event installation',
+  },
+  {
+    company: 'Webflow',
+    period: '2018–2022',
+    role: 'Head of Design',
+    summary: 'Built and led the design function through a period of rapid growth.',
+    link: '/works/webflow-head-of-design',
+    image: await optimizePortfolioImage(imgWebflow),
+    imageAlt: 'David Hoang at Webflow Conf',
   },
 ];
 const portfolioStagger = revealStagger(portfolioItems.length);
@@ -147,10 +155,11 @@ const portfolioStagger = revealStagger(portfolioItems.length);
   <!-- Portfolio Section -->
   <section class="portfolio-section home-content-start" aria-labelledby="highlights-heading">
     <div class="home-section-header">
-      <h2 id="highlights-heading" class="home-section-heading text-heading">Works</h2>
+      <h2 id="highlights-heading" class="home-section-heading text-heading">Work</h2>
+      <a class="btn home-section-more" href="/work" aria-label="View all work">View all</a>
     </div>
-    <div class="portfolio-grid" role="list" aria-label="Recent highlights and projects">
-      {portfolioItems.map(({ image, imageAlt, text, link, linkText }, index) => (
+    <div class="portfolio-grid" role="list" aria-label="Selected work">
+      {portfolioItems.map(({ image, imageAlt, company, period, role, summary, link }, index) => (
         <div class="portfolio-content card" role="listitem" style={{ '--reveal-delay': `${index * portfolioStagger}s` }}>
           <div class="portfolio-images img-frame">
             <img
@@ -166,12 +175,10 @@ const portfolioStagger = revealStagger(portfolioItems.length);
             />
           </div>
           <div class="portfolio-item-text">
-            <p class="text-body">
-              {text}{' '}
-              <a class="portfolio-card-link" href={link} target="_blank" rel="noopener noreferrer">
-                {linkText}<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
+            <h3 class="portfolio-company"><a class="portfolio-card-link" href={link}>{company}</a></h3>
+            <p class="portfolio-role">{role}</p>
+            <p class="portfolio-period">{period}</p>
+            <p class="portfolio-summary">{summary}</p>
           </div>
         </div>
       ))}

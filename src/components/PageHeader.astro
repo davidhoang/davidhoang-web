@@ -13,6 +13,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import { resolveAssetImage } from '../utils/assetImages';
+import IllustratedPageHero from './IllustratedPageHero.astro';
 
 interface Props {
   title: string;
@@ -21,7 +22,10 @@ interface Props {
   alt?: string;
   /** Mobile hero crop anchor (object-position). Desktop stays centered. */
   imagePositionMobile?: string;
-  variant?: 'image' | 'text-only';
+  /** Optional Paper shader treatment for selected image heroes. */
+  imageEffect?: 'halftone-dots';
+  variant?: 'image' | 'text-only' | 'illustration';
+  illustration?: 'work' | 'projects';
   subtitle?: string;
   class?: string;
   /** The hero opens the page, so it loads eagerly unless a page opts out. */
@@ -35,7 +39,9 @@ const {
   image,
   alt = title,
   imagePositionMobile,
+  imageEffect,
   variant = 'image',
+  illustration,
   subtitle,
   class: className = '',
   priority = true,
@@ -43,6 +49,8 @@ const {
 } = Astro.props;
 
 const isImageVariant = variant === 'image' && image;
+const isIllustrationVariant = variant === 'illustration' && illustration;
+const isHeroVariant = isImageVariant || isIllustrationVariant;
 const imageSrc = typeof image === 'string' ? image : image?.src;
 const optimizedImage = isImageVariant
   ? typeof image === 'string' ? resolveAssetImage(image) : image
@@ -53,14 +61,17 @@ const shaderHeroSrc = optimizedImage
   : imageSrc;
 ---
 
-<header class:list={['page-header', { 'page-header--image': isImageVariant, 'page-header--text': !isImageVariant, 'page-header--no-copy-scrim': !copyScrim }, className]}>
-  {isImageVariant ? (
+<header class:list={['page-header', { 'page-header--image': isHeroVariant, 'page-header--illustration': isIllustrationVariant, 'page-header--text': !isHeroVariant, 'page-header--no-copy-scrim': !copyScrim || isIllustrationVariant }, className]}>
+  {isHeroVariant ? (
     <div
       class="page-header__hero hero-media"
       style={imagePositionMobile ? `--hero-image-position-mobile: ${imagePositionMobile}` : undefined}
       data-hero-image-position-mobile={imagePositionMobile ? '' : undefined}
+      data-hero-image-effect={imageEffect}
     >
-      {optimizedImage ? (
+      {isIllustrationVariant ? (
+        <IllustratedPageHero kind={illustration} />
+      ) : optimizedImage ? (
         <Image
           src={optimizedImage}
           alt={alt}
@@ -83,14 +94,17 @@ const shaderHeroSrc = optimizedImage
           height="1200"
         />
       )}
-      <div
-        class="page-header__hero-shader-mount"
-        data-hero-shader-mount
-        data-hero-src={shaderHeroSrc}
-        data-hero-alt={alt}
-        data-hero-priority={priority ? '' : undefined}
-        aria-hidden="true"
-      />
+      {isImageVariant && (
+        <div
+          class="page-header__hero-shader-mount"
+          data-hero-shader-mount
+          data-hero-src={shaderHeroSrc}
+          data-hero-alt={alt}
+          data-hero-priority={priority ? '' : undefined}
+          data-hero-image-effect={imageEffect}
+          aria-hidden="true"
+        />
+      )}
       <div class="page-header__copy">
         <h1 class="page-header__title">{title}</h1>
         {subtitle && <p class="page-header__subtitle page-header__subtitle--hero">{subtitle}</p>}
@@ -109,6 +123,7 @@ const shaderHeroSrc = optimizedImage
   // Parallax scroll effect with smooth inertia-based animation
   function initPageHeaderParallax() {
     const heroContainer = document.querySelector('.page-header__hero') as HTMLElement | null;
+    if (heroContainer?.closest('.page-header--illustration')) return;
     const shader = heroContainer?.querySelector(':scope > *:first-child') as HTMLElement | null;
 
     if (!heroContainer || !shader) return;
@@ -256,6 +271,10 @@ const shaderHeroSrc = optimizedImage
     z-index: 1;
   }
 
+  .page-header__hero[data-hero-image-effect] .page-header__hero-shader-mount {
+    z-index: 0;
+  }
+
   /* Static hero image - renders immediately via SSR, no JS needed */
   .page-header__image {
     position: absolute;
@@ -284,6 +303,10 @@ const shaderHeroSrc = optimizedImage
     z-index: var(--z-content);
     pointer-events: none;
     background: var(--page-header-desktop-overlay, var(--hero-overlay));
+  }
+
+  .page-header--illustration .page-header__hero::before {
+    background: none;
   }
 
   .page-header--image .page-header__copy {
@@ -315,7 +338,7 @@ const shaderHeroSrc = optimizedImage
     font-weight: var(--display-title-weight);
     letter-spacing: var(--display-title-letter-spacing);
     color: var(--page-header-hero-copy-color);
-    text-shadow: var(--page-header-title-shadow);
+    text-shadow: none;
     overflow-wrap: anywhere;
     margin: 0;
   }
@@ -323,7 +346,12 @@ const shaderHeroSrc = optimizedImage
   .page-header--image .page-header__subtitle--hero {
     margin-top: var(--spacing-sm);
     color: var(--page-header-hero-copy-color);
-    text-shadow: var(--page-header-subtitle-shadow);
+    text-shadow: none;
+  }
+
+  .page-header--image.page-header--illustration .page-header__title,
+  .page-header--image.page-header--illustration .page-header__subtitle--hero {
+    color: var(--color-text);
   }
 
   /* Text variant - simple header */
@@ -352,6 +380,10 @@ const shaderHeroSrc = optimizedImage
   @media (max-width: 1024px) {
     .page-header--image .page-header__hero::before {
       background: var(--page-header-mobile-overlay);
+    }
+
+    .page-header--illustration .page-header__hero::before {
+      background: none;
     }
   }
 

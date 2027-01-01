@@ -2,8 +2,13 @@
  * Async boundary for daily-theme hero image shader overlays.
  */
 
-import { Water as WaterRaw, PaperTexture as PaperTextureRaw } from '@paper-design/shaders-react';
+import {
+  HalftoneDots as HalftoneDotsRaw,
+  Water as WaterRaw,
+  PaperTexture as PaperTextureRaw,
+} from '@paper-design/shaders-react';
 
+const HalftoneDots = HalftoneDotsRaw as any;
 const Water = WaterRaw as any;
 const PaperTexture = PaperTextureRaw as any;
 
@@ -57,6 +62,29 @@ export default function HeroImageShaderOverlays({
   );
 
   switch (currentShader) {
+    case 'halftone-dots':
+      return (
+        <div style={containerStyle}>
+          <HalftoneDots
+            style={{ ...shaderStyle, opacity: 0.2 }}
+            image={src}
+            colorBack="#00000000"
+            type="classic"
+            originalColors={true}
+            grid="hex"
+            size={0.5}
+            radius={0.8}
+            contrast={0.2}
+            grainMixer={0.08}
+            grainOverlay={0.08}
+            grainSize={0.5}
+            fit="cover"
+            minPixelRatio={1}
+            maxPixelCount={1200000}
+          />
+        </div>
+      );
+
     case 'waves':
       return (
         <div style={containerStyle}>

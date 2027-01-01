@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { discoverableStaticPages } from '../data/navigation';
+import { projects } from '../data/projects';
 import { workCaseStudies } from '../data/workCaseStudies';
 import {
   SEARCH_INDEX_INCLUDE_DRAFTS,
@@ -36,6 +37,11 @@ export const GET: APIRoute = async () => {
           description: page.description,
           path: page.path,
         })),
+      ...projects.map((project) => ({
+        title: project.title,
+        description: project.summary,
+        path: `/projects/${project.id}`,
+      })),
       ...workCaseStudies.map((study) => ({
         title: `${study.title} — Works`,
         description: study.description,

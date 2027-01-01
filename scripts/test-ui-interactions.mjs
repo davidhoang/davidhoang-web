@@ -166,7 +166,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
-  const primaryLinks = ['About', 'Writing', 'Featured', 'Subscribe'];
+  const primaryLinks = ['About', 'Projects', 'Writing', 'Featured', 'Subscribe'];
   assert.deepEqual(await page.locator('.desktop-nav a').allTextContents(), primaryLinks);
   assert.deepEqual(await page.locator('.mobile-menu__links a').allInnerTexts(), primaryLinks);
   assert.equal(await page.locator('.site-nav [data-open-command-palette], #mobileMenu [data-open-command-palette]').count(), 0);

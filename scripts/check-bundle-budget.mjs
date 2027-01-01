@@ -35,7 +35,8 @@ const namedChunkGzipCeilingsKiB = {
   useMagneticTilt: 45, // motion-heavy shared chunk
   // Vite manualChunks from astro.config.mjs (catch vendor/island regressions)
   motion: 55,
-  'paper-shaders': 40,
+  // HalftoneDots is shared with the existing Paper image effects.
+  'paper-shaders': 42,
   'hero-components': 45,
   'shader-components': 20,
   'career-components': 35,

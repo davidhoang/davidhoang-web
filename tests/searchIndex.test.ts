@@ -47,11 +47,12 @@ describe('discoverableStaticPages', () => {
     }
     expect(paths.has('/')).toBe(true);
     expect(paths.has('/works')).toBe(true);
+    expect(paths.has('/work')).toBe(true);
+    expect(paths.has('/projects')).toBe(true);
     expect(paths.has('/design-resources')).toBe(true);
     expect(paths.has('/thesis')).toBe(true);
     expect(paths.has('/cv')).toBe(true);
     expect(paths.has('/prototypes')).toBe(true);
-    expect(paths.has('/projects')).toBe(true);
   });
 
   it('excludes utility and deprecated destinations', () => {

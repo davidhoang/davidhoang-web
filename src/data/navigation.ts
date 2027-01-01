@@ -1,6 +1,7 @@
-/** Primary navigation is fixed to these four links, in this order. See design.md. */
+/** Primary navigation links in reading order. See design.md. */
 export const navItems = [
   { path: '/about', label: 'About' },
+  { path: '/projects', label: 'Projects' },
   { path: '/writing', label: 'Writing' },
   { path: '/featured', label: 'Featured' },
   { path: '/newsletter', label: 'Subscribe' },
@@ -20,12 +21,12 @@ export const mobileSecondaryNavItems = [
   { path: '/investing', label: 'Investing' },
   { path: '/advising', label: 'Advising' },
   { path: '/design-resources', label: 'Design Resources' },
-  { path: '/projects', label: 'Projects' },
   { path: '/design-guide', label: 'Design Guide' },
 ] as const;
 
 export const commandPalettePages = [
   { title: 'About', description: 'About David Hoang', path: '/about', type: 'page' },
+  { title: 'Projects', description: 'Ongoing projects and independent work', path: '/projects', type: 'page' },
   { title: 'Writing', description: 'Essays and articles', path: '/writing', type: 'page' },
   { title: 'Featured', description: 'Featured work and press', path: '/featured', type: 'page' },
   {
@@ -55,6 +56,12 @@ export const commandPalettePages = [
   { title: 'Daily Themes', description: 'AI-generated daily themes explorer', path: '/daily-themes', type: 'page' },
   { title: 'Design Guide', description: 'Theme-responsive design system primitives', path: '/design-guide', type: 'page' },
   {
+    title: 'Work',
+    description: 'Curriculum vitae and independent practice',
+    path: '/work',
+    type: 'page',
+  },
+  {
     title: 'Works',
     description: 'Career, talks, and side projects',
     path: '/works',
@@ -83,12 +90,6 @@ export const commandPalettePages = [
     title: 'Prototypes',
     description: 'Standalone proof-of-concept visuals and experiments.',
     path: '/prototypes',
-    type: 'page',
-  },
-  {
-    title: 'Projects',
-    description: 'Software and experiments I’m building in public, from Tapestry to daily themes.',
-    path: '/projects',
     type: 'page',
   },
   {

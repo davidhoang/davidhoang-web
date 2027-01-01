@@ -16,9 +16,11 @@ interface HeroImageShaderProps {
   priority?: boolean;
   /** PageHeader already renders an optimized hero image — avoid a duplicate <img>. */
   withStaticHeroImage?: boolean;
+  effect?: 'halftone-dots';
 }
 
-function heroNeedsShaderOverlay(isDefaultTheme: boolean, currentShader: string) {
+function heroNeedsShaderOverlay(isDefaultTheme: boolean, currentShader: string, effect?: 'halftone-dots') {
+  if (effect) return true;
   if (isDefaultTheme) return false;
   return heroShaderTypeNeedsOverlay(currentShader);
 }
@@ -28,6 +30,7 @@ export default function HeroImageShader({
   alt,
   priority = false,
   withStaticHeroImage = false,
+  effect,
 }: HeroImageShaderProps) {
   const [mounted, setMounted] = useState(false);
   const [isDefaultTheme, setIsDefaultTheme] = useState(true);
@@ -66,7 +69,7 @@ export default function HeroImageShader({
   }, []);
 
   useEffect(() => {
-    if (!mounted || !heroNeedsShaderOverlay(isDefaultTheme, currentShader)) {
+    if (!mounted || !heroNeedsShaderOverlay(isDefaultTheme, currentShader, effect)) {
       setOverlays(null);
       return;
     }
@@ -79,7 +82,7 @@ export default function HeroImageShader({
     return () => {
       cancelled = true;
     };
-  }, [mounted, isDefaultTheme, currentShader]);
+  }, [mounted, isDefaultTheme, currentShader, effect]);
 
   const containerStyle: React.CSSProperties = {
     position: 'absolute',
@@ -111,14 +114,13 @@ export default function HeroImageShader({
   if (withStaticHeroImage) {
     if (
       !mounted ||
-      isDefaultTheme ||
-      !heroNeedsShaderOverlay(isDefaultTheme, currentShader) ||
+      !heroNeedsShaderOverlay(isDefaultTheme, currentShader, effect) ||
       !Overlays
     ) {
       return null;
     }
     return (
-      <Overlays src={src} alt={alt} priority={priority} currentShader={currentShader} />
+      <Overlays src={src} alt={alt} priority={priority} currentShader={effect ?? currentShader} />
     );
   }
 
@@ -138,7 +140,7 @@ export default function HeroImageShader({
     );
   }
 
-  if (heroNeedsShaderOverlay(isDefaultTheme, currentShader)) {
+  if (heroNeedsShaderOverlay(isDefaultTheme, currentShader, effect)) {
     if (!Overlays) {
       return (
         <div style={containerStyle}>
@@ -147,7 +149,7 @@ export default function HeroImageShader({
       );
     }
     return (
-      <Overlays src={src} alt={alt} priority={priority} currentShader={currentShader} />
+      <Overlays src={src} alt={alt} priority={priority} currentShader={effect ?? currentShader} />
     );
   }
 

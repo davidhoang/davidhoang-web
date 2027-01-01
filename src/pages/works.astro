@@ -34,10 +34,12 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     title="Works"
     image="/images/highlights/img-highlights-proof-of-concept.webp"
     alt="Works"
+    imageEffect="halftone-dots"
+    copyScrim={false}
   />
   <div class="content-page works-index container">
     <p class="content-page__lede works-index__lede">
-      Career chapters, talks and launches, and software in progress.
+      Career chapters, talks and launches, and projects in progress.
     </p>
 
     <div class="layout-sidebar works-index__layout">
@@ -132,22 +134,18 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
       <aside class="works-projects" aria-label="Projects" data-sticky-sidebar>
         <div class="works-projects__panel">
           <h2 class="works-projects__heading">Projects</h2>
-          <p class="works-projects__note">Software I am building in public — live and unfinished on purpose.</p>
+          <p class="works-projects__note">Ongoing work I keep developing, mostly independently.</p>
           <ul class="works-projects__list" role="list">
             {
               projects.map((project) => (
                 <li class="works-projects__item">
                   <a
                     class="works-projects__link"
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} (opens in new tab)`}
+                    href={`/projects/${project.id}`}
                   >
                     {project.title}
-                    <span class="works-projects__external" aria-hidden="true">↗</span>
+                    <span class="works-projects__arrow" aria-hidden="true">→</span>
                   </a>
-                  <span class="works-projects__built">Built with {project.builtWith}</span>
                 </li>
               ))
             }
@@ -439,16 +437,9 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     outline-offset: var(--focus-ring-offset);
   }
 
-  .works-projects__external {
+  .works-projects__arrow {
     margin-left: var(--spacing-xs);
     font-size: var(--text-meta-size);
-    color: var(--color-muted);
-  }
-
-  .works-projects__built {
-    font-size: var(--text-caption-size);
-    line-height: 1.4;
-    letter-spacing: var(--letter-spacing-caption);
     color: var(--color-muted);
   }
 

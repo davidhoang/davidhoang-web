@@ -139,11 +139,11 @@
   }
 
   .nav-links {
-    gap: clamp(0.55rem, 1.4vw, 1rem);
+    gap: var(--spacing-sm);
   }
 
   .nav-links a:not(.rss-link) {
-    padding: calc(var(--spacing-sm) - 0.08rem) calc(var(--spacing-sm) + 0.3rem);
+    padding: calc(var(--spacing-sm) - 0.08rem) var(--spacing-sm);
     font-size: 1.05rem;
   }
 }
@@ -278,7 +278,7 @@
 
 .nav-links {
   display: flex;
-  gap: clamp(0.45rem, 1.4vw, 1rem);
+  gap: var(--spacing-sm);
   list-style: none;
   align-items: center;
   margin: 0;
@@ -337,7 +337,7 @@
 
   .nav-links a:not(.rss-link) {
     height: auto;
-    padding: calc(var(--spacing-xs) + 0.1rem) 0.7rem;
+    padding: calc(var(--spacing-xs) + 0.1rem) var(--spacing-sm);
     border-radius: 9999px;
   }
 

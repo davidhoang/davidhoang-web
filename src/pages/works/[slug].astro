@@ -55,28 +55,15 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     image={study.heroImage}
     alt={study.heroAlt}
     imagePositionMobile={study.heroImagePositionMobile}
+    imageEffect="halftone-dots"
+    copyScrim={false}
   />
   <article class="content-page work-case-study container-narrow">
-    <nav class="work-case-study__nav" aria-label="Works">
-      <a class="work-case-study__back" href="/works">← All works</a>
-      <p class="work-case-study__meta">
-        <span class="work-case-study__role">{study.role}</span>
-        <span class="work-case-study__sep" aria-hidden="true">·</span>
-        <span class="work-case-study__when">{study.when}</span>
-        {
-          study.companyUrl && (
-            <>
-              <span class="work-case-study__sep" aria-hidden="true">·</span>
-              <a href={study.companyUrl} target="_blank" rel="noopener noreferrer">
-                {study.title}
-                <span class="work-case-study__external" aria-hidden="true"> ↗</span>
-                <span class="sr-only"> (opens in a new tab)</span>
-              </a>
-            </>
-          )
-        }
-      </p>
-    </nav>
+    <p class="work-case-study__meta">
+      <span class="work-case-study__role">{study.role}</span>
+      <span class="work-case-study__sep" aria-hidden="true">·</span>
+      <span class="work-case-study__when">{study.when}</span>
+    </p>
 
     <p class="content-page__lede work-case-study__lede">{study.description}</p>
 
@@ -101,41 +88,8 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 </MainLayout>
 
 <style>
-  .work-case-study__nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--spacing-sm) var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .work-case-study__back {
-    font-size: var(--text-caption-size);
-    font-weight: 600;
-    letter-spacing: var(--letter-spacing-caption);
-    text-decoration: none;
-    color: var(--color-link);
-    border-bottom: none;
-  }
-
-  .work-case-study__back::after {
-    display: none;
-  }
-
-  @media (hover: hover) {
-    .work-case-study__back:hover {
-      color: var(--color-text);
-    }
-  }
-
-  .work-case-study__back:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-  }
-
   .work-case-study__meta {
-    margin: 0;
+    margin: 0 0 var(--spacing-lg);
     font-size: var(--text-caption-size);
     line-height: 1.45;
     color: var(--color-muted);
@@ -147,10 +101,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 
   .work-case-study__sep {
     margin: 0 var(--spacing-xs);
-  }
-
-  .work-case-study__external {
-    font-size: 0.85em;
   }
 
   .work-case-study__lede {

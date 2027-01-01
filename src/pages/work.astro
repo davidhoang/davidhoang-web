@@ -1,0 +1,468 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { works } from '../data/works';
+import { workCaseStudies, type WorkCaseStudySection } from '../data/workCaseStudies';
+import {
+  absoluteUrl,
+  buildBreadcrumbListJsonLd,
+  buildCvPageJsonLd,
+  CANONICAL_SITE,
+} from '../utils/structuredData';
+
+const pageDescription =
+  'David Hoang’s active work in design, writing, and angel investing, plus a career spanning Atlassian, Replit, Webflow, One Medical, and earlier roles.';
+const workUrl = absoluteUrl('/work');
+const workHistory = works.filter((entry) => entry.kind === 'role');
+type WorkMoment = {
+  id: string;
+  title: string;
+  role: string;
+  when: string;
+  description: string;
+  sections: WorkCaseStudySection[];
+};
+const earlierMoments: WorkMoment[] = [
+  {
+    id: 'black-pixel',
+    title: 'Black Pixel',
+    role: 'Director of Mobile Design',
+    when: '2013–2015',
+    description: 'Mobile product design at Black Pixel, helping build the studio’s design practice.',
+    sections: [{
+      heading: 'Overview',
+      paragraphs: ['I designed mobile applications and helped develop the studio’s design practice.'],
+    }],
+  },
+  {
+    id: 'xhatch',
+    title: 'Xhatch',
+    role: 'Founder',
+    when: '2011–2013',
+    description: 'Founded Xhatch to work across products and client projects.',
+    sections: [{
+      heading: 'Overview',
+      paragraphs: ['Running the studio brought product decisions, client work, and the business itself into the same practice.'],
+    }],
+  },
+  {
+    id: 'exacttarget',
+    title: 'ExactTarget',
+    role: 'Design',
+    when: '2008–2011',
+    description: 'An early chapter in my design career at ExactTarget.',
+    sections: [{
+      heading: 'Overview',
+      paragraphs: ['I worked in design at ExactTarget before founding Xhatch.'],
+    }],
+  },
+  {
+    id: 'early-roles',
+    title: 'Various Companies',
+    role: 'Early design roles',
+    when: '2006–2008',
+    description: 'The first years of my design career, before ExactTarget.',
+    sections: [{
+      heading: 'Overview',
+      paragraphs: ['I worked across several companies after studying drawing and painting, building the foundation for a career in software design.'],
+    }],
+  },
+];
+const careerMoments: WorkMoment[] = [
+  ...workHistory.map((entry) => {
+    const study = workCaseStudies.find((item) => item.slug === entry.id);
+    return {
+      id: entry.id,
+      title: entry.title,
+      role: entry.role ?? '',
+      when: entry.when,
+      description: study?.description ?? entry.summary ?? '',
+      sections: study?.sections ?? [],
+    };
+  }),
+  ...earlierMoments,
+];
+const proofOfConceptMoment: WorkMoment = {
+  id: 'proof-of-concept',
+  title: 'Proof of Concept',
+  when: '2019–Present',
+  role: 'Founder and writer',
+  description: 'A weekly publication about design, technology, and building what comes next.',
+  sections: [{
+    heading: 'Overview',
+    paragraphs: [
+      'Proof of Concept is where I write through ideas from design, technology, and the work of making things. The essays connect what I’m learning in teams with what I’m exploring on my own.',
+    ],
+  }],
+};
+const angelInvestorMoment: WorkMoment = {
+  id: 'angel-investor',
+  title: 'Angel Investor',
+  role: 'Design, AI, and creative tools',
+  when: 'Ongoing',
+  description: 'Backing early-stage founders who care about craft and the people they serve.',
+  sections: [{
+    heading: 'Overview',
+    paragraphs: [
+      'I invest in teams building design, AI, and creative tools, including Visual Electric, Sublime, and Galileo AI. I bring the perspective of a design leader and operator to the founders I back.',
+    ],
+  }],
+};
+const activeMoments = [careerMoments[0], proofOfConceptMoment, angelInvestorMoment];
+const activeMomentIds = new Set(activeMoments.map((entry) => entry.id));
+const timelineMoments = [...activeMoments, ...careerMoments.slice(1)];
+const workPageJsonLd = buildCvPageJsonLd({ canonicalUrl: workUrl });
+const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Work', item: workUrl },
+]);
+---
+
+<MainLayout title="Work" description={pageDescription} containerClass="container container-wide">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(workPageJsonLd)} />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  <PageHeader
+    title="Work"
+    variant="illustration"
+    illustration="work"
+  />
+
+  <div class="content-page work-page container-wide">
+    <div class="work-page__layout">
+      <aside class="work-page__timeline" aria-label="Career timeline" data-sticky-sidebar>
+        <div class="work-page__tabs" role="tablist" aria-label="Work timeline" data-work-tabs>
+          <p class="work-page__group-label" aria-hidden="true">Experience</p>
+          <div class="work-page__group">
+            {timelineMoments.map((entry, index) => (
+              <button
+                type="button"
+                class:list={['work-page__moment', { 'work-page__moment--current': activeMomentIds.has(entry.id), 'is-active': index === 0 }]}
+                id={`work-tab-${entry.id}`}
+                role="tab"
+                aria-controls={`work-panel-${entry.id}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                tabindex={index === 0 ? 0 : -1}
+                data-work-tab={entry.id}
+              >
+                <span class="work-page__moment-years">{entry.when}</span>
+                <span class="work-page__moment-title">{entry.title}</span>
+                {entry.role && <span class="work-page__moment-role">{entry.role}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <div class="work-page__details" aria-live="off">
+        {timelineMoments.map((entry, index) => (
+          <section
+            class="work-page__panel"
+            id={`work-panel-${entry.id}`}
+            role="tabpanel"
+            aria-labelledby={`work-tab-${entry.id}`}
+            data-work-panel={entry.id}
+            hidden={index !== 0}
+          >
+            <h2>{entry.title}</h2>
+            <p class="work-page__panel-meta">{entry.role} · {entry.when}</p>
+            <p class="work-page__lede">{entry.description}</p>
+            {entry.sections.map((section) => (
+              <section class="work-page__detail-section">
+                <h3>{section.heading}</h3>
+                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.bullets && section.bullets.length > 0 && (
+                  <ul>
+                    {section.bullets.map((item) => <li>{item}</li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {entry.id === 'proof-of-concept' && <p class="work-page__panel-link"><a href="/subscribe">Read Proof of Concept</a></p>}
+          </section>
+        ))}
+
+        <div class="work-page__links">
+          <a href="/cv">Compact CV</a>
+          <a href="mailto:hello@davidhoang.com">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .work-page__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spacing-3xl);
+    align-items: start;
+  }
+
+  .work-page__layout > * {
+    min-width: 0;
+  }
+
+  .work-page__timeline {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-xl));
+    max-height: calc(100dvh - var(--nav-height) - var(--nav-offset-top) - var(--spacing-2xl));
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .work-page__group-label {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-muted);
+    font-size: var(--text-caption-size);
+    font-weight: 600;
+  }
+
+  .work-page__group {
+    position: relative;
+  }
+
+  .work-page__group::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: var(--spacing-sm);
+    bottom: var(--spacing-md);
+    left: var(--spacing-sm);
+    border-left: 1px solid var(--color-border);
+    pointer-events: none;
+  }
+
+  .work-page__moment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    position: relative;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .work-page__moment::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-md);
+    left: calc(var(--spacing-sm) - var(--spacing-xs));
+    width: var(--spacing-sm);
+    height: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  .work-page__moment.is-active::before {
+    border-color: var(--color-link);
+    background: var(--color-link);
+  }
+
+  .work-page__moment.is-active {
+    background: var(--color-sidebar-bg);
+  }
+
+  .work-page__moment--current::before {
+    border-color: var(--color-work-active);
+  }
+
+  .work-page__moment--current.is-active::before {
+    border-color: var(--color-work-active);
+    background: var(--color-work-active);
+  }
+
+  .work-page__moment-years {
+    color: var(--color-muted);
+    font-size: var(--text-caption-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-page__moment--current .work-page__moment-years {
+    color: var(--color-work-active);
+  }
+
+  .work-page__moment-title {
+    font-size: var(--section-heading-size);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  .work-page__moment-role {
+    color: var(--color-muted);
+    font-size: var(--text-caption-size);
+    line-height: 1.4;
+  }
+
+  .work-page__moment.is-active .work-page__moment-title {
+    color: var(--color-text);
+  }
+
+  @media (hover: hover) {
+    .work-page__moment:hover .work-page__moment-title {
+      color: var(--color-link-hover);
+    }
+
+  }
+
+  .work-page__moment:focus-visible,
+  .work-page__details a:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .work-page__panel {
+    max-width: var(--container-narrow-width);
+    scroll-margin-top: calc(var(--nav-height) + var(--spacing-lg));
+  }
+
+  .work-page__panel[hidden] {
+    display: none;
+  }
+
+  .work-page__panel h2 {
+    margin: 0 0 var(--spacing-xs);
+    font-size: var(--h2-size);
+    line-height: 1.1;
+  }
+
+  .work-page__panel-meta {
+    margin: 0 0 var(--spacing-md);
+    color: var(--color-muted);
+    font-size: var(--text-caption-size);
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+  }
+
+  .work-page__lede {
+    margin: 0 0 var(--spacing-xl);
+    font-size: var(--lead-size);
+    line-height: var(--body-line-height);
+  }
+
+  .work-page__detail-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+  }
+
+  .work-page__detail-section h3 {
+    margin: 0 0 var(--spacing-md);
+    font-size: var(--section-heading-size);
+  }
+
+  .work-page__detail-section p,
+  .work-page__detail-section li {
+    line-height: var(--body-line-height);
+  }
+
+  .work-page__detail-section p {
+    margin: 0 0 var(--spacing-md);
+  }
+
+  .work-page__detail-section ul {
+    margin: 0 0 var(--spacing-md);
+    padding-left: var(--spacing-lg);
+  }
+
+  .work-page__detail-section li + li {
+    margin-top: var(--spacing-sm);
+  }
+
+  .work-page__panel-link a,
+  .work-page__detail-section a,
+  .work-page__links a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-xs);
+  }
+
+  .work-page__panel-link a:hover,
+  .work-page__detail-section a:hover,
+  .work-page__links a:hover {
+    color: var(--color-link-hover);
+  }
+
+  .work-page__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .work-page__panel-link {
+    margin: var(--spacing-lg) 0 0;
+  }
+
+  @media (max-width: 767px) {
+    .work-page__layout {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-2xl);
+    }
+
+    .work-page__timeline {
+      position: static;
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+</style>
+
+<script>
+  function initWorkTimeline() {
+    const tablist = document.querySelector<HTMLElement>('[data-work-tabs]');
+    if (!tablist || tablist.dataset.initialized === 'true') return;
+
+    const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[data-work-tab]')];
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-work-panel]')];
+
+    function selectTab(id: string, focusTab = false, scrollPanel = false) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.workTab === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.workPanel !== id;
+        if (scrollPanel && !panel.hidden && window.matchMedia('(max-width: 767px)').matches) {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          panel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab.dataset.workTab || '', false, true));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        selectTab(tabs[next].dataset.workTab || '', true);
+      });
+    });
+
+    tablist.dataset.initialized = 'true';
+  }
+
+  initWorkTimeline();
+  document.addEventListener('astro:page-load', initWorkTimeline);
+</script>

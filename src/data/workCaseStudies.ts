@@ -19,7 +19,6 @@ export type WorkCaseStudy = {
   heroAlt: string;
   /** Optional mobile object-position for wide stage / branding heroes */
   heroImagePositionMobile?: string;
-  companyUrl?: string;
   sections: WorkCaseStudySection[];
 };
 
@@ -28,16 +27,15 @@ export const workCaseStudies: WorkCaseStudy[] = [
     slug: 'atlassian-ai-ecosystem',
     title: 'Atlassian',
     role: 'VP of Design, Rovo & AI and Ecosystem',
-    when: '2024–',
+    when: '2024–Present',
     description:
       'Design leadership for Rovo, AI teammates, and ecosystem surfaces across Jira and the Teamwork Graph.',
     heroImage: '/images/odyssey/img-rovo.webp',
     heroAlt: 'Rovo and AI ecosystem design',
     heroImagePositionMobile: '68% 42%',
-    companyUrl: 'https://www.atlassian.com',
     sections: [
       {
-        heading: 'Context',
+        heading: 'Overview',
         paragraphs: [
           'Atlassian sits at the center of how teams plan, ship, and learn together. My work focuses on making AI feel like a teammate inside that flow — not a bolt-on chat window — by grounding experiences in the Teamwork Graph and the products people already live in.',
         ],
@@ -68,10 +66,9 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'Rebrand, AI-native product moments, and Developer Day — repositioning Replit for professional builders.',
     heroImage: '/images/odyssey/img-replit.webp',
     heroAlt: 'Replit brand and product design',
-    companyUrl: 'https://replit.com',
     sections: [
       {
-        heading: 'Context',
+        heading: 'Overview',
         paragraphs: [
           'I joined Replit first as an advisor, then led marketing and design through a pivotal stretch: the product was crossing from hobbyist energy into a serious, AI-native development platform. That shift needed a coherent brand, a clearer story on replit.com, and product moments that felt as capable as the underlying tech.',
         ],
@@ -102,10 +99,9 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'First Head of Design — building the design function and scaling Webflow’s vision for the visual web.',
     heroImage: '/images/odyssey/img-webflow.webp',
     heroAlt: 'Webflow design leadership',
-    companyUrl: 'https://webflow.com',
     sections: [
       {
-        heading: 'Context',
+        heading: 'Overview',
         paragraphs: [
           'Webflow was growing fast, and design needed to become a first-class function — not a service org bolted onto product. As the first Head of Design, I hired, shaped process, and kept the team close to Webflow’s core belief: more people should be able to build for the web with real layout and CMS power.',
         ],
@@ -136,10 +132,9 @@ export const workCaseStudies: WorkCaseStudy[] = [
       'Product design through virtual care, member experience, and the path to IPO.',
     heroImage: '/images/highlights/img-highlights-proof-of-concept.webp',
     heroAlt: 'Healthcare product design',
-    companyUrl: 'https://www.onemedical.com',
     sections: [
       {
-        heading: 'Context',
+        heading: 'Overview',
         paragraphs: [
           'Healthcare UX is unforgiving: people are stressed, tasks are high stakes, and “delight” only matters when trust and clarity come first. At One Medical I led product design as the company expanded virtual care and prepared for public markets.',
         ],
