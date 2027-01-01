@@ -162,6 +162,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
             stage={`${stage.icon} ${stage.label}`}
             stageTitle={stage.description}
             stageKey={stageKey}
+            stageLabel={stage.label}
             filterTags={tags.join(',')}
             filterItem
             filterSearchText
@@ -401,6 +402,8 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
 </style>
 
 <script>
+  import { noteMatchesIndexSearch } from '../../utils/notesIndexSearch';
+
   function initNotesFilters() {
     const grid = document.getElementById('notes-grid');
     if (!grid || grid.dataset.initialized === 'true') return;
@@ -467,13 +470,17 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
         const cardStage = card.getAttribute('data-stage') || 'thoughts';
         const title = card.getAttribute('data-title') || '';
         const description = card.getAttribute('data-description') || '';
+        const stageLabel = card.getAttribute('data-stage-label') || '';
 
         const tagList = cardTags ? cardTags.split(',') : [];
         const matchesTag =
           activeTag === 'all' || tagList.includes(activeTag);
         const matchesStage = activeStage === 'all' || cardStage === activeStage;
-        const matchesSearch =
-          !query || title.includes(query) || description.includes(query);
+        const matchesSearch = noteMatchesIndexSearch(query, {
+          title,
+          description,
+          stageLabel,
+        });
 
         const visible = matchesTag && matchesStage && matchesSearch;
         (card as HTMLElement).style.display = visible ? '' : 'none';
