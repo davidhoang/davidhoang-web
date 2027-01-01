@@ -1,18 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import ProjectSketch from '../components/ProjectSketch.astro';
 import { projects, retiredProjects, siteProjects } from '../data/projects';
-
-import {
-  absoluteUrl,
-  buildBreadcrumbListJsonLd,
-  buildWebPageJsonLd,
-  CANONICAL_SITE,
-} from '../utils/structuredData';
+import { absoluteUrl, buildBreadcrumbListJsonLd, buildWebPageJsonLd, CANONICAL_SITE } from '../utils/structuredData';
 
 const pageDescription =
-  'Software and experiments David Hoang is building in public, from Tapestry to the daily themes on this site.';
-
+  'Ongoing projects David Hoang is exploring across design recruiting, independent publishing, and his garage studio.';
 const projectsCanonicalUrl = absoluteUrl('/projects');
 const projectsPageJsonLd = buildWebPageJsonLd({
   name: 'Projects',
@@ -23,76 +17,228 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Home', item: CANONICAL_SITE },
   { name: 'Projects', item: projectsCanonicalUrl },
 ]);
-
-const sections = [
-  { title: 'Software', items: projects },
-  { title: 'On this site', items: siteProjects },
-  { title: 'Retired', items: retiredProjects },
-];
 ---
 
-<MainLayout title="Projects | David Hoang" description={pageDescription}>
+<MainLayout title="Projects" description={pageDescription} containerClass="container container-wide">
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(projectsPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Projects"
-    image="/images/highlights/img-highlights-proof-of-concept.webp"
-    alt="Projects"
-  />
-  <div class="content-page container-narrow">
-    <div class="content-page__intro">
-      <p>
-        I’m building these projects in public. You can try them here and read about what
-        I’m learning in <a href="https://www.proofofconcept.pub">Proof of Concept</a>.
-      </p>
-    </div>
-
-    {
-      sections.map(({ title, items }) => (
-        <section class="content-page__section">
-          <h2>{title}</h2>
-          <ul class="content-page__list content-page__list--linked projects-list" role="list">
-            {items.map((project) => (
-              <li id={project.id}>
-                <a href={project.href}>{project.title}</a>
-                <span class="content-page__list-note">{project.summary}</span>
-                {(project.builtWith || project.links) && (
-                  <div class="project-details">
-                    {project.builtWith && <span>Built with {project.builtWith}</span>}
-                    {project.links?.map((link) => (
-                      <a href={link.href}>{link.label}</a>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+  <PageHeader title="Projects" variant="illustration" illustration="projects" class="projects-hero" />
+  <div class="content-page content-page--compact-top projects-page">
+    <p class="content-page__lede projects-page__lede">
+      These are the projects I keep coming back to. I work on most of them independently.
+    </p>
+    <ul class="projects-list" aria-label="Ongoing projects" role="list">
+      {projects.map((project, index) => (
+        <li>
+          <article class="project-entry" id={project.id} aria-labelledby={`${project.id}-title`}>
+            <div class="project-entry__copy">
+              <a class="project-entry__details" href={`/projects/${project.id}`} aria-label={`Project details for ${project.title}`}>
+                <h2 id={`${project.id}-title`}>{project.title}</h2>
+                <p>{project.summary}</p>
+                <span class="project-entry__action">Project details <span aria-hidden="true">→</span></span>
+              </a>
+              {project.href && (
+                <a class="project-entry__action project-entry__visit" href={project.href} target="_blank" rel="noopener noreferrer">
+                  Visit site<span aria-hidden="true">↗</span>
+                  <span class="sr-only"> for {project.title} (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+            <a class="project-entry__preview" href={`/projects/${project.id}`} tabindex="-1" aria-label={`View ${project.title}`}>
+              <ProjectSketch project={project} preview eager={index === 0} />
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+    {[
+      { id: 'on-this-site', title: 'On this site', items: siteProjects },
+      { id: 'retired-projects', title: 'Retired', items: retiredProjects },
+    ].map(({ id, title, items }) => (
+      <section class="projects-hub" aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <ul role="list">
+          {items.map((project) => (
+            <li id={project.id}>
+              <a href={project.href}>{project.title}</a>
+              <p>{project.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </MainLayout>
 
 <style>
-  .projects-list,
-  .projects-list > li {
-    padding-inline-start: 0;
+  :global(.projects-hero) {
+    --hero-height: min(32vw, 48vh);
+    --hero-height-mobile: 32vh;
   }
 
-  .projects-list > li {
-    margin-bottom: var(--spacing-lg);
-    scroll-margin-top: var(--content-top-padding);
+  .projects-page {
+    max-width: 64rem;
   }
 
-  .project-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs) var(--spacing-md);
-    margin-top: var(--spacing-sm);
-    font-size: var(--text-caption-size);
+  .projects-page__lede {
+    max-width: 46ch;
+    color: var(--color-text);
+    font-size: var(--lead-size);
+    text-wrap: pretty;
   }
 
-  .project-details a {
-    font-weight: 500;
+  .projects-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    align-items: center;
+    gap: var(--spacing-3xl);
+    padding-block: var(--spacing-2xl);
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-md));
+  }
+
+  .project-entry a {
+    border: none;
+    text-decoration: none;
+  }
+
+  .project-entry a::before,
+  .project-entry a::after {
+    display: none;
+  }
+
+  .project-entry__copy {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--spacing-md) var(--spacing-lg);
+  }
+
+  /* Align the separate site link with the last line of the project link. */
+  .project-entry__details {
+    display: grid;
+    grid-area: 1 / 1 / 4 / -1;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+
+  .project-entry__copy h2,
+  .project-entry__copy p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-text);
+  }
+
+  .project-entry__copy h2 {
+    font-size: var(--h3-size);
+    line-height: 1.1;
+    letter-spacing: var(--letter-spacing-heading-lg);
+    text-wrap: balance;
+  }
+
+  .project-entry__copy p {
+    max-width: 46ch;
+    font-size: var(--body-size);
+    line-height: var(--body-line-height);
+    text-wrap: pretty;
+  }
+
+  .project-entry .project-entry__action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-height: 44px;
+    font-size: var(--text-ui-size);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-xs);
+  }
+
+  .project-entry__details .project-entry__action {
+    font-weight: 600;
+  }
+
+  .project-entry__visit {
+    grid-area: 3 / 2;
+    justify-self: start;
+  }
+
+  .project-entry__preview {
+    display: block;
+  }
+
+  .projects-hub {
+    margin-top: var(--spacing-3xl);
+  }
+
+  .projects-hub h2 {
+    margin: 0 0 var(--spacing-lg);
+    font-size: var(--h2-size);
+  }
+
+  .projects-hub ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .projects-hub li {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-md);
+    scroll-margin-top: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-md));
+  }
+
+  .projects-hub a {
+    font-weight: 600;
+  }
+
+  .projects-hub p {
+    margin: var(--spacing-sm) 0 0;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .project-entry {
+      gap: var(--spacing-xl);
+      padding-block: var(--spacing-xl);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .projects-hub ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projects-page__lede {
+      font-size: var(--prose-size);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .project-entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-lg);
+    }
+
+    .project-entry__copy h2 {
+      font-size: var(--h2-size-mobile);
+    }
+
+    .project-entry__copy {
+      gap: var(--spacing-sm) var(--spacing-md);
+    }
+  }
+
+  @media (max-width: 359px) {
+    .project-entry__visit {
+      grid-area: 4 / 1 / auto / -1;
+    }
   }
 </style>

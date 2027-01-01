@@ -15,7 +15,7 @@ const projectsPage = readFileSync(
 );
 
 const pageDescription =
-  'Software and experiments David Hoang is building in public, from Tapestry to the daily themes on this site.';
+  'Ongoing projects David Hoang is exploring across design recruiting, independent publishing, and his garage studio.';
 
 describe('/projects structured data wiring', () => {
   it('emits page-scoped WebPage and BreadcrumbList JSON-LD in head slot', () => {

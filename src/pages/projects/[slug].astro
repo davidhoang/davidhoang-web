@@ -1,0 +1,155 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProjectSketch from '../../components/ProjectSketch.astro';
+import { projects, type Project } from '../../data/projects';
+import { absoluteUrl, buildBreadcrumbListJsonLd, CANONICAL_SITE } from '../../utils/structuredData';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const breadcrumbs = buildBreadcrumbListJsonLd([
+  { name: 'Home', item: CANONICAL_SITE },
+  { name: 'Projects', item: absoluteUrl('/projects') },
+  { name: project.title, item: absoluteUrl(Astro.url.pathname) },
+]);
+---
+
+<MainLayout
+  title={project.title}
+  description={project.summary}
+  ogImage={project.image}
+  containerClass="container container-wide"
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+  <article class="content-page project-detail">
+    <div class="project-detail__layout">
+      <header>
+        <h1>{project.title}</h1>
+        {project.href && (
+          <div class="project-detail__links">
+            <a href={project.href} target="_blank" rel="noopener noreferrer">
+              {new URL(project.href).hostname}<span aria-hidden="true"> ↗</span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            {project.source && (
+              <a href={project.source} target="_blank" rel="noopener noreferrer">
+                GitHub<span aria-hidden="true"> ↗</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+      <div class="project-detail__art">
+        <ProjectSketch project={project} eager />
+      </div>
+      <div class="project-detail__story">
+        {project.details.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    {project.writing.length > 0 && (
+      <section class="content-page__section project-detail__writing" aria-labelledby="related-writing">
+        <h2 id="related-writing">Related writing</h2>
+        <ul class="content-page__list" role="list">
+          {project.writing.map((essay) => (
+            <li>
+              <a href={essay.href} target="_blank" rel="noopener noreferrer">
+                {essay.title}<span aria-hidden="true"> ↗</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</MainLayout>
+
+<style>
+  .project-detail {
+    max-width: 66rem;
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail__links a,
+  .project-detail__writing a {
+    display: inline-block;
+    padding-block: var(--spacing-xs);
+  }
+
+  .project-detail__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45%;
+    gap: var(--spacing-lg) var(--spacing-2xl);
+    align-items: start;
+    align-content: start;
+  }
+
+  .project-detail__art {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .project-detail h1 {
+    margin: 0;
+    font-size: var(--display-title-size-contained);
+    font-weight: var(--display-title-weight);
+    letter-spacing: var(--display-title-letter-spacing);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .project-detail__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
+    margin-top: var(--spacing-md);
+    font-size: var(--text-ui-size);
+  }
+
+  .project-detail__story p {
+    margin: 0;
+    font-size: var(--prose-size);
+    line-height: var(--prose-line-height);
+  }
+
+  .project-detail__story p + p {
+    margin-top: var(--spacing-md);
+  }
+
+  .project-detail__writing {
+    margin: var(--spacing-2xl) 0 0;
+  }
+
+  @media (pointer: coarse), (max-width: 767px) {
+    .project-detail a {
+      min-height: 44px;
+      padding-block: var(--spacing-sm);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .project-detail__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-detail__art {
+      grid-area: auto;
+    }
+
+    .project-detail h1 {
+      font-size: var(--display-title-size-contained-mobile);
+    }
+
+  }
+</style>

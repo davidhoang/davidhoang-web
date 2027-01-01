@@ -14,18 +14,18 @@ function footerColumnTouchTargetBlock(css: string): string | null {
 }
 
 function worksTouchTargetBlock(css: string): string | null {
-  const marker = '/* Works — case study nav';
+  const marker = '/* Works projects sidebar';
   const start = css.indexOf(marker);
   if (start < 0) return null;
   const slice = css.slice(start);
   const match = slice.match(
-    /@media \(pointer: coarse\), \(max-width: 767px\) \{\s*\.work-case-study__back,\s*\.work-case-study__meta a \{([^}]+)\}/,
+    /@media \(pointer: coarse\), \(max-width: 767px\) \{\s*\.works-projects__link \{([^}]+)\}/,
   );
   return match ? match[1] : null;
 }
 
 describe('works touch targets (poteto-mode a11y)', () => {
-  it('scopes case study and projects links to 44px on mobile/coarse', () => {
+  it('scopes projects sidebar links to 44px on mobile/coarse', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/modules/touch-targets.css'), 'utf8');
     const ruleBody = worksTouchTargetBlock(css);
     expect(ruleBody, 'works touch-target block').not.toBeNull();

@@ -13,8 +13,9 @@ export function shouldMountHeroImageShader(): boolean {
   if (typeof document === 'undefined' || isLowDataMode()) return false;
   const root = document.documentElement;
   if (root.getAttribute('data-e-ink') === 'true') return false;
-  if (localStorage.getItem('daily-theme-mode') !== 'true') return false;
-  return heroShaderTypeNeedsOverlay(root.getAttribute('data-shader'));
+  if (document.querySelector('[data-hero-shader-mount][data-hero-image-effect="halftone-dots"]')) return true;
+  return localStorage.getItem('daily-theme-mode') === 'true'
+    && heroShaderTypeNeedsOverlay(root.getAttribute('data-shader'));
 }
 
 function hostHasMount(host: Element): boolean {
@@ -28,7 +29,12 @@ async function mountHeroShadersForPage(): Promise<void> {
   if (!shouldMountHeroImageShader()) return;
 
   const hosts = document.querySelectorAll<HTMLElement>('[data-hero-shader-mount]');
-  const pending = [...hosts].filter((host) => !hostHasMount(host));
+  const dailyThemeOverlay = localStorage.getItem('daily-theme-mode') === 'true'
+    && heroShaderTypeNeedsOverlay(document.documentElement.getAttribute('data-shader'));
+  const pending = [...hosts].filter((host) =>
+    !hostHasMount(host)
+    && (host.getAttribute('data-hero-image-effect') === 'halftone-dots' || dailyThemeOverlay),
+  );
   if (pending.length === 0) return;
 
   const [{ default: React }, { createRoot }, { default: HeroImageShader }] = await Promise.all([
@@ -47,12 +53,19 @@ async function mountHeroShadersForPage(): Promise<void> {
     if (!src) continue;
     const alt = host.getAttribute('data-hero-alt') ?? '';
     const priority = host.hasAttribute('data-hero-priority');
+    const effect = host.getAttribute('data-hero-image-effect');
 
     const mountEl = document.createElement('div');
     mountEl.setAttribute(MOUNTED_ATTR, '');
     host.appendChild(mountEl);
     const root = createRoot(mountEl);
-    const overlay = React.createElement(HeroImageShader, { src, alt, priority, withStaticHeroImage: true });
+    const overlay = React.createElement(HeroImageShader, {
+      src,
+      alt,
+      priority,
+      withStaticHeroImage: true,
+      effect: effect === 'halftone-dots' ? effect : undefined,
+    });
     let visible = false;
     const sync = () => root.render(visible && isPageActive() && !isLowDataMode() ? overlay : null);
     const observer = new IntersectionObserver(([entry]) => {

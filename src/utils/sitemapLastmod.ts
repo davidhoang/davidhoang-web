@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { thesisSections } from '../data/thesis';
+import { projects } from '../data/projects';
 import { workCaseStudies } from '../data/workCaseStudies';
 import { discoverableStaticPages } from '../data/navigation';
 import { getProofOfConceptIssuesArchive } from './proofOfConceptIssues';
@@ -138,6 +139,7 @@ const staticContentSources: Record<string, string[]> = {
   '/projects': ['src/data/projects.ts'],
   '/featured': ['src/data/featuredMedia.ts', 'src/data/featuredSpeaking.ts'],
   '/newsletter': ['src/data/proof-of-concept-issues.json'],
+  '/work': ['src/data/works.ts'],
   '/thesis': [
     'src/data/thesis.ts',
     ...new Set(thesisSections.flatMap(({ reading }) => reading
@@ -149,6 +151,10 @@ const staticContentSources: Record<string, string[]> = {
 
 /** Map a public route to repo source files whose git history backs <lastmod>. */
 export function resolveRouteSourceFiles(routePath: string): string[] {
+  if (projects.some((project) => routePath === `/projects/${project.id}`)) {
+    return ['src/pages/projects/[slug].astro', 'src/data/projects.ts'];
+  }
+
   const workSlug = routePath.match(/^\/works\/([^/]+)$/)?.[1];
   if (workSlug && workCaseStudies.some((study) => study.slug === workSlug)) {
     return ['src/pages/works/[slug].astro', 'src/data/workCaseStudies.ts'];
@@ -198,6 +204,9 @@ function applyGitBackedStaticLastmods(map: Map<string, Date>, writing: ContentEn
     discoverableStaticPages.map((page) => page.path),
   );
   staticPaths.add('/works');
+  for (const project of projects) {
+    staticPaths.add(`/projects/${project.id}`);
+  }
   for (const study of workCaseStudies) {
     staticPaths.add(`/works/${study.slug}`);
   }

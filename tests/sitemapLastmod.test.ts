@@ -47,6 +47,7 @@ describe('sitemapLastmod', () => {
   it('resolves static page sources to real page files', () => {
     expect(resolveRouteSourceFiles('/about')).toContain('src/content/bio.md');
     expect(resolveRouteSourceFiles('/works')).toContain('src/data/projects.ts');
+    expect(resolveRouteSourceFiles('/work')).toContain('src/data/works.ts');
     expect(resolveRouteSourceFiles('/blogroll')).toContain('src/data/blogroll.ts');
     expect(resolveRouteSourceFiles('/featured')).toContain('src/data/featuredMedia.ts');
     expect(resolveRouteSourceFiles('/career-odyssey')).toContain('src/data/career-odyssey.json');

@@ -20,8 +20,8 @@ describe('Works projects sidebar', () => {
     expect(mainLayout).toContain('[data-sticky-sidebar]');
   });
 
-  it('keeps build-in-public projects out of the chronological stream', () => {
-    const projectHrefs = new Set(projects.map((project) => project.href));
+  it('keeps ongoing projects out of the chronological stream', () => {
+    const projectHrefs = new Set(projects.flatMap((project) => project.href ? [project.href] : []));
     const streamedProjects = works.filter((entry) => entry.href && projectHrefs.has(entry.href));
 
     expect(streamedProjects).toEqual([]);

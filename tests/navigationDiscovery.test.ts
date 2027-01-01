@@ -8,16 +8,17 @@ import {
   navItems,
 } from '../src/data/navigation';
 
-const secondaryPaths = ['/works', '/thesis', '/projects', '/design-resources', '/blogroll', '/bookshelf'];
+const secondaryPaths = ['/works', '/thesis', '/design-resources', '/blogroll', '/bookshelf'];
 const profilePaths = ['/about', '/now', '/cv', '/career-odyssey'];
 
 /** Reachable from Projects instead of their own nav/footer entries. */
 const hubbedPaths = ['/prototypes', '/daily-themes'];
 
 describe('primary navigation', () => {
-  it('keeps the same four destinations in reading order', () => {
+  it('keeps the primary destinations in reading order', () => {
     expect(navItems).toEqual([
       { path: '/about', label: 'About' },
+      { path: '/projects', label: 'Projects' },
       { path: '/writing', label: 'Writing' },
       { path: '/featured', label: 'Featured' },
       { path: '/newsletter', label: 'Subscribe' },
@@ -26,6 +27,11 @@ describe('primary navigation', () => {
 });
 
 describe('secondary page discovery', () => {
+  it('exposes Projects in the primary nav and command palette', () => {
+    expect(navItems).toContainEqual({ path: '/projects', label: 'Projects' });
+    expect(commandPalettePages.some((page) => page.path === '/projects')).toBe(true);
+  });
+
   it('groups the footer by what visitors want to explore', () => {
     expect(footerSections.map((section) => section.title)).toEqual([
       'Work', 'Writing', 'Resources', 'Elsewhere',

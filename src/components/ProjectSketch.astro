@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { resolveAssetImage } from '../utils/assetImages';
+
+interface Props {
+  project: Project;
+  preview?: boolean;
+  eager?: boolean;
+}
+
+const { project, preview = false, eager = false } = Astro.props;
+const sketch = resolveAssetImage(project.image);
+if (!sketch) throw new Error(`Missing project sketch for ${project.title}`);
+---
+
+<Image
+  src={sketch}
+  alt={project.imageAlt}
+  class="img-themed project-sketch"
+  widths={[320, 480, 640, 960, 1280]}
+  sizes={preview
+    ? '(max-width: 767px) 100vw, (max-width: 1100px) 40vw, 420px'
+    : '(max-width: 767px) 100vw, (max-width: 1100px) 46vw, 480px'}
+  loading={eager ? 'eager' : 'lazy'}
+/>
+
+<style>
+  .project-sketch {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
