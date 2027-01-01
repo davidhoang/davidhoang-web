@@ -137,7 +137,7 @@ const staticContentSources: Record<string, string[]> = {
   '/design-resources': ['src/data/layout-inspiration.ts'],
   '/projects': ['src/data/projects.ts'],
   '/featured': ['src/data/featuredMedia.ts', 'src/data/featuredSpeaking.ts'],
-  '/subscribe': ['src/data/proof-of-concept-issues.json'],
+  '/newsletter': ['src/data/proof-of-concept-issues.json'],
   '/thesis': [
     'src/data/thesis.ts',
     ...new Set(thesisSections.flatMap(({ reading }) => reading
@@ -253,9 +253,9 @@ export function getSitemapLastmodMap(): Map<string, Date> {
   applyGitBackedStaticLastmods(map, writing);
 
   // PoC archive sync refreshes proof-of-concept-issues.json during every build, so git-backed
-  // lastmod for /subscribe is usually suppressed. Fall back to archive sync time without
-  // overwriting a newer git-backed date from subscribe.astro or clean archive history.
-  const subscribeUrl = absoluteUrl('/subscribe');
+  // lastmod for /newsletter is usually suppressed. Fall back to archive sync time without
+  // overwriting a newer git-backed date from newsletter.astro or clean archive history.
+  const subscribeUrl = absoluteUrl('/newsletter');
   const pocSyncedAt = new Date(getProofOfConceptIssuesArchive().syncedAt);
   if (!Number.isNaN(pocSyncedAt.getTime())) {
     const gitBacked = map.get(subscribeUrl);

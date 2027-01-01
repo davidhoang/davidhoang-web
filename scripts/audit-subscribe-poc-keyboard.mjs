@@ -15,7 +15,7 @@ mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await context.newPage();
-const url = `${baseUrl}/subscribe`;
+const url = `${baseUrl}/newsletter`;
 
 await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90_000 });
 await page.waitForTimeout(1200);

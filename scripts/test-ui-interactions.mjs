@@ -189,24 +189,30 @@ try {
   assert.equal(await page.locator('.content-filter-wrapper').evaluate(el => el.inert), false);
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
-  await page.locator('#mobileMenu a[href="/subscribe"]').click();
-  await page.waitForURL('**/subscribe');
+  await page.locator('#mobileMenu a[href="/newsletter"]').click();
+  await page.waitForURL('**/newsletter');
   assert.equal(await page.locator('body').evaluate(el => el.classList.contains('mobile-menu-open')), false);
   check('Mobile menu focus loop, inert background, Escape, reduced motion, and route cleanup');
 
+  assert.ok(await page.locator('#paid-offer-heading').isVisible());
+  assert.ok(await page.locator('#start-here-heading').isVisible());
+  assert.equal(await page.locator('.issue-pick').count(), 9);
   await page.locator('form[data-substack-signup][data-initialized=true]').waitFor();
   const signup = page.locator('form[data-substack-signup]');
   const email = signup.locator('input');
   const subscribe = signup.getByRole('button', { name: 'Subscribe' });
+  await signup.scrollIntoViewIfNeeded();
   assert.ok(await subscribe.evaluate(el => el.classList.contains('primary-cta') && el.offsetHeight >= 44));
   const feedback = signup.locator('[data-signup-status]');
   assert.equal(await email.getAttribute('placeholder'), 'you@example.com');
   assert.equal(await email.evaluate(el => el.checkValidity()), false);
-  assert.ok(await email.evaluate(el =>
-    el.closest('main').querySelector('input, a, button, summary') === el
-  ), 'The email field should be the first interactive element in the page content');
-  assert.equal(await page.locator('.issue-pick').count(), 3);
-  assert.ok(await subscribe.evaluate(el => el.getBoundingClientRect().bottom <= window.innerHeight));
+  assert.ok(
+    await email.evaluate((el) => {
+      const section = el.closest('section.newsletter-free-signup');
+      return section instanceof HTMLElement && section.querySelector('input') === el;
+    }),
+    'Free signup email field should live in the bottom newsletter section',
+  );
 
   // Intercept fetch itself. Canceling the form's default action still sends a real request.
   const pending = Promise.withResolvers();
@@ -244,7 +250,7 @@ try {
   assert.equal(await email.inputValue(), '');
   assert.ok(await email.isEditable());
   assert.equal(attempts, 3);
-  check('Newsletter form before recommendations, loading, browser Back, retry and confirmation');
+  check('Newsletter funnel layout, bottom free signup, loading, browser Back, retry and confirmation');
 
   await page.goto(`${base}/notes/ai-creativity-tools`);
   await page.locator('[data-share-controls][data-initialized=true]').waitFor();
@@ -319,7 +325,7 @@ try {
 
   for (const width of [320, 390, 639, 640, 669, 767, 768, 1024, 1025, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
-    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/subscribe', '/bookshelf']) {
+    for (const route of ['/', '/about', '/featured', '/writing', '/notes', '/newsletter', '/bookshelf']) {
       const response = await page.goto(`${base}${route}`);
       assert.equal(response.status(), 200, `${route} HTTP status`);
       await page.locator('main').waitFor();
@@ -466,7 +472,7 @@ try {
   check('Shared Writing, topic, and Notes previews fit at 320px with custom text spacing');
 
   for (const [colorScheme, route, width] of [
-    ['dark', '/subscribe', 1440],
+    ['dark', '/newsletter', 1440],
     ['light', '/design-resources', 1025],
     ['dark', '/featured', 390],
   ]) {

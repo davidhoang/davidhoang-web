@@ -176,7 +176,7 @@ export function buildAgentDiscoveryContract(
         id: 'subscribe',
         label: 'Subscribe',
         description: 'Subscribe to the Proof of Concept newsletter.',
-        url: absoluteUrl('/subscribe', origin),
+        url: absoluteUrl('/newsletter', origin),
         kind: 'form',
       },
       {

@@ -16,7 +16,7 @@ describe('shouldSkipThemeFontPreloads', () => {
 
   it('skips on image PageHeader hub routes', () => {
     expect(shouldSkipThemeFontPreloads('/notes')).toBe(true);
-    expect(shouldSkipThemeFontPreloads('/subscribe')).toBe(true);
+    expect(shouldSkipThemeFontPreloads('/newsletter')).toBe(true);
     expect(shouldSkipThemeFontPreloads('/featured')).toBe(true);
     expect(shouldSkipThemeFontPreloads('/works/odyssey')).toBe(true);
   });

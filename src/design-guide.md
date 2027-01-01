@@ -122,7 +122,7 @@ Use the homepage Subscribe pattern once per section for its most important actio
   Subscribe
   <span class="primary-cta__icon" aria-hidden="true"><SendIcon /></span>
 </button>
-<a class="primary-cta" href="/subscribe">Subscribe</a>
+<a class="primary-cta" href="/newsletter">Subscribe</a>
 ```
 
 Import `SendIcon` from `src/components/SendIcon.astro` for the newsletter example. Use `.primary-cta` on its own. For a pending submission, set `disabled` and `.is-loading` together, keep the label in the DOM and announce progress in a status region. The form controls width on narrow screens.

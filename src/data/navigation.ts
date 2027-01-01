@@ -3,7 +3,7 @@ export const navItems = [
   { path: '/about', label: 'About' },
   { path: '/writing', label: 'Writing' },
   { path: '/featured', label: 'Featured' },
-  { path: '/subscribe', label: 'Subscribe' },
+  { path: '/newsletter', label: 'Subscribe' },
 ] as const;
 
 /** Pages shown in the mobile full-screen menu below primary nav links */
@@ -28,7 +28,12 @@ export const commandPalettePages = [
   { title: 'About', description: 'About David Hoang', path: '/about', type: 'page' },
   { title: 'Writing', description: 'Essays and articles', path: '/writing', type: 'page' },
   { title: 'Featured', description: 'Featured work and press', path: '/featured', type: 'page' },
-  { title: 'Subscribe', description: 'Subscribe to updates', path: '/subscribe', type: 'page' },
+  {
+    title: 'Newsletter',
+    description: 'Proof of Concept weekly newsletter — subscribe and start here',
+    path: '/newsletter',
+    type: 'page',
+  },
   { title: 'Now', description: 'What David is doing now', path: '/now', type: 'page' },
   { title: 'Photos', description: 'A feed of photographs by David Hoang', path: '/photos', type: 'page' },
   { title: 'Career Odyssey', description: 'Career journey and timeline', path: '/career-odyssey', type: 'page' },
@@ -145,7 +150,7 @@ export const footerSections = [
         ariaLabel: 'Proof of Concept newsletter (opens in new tab)',
         external: true,
       },
-      { href: '/subscribe', label: 'Subscribe', ariaLabel: 'Subscribe to updates', external: false },
+      { href: '/newsletter', label: 'Subscribe', ariaLabel: 'Subscribe to the newsletter', external: false },
       { href: '/rss.xml', label: 'RSS', ariaLabel: 'Writing RSS feed', external: false },
     ],
   },

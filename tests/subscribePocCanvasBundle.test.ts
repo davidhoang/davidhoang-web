@@ -19,15 +19,15 @@ describe('Subscribe PoC canvas bundle (poteto-mode perf)', () => {
     expect(source).not.toMatch(/\blazy\s*\(/);
   });
 
-  it('uses one client island for canvas + keyboard list on /subscribe', () => {
-    const page = readFileSync(join(process.cwd(), 'src/pages/subscribe.astro'), 'utf8');
+  it('uses one client island for canvas + keyboard list on /newsletter', () => {
+    const page = readFileSync(join(process.cwd(), 'src/pages/newsletter.astro'), 'utf8');
     expect(page).toMatch(/ProofOfConceptSubscribeCanvas client:visible/);
     expect(page).not.toMatch(/ProofOfConceptIssueLinkList client:/);
     expect((page.match(/client:visible/g) ?? []).length).toBe(1);
   });
 
-  it('built /subscribe serializes cover URLs once per archived issue (not per island)', () => {
-    const htmlPath = join(process.cwd(), 'dist/client/subscribe/index.html');
+  it('built /newsletter serializes cover URLs once per archived issue (not per island)', () => {
+    const htmlPath = join(process.cwd(), 'dist/client/newsletter/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
         throw new Error(`Expected ${htmlPath}. Run npm run build first.`);

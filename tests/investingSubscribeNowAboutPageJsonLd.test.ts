@@ -21,11 +21,11 @@ const webPages = [
       'Angel investor in design, AI, and creative tools — Visual Electric, Sublime, Galileo AI, and others.',
   },
   {
-    path: 'src/pages/subscribe.astro',
-    slug: 'subscribe',
-    name: 'Subscribe',
+    path: 'src/pages/newsletter.astro',
+    slug: 'newsletter',
+    name: 'Proof of Concept: a weekly newsletter on design, AI, and building products',
     description:
-      'Proof of Concept — weekly newsletter on design, technology, and entrepreneurship. Free every Sunday.',
+      'Proof of Concept is David Hoang’s weekly newsletter on design, AI, and building products — for designers, product builders, and leaders. Free every Sunday.',
   },
   {
     path: 'src/pages/now.astro',
@@ -38,13 +38,13 @@ const webPages = [
 ] as const;
 
 describe('investing / subscribe / now / about structured data wiring', () => {
-  it('connects the subscribe page and the external newsletter in both directions', () => {
+  it('connects the newsletter page and the external newsletter in both directions', () => {
     const url = 'https://www.proofofconcept.pub';
     const publication = buildPublicationJsonLd(url, 'Sunday newsletter');
     const page = buildWebPageJsonLd({
-      name: 'Subscribe',
+      name: 'Proof of Concept',
       description: publication.description,
-      canonicalUrl: `${CANONICAL_SITE}/subscribe`,
+      canonicalUrl: `${CANONICAL_SITE}/newsletter`,
       mainEntityId: publication['@id'],
     });
     expect(publication['@type']).toBe('Periodical');
@@ -72,7 +72,7 @@ describe('investing / subscribe / now / about structured data wiring', () => {
       });
 
       it('uses a generated OG card instead of the stock header WebP', () => {
-        if (slug !== 'subscribe') return;
+        if (slug !== 'newsletter') return;
         expect(source).toMatch(/buildOgImageUrl/);
         expect(source).not.toContain("ogImage = '/images/header-images/img-header-subscribe.webp'");
       });
