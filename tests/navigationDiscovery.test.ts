@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { projects, retiredProjects, siteProjects } from '../src/data/projects';
+import { projects } from '../src/data/projects';
 import {
   commandPalettePages,
   discoverableStaticPages,
@@ -10,9 +10,6 @@ import {
 
 const secondaryPaths = ['/works', '/thesis', '/design-resources', '/blogroll', '/bookshelf'];
 const profilePaths = ['/about', '/now', '/cv', '/career-odyssey'];
-
-/** Reachable from Projects instead of their own nav/footer entries. */
-const hubbedPaths = ['/prototypes', '/daily-themes'];
 
 describe('primary navigation', () => {
   it('keeps the primary destinations in reading order', () => {
@@ -64,13 +61,12 @@ describe('secondary page discovery', () => {
     expect(discoverableStaticPages.some((page) => page.path === path)).toBe(true);
   });
 
-  it.each(hubbedPaths)('reaches %s through Projects and ⌘K', (path) => {
-    expect(siteProjects.some((project) => project.href === path)).toBe(true);
+  it.each(['/prototypes', '/daily-themes'])('keeps %s available through ⌘K', (path) => {
     expect(commandPalettePages.some((page) => page.path === path)).toBe(true);
   });
 
   it('gives every project a unique, linkable anchor', () => {
-    const ids = [...projects, ...siteProjects, ...retiredProjects].map((project) => project.id);
+    const ids = projects.map((project) => project.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
   });

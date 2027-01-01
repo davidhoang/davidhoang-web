@@ -44,7 +44,7 @@ Site: https://www.davidhoang.com
 - [Primary navigation](design.md#primary-navigation) has exactly four links in order — About, Writing, Featured, Subscribe. Keep Search, shortcut hints, and RSS out of the bar.
 - **Footer** uses `footerSections` in `src/data/navigation.ts`. See the [footer guide](docs/footer-navigation.md) for link placement and layout.
 - **Command palette** (`commandPalettePages` + build-time writing/notes index): all discoverable pages including Notes and Advising. No nav button — ⌘K / Ctrl+K is an easter egg (also: click empty desktop nav space). See `.agents/skills/product-design/references/surfaces-nav.md`
-- **Projects** (`/projects`, data in `src/data/projects.ts`) lists software built in public, on-site demos, and retired projects. The footer and mobile menu link to Projects. The former `/experiments` page redirects there.
+- **Projects** (`/projects`) shows a curated list of ongoing work from `src/data/projects.ts`. The former `/experiments` page redirects there.
 - **Unlisted pages** (`SEARCH_INDEX_EXCLUDE_PATHS` and prefixes) include `/labs` and the individual `/experiments/*` demos. They remain available at their URLs and stay out of ⌘K, the sitemap, and `llms.txt`.
 
 ## Architecture notes
