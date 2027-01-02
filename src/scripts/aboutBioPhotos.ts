@@ -1,17 +1,24 @@
 import { shouldEnablePointerHoverMotion } from '../utils/viewport-capabilities';
 import { revealStagger } from '../utils/motion';
+import type { resolveBioPreviews } from '../utils/aboutLinkPreviews';
 
 type BioPhoto = { src: string; caption?: string };
+type LinkPreview = Awaited<ReturnType<typeof resolveBioPreviews>>[number];
+
+// Follow the order of the passages, even when scrolling backwards or jumping by heading.
+const passagePositions = ['top-right', 'bottom-left', 'top-left', 'middle-right', 'bottom-right'] as const;
+type PhotoPosition = typeof passagePositions[number] | 'lower-middle-left' | 'lower-middle-right';
 
 function readPhotoGroups(panel: HTMLElement) {
-  const groups: { marker: HTMLElement; photos: BioPhoto[] }[] = [];
+  const groups: { marker: HTMLElement; photos: BioPhoto[]; position: PhotoPosition }[] = [];
   for (const marker of panel.querySelectorAll<HTMLElement>('[data-bio-photo]')) {
     const photo = { src: marker.dataset.bioPhoto!, caption: marker.dataset.caption };
     const previous = groups.at(-1);
     if (previous && marker.previousElementSibling?.hasAttribute('data-bio-photo')) {
       previous.photos.push(photo);
     } else {
-      groups.push({ marker, photos: [photo] });
+      const position = passagePositions[groups.length % passagePositions.length];
+      groups.push({ marker, photos: [photo], position });
     }
   }
   return groups;
@@ -44,16 +51,32 @@ function createGroup(photos: BioPhoto[]) {
   return group;
 }
 
+function createLinkGroup(template: HTMLTemplateElement, link: HTMLAnchorElement, card?: LinkPreview) {
+  const group = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+  const image = group.querySelector('img')!;
+  if (card?.image) image.src = card.image;
+  else image.remove();
+  group.querySelector('strong')!.textContent = card?.title || link.innerText;
+  group.querySelector('small')!.textContent = card?.host || link.hostname;
+  const description = group.querySelector('span')!;
+  if (card?.description) description.textContent = card.description;
+  else description.remove();
+  return group;
+}
+
 /** The active passage owns the photos until a word preview takes priority. */
 export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
   const wrapper = stage.parentElement!;
   const toggle = stage.querySelector('button')!;
-  const cards = new Map<string, HTMLTemplateElement>();
-  for (const template of stage.querySelectorAll<HTMLTemplateElement>('template[data-link]')) {
-    cards.set(new URL(template.dataset.link!, document.baseURI).href, template);
-  }
+  const template = stage.querySelector('template')!;
+  // One static index replaces a full copy of the card markup for every URL.
+  // A missing index still leaves the link label, domain and destination usable.
+  const cards = fetch('/about-previews.json', { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]) })
+    .then(response => response.json() as Promise<LinkPreview[]>)
+    .then(items => new Map(items.map(item => [new URL(item.href, document.baseURI).href, item])))
+    .catch(() => new Map<string, LinkPreview>());
   const cache = new Map<string, Promise<HTMLElement>>();
   let panel = initialPanel;
   let cues = readPhotoGroups(panel);
@@ -68,13 +91,18 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     toggle.setAttribute('aria-pressed', String(pinned));
   }
 
-  async function prepare(photos: BioPhoto[]) {
-    const card = photos.length === 1 ? cards.get(photos[0].src) : undefined;
+  async function prepare(photos: BioPhoto[], position: PhotoPosition) {
+    const trigger = preview;
+    const card = trigger && !trigger.classList.contains('bio-photo-link') ? trigger : null;
     const group = card
-      ? card.content.firstElementChild!.cloneNode(true) as HTMLElement
+      ? createLinkGroup(template, card, (await cards).get(card.href))
       : createGroup(photos);
-    group.classList.toggle('preview', !!preview);
-    stage.append(group);
+    group.classList.toggle('preview', !!trigger);
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.dataset.position = position;
+    slot.append(group);
+    stage.append(slot);
     // Decode as a group so network timing can't change the order of the deal.
     await Promise.all([...group.querySelectorAll('img')].map(async image => {
       // A slow third-party thumbnail shouldn't hold up the text preview.
@@ -94,12 +122,12 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     return group;
   }
 
-  async function show(photos: BioPhoto[] = []) {
+  async function show(photos: BioPhoto[] = [], position: PhotoPosition = 'middle-right') {
     // A photo can have different captions in different passages.
-    const key = photos.length ? JSON.stringify(photos) : '';
+    const key = photos.length ? JSON.stringify([photos, position, !!preview]) : '';
     if (requested === key) return;
     requested = key;
-    if (key && !cache.has(key)) cache.set(key, prepare(photos));
+    if (key && !cache.has(key)) cache.set(key, prepare(photos, position));
     const next = key ? await cache.get(key) : undefined;
     // A newer scroll position or pointer target can supersede a pending load.
     if (signal.aborted || requested !== key || current === next) return;
@@ -109,6 +137,7 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     stage.toggleAttribute('data-visible', !!current);
     if (!preview) delete stage.dataset.float;
     toggle.hidden = !next || next.children.length < 2;
+    if (next && !toggle.hidden) next.parentElement!.append(toggle);
     spread(false);
   }
 
@@ -125,7 +154,9 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
       const rect = preview.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < innerHeight) {
         if (!leading) stage.dataset.float = rect.top < innerHeight / 2 ? 'bottom' : 'top';
-        show([{ src: preview.href, caption: preview.dataset.caption }]);
+        // Keep the lower previews away from their trigger, including keyboard focus.
+        const position = rect.bottom < innerHeight * 0.64 ? wordPositions.get(preview) : undefined;
+        show([{ src: preview.href, caption: preview.dataset.caption }], position);
         return;
       }
       preview = null;
@@ -137,7 +168,7 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
       if (cue.marker.getBoundingClientRect().top > innerHeight * 0.52) break;
       active = cue;
     }
-    show(active?.photos);
+    show(active?.photos, active?.position);
   }
 
   function schedule() {
@@ -168,9 +199,13 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     spread(pin, pin);
   }, { signal });
 
+  const wordPositions = new Map<HTMLAnchorElement, PhotoPosition>();
   for (const link of wrapper.querySelectorAll<HTMLAnchorElement>('.bio-prose a[href]')) {
     const isPhoto = link.classList.contains('bio-photo-link');
-    if (!isPhoto && !cards.has(link.href)) continue;
+    if (isPhoto) {
+      wordPositions.set(link, wordPositions.size % 2 ? 'lower-middle-right' : 'lower-middle-left');
+    }
+    if (!isPhoto && (link.getAttribute('href')?.startsWith('#') || !/^https?:$/.test(link.protocol))) continue;
     function reveal() {
       preview = link;
       schedule();

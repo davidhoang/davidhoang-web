@@ -19,11 +19,7 @@ const newTabHint = '<span class="sr-only"> (opens in a new tab)</span>';
 const videoIcon = `<svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="currentColor">
   <path fill-rule="evenodd" d="M3 1.5h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3ZM6.25 4.25v5.5L11 7Z"/>
 </svg>`;
-const photoIcon = `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
-  <rect x="1.5" y="2.5" width="13" height="11" rx="2"/>
-  <circle cx="5" cy="6" r="1"/>
-  <path d="m2 12 4-3 2 1.5L11 7l3.5 4"/>
-</svg>`;
+const photoIcon = '<svg aria-hidden="true" width="14" height="14"><use href="#bio-photo-icon"/></svg>';
 
 md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
   const link = tokens[index];
@@ -87,7 +83,9 @@ export function markdownToHtml(markdown: string): string {
 }
 
 export function parseBioMarkdown(markdown: string) {
-  const sections: { type: string; title: string; content: string }[] = [];
+  type Heading = { slug: string; text: string };
+  const sections: { type: string; title: string; content: string; headings: Heading[] }[] = [];
+  const ids = new Set<string>();
   const links = new Map<string, string>();
   const tokens = md.parse(markdown, {});
   let type = '';
@@ -95,7 +93,21 @@ export function parseBioMarkdown(markdown: string) {
   let body: Token[] = [];
 
   function finishSection() {
-    if (type) sections.push({ type, title: title || type, content: renderBody(body, links) });
+    if (!type) return;
+    const headings: Heading[] = [];
+    for (const [i, token] of body.entries()) {
+      if (token.type !== 'heading_open' || token.level !== 0 || token.tag !== 'h3') continue;
+      const text = (body[i + 1].children ?? []).map(child => child.content).join('').trim();
+      if (!text) continue;
+      const name = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+      const base = `bio-section-${name || 'untitled'}`;
+      let slug = base;
+      for (let n = 2; ids.has(slug); n++) slug = `${base}-${n}`;
+      ids.add(slug);
+      token.attrSet('id', slug);
+      headings.push({ slug, text });
+    }
+    sections.push({ type, title: title || type, content: renderBody(body, links), headings });
   }
 
   // Only top-level headings count, so examples in quotes and code fences stay intact.

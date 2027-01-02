@@ -383,6 +383,65 @@ try {
   }
   await page.goto(`${base}/about?layout=default`);
   const bio = page.getByRole('tabpanel', { name: 'Long Form' });
+  const bioNav = bio.locator('.contents-nav__inner');
+  const sectionLinks = bioNav.getByRole('link');
+  const bioHeadings = bio.locator('.bio-prose > h3[id]');
+  assert.deepEqual(await sectionLinks.evaluateAll(links => links.map(a => a.hash)),
+    await bioHeadings.evaluateAll(headings => headings.map(h => '#' + h.id)));
+  const jump = sectionLinks.nth(2);
+  await jump.click();
+  await page.waitForFunction(() => document.querySelector('.contents-nav [aria-current]')?.hash === location.hash);
+  const headingBox = await bioHeadings.nth(2).boundingBox();
+  const contentsBox = await bioNav.boundingBox();
+  assert.ok(contentsBox.x + contentsBox.width <= headingBox.x && headingBox.y >= 72 && headingBox.y < 120);
+  await sectionLinks.nth(3).click();
+  assert.equal((await bioNav.boundingBox()).y, contentsBox.y, 'The contents should stick between sections');
+  await page.getByRole('tab', { name: 'Medium' }).click();
+  assert.equal(await page.locator('.bio-content.active .contents-nav').count(), 0);
+  await page.getByRole('tab', { name: 'Long Form' }).click();
+  check('About contents follow the active bio and link to its H3s below the fixed navigation');
+
+  const markers = bio.locator('[data-bio-photo]:not([data-bio-photo] + [data-bio-photo])');
+  const placements = new Set();
+  for (const marker of await markers.all()) {
+    const src = await marker.evaluate(el => {
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      return el.dataset.bioPhoto;
+    });
+    await page.waitForFunction(src =>
+      document.querySelector('.bio-photos .current img')?.getAttribute('src') === src, src);
+    const slot = page.locator('.photo-slot:has(.current)');
+    const area = await slot.boundingBox();
+    const prose = await bio.boundingBox();
+    const nav = await bioNav.boundingBox();
+    assert.ok(area.x + area.width <= prose.x || area.x >= prose.x + prose.width);
+    assert.ok(area.x >= nav.x + nav.width || area.y + area.height <= nav.y || area.y >= nav.y + nav.height);
+    placements.add(await slot.getAttribute('data-position'));
+  }
+  assert.ok(placements.size > 1);
+  check('Scrolling photos use multiple positions clear of the text and sticky contents');
+
+  const photoWords = bio.locator('.bio-photo-link');
+  for (const i of [0, 1]) {
+    const trigger = photoWords.nth(i);
+    await trigger.evaluate(link => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    // A wrapped link can have empty space at the center of its bounding box.
+    const point = await trigger.evaluate(link => {
+      const rect = link.getClientRects()[0];
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    });
+    await page.mouse.move(point.x, point.y);
+    const preview = page.locator('.bio-photos .current.preview');
+    await preview.waitFor();
+    const box = await preview.boundingBox();
+    const linkBox = await trigger.boundingBox();
+    assert.ok(box.y > linkBox.y + linkBox.height, 'Photo previews must clear their links');
+    assert.equal(box.x + box.width / 2 < page.viewportSize().width / 2, i === 0);
+    await page.mouse.move(0, 0);
+    await preview.waitFor({ state: 'hidden' });
+  }
+  check('Linked photos alternate between the two lower positions and dismiss on pointer exit');
+
   const stackPhotos = await openBioStack(page);
   const activePhotos = page.locator('.bio-photos .current > :is(img, figure)');
   await activePhotos.first().waitFor();
@@ -491,6 +550,16 @@ try {
   `;
   await touchPage.setViewportSize({ width: 320, height: 740 });
   await touchPage.goto(`${base}/about?layout=default`);
+  await touchPage.locator('.bio-contents summary').tap();
+  const mobileSection = touchPage.locator('.bio-contents a').nth(2);
+  await mobileSection.tap();
+  await touchPage.waitForFunction(() => {
+    const heading = document.querySelector('.bio-prose h3:target');
+    const photo = document.querySelector('.bio-photos');
+    return heading && heading.getBoundingClientRect().top >= photo.getBoundingClientRect().bottom
+      && heading.getBoundingClientRect().bottom <= innerHeight;
+  });
+  check('Mobile bio contents land below the sticky photo');
   const bioTabs = touchPage.getByRole('tablist', { name: 'Bio versions' });
   const labels = await bioTabs.getByRole('tab').allTextContents();
   assert.deepEqual(labels.map(label => label.trim()), ['Long Form', 'Medium', 'Speaker bio', 'TLDR;', 'Social length']);

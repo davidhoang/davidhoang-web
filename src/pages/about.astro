@@ -1,6 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import BioPhotos from '../components/BioPhotos.astro';
+import ContentsNav from '../components/ContentsNav.astro';
 import PageHeader from '../components/PageHeader.astro';
 import bioContent from '../content/bio.md?raw';
 import { siteBioMetaFirstPerson } from '../data/siteCopy';
@@ -23,7 +24,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 const pageDescription = siteBioMetaFirstPerson;
 const ogImage = "/images/img-david-sf.webp";
 
-const { sections: bioSections, links } = parseBioMarkdown(bioContent);
+const { sections: bioSections } = parseBioMarkdown(bioContent);
 const defaultIndex = 0;
 ---
 
@@ -59,7 +60,7 @@ const defaultIndex = 0;
         </div>
         
         <div class="bio-content-wrapper">
-          <BioPhotos links={links} />
+          <BioPhotos />
           {bioSections.map((bio, index) => (
             <div
               class={`bio-content ${index === defaultIndex ? 'active' : ''}`}
@@ -72,6 +73,19 @@ const defaultIndex = 0;
               inert={index !== defaultIndex}
             >
               <h2 class="bio-section-title">{bio.title}</h2>
+              {bio.headings.length > 0 && (
+                <>
+                  <ContentsNav items={bio.headings} />
+                  <details class="bio-contents">
+                    <summary>Contents</summary>
+                    <nav aria-label="Bio contents">
+                      {bio.headings.map(({ slug, text }) => (
+                        <a href={`#${slug}`} data-astro-reload>{text}</a>
+                      ))}
+                    </nav>
+                  </details>
+                </>
+              )}
               <div
                 class:list={['bio-prose', { 'bio-prose--long': bio.type.toLowerCase() === 'long form' }]}
                 set:html={bio.content}
@@ -246,6 +260,30 @@ const defaultIndex = 0;
     line-height: 1.2;
   }
 
+  .bio-content > :global(.contents-nav) {
+    position: absolute;
+    inset-block: 0;
+    right: calc(100% + var(--spacing-lg));
+    width: min(14rem, calc(50vw - 50% - var(--spacing-2xl)));
+  }
+
+  .bio-content:not(.active) > :global(.contents-nav),
+  .bio-contents {
+    display: none;
+  }
+
+  .bio-prose :global(h3[id]) {
+    scroll-margin-top: calc(var(--photo-top) + var(--spacing-lg));
+  }
+
+  /* Leave the two outer corners of the left margin clear for photos. */
+  @media (min-width: 1025px) and (min-height: 760px) {
+    .bio-content :global(.contents-nav__inner) {
+      top: 28svh;
+      max-height: 44svh;
+    }
+  }
+
   .bio-content :global(a.bio-photo-link) {
     border-bottom: 0;
     text-decoration: underline dotted;
@@ -261,12 +299,35 @@ const defaultIndex = 0;
   }
 
   @media (max-width: 1024px) {
+    .bio-contents {
+      display: block;
+      margin-bottom: var(--spacing-lg);
+      border-bottom: var(--border-default);
+      font-size: var(--text-ui-size);
+    }
+
+    .bio-contents summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      padding-block: calc(var(--spacing-sm) + var(--spacing-xs));
+      scroll-margin-top: calc(var(--photo-top) + var(--photo-height) + var(--spacing-sm));
+    }
+
+    .bio-contents a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: var(--spacing-sm);
+    }
+
     /* An opening photo may follow a Markdown subheading. */
     .bio-content:has(.bio-prose > :global([data-bio-photo]:nth-child(1 of :not(h3)))) {
       padding-top: var(--photo-height);
     }
 
-    .bio-content :global(a) {
+    .bio-content :global(a),
+    .bio-prose :global(h3[id]) {
       scroll-margin-top: calc(var(--photo-top) + var(--photo-height) + var(--spacing-sm));
     }
   }
@@ -416,6 +477,21 @@ const defaultIndex = 0;
       });
       selectPhotos?.(bioContents[version]);
     }
+
+    function followSection() {
+      const heading = document.querySelector('.bio-prose > h3:target');
+      if (!heading) return;
+      const index = [...bioContents].findIndex(panel => panel.contains(heading));
+      if (index >= 0 && !bioContents[index].classList.contains('active')) {
+        selectVersion(index, false);
+        heading.scrollIntoView();
+      }
+    }
+    followSection();
+    window.addEventListener('hashchange', followSection);
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('hashchange', followSection);
+    }, { once: true });
 
     pipe.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest('.bio-pipe-segment');

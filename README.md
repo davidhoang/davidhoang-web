@@ -38,11 +38,15 @@ This starts the development server at `http://localhost:4321`.
 
 Edit [src/content/bio.md](src/content/bio.md). Each `#` starts a tab. The first tab opens by default.
 Use `##` for the title inside the tab. If omitted, the title matches the tab.
+Each `###` adds a section to that tab’s sticky contents list. On smaller screens,
+readers can open the list under the title.
 
 ```markdown
 # Long Form
 
 ## It's a long story
+
+### San Francisco
 
 ![David by the Bay Bridge](/images/about/img-ody-2009-san-francisco.webp "San Francisco, 2009")
 ![A black and white portrait](/images/img-dh.webp "David Hoang")
@@ -59,7 +63,9 @@ I worked at [Webflow](https://webflow.com).
 Use `![alt text](path "caption")` just before the passage a photo illustrates. The bracketed
 text describes the image for screen readers. The quoted caption is optional. Adjacent photos
 form a stack. Each keeps its own caption when readers spread the stack by hovering, focusing,
-or tapping. Separate stacks with prose.
+or tapping. Separate stacks with prose. On desktop, each passage gets a consistent
+position in the page margins. Linked photos can also appear near the bottom of the
+reading column while their link is hovered or focused.
 
 Omit the `!` to preview a photo from a linked word, as in the Wilson example.
 YouTube links get a play icon automatically. Page links preview on hover or keyboard focus

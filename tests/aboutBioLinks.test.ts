@@ -6,16 +6,34 @@ describe('About bio sections', () => {
   it('uses the Markdown order, keeping tab names separate from display titles', () => {
     const { sections: bios } = parseBioMarkdown("# Long Form\n\n## It's a long story\n\nI **draw**.\n\n# Medium\n\nHello.");
     expect(bios).toEqual([
-      { type: 'Long Form', title: "It's a long story", content: '<p>I <strong>draw</strong>.</p>' },
-      { type: 'Medium', title: 'Medium', content: '<p>Hello.</p>' },
+      { type: 'Long Form', title: "It's a long story", content: '<p>I <strong>draw</strong>.</p>', headings: [] },
+      { type: 'Medium', title: 'Medium', content: '<p>Hello.</p>', headings: [] },
     ]);
   });
 
   it('keeps subheadings, quotes, and code examples in the same bio', () => {
     const { sections: bios } = parseBioMarkdown('# Short\n## Hello\n### Early days\n\n> # In a quote\n\n~~~\n# In a code block\n~~~');
     expect(bios).toHaveLength(1);
-    expect(bios[0].content).toContain('<h3>Early days</h3>');
+    expect(bios[0].content).toContain('<h3 id="bio-section-early-days">Early days</h3>');
     expect(bios[0].content).toContain('<code># In a code block');
+  });
+
+  it('indexes only top-level H3s with plain labels and unique anchors across tabs', () => {
+    const { sections } = parseBioMarkdown([
+      '# Long Form', '## A story', '### **New** York', '> ### Quote', '#### Detail',
+      '~~~', '### Example', '~~~', '### New York', '# Short', '### New York', '### Hà Nội',
+    ].join('\n'));
+    expect(sections[0].headings).toEqual([
+      { slug: 'bio-section-new-york', text: 'New York' },
+      { slug: 'bio-section-new-york-2', text: 'New York' },
+    ]);
+    expect(sections[1].headings).toEqual([
+      { slug: 'bio-section-new-york-3', text: 'New York' },
+      { slug: 'bio-section-hà-nội', text: 'Hà Nội' },
+    ]);
+    for (const section of sections) {
+      for (const { slug } of section.headings) expect(section.content).toContain(`<h3 id="${slug}">`);
+    }
   });
 
   it('keeps consecutive photos together without rendering images or empty paragraphs', () => {

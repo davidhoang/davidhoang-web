@@ -21,11 +21,10 @@ const { items, label = 'Contents' } = Astro.props;
         <ul class="contents-nav__list" role="list">
           <li class="contents-nav__indicator" aria-hidden="true"></li>
           {items.map((item) => (
-            <li class:list={['contents-nav__item', `contents-nav__item--depth-${item.depth ?? 2}`]}>
+            <li data-depth={item.depth}>
               <a
                 href={`#${item.slug}`}
                 class="toc-link contents-nav__link"
-                data-heading-slug={item.slug}
               >
                 {item.text}
               </a>
@@ -51,11 +50,9 @@ const { items, label = 'Contents' } = Astro.props;
       const tocLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.toc-link'));
       if (!list || !indicator || tocLinks.length === 0) return;
 
+      const slugOf = (link: HTMLAnchorElement) => link.getAttribute('href')!.slice(1);
       const headingElements = tocLinks
-        .map((link) => {
-          const slug = link.dataset.headingSlug;
-          return slug ? document.getElementById(slug) : null;
-        })
+        .map(link => document.getElementById(slugOf(link)))
         .filter((el): el is HTMLElement => Boolean(el));
 
       if (headingElements.length === 0) return;
@@ -100,7 +97,7 @@ const { items, label = 'Contents' } = Astro.props;
         let activeLink: HTMLAnchorElement | undefined;
 
         tocLinks.forEach((link) => {
-          const isActive = link.dataset.headingSlug === nextSlug;
+          const isActive = slugOf(link) === nextSlug;
           link.classList.toggle('active', isActive);
           if (isActive) {
             link.setAttribute('aria-current', 'true');
@@ -114,6 +111,7 @@ const { items, label = 'Contents' } = Astro.props;
       };
 
       const updateActiveHeading = () => {
+        if (!root.getClientRects().length) return;
         const offset = 120;
         let nextSlug = headingElements[0]?.id;
         for (const heading of headingElements) {
@@ -129,7 +127,7 @@ const { items, label = 'Contents' } = Astro.props;
       tocLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          const slug = link.dataset.headingSlug;
+          const slug = slugOf(link);
           if (!slug) return;
           const target = document.getElementById(slug);
           if (!target) return;
@@ -141,6 +139,7 @@ const { items, label = 'Contents' } = Astro.props;
       });
 
       let ticking = false;
+      const controller = new AbortController();
       window.addEventListener(
         'scroll',
         () => {
@@ -151,13 +150,20 @@ const { items, label = 'Contents' } = Astro.props;
             ticking = false;
           });
         },
-        { passive: true },
+        { passive: true, signal: controller.signal },
       );
 
-      window.addEventListener('resize', () => {
-        const current = tocLinks.find((link) => link.dataset.headingSlug === activeSlug);
+      // A panel can become visible or wrap its labels without a window resize.
+      const observer = new ResizeObserver(() => {
+        updateActiveHeading();
+        const current = tocLinks.find((link) => slugOf(link) === activeSlug);
         moveIndicator(current);
       });
+      observer.observe(list);
+      document.addEventListener('astro:before-swap', () => {
+        controller.abort();
+        observer.disconnect();
+      }, { once: true });
 
       updateActiveHeading();
     });
@@ -166,7 +172,7 @@ const { items, label = 'Contents' } = Astro.props;
   document.addEventListener('astro:page-load', initContentsNavSpy);
 </script>
 
-<style>
+<style is:global>
   .contents-nav {
     align-self: stretch;
     min-width: 0;
@@ -223,15 +229,11 @@ const { items, label = 'Contents' } = Astro.props;
     will-change: transform, height;
   }
 
-  .contents-nav__item {
+  .contents-nav__list > li {
     margin: 0;
   }
 
-  .contents-nav__item--depth-2 .contents-nav__link {
-    padding-left: var(--spacing-sm);
-  }
-
-  .contents-nav__item--depth-3 .contents-nav__link {
+  .contents-nav__list > [data-depth="3"] .contents-nav__link {
     padding-left: var(--spacing-md);
   }
 
