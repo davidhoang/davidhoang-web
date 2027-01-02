@@ -144,7 +144,7 @@ Keep the same five primary links in this order on desktop and in the mobile menu
 | Projects | `/projects` |
 | Writing | `/writing` |
 | Featured | `/featured` |
-| Subscribe | `/newsletter` |
+| Newsletter | `/newsletter` |
 
 Use `navItems` in [navigation.ts](src/data/navigation.ts) for both lists. DH links home separately. Keep the bar free of Search, RSS, shortcut hints, and destinations outside `navItems`. Search remains available through ⌘K or Ctrl+K and the 404 page. Use the secondary mobile menu and [footer](docs/footer-navigation.md) for other links. Daily themes and new pages must preserve this order.
 

@@ -4,7 +4,7 @@ export const navItems = [
   { path: '/projects', label: 'Projects' },
   { path: '/writing', label: 'Writing' },
   { path: '/featured', label: 'Featured' },
-  { path: '/newsletter', label: 'Subscribe' },
+  { path: '/newsletter', label: 'Newsletter' },
 ] as const;
 
 /** Pages shown in the mobile full-screen menu below primary nav links */

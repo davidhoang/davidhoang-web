@@ -15,6 +15,7 @@ import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConcep
 import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
 import { buildOgImageUrl } from '../utils/ogImage';
 import { NEWSLETTER_START_POSTS } from '../data/newsletterStartPosts';
+import '../styles/modules/content-index.css';
 import {
   NEWSLETTER_MEMBERS_BENEFITS,
   NEWSLETTER_MEMBERS_INTRO_POST_URL,
@@ -61,7 +62,13 @@ const [newsletterHeroPreload600, newsletterHeroPreload1200, newsletterHeroPreloa
 const paidSubscribeHref = getNewsletterPaidSubscribeHref();
 ---
 
-<MainLayout title={PAGE_TITLE} description={pageDescription} ogImage={ogImage} imageLedLcp>
+<MainLayout
+  title={PAGE_TITLE}
+  description={pageDescription}
+  ogImage={ogImage}
+  containerClass="container container-full"
+  imageLedLcp
+>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(newsletterPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(publicationJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
@@ -79,8 +86,8 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     image={subscribeHeaderImage}
     alt="Interface sketches spread across a table"
   />
-  <div class="container-narrow newsletter-page content-page content-page--compact-top">
-    <section class="content-page__section newsletter-paid-offer" aria-labelledby="paid-offer-heading">
+  <div class="newsletter-page content-page content-page--compact-top">
+    <section class="container-narrow content-page__section newsletter-paid-offer" aria-labelledby="paid-offer-heading">
       <h2 id="paid-offer-heading">Proof of Concept for paid subscribers</h2>
       {
         NEWSLETTER_PAID_OFFER_CONFIGURED ? (
@@ -115,7 +122,7 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
       }
     </section>
 
-    <section class="content-page__intro" aria-labelledby="newsletter-intro-heading">
+    <section class="container-narrow content-page__intro" aria-labelledby="newsletter-intro-heading">
       <h2 id="newsletter-intro-heading" class="sr-only">About Proof of Concept</h2>
       <p>
         <strong>Proof of Concept</strong> is David Hoang’s weekly newsletter on{' '}
@@ -139,34 +146,36 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
       </dl>
     </section>
 
-    <section class="content-page__section" aria-labelledby="start-here-heading">
-      <h2 id="start-here-heading">Start here</h2>
-      <p class="content-page__lede">
-        Nine free favorites, ranked by reader likes on Substack — a sampler before you join.
-      </p>
+    <section class="newsletter-start" aria-labelledby="start-here-heading">
+      <header class="container-narrow content-page__section">
+        <h2 id="start-here-heading">Popular issues</h2>
+        <p class="content-page__lede">Select issues you can read for free.</p>
+      </header>
       <ul class="content-page__list newsletter-start-list" role="list">
         {
           NEWSLETTER_START_POSTS.map((issue) => (
             <li>
-              <a class="issue-pick" href={issue.href} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={issue.coverImageUrl}
-                  alt=""
-                  width="112"
-                  height="63"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>
-                  <strong>{issue.title}</strong>
-                  <span class="content-page__list-note">{issue.subtitle}</span>
+              <a class="index-card issue-pick" href={issue.href} target="_blank" rel="noopener noreferrer">
+                <div class="index-card__media">
+                  <img
+                    src={issue.coverImageUrl}
+                    alt=""
+                    width="600"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="index-card__body">
+                  <h3 class="index-card__title">{issue.title}</h3>
+                  <p class="index-card__deck">{issue.subtitle}</p>
                   {
                     issue.requiresFreeSignup && (
                       <span class="newsletter-start-list__signup-note">Free signup required to read</span>
                     )
                   }
                   <span class="sr-only"> (opens on Substack in a new tab)</span>
-                </span>
+                </div>
               </a>
             </li>
           ))
@@ -174,7 +183,7 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
       </ul>
     </section>
 
-    <section class="content-page__section newsletter-members" aria-labelledby="members-heading">
+    <section class="container-narrow content-page__section newsletter-members" aria-labelledby="members-heading">
       <h2 id="members-heading">Proof of Concept for Members</h2>
       <p class="content-page__lede">
         Paid subscribers get a private site at{' '}
@@ -201,7 +210,7 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     {
       pocArchive.count > 0 && (
         <section
-          class="content-page__section newsletter-poc-canvas"
+          class="container-narrow content-page__section newsletter-poc-canvas"
           aria-labelledby="newsletter-poc-canvas-title"
         >
           <h2 id="newsletter-poc-canvas-title">Illustrated issues</h2>
@@ -228,7 +237,7 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
       )
     }
 
-    <section class="content-page__section newsletter-free-signup" aria-labelledby="free-signup-heading">
+    <section class="container-narrow content-page__section newsletter-free-signup" aria-labelledby="free-signup-heading">
       <SubstackSignup
         headingId="free-signup-heading"
         description="Get the free weekly letter in your inbox — design, AI, and building products, every Sunday."
@@ -249,9 +258,37 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
       min-height: 12rem;
     }
   }
+
   .newsletter-page {
-    margin-inline: auto;
     padding-bottom: var(--daily-theme-fab-block-reserve);
+  }
+
+  .newsletter-page .container-narrow {
+    margin-inline: auto;
+  }
+
+  .newsletter-start {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .newsletter-start > header {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    /* Reserve space for the theme button on the reading sections only. */
+    .newsletter-page {
+      padding-inline-end: 0;
+    }
+
+    .newsletter-start {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .newsletter-page .container-narrow:not(.newsletter-poc-canvas),
+    .newsletter-poc-canvas > :is(h2, p, details) {
+      padding-inline-end: var(--daily-theme-fab-inline-reserve);
+    }
   }
 
   .newsletter-paid-offer__lede {
@@ -334,19 +371,33 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
   }
 
   .newsletter-page .content-page__list,
-  .newsletter-page .content-page__list > li {
+  .newsletter-start-list > li {
     padding-inline-start: 0;
   }
 
-  .newsletter-page .issue-pick {
+  .newsletter-start-list {
+    --index-media-aspect-ratio: 10 / 7;
     display: grid;
-    grid-template-columns: clamp(4.5rem, 20vw, 7rem) 1fr;
-    align-items: center;
     gap: var(--spacing-md);
-    padding-block: var(--spacing-sm);
-    min-height: 44px;
-    line-height: 1.3;
-    border: 0;
+  }
+
+  @media (min-width: 768px) {
+    .newsletter-start-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--spacing-lg);
+    }
+  }
+
+  .newsletter-start-list > li {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .newsletter-page .issue-pick {
+    color: var(--color-text);
+    font-weight: var(--body-weight);
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-lg);
   }
 
   .issue-pick::before,
@@ -354,47 +405,31 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     content: none;
   }
 
-  .issue-pick img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
+  .issue-pick .index-card__title {
+    overflow-wrap: anywhere;
   }
 
-  .issue-pick strong {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-    text-decoration-color: var(--color-border);
-  }
+  @media (max-width: 1024px) {
+    .issue-pick .index-card__body {
+      padding: var(--spacing-md);
+    }
 
-  @media (hover: hover) {
-    .issue-pick:hover strong {
-      text-decoration-color: currentColor;
+    .issue-pick .index-card__deck {
+      font-size: var(--text-caption-size);
+      line-height: 1.45;
     }
   }
 
-  .issue-pick .content-page__list-note {
-    font-size: var(--text-ui-size);
-    font-weight: var(--body-weight);
-  }
-
   .newsletter-start-list__signup-note {
-    display: block;
     margin-top: var(--spacing-xs);
-    font-size: var(--text-caption-size);
+    font-size: var(--text-meta-size);
+    font-weight: 500;
+    line-height: 1.35;
     color: var(--color-muted);
   }
 
   .newsletter-members :global(.primary-cta) {
     min-height: 44px;
-  }
-
-  @media (max-width: 480px) {
-    .newsletter-page .issue-pick {
-      align-items: start;
-    }
-    .issue-pick .content-page__list-note {
-      font-size: var(--text-caption-size);
-    }
   }
 
   .newsletter-poc-canvas__lede {

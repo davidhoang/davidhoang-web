@@ -166,7 +166,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuButton').click();
   await page.locator('#mobileMenu.is-open').waitFor();
-  const primaryLinks = ['About', 'Projects', 'Writing', 'Featured', 'Subscribe'];
+  const primaryLinks = ['About', 'Projects', 'Writing', 'Featured', 'Newsletter'];
   assert.deepEqual(await page.locator('.desktop-nav a').allTextContents(), primaryLinks);
   assert.deepEqual(await page.locator('.mobile-menu__links a').allInnerTexts(), primaryLinks);
   assert.equal(await page.locator('.site-nav [data-open-command-palette], #mobileMenu [data-open-command-palette]').count(), 0);
@@ -346,6 +346,16 @@ try {
       assert.ok(metrics.scroll <= metrics.width + 1, `${route} overflows at ${width}px`);
       assert.equal(metrics.navPosition, 'fixed');
       assert.equal(Math.round(metrics.navHeight), width <= 639 ? 56 : 48);
+      if (route === '/newsletter') {
+        const columns = await page.locator('.issue-pick').evaluateAll(cards =>
+          new Set(cards.map(card => Math.round(card.getBoundingClientRect().left))).size,
+        );
+        assert.equal(columns, width < 768 ? 1 : 3, `Newsletter card columns at ${width}px`);
+        const grid = await page.locator('.newsletter-start-list').boundingBox();
+        const gutter = await page.locator('main').evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
+        assert.ok(Math.abs(grid.x - gutter) <= 1 && Math.abs(grid.width - (metrics.width - 2 * gutter)) <= 1,
+          `Popular issues should fill the page between the gutters at ${width}px`);
+      }
       if (metrics.hero) {
         assert.ok(Math.abs(metrics.hero.left) <= 1 && Math.abs(metrics.hero.top) <= 1, `${route} hero alignment at ${width}`);
         assert.ok(metrics.hero.width >= metrics.width, `${route} hero width at ${width}`);

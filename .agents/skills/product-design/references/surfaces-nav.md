@@ -4,7 +4,7 @@ Themes **cannot** vary nav style, height, or padding. The generator strips `navi
 
 ## Primary navigation
 
-Keep exactly **About**, **Projects**, **Writing**, **Featured**, and **Subscribe** in that order. Both primary lists render `navItems` from `src/data/navigation.ts`. DH links home. Keep Search, shortcut hints, and RSS out of the bar. See the [navigation contract](../../../../design.md#primary-navigation).
+Keep exactly **About**, **Projects**, **Writing**, **Featured**, and **Newsletter** in that order. Both primary lists render `navItems` from `src/data/navigation.ts`. DH links home. Keep Search, shortcut hints, and RSS out of the bar. See the [navigation contract](../../../../design.md#primary-navigation).
 
 ## Source of truth
 
