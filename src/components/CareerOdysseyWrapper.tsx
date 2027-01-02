@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { ErrorBoundary } from './ErrorBoundary';
 import { loadCareerCanvas } from './careerOdysseyLazy';
 import type { CareerOdysseyData } from './career-odyssey/types';
@@ -24,10 +24,15 @@ function Fallback() {
 }
 
 export default function CareerOdysseyWrapper({ careerData }: { careerData: CareerOdysseyData }) {
+  // The URL is only available after hydration on this statically generated route.
+  const [prototype, setPrototype] = useState<boolean | null>(null);
+  useEffect(() => {
+    setPrototype(new URLSearchParams(window.location.search).get('sea') === 'godot');
+  }, []);
   return (
     <ErrorBoundary fallback={<Fallback />}>
       <Suspense fallback={<Loading />}>
-        <CareerCanvas careerData={careerData} />
+        <CareerCanvas careerData={careerData} prototype={prototype === true} ready={prototype !== null} />
       </Suspense>
     </ErrorBoundary>
   );
