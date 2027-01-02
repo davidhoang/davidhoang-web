@@ -19,7 +19,6 @@ const { items, label = 'Contents' } = Astro.props;
       <div class="contents-nav__inner">
         <p class="contents-nav__label">{label}</p>
         <ul class="contents-nav__list" role="list">
-          <li class="contents-nav__indicator" aria-hidden="true"></li>
           {items.map((item) => (
             <li data-depth={item.depth}>
               <a
@@ -47,9 +46,8 @@ const { items, label = 'Contents' } = Astro.props;
 
       const inner = root.querySelector<HTMLElement>('.contents-nav__inner');
       const list = root.querySelector<HTMLElement>('.contents-nav__list');
-      const indicator = root.querySelector<HTMLElement>('.contents-nav__indicator');
       const tocLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.toc-link'));
-      if (!inner || !list || !indicator || tocLinks.length === 0) return;
+      if (!inner || !list || tocLinks.length === 0) return;
 
       const slugOf = (link: HTMLAnchorElement) => link.getAttribute('href')!.slice(1);
       const headingElements = tocLinks
@@ -60,63 +58,34 @@ const { items, label = 'Contents' } = Astro.props;
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let activeSlug: string | undefined;
-      let indicatorReady = false;
 
-      const moveIndicator = (link: HTMLAnchorElement | undefined) => {
-        if (!link) {
-          indicator.style.opacity = '0';
-          return;
-        }
-
-        const listRect = list.getBoundingClientRect();
+      // Keep the current row visible in long lists without moving page focus.
+      const revealCurrent = () => {
+        if (inner.scrollHeight <= inner.clientHeight) return;
+        const link = tocLinks.find(link => link.hasAttribute('aria-current'));
+        if (!link) return;
+        const bounds = inner.getBoundingClientRect();
         const linkRect = link.getBoundingClientRect();
-        const top = linkRect.top - listRect.top + list.scrollTop;
-        const height = linkRect.height;
-
-        // Keep the current row in view without scrolling the article or moving focus.
-        if (inner.scrollHeight > inner.clientHeight) {
-          const bounds = inner.getBoundingClientRect();
-          if (link === tocLinks[0]) inner.scrollTop = 0;
-          else if (linkRect.top < bounds.top) inner.scrollTop += linkRect.top - bounds.top;
-          else if (linkRect.bottom > bounds.bottom) inner.scrollTop += linkRect.bottom - bounds.bottom;
-        }
-
-        if (!indicatorReady || reduceMotion.matches) {
-          indicator.style.transition = 'none';
-        } else {
-          indicator.style.transition = '';
-        }
-
-        indicator.style.opacity = '1';
-        indicator.style.transform = `translate3d(0, ${top}px, 0)`;
-        indicator.style.height = `${height}px`;
-
-        if (!indicatorReady) {
-          // Force layout so the first move doesn't animate from 0
-          void indicator.offsetHeight;
-          indicatorReady = true;
-          indicator.style.transition = '';
-        }
+        if (link === tocLinks[0]) inner.scrollTop = 0;
+        else if (linkRect.top < bounds.top) inner.scrollTop += linkRect.top - bounds.top;
+        else if (linkRect.bottom > bounds.bottom) inner.scrollTop += linkRect.bottom - bounds.bottom;
       };
 
       const setActive = (nextSlug: string | undefined) => {
         if (nextSlug === activeSlug) return;
 
         activeSlug = nextSlug;
-        let activeLink: HTMLAnchorElement | undefined;
-
         tocLinks.forEach((link) => {
           const isActive = slugOf(link) === nextSlug;
           link.classList.toggle('active', isActive);
           if (isActive) {
             link.setAttribute('aria-current', 'true');
-            activeLink = link;
           } else {
             link.removeAttribute('aria-current');
           }
         });
 
-        moveIndicator(activeLink);
+        revealCurrent();
       };
 
       const updateActiveHeading = () => {
@@ -165,8 +134,7 @@ const { items, label = 'Contents' } = Astro.props;
       // A panel can become visible or wrap its labels without a window resize.
       const observer = new ResizeObserver(() => {
         updateActiveHeading();
-        const current = tocLinks.find((link) => slugOf(link) === activeSlug);
-        moveIndicator(current);
+        revealCurrent();
       });
       observer.observe(list);
       observer.observe(inner);
@@ -212,48 +180,54 @@ const { items, label = 'Contents' } = Astro.props;
   }
 
   .contents-nav__list {
-    position: relative;
+    --contents-row-padding: calc(var(--spacing-xs) * 1.5);
+    --contents-dot-size: var(--spacing-sm);
+    --contents-active: var(--color-work-active);
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .contents-nav__list::before {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    left: 1px;
-    width: 1px;
-    background: var(--color-border);
-  }
-
-  .contents-nav__indicator {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 3px;
-    height: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-radius: var(--radius-full);
-    background: var(--color-link);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(0, 0, 0);
-    transition:
-      transform var(--duration-slower) var(--ease-emphasized),
-      height var(--duration-slower) var(--ease-emphasized),
-      opacity var(--duration-normal) var(--ease-standard);
-    will-change: transform, height;
   }
 
   .contents-nav__list > li {
+    position: relative;
     margin: 0;
+    font-size: var(--text-ui-size);
+    line-height: 1.35;
+  }
+
+  /* Align each dot with the first line, even when its title wraps.
+     Each connector spans one row and ends at the next dot. */
+  .contents-nav__list > li::before,
+  .contents-nav__list > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--contents-row-padding) + 0.5lh);
+    left: calc(var(--contents-dot-size) / 2);
+    pointer-events: none;
+  }
+
+  .contents-nav__list > li::before {
+    width: var(--contents-dot-size);
+    height: var(--contents-dot-size);
+    translate: -50% -50%;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-text) 28%, var(--color-bg));
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .contents-nav__list > li:not(:last-child)::after {
+    width: 1px;
+    height: calc(100% - var(--contents-dot-size));
+    margin-top: calc(var(--contents-dot-size) / 2);
+    background-color: color-mix(in srgb, var(--color-text) 14%, var(--color-bg));
+  }
+
+  .contents-nav__list > li:has(> [aria-current])::before {
+    background-color: var(--contents-active);
   }
 
   .contents-nav__list > [data-depth="3"] .contents-nav__link {
-    padding-left: var(--spacing-lg);
+    padding-left: var(--spacing-xl);
   }
 
   .contents-nav__link {
@@ -261,11 +235,11 @@ const { items, label = 'Contents' } = Astro.props;
     position: relative;
     width: 100%;
     box-sizing: border-box;
-    padding: calc(var(--spacing-xs) * 1.5) var(--spacing-xs);
-    padding-left: calc(var(--spacing-sm) + var(--spacing-xs));
-    font-size: var(--text-ui-size);
+    padding: var(--contents-row-padding) var(--spacing-xs);
+    padding-left: var(--spacing-lg);
+    font-size: inherit;
     font-weight: 400;
-    line-height: 1.35;
+    line-height: inherit;
     color: var(--color-muted);
     text-decoration: none;
     border: none;
@@ -295,6 +269,16 @@ const { items, label = 'Contents' } = Astro.props;
   }
 
   @media (forced-colors: active) {
+    .contents-nav__list > li::before,
+    .contents-nav__list > li:not(:last-child)::after {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+
+    .contents-nav__list > li:has(> [aria-current])::before {
+      background-color: Highlight;
+    }
+
     .contents-nav__link:focus-visible {
       /* Negative offset draws inside the link box so overflow:clip on the scrollport cannot clip it */
       outline: 2px solid Highlight;
@@ -303,21 +287,21 @@ const { items, label = 'Contents' } = Astro.props;
     }
   }
 
-  .contents-nav__link.active {
-    color: var(--color-text);
+  .contents-nav__link[aria-current] {
+    color: var(--contents-active);
     font-weight: 600;
     background: transparent;
     text-decoration: none;
   }
 
   @media (max-height: 800px) {
-    .contents-nav__link {
-      padding-block: var(--spacing-xs);
+    .contents-nav__list {
+      --contents-row-padding: var(--spacing-xs);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .contents-nav__indicator,
+    .contents-nav__list > li::before,
     .contents-nav__link {
       transition: none;
     }

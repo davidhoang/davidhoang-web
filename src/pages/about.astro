@@ -285,13 +285,8 @@ const defaultIndex = 0;
   }
 
   @media (min-width: 1025px) {
-    /* A moving indicator can briefly extend past the last row on resize. */
     .bio-content :global(.contents-nav__list) {
-      overflow: clip;
-    }
-
-    .bio-content :global(.contents-nav__link) {
-      padding-block: var(--spacing-xs);
+      --contents-row-padding: var(--spacing-xs);
     }
 
     /* Leave equal space for photos above and below the actual list, including

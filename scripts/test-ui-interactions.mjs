@@ -396,6 +396,14 @@ try {
     const inactive = link.closest('nav').querySelector('a:not([aria-current])');
     return parseFloat(style.fontSize) >= 16 && Number(style.fontWeight) > Number(getComputedStyle(inactive).fontWeight);
   }), 'Contents use readable text and emphasize the current section');
+  assert.ok(await sectionLinks.evaluateAll(links => links.every(link => {
+    const dot = getComputedStyle(link.parentElement, '::before');
+    const connector = getComputedStyle(link.parentElement, '::after');
+    const active = link.hasAttribute('aria-current');
+    return parseFloat(dot.width) > 0 && dot.width === dot.height &&
+      (dot.backgroundColor === getComputedStyle(link).color) === active &&
+      (connector.content !== 'none') === !!link.parentElement.nextElementSibling;
+  })), 'Each heading has a dot, only the current dot matches its label, and the line ends at the last dot');
   const headingBox = await bioHeadings.nth(2).boundingBox();
   const contentsBox = await bioNav.boundingBox();
   assert.ok(contentsBox.x + contentsBox.width <= headingBox.x && headingBox.y >= 72 && headingBox.y < 120);
