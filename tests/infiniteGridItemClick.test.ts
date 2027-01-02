@@ -18,6 +18,16 @@ describe('infinite grid item click', () => {
     expect(source).toMatch(/handlePointerMove[\s\S]*setPointerCapture\(e\.pointerId\)/);
   });
 
+  it('opens the cover at the viewport center on Enter or Space', () => {
+    const source = readFileSync(join(process.cwd(), 'src/components/infinite-grid.tsx'), 'utf8');
+    expect(source).toMatch(/resolveItemAtViewportCenter/);
+    expect(source).toMatch(/onKeyDown=\{handleKeyDown\}/);
+    expect(source).toMatch(/elementFromPoint/);
+    const keyBlock = source.match(/const handleKeyDown[\s\S]*?(?=const assignContainerRef)/)?.[0] ?? '';
+    expect(keyBlock).toMatch(/e\.key !== 'Enter' && e\.key !== ' '/);
+    expect(keyBlock).toMatch(/onItemClick\(item\)/);
+  });
+
   it('opens an issue from a plain click on the subscribe PoC grid', async () => {
     if (!existsSync(subscribeHtml)) {
       return;
