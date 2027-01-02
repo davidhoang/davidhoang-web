@@ -4,7 +4,7 @@ import { shouldSkipThemeFontPreloads } from '../src/utils/pageMeta';
 describe('shouldSkipThemeFontPreloads', () => {
   it('skips on homepage and explicit image-led posts', () => {
     expect(shouldSkipThemeFontPreloads('/')).toBe(true);
-    expect(shouldSkipThemeFontPreloads('/about', true)).toBe(true);
+    expect(shouldSkipThemeFontPreloads('/writing/optimizing-for-agents', true)).toBe(true);
   });
 
   it('keeps preloads on text-led hubs', () => {
@@ -14,18 +14,19 @@ describe('shouldSkipThemeFontPreloads', () => {
     expect(shouldSkipThemeFontPreloads('/writing/optimizing-for-agents')).toBe(false);
   });
 
-  it('skips on image PageHeader hub routes', () => {
-    expect(shouldSkipThemeFontPreloads('/notes')).toBe(true);
-    expect(shouldSkipThemeFontPreloads('/newsletter')).toBe(true);
-    expect(shouldSkipThemeFontPreloads('/featured')).toBe(true);
-    expect(shouldSkipThemeFontPreloads('/works/odyssey')).toBe(true);
+  it.each([
+    '/about', '/featured', '/newsletter', '/notes', '/notes/ai-interface-systems',
+    '/projects', '/work', '/works', '/works/webflow-head-of-design',
+  ])('keeps font preloads for the illustrated hero on %s', (path) => {
+    expect(shouldSkipThemeFontPreloads(path)).toBe(false);
   });
 
   it('skips preloads on full-viewport interactive routes', () => {
     expect(shouldSkipThemeFontPreloads('/career-odyssey')).toBe(true);
+    expect(shouldSkipThemeFontPreloads('/career-odyssey/')).toBe(true);
   });
 
-  it('keeps preloads on text-led routes outside the image hub allowlist', () => {
+  it('keeps preloads on other text-led routes', () => {
     expect(shouldSkipThemeFontPreloads('/404')).toBe(false);
     expect(shouldSkipThemeFontPreloads('/experiments/greco-diorama')).toBe(false);
     expect(shouldSkipThemeFontPreloads('/notes/mvc-is-decoupling')).toBe(false);

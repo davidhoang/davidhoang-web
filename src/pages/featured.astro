@@ -34,11 +34,7 @@ const mediaResolved = await resolveFeaturedMedia(featuredMedia);
 <MainLayout title="Featured" description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(featuredPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Featured"
-    image="/images/header-images/img-highlights-featured.webp"
-    alt="Featured speaking and media"
-  />
+  <PageHeader title="Featured" variant="illustration" illustration="featured" />
   <div class="featured-editorial">
     <div class="featured-editorial__speaking">
       <h2 class="featured-editorial__section-title">Speaking</h2>

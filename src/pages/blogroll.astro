@@ -11,7 +11,6 @@ import {
 
 const pageDescription =
   'A blogroll of sites I read — the old WordPress habit of listing the people whose work I keep coming back to.';
-const headerImage = '/images/header-images/img-header-writing.webp';
 const blogrollCanonicalUrl = absoluteUrl('/blogroll');
 const blogrollPageJsonLd = buildWebPageJsonLd({
   name: 'Blogroll',
@@ -31,12 +30,7 @@ function siteHost(url: string): string {
 <MainLayout title="Blogroll | David Hoang" description={pageDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(blogrollPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Blogroll"
-    image={headerImage}
-    alt="Blogroll"
-    priority={true}
-  />
+  <PageHeader title="Blogroll" variant="illustration" illustration="blogroll" />
   <div class="content-page content-page--compact-top container-narrow">
     <section class="content-page__intro">
       <p>

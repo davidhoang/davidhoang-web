@@ -67,16 +67,11 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
   : Math.floor(bioSections.length / 2);
 ---
 
-<MainLayout title="About" description={pageDescription} ogImage={ogImage} imageLedLcp>
+<MainLayout title="About" description={pageDescription} ogImage={ogImage}>
   <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href="/bio.md" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="About"
-    image="/images/header-images/img-about.webp"
-    alt="David Hoang"
-    priority={true}
-  />
+  <PageHeader title="About" variant="illustration" illustration="about" />
   <div class="hero-grid">
     <div class="about-content container-narrow">
         <div class="bio-pipe-wrap">

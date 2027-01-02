@@ -472,35 +472,54 @@ try {
   check('Shared Writing, topic, and Notes previews fit at 320px with custom text spacing');
 
   for (const [colorScheme, route, width] of [
+    ['light', '/notes/design-systems-thinking', 1920],
     ['dark', '/newsletter', 1440],
     ['light', '/design-resources', 1025],
     ['dark', '/featured', 390],
+    ['light', '/works/webflow-head-of-design', 320],
   ]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ colorScheme });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.goto(`${base}${route}?layout=default`);
     await page.evaluate(() => document.fonts.ready);
-    const title = page.locator('.page-header--image .page-header__title');
+    const artwork = page.locator('.hero-graphic[aria-hidden="true"]');
+    const panels = await artwork.locator('svg').evaluateAll(svgs => svgs.map((svg, index) => {
+      const bounds = svg.getBoundingClientRect();
+      const frame = svg.parentElement.getBoundingClientRect();
+      return index === 0 ? bounds.left < frame.left : bounds.right > frame.right;
+    }));
+    assert.deepEqual(panels, [true, true], `${route} should bleed past both outer edges`);
+    assert.equal(await artwork.evaluate(el => getComputedStyle(el).overflow), 'hidden');
+    const hero = page.locator('.page-header__hero');
+    const mask = await hero.evaluate(el => getComputedStyle(el, '::before').maskImage);
+    assert.notEqual(mask, 'none', `${route} needs the marker background`);
+    assert.equal(await hero.evaluate(el => el.getAnimations({ subtree: true }).length), 0,
+      `${route} must stay still with reduced motion`);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
+    const motion = await hero.evaluate(el => {
+      const animations = el.getAnimations({ subtree: true });
+      return {
+        onlyDetails: animations.every(a => a.effect.target.matches('.hero-graphic svg [data-motion]')),
+        movingPanels: [...el.querySelectorAll('svg')].filter(svg => svg.getAnimations({ subtree: true }).length).length,
+      };
+    });
+    assert.deepEqual(motion, { onlyDetails: true, movingPanels: 2 }, `${route} should animate only SVG details`);
+    assert.equal(await page.locator('.page-header__hero img, [data-hero-shader-mount]').count(), 0);
+    const title = page.locator('.page-header--illustration .page-header__title');
     const { color, wraps } = await title.evaluate(el => {
       const range = document.createRange();
       range.selectNodeContents(el);
       return { color: getComputedStyle(el).color, wraps: range.getClientRects().length > 1 };
     });
-    if (route === '/design-resources') assert.ok(wraps, 'Expected a multi-line image-hero heading');
-    // A white image is the brightest possible background. Test the local scrim
-    // by itself, without help from the full-image overlay or the text shadow.
-    await page.addStyleTag({ content: `
-      .page-header--image .page-header__hero { background: white !important; }
-      .page-header--image .page-header__hero::before { background: none !important; }
-      .page-header__image, .page-header__hero-shader-mount { visibility: hidden !important; }
-      .page-header--image .page-header__title { color: transparent !important; text-shadow: none !important; }
-    ` });
+    if (route === '/design-resources') assert.ok(wraps, 'Expected a multi-line heading');
+    // Leave the full illustration visible to catch artwork encroaching on the heading.
+    await page.addStyleTag({ content: '.page-header__title { color: transparent !important; }' });
     const { channels } = await sharp(await title.screenshot({ animations: 'disabled' })).stats();
     const rgbHex = (rgb) => rgb.map(c => Number(c).toString(16).padStart(2, '0')).join('');
-    const ratio = contrastRatio(rgbHex(color.match(/\d+/g)), rgbHex(channels.slice(0, 3).map(c => c.max)));
+    const ratio = contrastRatio(rgbHex(color.match(/\d+/g)), rgbHex(channels.slice(0, 3).map(c => colorScheme === 'dark' ? c.max : c.min)));
     assert.ok(ratio >= 4.5, `${route} (${colorScheme}, ${width}px): worst-case hero contrast is ${ratio.toFixed(2)}:1`);
   }
-  check('Image-hero text passes worst-case contrast on white at desktop and mobile, including a wrapped title');
+  check('Illustrations bleed at the edges, animate only details, respect reduced motion and keep titles legible');
 
   assert.deepEqual(errors, []);
   check('No uncaught browser errors');

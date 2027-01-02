@@ -4,13 +4,14 @@ import { join } from 'node:path';
 
 const assertBuild = process.env.ASSERT_BUILD_OUTPUT === '1';
 
-describe('/about image-led LCP (poteto-mode perf)', () => {
-  it('opts MainLayout into imageLedLcp so hero image wins over Diatype preloads', () => {
+describe('/about illustrated hero', () => {
+  it('keeps font loading enabled for the illustrated header', () => {
     const source = readFileSync(join(process.cwd(), 'src/pages/about.astro'), 'utf8');
-    expect(source).toMatch(/<MainLayout[^>]*imageLedLcp/);
+    expect(source).not.toMatch(/<MainLayout[^>]*imageLedLcp/);
+    expect(source).toMatch(/<PageHeader[^>]*illustration=/);
   });
 
-  it('built /about does not preload fonts (hero image is LCP)', () => {
+  it('preloads the site font without requesting a hero image', () => {
     const htmlPath = join(process.cwd(), 'dist/client/about/index.html');
     if (!existsSync(htmlPath)) {
       if (assertBuild) {
@@ -19,7 +20,8 @@ describe('/about image-led LCP (poteto-mode perf)', () => {
       return;
     }
     const html = readFileSync(htmlPath, 'utf8');
-    expect(html).not.toMatch(/rel="preload"[^>]*as="font"/);
-    expect(html).toMatch(/fetchpriority="high"/);
+    expect(html).toMatch(/rel="preload"[^>]*as="font"[^>]*fetchpriority="high"/);
+    expect(html).not.toMatch(/rel="preload"[^>]*as="image"/);
+    expect(html).not.toMatch(/<img[^>]*page-header__image/);
   });
 });

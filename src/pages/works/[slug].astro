@@ -50,14 +50,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(caseStudyPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title={study.title}
-    image={study.heroImage}
-    alt={study.heroAlt}
-    imagePositionMobile={study.heroImagePositionMobile}
-    imageEffect="halftone-dots"
-    copyScrim={false}
-  />
+  <PageHeader title={study.title} variant="illustration" illustration={study.illustration} />
   <article class="content-page work-case-study container-narrow">
     <p class="work-case-study__meta">
       <span class="work-case-study__role">{study.role}</span>

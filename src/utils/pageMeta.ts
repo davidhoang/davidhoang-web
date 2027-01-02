@@ -8,43 +8,12 @@ function normalizePathname(pathname: string): string {
   return pathname.replace(/\/+$/, '');
 }
 
-/** Index routes that render an image `PageHeader` hero (LCP is the header image). */
-const IMAGE_PAGE_HEADER_PATHS = new Set([
-  '/about',
-  '/advising',
-  '/blogroll',
-  '/design-resources',
-  '/experiments',
-  '/featured',
-  '/investing',
-  '/labs',
-  '/notes',
-  '/now',
-  '/projects',
-  '/newsletter',
-  '/thesis',
-  '/works',
-]);
-
-export function pathnameHasImagePageHeaderHero(pathname: string): boolean {
-  const path = normalizePathname(pathname);
-  if (IMAGE_PAGE_HEADER_PATHS.has(path)) return true;
-  // Work detail pages use the same image PageHeader pattern as the hub.
-  return path.startsWith('/works/');
-}
-
 /** Full-viewport interactive routes where WebGL/canvas work should win bandwidth over theme subset preloads. */
 const INTERACTIVE_LCP_PATHS = new Set(['/career-odyssey']);
 
-/**
- * Skip daily-theme latin preloads when the hero/cover image should win LCP bandwidth.
- * Defaults to keeping preloads unless the route is known image-led.
- */
+/** Inline illustrations leave bandwidth available for the heading and body fonts. */
 export function shouldSkipThemeFontPreloads(pathname: string, imageLedLcp = false): boolean {
-  if (imageLedLcp || isHomeIndexPath(pathname)) return true;
-  const path = normalizePathname(pathname);
-  if (INTERACTIVE_LCP_PATHS.has(path)) return true;
-  return pathnameHasImagePageHeaderHero(pathname);
+  return imageLedLcp || isHomeIndexPath(pathname) || INTERACTIVE_LCP_PATHS.has(normalizePathname(pathname));
 }
 
 export function detectLayoutPageKind(pathname: string): LayoutPageKind {

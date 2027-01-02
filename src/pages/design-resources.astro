@@ -11,7 +11,6 @@ import {
 } from '../utils/structuredData';
 
 const pageDescription = "A curated collection of design tools, references, and resources I use and recommend.";
-const headerImage = "/images/header-images/img-header-writing.webp";
 const designResourcesCanonicalUrl = absoluteUrl('/design-resources');
 const designResourcesPageJsonLd = buildWebPageJsonLd({
   name: 'Design Resources',
@@ -95,12 +94,7 @@ const resources = [
 <MainLayout title="Design Resources | David Hoang" description={pageDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(designResourcesPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Design Resources"
-    image={headerImage}
-    alt="Design tools, references, and resources"
-    priority={true}
-  />
+  <PageHeader title="Design Resources" variant="illustration" illustration="design-resources" />
   <div class="design-resources-layout">
     <section class="design-stack-section" aria-labelledby="design-stack-heading">
       <h2 id="design-stack-heading" class="section-heading">My design stack</h2>

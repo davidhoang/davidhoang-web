@@ -46,12 +46,13 @@ describe('Shader background bundle', () => {
 });
 
 describe('Hero image shader bundle', () => {
-  it('omits the HeroImageShader astro island on PageHeader pages (SSR mount shell only)', () => {
+  it('renders an illustration without the image shader mount or island', () => {
     const htmlPath = join(process.cwd(), 'dist/client/about/index.html');
     if (!existsSync(htmlPath)) return;
 
     const html = readFileSync(htmlPath, 'utf8');
-    expect(html).toMatch(/data-hero-shader-mount/);
+    expect(html).toMatch(/<div\b[^>]*class="hero-graphic"/);
+    expect(html).not.toMatch(/<div\b[^>]*data-hero-shader-mount/);
     expect(html).not.toMatch(/component-url="\/_astro\/HeroImageShader\./);
   });
 });

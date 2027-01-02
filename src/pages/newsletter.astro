@@ -1,9 +1,7 @@
 ---
-import { getImage } from 'astro:assets';
 import MainLayout from '../layouts/MainLayout.astro';
 import SubstackSignup from '../components/SubstackSignup.astro';
 import PageHeader from '../components/PageHeader.astro';
-import subscribeHeaderImage from '../assets/images/header-images/img-header-subscribe.webp';
 import {
   absoluteUrl,
   buildBreadcrumbListJsonLd,
@@ -51,34 +49,14 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   { name: 'Home', item: CANONICAL_SITE },
   { name: 'Newsletter', item: newsletterCanonicalUrl },
 ]);
-const [newsletterHeroPreload600, newsletterHeroPreload1200, newsletterHeroPreload1800] =
-  await Promise.all(
-    [600, 1200, 1800].map((width) =>
-      getImage({ src: subscribeHeaderImage, width, format: 'webp' }),
-    ),
-  );
-
 const paidSubscribeHref = getNewsletterPaidSubscribeHref();
 ---
 
-<MainLayout title={PAGE_TITLE} description={pageDescription} ogImage={ogImage} imageLedLcp>
+<MainLayout title={PAGE_TITLE} description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(newsletterPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(publicationJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    imagesrcset={`${newsletterHeroPreload600.src} 600w, ${newsletterHeroPreload1200.src} 1200w, ${newsletterHeroPreload1800.src} 1800w`}
-    imagesizes="100vw"
-    fetchpriority="high"
-  />
-  <PageHeader
-    class="newsletter-cover"
-    title="Newsletter"
-    image={subscribeHeaderImage}
-    alt="Interface sketches spread across a table"
-  />
+  <PageHeader title="Newsletter" variant="illustration" illustration="newsletter" class="newsletter-cover" />
   <div class="container-narrow newsletter-page content-page content-page--compact-top">
     <section class="content-page__section newsletter-paid-offer" aria-labelledby="paid-offer-heading">
       <h2 id="paid-offer-heading">Proof of Concept for paid subscribers</h2>
@@ -240,14 +218,7 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
 
 <style>
   :global(.newsletter-cover) {
-    --hero-height: min(38svh, 24rem);
-    --hero-height-mobile: 30svh;
     --section-spacing: var(--spacing-xl);
-  }
-  @media (max-width: 767px) {
-    :global(#main-content .newsletter-cover .page-header__hero) {
-      min-height: 12rem;
-    }
   }
   .newsletter-page {
     margin-inline: auto;

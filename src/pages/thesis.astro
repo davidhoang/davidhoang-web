@@ -75,11 +75,7 @@ const sections = thesisSections.map((section) => ({
 <MainLayout title="Thesis | David Hoang" description={pageDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(thesisPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Conviction"
-    image="/images/highlights/img-highlights-proof-of-concept.webp"
-    alt="Conviction"
-  />
+  <PageHeader title="Conviction" variant="illustration" illustration="thesis" />
   <div class="content-page thesis-hub container-narrow">
     <section class="content-page__intro">
       <p>

@@ -28,12 +28,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 <MainLayout title="Advising | David Hoang" description={pageDescription} ogImage={ogImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(advisingPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Advising"
-    image={ogImage}
-    alt="Ink sketch of a letter and a group of people"
-    priority={true}
-  />
+  <PageHeader title="Advising" variant="illustration" illustration="advising" />
   <div class="content-page content-page--compact-top advising-content container-narrow">
     <section class="content-page__intro">
       <p>

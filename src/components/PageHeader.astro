@@ -2,18 +2,20 @@
 /**
  * PageHeader Component
  *
- * A declarative page header with consistent shader effects and parallax.
+ * Shared header for illustrated, photographic and text-only pages.
  * Use this for all main pages to ensure visual consistency.
  *
  * Usage:
- *   <PageHeader title="About" image="/images/header-images/img-about.jpg" />
- *   <PageHeader title="Notes" variant="text-only" subtitle="Welcome to my digital garden" />
+ *   <PageHeader title="About" variant="illustration" illustration="about" />
+ *   <PageHeader title="Uses" variant="text-only" />
  */
 
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 import { resolveAssetImage } from '../utils/assetImages';
 import IllustratedPageHero from './IllustratedPageHero.astro';
+import HeroGraphic from './HeroGraphic.astro';
+import type { GraphicKind } from '../data/heroGraphics';
 
 interface Props {
   title: string;
@@ -25,7 +27,7 @@ interface Props {
   /** Optional Paper shader treatment for selected image heroes. */
   imageEffect?: 'halftone-dots';
   variant?: 'image' | 'text-only' | 'illustration';
-  illustration?: 'work' | 'projects';
+  illustration?: 'work' | 'projects' | GraphicKind;
   subtitle?: string;
   class?: string;
   /** The hero opens the page, so it loads eagerly unless a page opts out. */
@@ -50,6 +52,7 @@ const {
 
 const isImageVariant = variant === 'image' && image;
 const isIllustrationVariant = variant === 'illustration' && illustration;
+const isSketch = illustration === 'work' || illustration === 'projects';
 const isHeroVariant = isImageVariant || isIllustrationVariant;
 const imageSrc = typeof image === 'string' ? image : image?.src;
 const optimizedImage = isImageVariant
@@ -65,12 +68,15 @@ const shaderHeroSrc = optimizedImage
   {isHeroVariant ? (
     <div
       class="page-header__hero hero-media"
+      data-graphic={isIllustrationVariant && !isSketch ? '' : undefined}
       style={imagePositionMobile ? `--hero-image-position-mobile: ${imagePositionMobile}` : undefined}
       data-hero-image-position-mobile={imagePositionMobile ? '' : undefined}
       data-hero-image-effect={imageEffect}
     >
       {isIllustrationVariant ? (
-        <IllustratedPageHero kind={illustration} />
+        isSketch
+          ? <IllustratedPageHero kind={illustration} />
+          : <HeroGraphic kind={illustration} />
       ) : optimizedImage ? (
         <Image
           src={optimizedImage}
@@ -305,10 +311,6 @@ const shaderHeroSrc = optimizedImage
     background: var(--page-header-desktop-overlay, var(--hero-overlay));
   }
 
-  .page-header--illustration .page-header__hero::before {
-    background: none;
-  }
-
   .page-header--image .page-header__copy {
     position: relative;
     z-index: 2;
@@ -381,14 +383,30 @@ const shaderHeroSrc = optimizedImage
     .page-header--image .page-header__hero::before {
       background: var(--page-header-mobile-overlay);
     }
+  }
 
-    .page-header--illustration .page-header__hero::before {
-      background: none;
-    }
+  /* The warm paper and translucent marker sit below both styles of linework. */
+  .page-header--illustration .page-header__hero {
+    background-color: color-mix(in srgb, var(--color-bg) 95%, var(--color-highlighter));
+  }
+
+  .page-header--illustration .page-header__hero::before {
+    z-index: auto;
+    background: var(--color-text);
+    mask: url('../assets/images/hero/marker-wash.svg') center / 100% 100% no-repeat;
+    opacity: 0.3;
+  }
+
+  :global([data-theme="dark"]) .page-header--illustration .page-header__hero::before {
+    opacity: 0.21;
   }
 
   /* Mobile adjustments */
   @media (max-width: 767px) {
+    .page-header--illustration .page-header__hero::before {
+      mask-size: 145% 100%;
+    }
+
     .page-header--image .page-header__hero {
       height: var(--hero-height-mobile, 50vh);
       min-height: 250px;
@@ -416,6 +434,45 @@ const shaderHeroSrc = optimizedImage
 
     .page-header--image .page-header__title {
       font-size: 5rem;
+    }
+  }
+
+  /* Leave the middle of each spread for the heading. Allow the header to
+     grow for longer titles, large type and translated text. */
+  .page-header--illustration .page-header__hero[data-graphic] {
+    height: auto;
+    min-height: clamp(300px, min(32vw, 48vh), 600px);
+    max-height: none;
+    padding-block: var(--content-top-padding) var(--spacing-3xl);
+  }
+
+  [data-graphic] .page-header__copy {
+    width: 42%;
+    padding: 0;
+  }
+
+  .page-header--illustration [data-graphic] .page-header__title {
+    padding: 0;
+    font-size: min(6.8vw, 6rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 767px) {
+    .page-header--illustration .page-header__hero[data-graphic] {
+      --graphic-height: clamp(7rem, 41vw, 18rem);
+      min-height: 32svh;
+      padding-block: calc(var(--nav-height) + var(--nav-offset-top) + var(--spacing-lg) + env(safe-area-inset-top, 0px))
+        calc(var(--graphic-height) + var(--spacing-lg));
+    }
+
+    [data-graphic] .page-header__copy {
+      width: auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .page-header--illustration [data-graphic] .page-header__title {
+      font-size: var(--display-title-size-page-mobile);
     }
   }
 </style>

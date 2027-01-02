@@ -1,0 +1,120 @@
+---
+import { heroGraphics, type GraphicKind } from '../data/heroGraphics';
+
+interface Props {
+  kind: GraphicKind;
+}
+
+const { kind } = Astro.props;
+const paints = {
+  ink: 'currentColor',
+  paper: 'var(--color-bg)',
+  accent: 'var(--graphic-accent)',
+  tint: 'var(--graphic-tint)',
+  hatch: `url(#${kind}-hatch)`,
+  dots: `url(#${kind}-dots)`,
+  none: 'none',
+};
+---
+
+<div class="hero-graphic" aria-hidden="true" data-kind={kind}>
+  {heroGraphics[kind].map((layers, i) => (
+    <svg viewBox="0 0 460 400" focusable="false">
+      {i === 0 && (
+        <defs>
+          <pattern id={`${kind}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M1 0V9" stroke="currentColor" stroke-width="2" />
+          </pattern>
+          <pattern id={`${kind}-dots`} width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r="1.7" fill="currentColor" />
+          </pattern>
+        </defs>
+      )}
+      {layers.map((layer) => {
+        const { motion, paths } = 'paths' in layer ? layer : { motion: undefined, paths: [layer] };
+        return (
+          <g data-motion={motion ? '' : undefined} style={motion && {
+            '--detail-transform': motion.transform,
+            '--detail-opacity': motion.opacity,
+            'transform-origin': motion.origin,
+          }}>
+            {paths.map(({ d, fill, stroke, width }) => (
+              <path d={d} fill={paints[fill]} stroke={paints[stroke]} stroke-width={width} />
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  ))}
+</div>
+
+<style>
+  .hero-graphic {
+    --graphic-accent: var(--color-highlighter);
+    --graphic-tint: color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    container-type: size;
+    overflow: hidden;
+    color: var(--color-text);
+    background-image: radial-gradient(circle, color-mix(in srgb, currentColor 11%, transparent) 1px, transparent 1px);
+    background-size: var(--spacing-lg) var(--spacing-lg);
+    pointer-events: none;
+  }
+
+  :global([data-theme="dark"]) .hero-graphic {
+    --graphic-accent: color-mix(in srgb, var(--color-highlighter) 52%, var(--color-bg));
+  }
+
+  /* Pin the inside edges beside the title. Crop the rest at the hero boundary. */
+  svg {
+    position: absolute;
+    width: clamp(39%, 150cqh, 47%);
+    height: auto;
+    overflow: visible;
+  }
+
+  svg:first-child { right: 69%; }
+  svg:last-child { left: 69%; }
+
+  /* Give small details near the outside edges a little more room. */
+  @media (min-width: 768px) {
+    svg { translate: 0 3%; }
+
+    :is([data-kind="about"], [data-kind="replit"], [data-kind="investing"]) svg:first-child,
+    :is([data-kind="labs"], [data-kind="newsletter"]) svg:last-child,
+    :is([data-kind="ai-interface-systems"], [data-kind="advising"]) svg {
+      max-width: 39%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    svg {
+      width: calc(var(--graphic-height) * 1.6);
+      bottom: calc(var(--graphic-height) * -0.27);
+    }
+
+    svg:first-child { right: 50%; }
+    svg:last-child { left: 50%; }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-motion] {
+      animation: hero-detail calc(var(--duration-slowest) * 8) var(--ease-standard) infinite alternate;
+    }
+
+    svg:last-child [data-motion] {
+      animation-duration: calc(var(--duration-slowest) * 11);
+      animation-delay: calc(var(--duration-slowest) * -4);
+    }
+  }
+
+  @keyframes hero-detail {
+    to {
+      transform: var(--detail-transform, none);
+      opacity: var(--detail-opacity, 1);
+    }
+  }
+</style>

@@ -65,13 +65,7 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
 <MainLayout title="Notes | David Hoang" description={pageDescription} ogImage={pageOgImage}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(notesHubJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(notesBreadcrumbJsonLd)} />
-  <PageHeader
-    title="Notes"
-    class="notes-header"
-    image="/images/highlights/img-highlights-play.webp"
-    alt="Abstract sketch representing notes and ideas"
-    priority={true}
-  />
+  <PageHeader title="Notes" variant="illustration" illustration="notes" class="notes-header" />
 
   <section class="notes-intro" aria-labelledby="notes-intro-heading">
     <h2 id="notes-intro-heading" class="sr-only">About this garden</h2>
@@ -327,7 +321,6 @@ const notesBreadcrumbJsonLd = buildBreadcrumbListJsonLd([
 
   @media (max-width: 767px) {
     :global(.notes-header) {
-      --hero-height-mobile: min(34svh, 19rem);
       --section-spacing: var(--spacing-lg);
     }
 

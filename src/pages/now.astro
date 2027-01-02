@@ -2,7 +2,6 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import HomeViewer from '../components/homes/HomeViewer';
-import imgDavidNow from '../assets/images/img-david-now.webp';
 import buildingSimcityCover from '../assets/images/books/building-simcity.webp';
 import {
   absoluteUrl,
@@ -37,11 +36,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(nowJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Now"
-    image={imgDavidNow}
-    alt="David Hoang sitting on a Sydney beach"
-  />
+  <PageHeader title="Now" variant="illustration" illustration="now" />
   <div class="content-page now-content">
     <div class="container-narrow">
       <p class="content-page__meta">

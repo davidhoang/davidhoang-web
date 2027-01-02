@@ -16,14 +16,7 @@ const formatPhotoMeta = (photo: Photo) =>
 ---
 
 <MainLayout title="Photos | David Hoang" description={pageDescription} ogImage={heroImage}>
-  <PageHeader
-    title="Photos"
-    class="photos-header"
-    image={heroImage}
-    alt="Desert boulders beneath a clouded sky and a faint moon"
-    priority={true}
-    copyScrim={false}
-  />
+  <PageHeader title="Photos" variant="illustration" illustration="photos" class="photos-header" />
 
   <div class="content-page content-page--compact-top photos-content">
     {photos.length > 0 ? (

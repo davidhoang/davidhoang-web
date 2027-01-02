@@ -1,3 +1,5 @@
+import type { GraphicKind } from './heroGraphics';
+
 /**
  * Works case studies (PC-21) — long-form chapters linked from /works role cards.
  * Slugs match `WorkEntry.id` in works.ts.
@@ -16,9 +18,7 @@ export type WorkCaseStudy = {
   when: string;
   description: string;
   heroImage: string;
-  heroAlt: string;
-  /** Optional mobile object-position for wide stage / branding heroes */
-  heroImagePositionMobile?: string;
+  illustration: GraphicKind;
   sections: WorkCaseStudySection[];
 };
 
@@ -31,8 +31,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
     description:
       'Design leadership for Rovo, AI teammates, and ecosystem surfaces across Jira and the Teamwork Graph.',
     heroImage: '/images/odyssey/img-rovo.webp',
-    heroAlt: 'Rovo and AI ecosystem design',
-    heroImagePositionMobile: '68% 42%',
+    illustration: 'atlassian',
     sections: [
       {
         heading: 'Overview',
@@ -65,7 +64,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
     description:
       'Rebrand, AI-native product moments, and Developer Day — repositioning Replit for professional builders.',
     heroImage: '/images/odyssey/img-replit.webp',
-    heroAlt: 'Replit brand and product design',
+    illustration: 'replit',
     sections: [
       {
         heading: 'Overview',
@@ -98,7 +97,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
     description:
       'First Head of Design — building the design function and scaling Webflow’s vision for the visual web.',
     heroImage: '/images/odyssey/img-webflow.webp',
-    heroAlt: 'Webflow design leadership',
+    illustration: 'webflow',
     sections: [
       {
         heading: 'Overview',
@@ -131,7 +130,7 @@ export const workCaseStudies: WorkCaseStudy[] = [
     description:
       'Product design through virtual care, member experience, and the path to IPO.',
     heroImage: '/images/highlights/img-highlights-proof-of-concept.webp',
-    heroAlt: 'Healthcare product design',
+    illustration: 'one-medical',
     sections: [
       {
         heading: 'Overview',

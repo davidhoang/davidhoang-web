@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" preserveAspectRatio="none">
+  <!-- Alpha only. Overlapping chisel strokes pool at the edges of the spread. -->
+  <defs>
+    <filter id="nib" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".024 .13" numOctaves="2" seed="12" result="fiber"/>
+      <feDisplacementMap in="SourceGraphic" in2="fiber" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="luminanceToAlpha"/>
+    </filter>
+    <pattern id="paper" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" filter="url(#grain)"/>
+    </pattern>
+  </defs>
+
+  <g filter="url(#nib)">
+    <g fill-opacity=".22">
+      <path d="M-20 -10H930l4 45Q478 26 -20 55Z"/>
+      <path d="M814 -18H1460V68Q1170 51 808 59Z"/>
+      <path d="M-20 41Q276 29 542 37l-5 58Q244 83 -20 106Z"/>
+      <path d="M435 51Q946 65 1460 43v41Q954 104 433 99Z"/>
+      <path d="M-20 86Q458 83 846 99l6 32Q375 128 -20 149Z"/>
+      <path d="M984 116Q1171 115 1460 91v72Q1172 151 980 157Z"/>
+      <path d="M-20 160Q271 148 698 154l-2 45Q366 192 -20 214Z"/>
+      <path d="M665 172Q1093 148 1460 151v49Q952 198 669 212Z"/>
+      <path d="M-20 218Q339 229 578 204l9 54Q261 260 -20 270Z"/>
+      <path d="M870 231Q1224 220 1460 194v62Q1254 251 865 268Z"/>
+      <path d="M-20 265Q388 253 1069 268l-4 35Q521 289 -20 310Z"/>
+      <path d="M952 291Q1236 288 1460 254v84Q1276 328 945 340Z"/>
+      <path d="M-20 300Q214 324 768 311l6 45Q316 361 -20 375Z"/>
+      <path d="M576 357Q967 332 1460 336v55Q957 379 573 405Z"/>
+      <path d="M-20 366Q350 350 641 391l-7 35Q345 411 -20 444Z"/>
+      <path d="M341 427Q988 384 1460 415v43Q983 439 345 473Z"/>
+      <path d="M-20 426Q326 427 885 457l6 67H-20Z"/>
+      <path d="M782 473Q1145 451 1460 462v70H774Z"/>
+    </g>
+    <g fill-opacity=".35">
+      <path d="M-20 15Q203 6 358 -20l-8 50Q188 46 -20 75Z"/>
+      <path d="M-20 110Q182 89 437 103l-3 28Q218 128 -20 151Z"/>
+      <path d="M-20 177Q187 181 296 169l6 53Q150 210 -20 232Z"/>
+      <path d="M-20 309Q301 291 516 304l-5 34Q331 327 -20 365Z"/>
+      <path d="M-20 378Q165 374 249 378l-7 74Q130 440 -20 463Z"/>
+      <path d="M147 473Q446 454 708 472l4 19Q422 482 154 513Z"/>
+      <path d="M1021 30Q1277 30 1460 7v45Q1190 45 1014 66Z"/>
+      <path d="M1145 103Q1285 78 1460 83v52Q1274 132 1139 148Z"/>
+      <path d="M956 184Q1141 181 1460 157v51Q1250 192 961 219Z"/>
+      <path d="M1261 247Q1367 235 1460 240v69Q1348 300 1250 313Z"/>
+      <path d="M1076 338Q1242 332 1460 305v61Q1192 354 1081 370Z"/>
+      <path d="M866 399Q1216 374 1460 386v45Q1197 411 863 442Z"/>
+      <path d="M1216 455Q1366 436 1460 450v63H1209Z"/>
+    </g>
+  </g>
+  <rect width="1440" height="500" fill="url(#paper)" opacity=".32"/>
+</svg>

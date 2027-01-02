@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import { getImage, Image } from 'astro:assets';
+import PageHeader from '../../components/PageHeader.astro';
 import { getCollection, render } from 'astro:content';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
@@ -30,7 +30,6 @@ import {
   toIsoDate,
 } from '../../utils/structuredData';
 import { resolveContentOgImage } from '../../utils/ogImage';
-import { resolveAssetImage } from '../../utils/assetImages';
 
 const overviewMd = new MarkdownIt({ html: false, linkify: true, breaks: true });
 
@@ -95,15 +94,9 @@ const ogVideo = overviewYoutubeId
   ? youtubeOpenGraphEmbedUrl(overviewYoutubeId)
   : undefined;
 const coverImage = note.data.coverImage;
-const coverAsset = resolveAssetImage(coverImage);
-const imageLedLcp = Boolean(coverImage);
-const coverLcpPreload = coverAsset
-  ? await getImage({
-      src: coverAsset,
-      width: 1200,
-      format: 'webp',
-    })
-  : undefined;
+const illustration = note.id === 'ai-interface-systems' || note.id === 'design-systems-thinking'
+  ? note.id
+  : 'notes';
 
 const ogImage = resolveContentOgImage({
   title: note.data.title,
@@ -142,24 +135,11 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 ]);
 ---
 
-<MainLayout title={note.data.title} description={pageDescription} ogImage={ogImage} ogVideo={ogVideo} imageLedLcp={imageLedLcp}>
+<MainLayout title={note.data.title} description={pageDescription} ogImage={ogImage} ogVideo={ogVideo}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(noteJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   {markdownUrl && (
     <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href={markdownUrl} />
-  )}
-  {coverLcpPreload && (
-    <link
-      slot="head"
-      rel="preload"
-      as="image"
-      href={coverLcpPreload.src}
-      type="image/webp"
-      fetchpriority="high"
-    />
-  )}
-  {coverImage && !coverLcpPreload && (
-    <link slot="head" rel="preload" as="image" href={coverImage} fetchpriority="high" />
   )}
   <BlogMeta
     slot="head"
@@ -168,29 +148,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     tags={tags}
   />
   {coverImage && (
-    <div class="note-hero">
-      {coverAsset ? (
-        <Image
-          src={coverAsset}
-          alt={note.data.title}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          widths={[640, 960, 1280, 1920]}
-          sizes="100vw"
-        />
-      ) : (
-        <img
-          src={coverImage}
-          alt={note.data.title}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          width="1200"
-          height="630"
-        />
-      )}
-    </div>
+    <PageHeader title={note.data.title} variant="illustration" illustration={illustration} />
   )}
   <article class:list={['note-article', { 'note-article--with-hero': !!coverImage }]}>
     <aside class="note-stage-callout" aria-label={`This note is in the ${stage.label} stage`}>
@@ -201,7 +159,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     </aside>
 
     <header class="note-header">
-      <h1>{note.data.title}</h1>
+      {!coverImage && <h1>{note.data.title}</h1>}
       <div class="note-meta-row note-meta-row--dates">
         <time datetime={noteIsoDate}>{formatLongDate(note.data.pubDate)}</time>
         {hasDistinctUpdate && note.data.updatedDate && (
@@ -306,20 +264,6 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 </MainLayout>
 
 <style>
-  /* Flush + full-bleed: layout.css (.note-hero). Only page-specific sizing here. */
-  .note-hero {
-    max-height: min(52vh, 420px);
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-
-  .note-hero img {
-    width: 100%;
-    height: min(52vh, 420px);
-    object-fit: cover;
-    display: block;
-  }
-
   .note-article {
     max-width: 720px;
     margin: 0 auto;
@@ -327,21 +271,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
   }
 
   .note-article--with-hero {
-    padding-top: 2rem;
-  }
-
-  @media (max-width: 640px) {
-    .note-hero {
-      max-height: 40vh;
-    }
-
-    .note-hero img {
-      height: 40vh;
-    }
-
-    .note-article--with-hero {
-      padding-top: 1.5rem;
-    }
+    padding-top: 0;
   }
 
   .note-stage-callout {

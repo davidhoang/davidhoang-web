@@ -30,13 +30,7 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(worksPageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <PageHeader
-    title="Works"
-    image="/images/highlights/img-highlights-proof-of-concept.webp"
-    alt="Works"
-    imageEffect="halftone-dots"
-    copyScrim={false}
-  />
+  <PageHeader title="Works" variant="illustration" illustration="works" />
   <div class="content-page works-index container">
     <p class="content-page__lede works-index__lede">
       Career chapters, talks and launches, and projects in progress.
