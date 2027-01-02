@@ -18,7 +18,7 @@ describe('primary navigation', () => {
       { path: '/projects', label: 'Projects' },
       { path: '/writing', label: 'Writing' },
       { path: '/featured', label: 'Featured' },
-      { path: '/newsletter', label: 'Subscribe' },
+      { path: '/newsletter', label: 'Newsletter' },
     ]);
   });
 });

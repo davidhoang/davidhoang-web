@@ -15,6 +15,7 @@ import ProofOfConceptSubscribeCanvas from '../components/subscribe/ProofOfConcep
 import { getProofOfConceptIssuesArchive } from '../utils/proofOfConceptIssues';
 import { buildOgImageUrl } from '../utils/ogImage';
 import { NEWSLETTER_START_POSTS } from '../data/newsletterStartPosts';
+import '../styles/modules/content-index.css';
 import {
   NEWSLETTER_MEMBERS_BENEFITS,
   NEWSLETTER_MEMBERS_INTRO_POST_URL,
@@ -148,25 +149,27 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
         {
           NEWSLETTER_START_POSTS.map((issue) => (
             <li>
-              <a class="issue-pick" href={issue.href} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={issue.coverImageUrl}
-                  alt=""
-                  width="112"
-                  height="63"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>
-                  <strong>{issue.title}</strong>
-                  <span class="content-page__list-note">{issue.subtitle}</span>
+              <a class="index-card issue-pick" href={issue.href} target="_blank" rel="noopener noreferrer">
+                <div class="index-card__media">
+                  <img
+                    src={issue.coverImageUrl}
+                    alt=""
+                    width="600"
+                    height="420"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="index-card__body">
+                  <h3 class="index-card__title">{issue.title}</h3>
+                  <p class="index-card__deck">{issue.subtitle}</p>
                   {
                     issue.requiresFreeSignup && (
                       <span class="newsletter-start-list__signup-note">Free signup required to read</span>
                     )
                   }
                   <span class="sr-only"> (opens on Substack in a new tab)</span>
-                </span>
+                </div>
               </a>
             </li>
           ))
@@ -338,15 +341,28 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     padding-inline-start: 0;
   }
 
-  .newsletter-page .issue-pick {
+  .newsletter-start-list {
+    --index-media-aspect-ratio: 10 / 7;
     display: grid;
-    grid-template-columns: clamp(4.5rem, 20vw, 7rem) 1fr;
-    align-items: center;
     gap: var(--spacing-md);
-    padding-block: var(--spacing-sm);
-    min-height: 44px;
-    line-height: 1.3;
-    border: 0;
+  }
+
+  @media (min-width: 768px) {
+    .newsletter-start-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .newsletter-start-list > li {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .newsletter-page .issue-pick {
+    color: var(--color-text);
+    font-weight: var(--body-weight);
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-lg);
   }
 
   .issue-pick::before,
@@ -354,47 +370,30 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     content: none;
   }
 
-  .issue-pick img {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
+  .issue-pick .index-card__body {
+    padding: var(--spacing-md);
   }
 
-  .issue-pick strong {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-    text-decoration-color: var(--color-border);
+  .issue-pick .index-card__title {
+    font-size: var(--body-size);
+    overflow-wrap: anywhere;
   }
 
-  @media (hover: hover) {
-    .issue-pick:hover strong {
-      text-decoration-color: currentColor;
-    }
-  }
-
-  .issue-pick .content-page__list-note {
-    font-size: var(--text-ui-size);
-    font-weight: var(--body-weight);
+  .issue-pick .index-card__deck {
+    font-size: var(--text-caption-size);
+    line-height: 1.45;
   }
 
   .newsletter-start-list__signup-note {
-    display: block;
     margin-top: var(--spacing-xs);
-    font-size: var(--text-caption-size);
+    font-size: var(--text-meta-size);
+    font-weight: 500;
+    line-height: 1.35;
     color: var(--color-muted);
   }
 
   .newsletter-members :global(.primary-cta) {
     min-height: 44px;
-  }
-
-  @media (max-width: 480px) {
-    .newsletter-page .issue-pick {
-      align-items: start;
-    }
-    .issue-pick .content-page__list-note {
-      font-size: var(--text-caption-size);
-    }
   }
 
   .newsletter-poc-canvas__lede {

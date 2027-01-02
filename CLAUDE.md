@@ -41,7 +41,7 @@ Site: https://www.davidhoang.com
 - OG images auto-generated via `/api/og` endpoint for posts without custom ogImage/coverImage
 
 ## Site navigation
-- [Primary navigation](design.md#primary-navigation) has exactly four links in order — About, Writing, Featured, Subscribe. Keep Search, shortcut hints, and RSS out of the bar.
+- [Primary navigation](design.md#primary-navigation) has exactly five links in order — About, Projects, Writing, Featured, Newsletter. Keep Search, shortcut hints, and RSS out of the bar.
 - **Footer** uses `footerSections` in `src/data/navigation.ts`. See the [footer guide](docs/footer-navigation.md) for link placement and layout.
 - **Command palette** (`commandPalettePages` + build-time writing/notes index): all discoverable pages including Notes and Advising. No nav button — ⌘K / Ctrl+K is an easter egg (also: click empty desktop nav space). See `.agents/skills/product-design/references/surfaces-nav.md`
 - **Projects** (`/projects`) shows a curated list of ongoing work from `src/data/projects.ts`. The former `/experiments` page redirects there.
