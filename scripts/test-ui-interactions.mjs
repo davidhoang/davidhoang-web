@@ -391,6 +391,11 @@ try {
   const jump = sectionLinks.nth(2);
   await jump.click();
   await page.waitForFunction(() => document.querySelector('.contents-nav [aria-current]')?.hash === location.hash);
+  assert.ok(await jump.evaluate(link => {
+    const style = getComputedStyle(link);
+    const inactive = link.closest('nav').querySelector('a:not([aria-current])');
+    return parseFloat(style.fontSize) >= 16 && Number(style.fontWeight) > Number(getComputedStyle(inactive).fontWeight);
+  }), 'Contents use readable text and emphasize the current section');
   const headingBox = await bioHeadings.nth(2).boundingBox();
   const contentsBox = await bioNav.boundingBox();
   assert.ok(contentsBox.x + contentsBox.width <= headingBox.x && headingBox.y >= 72 && headingBox.y < 120);
@@ -401,6 +406,11 @@ try {
   await page.getByRole('tab', { name: 'Long Form' }).click();
   check('About contents follow the active bio and link to its H3s below the fixed navigation');
 
+  // Settle intrinsic image sizes before jumping between consecutive scroll cues.
+  await bio.locator('.bio-inline-photo img').evaluateAll(images => Promise.all(images.map(image => {
+    image.loading = 'eager';
+    return image.decode();
+  })));
   const markers = bio.locator('[data-bio-photo]:not([data-bio-photo] + [data-bio-photo])');
   const placements = new Set();
   for (const marker of await markers.all()) {
@@ -420,6 +430,78 @@ try {
   }
   assert.ok(placements.size > 1);
   check('Scrolling photos use multiple positions clear of the text and sticky contents');
+
+  // Scrub the actual entrance so the trajectory check is independent of frame rate.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const firstPhoto = await markers.first().evaluate(el => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return el.dataset.bioPhoto;
+  });
+  await page.waitForFunction(src =>
+    document.querySelector('.bio-photos .current img')?.getAttribute('src') === src, firstPhoto);
+  const slide = await page.locator('.bio-photos .current > :first-child').evaluate(photo => {
+    const animations = photo.getAnimations();
+    const move = animations.find(a => a.transitionProperty === 'translate');
+    const spin = animations.find(a => a.transitionProperty === 'rotate');
+    const { delay, duration } = move.effect.getTiming();
+    const positions = [0, 0.5, 1].map(t => {
+      for (const a of [move, spin]) {
+        a.pause();
+        a.currentTime = delay + duration * t;
+      }
+      const box = photo.getBoundingClientRect();
+      return { x: box.left + box.width / 2, outside: box.left >= innerWidth || box.right <= 0 };
+    });
+    for (const a of [move, spin]) a.finish();
+    return { positions, clip: getComputedStyle(photo.closest('.photo-slot')).overflowX };
+  });
+  const [start, halfway, end] = slide.positions;
+  assert.ok(start.outside && !end.outside && slide.clip === 'visible');
+  const progress = (halfway.x - start.x) / (end.x - start.x);
+  assert.ok(progress > 0.65 && progress < 0.9, 'Most travel happens before the halfway point');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  check('Photos slide from the screen edge and slow down across the full margin');
+
+  const comicLink = bio.locator('a[href="/images/about/img-amazing-spider-man.webp"]').first();
+  if (await comicLink.count() && await bio.locator('[data-bio-carnage]').count()) {
+    const scene = page.locator('.bio-carnage');
+    const cover = page.locator('.bio-photos .current.preview img[src$="img-amazing-spider-man.webp"]');
+    await comicLink.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await comicLink.hover();
+    await cover.waitFor();
+    assert.ok(await scene.isHidden(), 'Reduced motion skips the attack');
+    await page.mouse.move(0, 0);
+    await cover.waitFor({ state: 'hidden' });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await bio.locator('[data-bio-carnage]').first().evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.locator('.bio-photos[data-visible]').waitFor({ state: 'detached' });
+    assert.ok(await scene.isHidden(), 'Scrolling alone leaves Carnage hidden');
+    await comicLink.hover();
+    await cover.waitFor();
+    await scene.waitFor();
+    assert.ok(await scene.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom === innerHeight && getComputedStyle(el).pointerEvents === 'none';
+    }));
+    await scene.waitFor({ state: 'hidden', timeout: 5000 });
+    await page.mouse.move(0, 0);
+    await comicLink.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await scene.waitFor();
+    await page.keyboard.press('Escape');
+    assert.ok(await scene.isHidden(), 'Escape cancels playback');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    check('Comic hover and focus trigger Carnage alongside the cover and respect reduced motion');
+  }
+
+  const inlinePhoto = bio.locator('.bio-inline-photo img').first();
+  if (await inlinePhoto.count()) {
+    await inlinePhoto.scrollIntoViewIfNeeded();
+    const photoBox = await inlinePhoto.boundingBox();
+    const textBox = await bio.boundingBox();
+    assert.ok(Math.abs(photoBox.x - textBox.x) < 1 && Math.abs(photoBox.width - textBox.width) < 1);
+    check('Inline photos load within the reading column');
+  }
 
   const photoWords = bio.locator('.bio-photo-link');
   for (const i of [0, 1]) {

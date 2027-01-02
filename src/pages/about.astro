@@ -163,6 +163,13 @@ const defaultIndex = 0;
     margin-inline: auto;
   }
 
+  /* Match Writing's reading width on smaller desktops to leave both margins usable. */
+  @media (min-width: 1025px) {
+    .about-content.container-narrow {
+      max-width: min(var(--container-narrow-width), 60vw);
+    }
+  }
+
   .bio-pipe-wrap {
     margin-bottom: var(--spacing-lg);
   }
@@ -264,7 +271,7 @@ const defaultIndex = 0;
     position: absolute;
     inset-block: 0;
     right: calc(100% + var(--spacing-lg));
-    width: min(14rem, calc(50vw - 50% - var(--spacing-2xl)));
+    width: min(15rem, calc(50vw - 50% - var(--spacing-2xl)));
   }
 
   .bio-content:not(.active) > :global(.contents-nav),
@@ -412,6 +419,25 @@ const defaultIndex = 0;
 
   .bio-prose :global(pre) {
     overflow-x: auto;
+  }
+
+  .bio-prose :global(.bio-inline-photo) {
+    margin: var(--spacing-lg) 0;
+  }
+
+  .bio-prose :global(.bio-inline-photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto 4 / 3;
+    border-radius: var(--radius-md);
+  }
+
+  .bio-prose :global(.bio-inline-photo figcaption) {
+    margin-top: var(--spacing-sm);
+    font-size: var(--text-caption-size);
+    line-height: 1.45;
+    color: var(--color-muted);
   }
 
   @media (max-width: 767px) {

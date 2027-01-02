@@ -218,6 +218,11 @@ export default defineConfig({
       ],
     },
     build: {
+      // Cache the shared contents navigation across About and Writing instead
+      // of repeating its styles and scroll tracking in every article's HTML.
+      assetsInlineLimit(file) {
+        if (file.includes('/ContentsNav.')) return false;
+      },
       // Enable minification with terser for better compression
       minify: 'terser',
       terserOptions: {

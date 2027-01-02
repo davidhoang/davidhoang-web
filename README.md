@@ -55,6 +55,8 @@ I studied [Drawing and Painting](/images/about/img-studied-art.webp).
 
 [Wilson](/images/about/img-wilson.jpg "Wilson as a kitten")
 
+![](/images/about/img-2011-12-04-brooklyn.jpg "Brooklyn, December 2011"){inline}
+
 ![David at a Webflow event](/images/odyssey/img-webflow.webp "Webflow")
 
 I worked at [Webflow](https://webflow.com).
@@ -66,6 +68,10 @@ form a stack. Each keeps its own caption when readers spread the stack by hoveri
 or tapping. Separate stacks with prose. On desktop, each passage gets a consistent
 position in the page margins. Linked photos can also appear near the bottom of the
 reading column while their link is hovered or focused.
+
+Append `{inline}` to an image on its own line to show it in the reading column.
+Keep the quoted caption for a label below the image, or omit it. An inline image
+separates stacks. Both `/images/about/` and `/image/about/` work in the bio.
 
 Omit the `!` to preview a photo from a linked word, as in the Wilson example.
 YouTube links get a play icon automatically. Page links preview on hover or keyboard focus

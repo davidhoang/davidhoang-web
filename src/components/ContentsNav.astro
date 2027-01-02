@@ -45,10 +45,11 @@ const { items, label = 'Contents' } = Astro.props;
       if (root.dataset.tocSpy === '1') return;
       root.dataset.tocSpy = '1';
 
+      const inner = root.querySelector<HTMLElement>('.contents-nav__inner');
       const list = root.querySelector<HTMLElement>('.contents-nav__list');
       const indicator = root.querySelector<HTMLElement>('.contents-nav__indicator');
       const tocLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.toc-link'));
-      if (!list || !indicator || tocLinks.length === 0) return;
+      if (!inner || !list || !indicator || tocLinks.length === 0) return;
 
       const slugOf = (link: HTMLAnchorElement) => link.getAttribute('href')!.slice(1);
       const headingElements = tocLinks
@@ -71,6 +72,14 @@ const { items, label = 'Contents' } = Astro.props;
         const linkRect = link.getBoundingClientRect();
         const top = linkRect.top - listRect.top + list.scrollTop;
         const height = linkRect.height;
+
+        // Keep the current row in view without scrolling the article or moving focus.
+        if (inner.scrollHeight > inner.clientHeight) {
+          const bounds = inner.getBoundingClientRect();
+          if (link === tocLinks[0]) inner.scrollTop = 0;
+          else if (linkRect.top < bounds.top) inner.scrollTop += linkRect.top - bounds.top;
+          else if (linkRect.bottom > bounds.bottom) inner.scrollTop += linkRect.bottom - bounds.bottom;
+        }
 
         if (!indicatorReady || reduceMotion.matches) {
           indicator.style.transition = 'none';
@@ -160,6 +169,7 @@ const { items, label = 'Contents' } = Astro.props;
         moveIndicator(current);
       });
       observer.observe(list);
+      observer.observe(inner);
       document.addEventListener('astro:before-swap', () => {
         controller.abort();
         observer.disconnect();
@@ -193,12 +203,12 @@ const { items, label = 'Contents' } = Astro.props;
   }
 
   .contents-nav__label {
-    font-size: var(--text-meta-size);
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-size: var(--text-ui-size);
+    font-weight: 600;
+    line-height: 1.35;
     text-transform: none;
     margin: 0 0 var(--spacing-sm);
-    color: var(--color-muted);
+    color: var(--color-text);
   }
 
   .contents-nav__list {
@@ -208,16 +218,25 @@ const { items, label = 'Contents' } = Astro.props;
     padding: 0;
   }
 
+  .contents-nav__list::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 1px;
+    width: 1px;
+    background: var(--color-border);
+  }
+
   .contents-nav__indicator {
     position: absolute;
     top: 0;
     left: 0;
-    width: 2px;
+    width: 3px;
     height: 0;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-radius: 1px;
+    border-radius: var(--radius-full);
     background: var(--color-link);
     opacity: 0;
     pointer-events: none;
@@ -234,7 +253,7 @@ const { items, label = 'Contents' } = Astro.props;
   }
 
   .contents-nav__list > [data-depth="3"] .contents-nav__link {
-    padding-left: var(--spacing-md);
+    padding-left: var(--spacing-lg);
   }
 
   .contents-nav__link {
@@ -242,10 +261,11 @@ const { items, label = 'Contents' } = Astro.props;
     position: relative;
     width: 100%;
     box-sizing: border-box;
-    padding: calc(var(--spacing-xs) + 0.1rem) var(--spacing-sm);
-    font-size: var(--text-meta-size);
+    padding: calc(var(--spacing-xs) * 1.5) var(--spacing-xs);
+    padding-left: calc(var(--spacing-sm) + var(--spacing-xs));
+    font-size: var(--text-ui-size);
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--color-muted);
     text-decoration: none;
     border: none;
@@ -253,8 +273,8 @@ const { items, label = 'Contents' } = Astro.props;
     background: transparent;
     text-align: left;
     overflow-wrap: anywhere;
-    word-break: break-word;
-    transition: color var(--duration-slow) var(--ease-standard);
+    text-wrap: pretty;
+    transition: color var(--duration-fast) var(--ease-standard);
   }
 
   .contents-nav__link::before,
@@ -285,8 +305,15 @@ const { items, label = 'Contents' } = Astro.props;
 
   .contents-nav__link.active {
     color: var(--color-text);
+    font-weight: 600;
     background: transparent;
     text-decoration: none;
+  }
+
+  @media (max-height: 800px) {
+    .contents-nav__link {
+      padding-block: var(--spacing-xs);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

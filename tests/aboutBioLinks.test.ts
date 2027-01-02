@@ -45,6 +45,47 @@ describe('About bio sections', () => {
     expect(html).toContain('<p>Hello.</p>');
   });
 
+  it('resolves the singular About image path for scrolling photos and word previews', () => {
+    const html = markdownToHtml('![Street](/image/about/street.jpg)\n\n[Home](/image/about/home.png)');
+    expect(html).toContain('data-bio-photo="/images/about/street.jpg"');
+    expect(html).toContain('href="/images/about/home.png"');
+  });
+
+  it('keeps inline figures between photo stacks with optional captions and alt text', () => {
+    const html = markdownToHtml([
+      '![First](/first.jpg)',
+      '![View & sky](/image/about/sky.jpg “April & May”){inline}',
+      '![Last](/last.jpg)',
+      '',
+      '![](/images/about/street.jpg){inline}',
+    ].join('\n'));
+    expect(html.match(/data-bio-photo=/g)).toHaveLength(2);
+    expect(html.match(/<figure class="bio-inline-photo">/g)).toHaveLength(2);
+    expect(html).toContain('src="/images/about/sky.jpg" alt="View &amp; sky"');
+    expect(html).toContain('<figcaption>April &amp; May</figcaption>');
+    expect(html.match(/<figcaption>/g)).toHaveLength(1);
+    expect(html).not.toContain('{inline}');
+    expect(html).not.toContain('<p>');
+  });
+
+  it('leaves inline examples in prose and code alone', () => {
+    expect(markdownToHtml('Type `![](/image.jpg){inline}` or {inline}.')).toContain(
+      '<code>![](/image.jpg){inline}</code> or {inline}.',
+    );
+  });
+
+  it('keeps the Carnage sprite sheet out of photo stacks and preserves the accessible label', () => {
+    const html = markdownToHtml([
+      '![Before](/before.jpg)',
+      '![Maximum Carnage the game](/image/about/img-sprite-carnage.png)',
+      '![After](/after.jpg)',
+    ].join('\n'));
+    expect(html).toContain('data-bio-carnage="/images/about/img-sprite-carnage.png"');
+    expect(html).toContain('aria-label="Maximum Carnage the game"');
+    expect(html.match(/data-bio-photo=/g)).toHaveLength(2);
+    expect(html).not.toContain('<img');
+  });
+
   it('keeps optional captions on each scrolling photo, separate from its alt text', () => {
     const html = markdownToHtml([
       '![A family portrait](/family.jpg "At home & away")',

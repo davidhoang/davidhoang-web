@@ -1,6 +1,7 @@
 import { shouldEnablePointerHoverMotion } from '../utils/viewport-capabilities';
 import { revealStagger } from '../utils/motion';
 import type { resolveBioPreviews } from '../utils/aboutLinkPreviews';
+import { initCarnage } from './aboutCarnage';
 
 type BioPhoto = { src: string; caption?: string };
 type LinkPreview = Awaited<ReturnType<typeof resolveBioPreviews>>[number];
@@ -10,15 +11,23 @@ const passagePositions = ['top-right', 'bottom-left', 'top-left', 'middle-right'
 type PhotoPosition = typeof passagePositions[number] | 'lower-middle-left' | 'lower-middle-right';
 
 function readPhotoGroups(panel: HTMLElement) {
-  const groups: { marker: HTMLElement; photos: BioPhoto[]; position: PhotoPosition }[] = [];
-  for (const marker of panel.querySelectorAll<HTMLElement>('[data-bio-photo]')) {
+  const groups: { marker: HTMLElement; photos: BioPhoto[]; position?: PhotoPosition; edge: 'top' | 'bottom' }[] = [];
+  let positionIndex = 0;
+  for (const marker of panel.querySelectorAll<HTMLElement>('[data-bio-photo], [data-bio-carnage], .bio-inline-photo')) {
+    // A print directly before an inline image shares its reading position.
+    // Keep it alongside the image until the bottom crosses the reading line.
+    if (!marker.hasAttribute('data-bio-photo')) {
+      const paired = marker.matches('.bio-inline-photo') && marker.previousElementSibling?.hasAttribute('data-bio-photo');
+      groups.push({ marker, photos: [], edge: paired ? 'bottom' : 'top' });
+      continue;
+    }
     const photo = { src: marker.dataset.bioPhoto!, caption: marker.dataset.caption };
     const previous = groups.at(-1);
     if (previous && marker.previousElementSibling?.hasAttribute('data-bio-photo')) {
       previous.photos.push(photo);
     } else {
-      const position = passagePositions[groups.length % passagePositions.length];
-      groups.push({ marker, photos: [photo], position });
+      const position = passagePositions[positionIndex++ % passagePositions.length];
+      groups.push({ marker, photos: [photo], position, edge: 'top' });
     }
   }
   return groups;
@@ -29,7 +38,8 @@ function createGroup(photos: BioPhoto[]) {
   group.className = 'photo-group';
   group.setAttribute('aria-hidden', 'true');
   const count = photos.length;
-  const stagger = revealStagger(count);
+  // Give each print a distinct release while keeping long stacks bounded.
+  const stagger = 2 * revealStagger(count);
   group.style.setProperty('--count', String(count));
   photos.forEach(({ src, caption }, index) => {
     const image = new Image();
@@ -69,6 +79,7 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
   const wrapper = stage.parentElement!;
+  const carnage = initCarnage(wrapper.querySelector<HTMLCanvasElement>('.bio-carnage')!, signal);
   const toggle = stage.querySelector('button')!;
   const template = stage.querySelector('template')!;
   // One static index replaces a full copy of the card markup for every URL.
@@ -146,10 +157,11 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     const bounds = panel.getBoundingClientRect();
     if (bounds.top >= innerHeight || bounds.bottom <= 0) {
       preview = null;
+      carnage.stop();
       show();
       return;
     }
-    const leading = cues[0]?.marker.matches('.bio-prose > :nth-child(1 of :not(h3))');
+    const leading = cues[0]?.marker.matches('.bio-prose > [data-bio-photo]:nth-child(1 of :not(h3))');
     if (preview) {
       const rect = preview.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < innerHeight) {
@@ -162,10 +174,9 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
       preview = null;
     }
 
-    // A leading image opens the bio. Later groups enter as their passage reaches mid-screen.
     let active = leading ? cues[0] : undefined;
     for (const cue of cues) {
-      if (cue.marker.getBoundingClientRect().top > innerHeight * 0.52) break;
+      if (cue.marker.getBoundingClientRect()[cue.edge] > innerHeight * 0.52) break;
       active = cue;
     }
     show(active?.photos, active?.position);
@@ -202,11 +213,16 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
   const wordPositions = new Map<HTMLAnchorElement, PhotoPosition>();
   for (const link of wrapper.querySelectorAll<HTMLAnchorElement>('.bio-prose a[href]')) {
     const isPhoto = link.classList.contains('bio-photo-link');
+    const sprite = link.getAttribute('href') === '/images/about/img-amazing-spider-man.webp'
+      ? link.closest('.bio-prose')?.querySelector<HTMLElement>('[data-bio-carnage]')?.dataset.bioCarnage
+      : undefined;
     if (isPhoto) {
-      wordPositions.set(link, wordPositions.size % 2 ? 'lower-middle-right' : 'lower-middle-left');
+      // Leave the bottom of the viewport open for the attack.
+      wordPositions.set(link, sprite ? 'top-right' : wordPositions.size % 2 ? 'lower-middle-right' : 'lower-middle-left');
     }
     if (!isPhoto && (link.getAttribute('href')?.startsWith('#') || !/^https?:$/.test(link.protocol))) continue;
     function reveal() {
+      if (sprite && preview !== link) void carnage.play(sprite);
       preview = link;
       schedule();
     }
@@ -246,6 +262,7 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
   }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
+      carnage.stop();
       spread(false);
       dismiss();
     }
@@ -265,6 +282,7 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
   return (selected: HTMLElement) => {
     if (selected === panel) return;
     panel = selected;
+    carnage.stop();
     cues = readPhotoGroups(panel);
     show();
     dismiss();

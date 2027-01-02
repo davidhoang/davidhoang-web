@@ -6,6 +6,7 @@
   </symbol>
 </svg>
 
+<canvas class="bio-carnage" aria-hidden="true" hidden></canvas>
 <div class="bio-photos" data-sticky-sidebar>
   <button type="button" class="spread" hidden aria-pressed="false" aria-label="Keep photos spread"></button>
   <template>
@@ -23,16 +24,28 @@
 </div>
 
 <style>
+  .bio-carnage {
+    position: fixed;
+    inset-inline: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    image-rendering: pixelated;
+    z-index: var(--z-particle);
+  }
+
   .bio-photos {
     display: contents;
     pointer-events: none;
   }
 
-  /* Each deal keeps its own clipping area so the last group can slide out
-     where it landed while the next one enters from a different edge. */
+  /* The slot is the landing spot. Leave the whole margin open to the viewport
+     edge so a card never gets cut off halfway across a wide screen. */
   .bio-photos :global(.photo-slot) {
     --side: 1;
     --inset: var(--spacing-lg);
+    --drift: -20cqh;
     grid-area: 1 / 1;
     align-self: start;
     justify-self: end;
@@ -42,18 +55,23 @@
     height: min(38svh, 20rem, 100%);
     translate: calc(var(--side) * (100% + var(--inset))) 0;
     container-type: size;
-    overflow: clip;
-    overflow-clip-margin: var(--spacing-lg);
     z-index: var(--z-content);
   }
 
   @media (min-width: 1025px) {
+    .bio-photos :global(.photo-slot) {
+      /* The reading column is min(60vw, --container-narrow-width). */
+      --gutter: max(20vw, (100vw - var(--container-narrow-width)) / 2);
+      --edge: calc(var(--gutter) - var(--inset) - 50cqw);
+    }
+
     .bio-photos :global([data-position^="top-"]) {
       top: var(--spacing-lg);
       height: min(24svh, 16rem, 100%);
     }
 
     .bio-photos :global([data-position^="bottom-"]) {
+      --drift: 24cqh;
       top: calc(100svh - var(--daily-theme-fab-block-reserve) - min(26svh, 16rem));
       height: min(26svh, 16rem, 100%);
     }
@@ -67,11 +85,12 @@
       height: min(27svh, 18rem);
       translate: -50% 0;
       left: 66vw;
-      --entry-x: 0px;
-      --entry-y: calc(115cqh + var(--spacing-2xl));
+      --entry-x: 22cqw;
+      --entry-y: calc(50cqh + 50% + 18cqw + var(--spacing-2xl));
     }
 
     .bio-photos :global([data-position="lower-middle-left"]) {
+      --side: -1;
       left: 40vw;
     }
   }
@@ -91,6 +110,12 @@
 
   .bio-photos:not([data-visible]) {
     visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bio-photos:not([data-visible]) :global(.photo-group) {
+      transition: visibility var(--duration-slow) var(--ease-standard);
+    }
   }
 
   .spread {
@@ -124,16 +149,19 @@
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 
-  /* Deal from the nearest edge. The individual properties compose
-     with the fan transform, so a spread can interrupt the slide smoothly. */
+  /* Start just outside the screen, including the rotated corner. Friction
+     slows the slide to rest while the last few degrees of spin unwind.
+     Keep the fan transform independent, even when a deal is interrupted. */
   .bio-photos :global(.photo-group > *) {
-    --travel: var(--duration-normal);
+    --travel: var(--duration-slow);
+    --entry-distance: calc(var(--edge) + 50% + 20cqh + var(--spacing-lg));
     --delay: 0s;
-    translate: var(--entry-x, calc(var(--side, 1) * (115cqw + var(--spacing-2xl)))) var(--entry-y, -18cqh);
-    rotate: calc(-12deg * var(--side, 1) + var(--tilt, 0) * 9deg);
+    translate: calc(var(--side) * var(--entry-x, var(--entry-distance)))
+      var(--entry-y, calc(var(--drift) + var(--tilt, 0) * 9cqh));
+    rotate: calc(var(--side) * -21deg + var(--tilt, 0) * 7deg);
     transition:
       translate var(--travel) var(--ease-slide-friction) var(--delay),
-      rotate var(--travel) var(--ease-inertia-smooth) var(--delay),
+      rotate var(--spin, var(--travel)) var(--ease-slide-friction) var(--delay),
       transform var(--duration-slower) var(--ease-slide-friction);
   }
 
@@ -142,14 +170,15 @@
   }
 
   .bio-photos :global(.photo-group.current > *) {
-    --travel: var(--duration-slowest);
+    --travel: calc(var(--duration-slowest) + var(--duration-normal));
+    --spin: calc(var(--travel) + var(--duration-fast));
     --delay: var(--deal-delay, 0s);
     translate: 0 0;
     rotate: 0deg;
   }
 
   .bio-photos :global(.photo-group.current.preview > *) {
-    --travel: var(--duration-slow);
+    --travel: var(--duration-slowest);
   }
 
   .bio-photos :global(.photo-group > :is(img, figure)) {
@@ -160,7 +189,7 @@
     max-height: 100%;
     padding: var(--spacing-xs);
     background: var(--color-bg);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-scrolling);
     border-radius: var(--radius-sm);
     transform: rotate(calc(var(--side, 1) * 3deg));
   }
@@ -295,7 +324,7 @@
       align-self: start;
       position: sticky;
       container-type: size;
-      overflow: clip;
+      overflow-y: clip;
       overflow-clip-margin: var(--spacing-lg);
       z-index: var(--z-content);
       top: var(--photo-top);
@@ -305,7 +334,13 @@
     }
 
     .bio-photos :global(.photo-slot) {
+      --edge: 50vw;
+      --drift: -8cqh;
       display: contents;
+    }
+
+    .bio-photos :global([data-position$="-left"]) {
+      --side: -1;
     }
 
     /* Short bios have no photo space. Keep previews clear of their links. */
