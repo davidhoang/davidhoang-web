@@ -85,6 +85,13 @@ book-shelf .shelves {
   padding-top: var(--spacing-3xl);
 }
 
+@media (min-width: 768px) {
+  /* Let new books fill the space above the stacks before the stands move down. */
+  book-shelf[data-view="stacks"] .shelves {
+    min-height: min(56vw, 37rem, 70vh);
+  }
+}
+
 book-shelf .shelf {
   position: relative;
   display: flex;
@@ -131,7 +138,7 @@ book-shelf[data-view="stacks"] .tower::before {
   background: linear-gradient(90deg,
     var(--metal), color-mix(in srgb, var(--metal) 75%, var(--ink)) 3%,
     var(--metal) 68%, color-mix(in srgb, var(--metal) 80%, var(--ink)) 98%, var(--metal));
-  box-shadow: inset 0 -5px 12px color-mix(in srgb, var(--ink) 45%, transparent);
+  box-shadow: inset 0 -4px 14px color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 book-shelf .volume {
@@ -154,7 +161,7 @@ book-shelf[data-view="stacks"] .volume:nth-child(4n)::after {
   top: 100%;
   height: 3px;
   background: linear-gradient(var(--ink), var(--metal));
-  box-shadow: 0 3px 4px color-mix(in srgb, var(--ink) 15%, transparent);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--ink) 10%, transparent);
   z-index: -1;
 }
 
@@ -205,19 +212,19 @@ book-shelf .stand::after {
 book-shelf .stand div::before {
   inset: 0;
   background: radial-gradient(ellipse at 49% 33%, var(--ink), transparent 47%);
-  opacity: .52;
+  opacity: .35;
 }
 
 book-shelf .stand div::after {
   height: 18%;
-  background: linear-gradient(var(--metal), color-mix(in srgb, var(--ink) 68%, var(--metal)));
+  background: linear-gradient(var(--metal), color-mix(in srgb, var(--ink) 50%, var(--metal)));
 }
 
 book-shelf .stand::after {
   height: 12%;
   background: var(--ink);
-  filter: blur(5px);
-  opacity: .4;
+  filter: blur(6px);
+  opacity: .25;
   z-index: -1;
 }
 
@@ -339,7 +346,7 @@ book-shelf .index-year { font-family: var(--font-mono); }
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-2xl);
-    padding-top: var(--spacing-2xl);
+    padding-top: calc(var(--spacing-3xl) + var(--spacing-lg));
   }
 
   book-shelf .shelf { width: 100%; }
@@ -360,6 +367,7 @@ book-shelf .index-year { font-family: var(--font-mono); }
 @media (max-width: 374px) {
   book-shelf h1 { font-size: 1.85rem; }
   book-shelf sup { display: none; }
+  book-shelf .shelves { padding-top: var(--spacing-2xl); }
 }
 
 @media (min-width: 768px) and (max-height: 810px) {

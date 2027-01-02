@@ -118,8 +118,8 @@ const fitMark = (x: number, size: number) => `translate(${x} 0) scale(${Math.min
     overflow: hidden;
     background: var(--color-cloth);
     color: var(--color-media-chrome);
-    border-radius: 1.5% / 13%;
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-media-chrome) 50%, transparent);
+    border-radius: .8% / 7%;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-media-chrome) 30%, transparent);
   }
 
   .binding svg { display: block; }
@@ -130,7 +130,7 @@ const fitMark = (x: number, size: number) => `translate(${x} 0) scale(${Math.min
   .binding :is(.italic, .script) { font-style: italic; }
   .binding .mono { font-family: var(--font-mono); }
 
-  /* End folds, round shoulders and a fine paper grain, laid over the printed ink. */
+  /* Subtle edge shading and fine paper grain over the printed ink. */
   .binding::before,
   .binding::after {
     content: '';
@@ -150,19 +150,15 @@ const fitMark = (x: number, size: number) => `translate(${x} 0) scale(${Math.min
     --light: var(--color-hero-card-text);
     background:
       linear-gradient(90deg,
-        color-mix(in srgb, var(--shade) 26%, transparent),
-        color-mix(in srgb, var(--light) 27%, transparent) .8%, transparent 1.5%,
-        color-mix(in srgb, var(--shade) 8%, transparent) 2%, transparent 4% 95%,
-        color-mix(in srgb, var(--shade) 12%, transparent) 98%, transparent 98.7%,
-        color-mix(in srgb, var(--shade) 32%, transparent)),
+        color-mix(in srgb, var(--shade) 16%, transparent),
+        color-mix(in srgb, var(--light) 12%, transparent) .8%,
+        transparent 2% 97%,
+        color-mix(in srgb, var(--shade) 18%, transparent)),
       linear-gradient(to bottom,
-        color-mix(in srgb, var(--shade) 44%, transparent),
-        color-mix(in srgb, var(--shade) 14%, transparent) 5%,
-        color-mix(in srgb, var(--light) 22%, transparent) 11%,
-        color-mix(in srgb, var(--light) 5%, transparent) 25%,
-        transparent 50%, color-mix(in srgb, var(--shade) 6%, transparent) 75%,
-        color-mix(in srgb, var(--shade) 23%, transparent) 92%,
-        color-mix(in srgb, var(--shade) 5%, transparent) 96%,
-        color-mix(in srgb, var(--shade) 50%, transparent));
+        color-mix(in srgb, var(--shade) 20%, transparent),
+        color-mix(in srgb, var(--light) 9%, transparent) 9%,
+        transparent 27% 72%,
+        color-mix(in srgb, var(--shade) 10%, transparent) 94%,
+        color-mix(in srgb, var(--shade) 24%, transparent));
   }
 </style>
