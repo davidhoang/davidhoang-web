@@ -4,6 +4,11 @@ import { ISLAND_POSITIONS } from './archipelagoWorld';
 import type { CareerOdysseyData } from './types';
 
 const CareerArchipelagoScene = lazy(() => import('./CareerArchipelagoScene'));
+const GodotSea = lazy(() => import('./GodotSea'));
+const harbors: typeof ISLAND_POSITIONS = {
+  exacttarget: { x: -22, z: 0 },
+  xhatch: { x: 22, z: 0 },
+};
 
 type Direction = 'forward' | 'backward' | 'left' | 'right';
 type Controls = Record<Direction, boolean>;
@@ -46,8 +51,16 @@ function CompassIcon() {
   );
 }
 
-export default function CareerCanvas({ careerData }: { careerData: CareerOdysseyData }) {
-  const chapters = careerData.nodes;
+export default function CareerCanvas({ careerData, prototype = false, ready = true }: {
+  careerData: CareerOdysseyData;
+  prototype?: boolean;
+  ready?: boolean;
+}) {
+  const Scene = prototype ? GodotSea : CareerArchipelagoScene;
+  const positions = prototype ? harbors : ISLAND_POSITIONS;
+  const chapters = useMemo(() => prototype
+    ? careerData.nodes.filter((chapter) => Object.hasOwn(harbors, chapter.id))
+    : careerData.nodes, [careerData, prototype]);
   const firstId = chapters[0]?.id ?? null;
   const [activeId, setActiveId] = useState<string | null>(firstId);
   const [destinationId, setDestinationId] = useState<string | null>(null);
@@ -57,10 +70,16 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
   const [showStory, setShowStory] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(firstId);
-  const [viewMode, setViewMode] = useState<'follow' | 'map'>('follow');
+  const [viewMode, setViewMode] = useState<'follow' | 'map'>('map');
   const [controls, setControls] = useState<Controls>(idleControls);
+  const touches = useRef(new Map<number, Direction>());
+  const stopControls = useCallback(() => {
+    touches.current.clear();
+    setControls(idleControls);
+  }, []);
   const [boatPosition, setBoatPosition] = useState(() => {
-    const first = firstId ? ISLAND_POSITIONS[firstId] : undefined;
+    if (prototype) return { x: -14, z: 21 };
+    const first = firstId ? positions[firstId] : undefined;
     return { x: (first?.x ?? 0) - 8, z: (first?.z ?? 0) + 5 };
   });
   const positionUpdate = useRef(0);
@@ -77,13 +96,14 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       : '';
 
   const chooseIsland = useCallback((id: string) => {
+    stopControls();
     setActiveId(id);
     setPreviewId(id);
     const readHere = sceneFailed || dockedId === id;
     setShowStory(readHere);
     setDestinationId(readHere ? null : id);
     setViewMode('follow');
-  }, [dockedId, sceneFailed]);
+  }, [dockedId, sceneFailed, stopControls]);
 
   const onSceneError = useCallback(() => {
     setSceneFailed(true);
@@ -95,6 +115,7 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
 
   const onArrive = useCallback((id: string) => {
     if (destinationRef.current && destinationRef.current !== id) return;
+    stopControls();
     setDockedId(id);
     setActiveId(id);
     setPreviewId(id);
@@ -104,7 +125,7 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       visited.current.add(id);
       setVisitedCount(visited.current.size);
     }
-  }, []);
+  }, [stopControls]);
 
   const onPosition = useCallback((x: number, z: number) => {
     const now = Date.now();
@@ -112,29 +133,44 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
     positionUpdate.current = now;
     setBoatPosition({ x, z });
     setDockedId((current) => {
-      const island = current ? ISLAND_POSITIONS[current] : undefined;
-      return island && Math.hypot(x - island.x, z - island.z) > 13 ? null : current;
+      const island = current ? positions[current] : undefined;
+      if (!island) return current;
+      const distance = Math.hypot(x - island.x, z - island.z - (prototype ? 11.65 : 0));
+      return distance > (prototype ? 3.7 : 13) ? null : current;
     });
-  }, []);
-  const onManual = useCallback(() => setDestinationId(null), []);
+  }, [positions, prototype]);
+  const onManual = useCallback(() => {
+    setDestinationId(null);
+    if (prototype) setShowStory(false);
+  }, [prototype]);
 
-  const setControl = useCallback((direction: Direction, pressed: boolean) => {
-    setControls((current) => current[direction] === pressed ? current : { ...current, [direction]: pressed });
-    if (pressed) setDestinationId(null);
+  // A second finger can turn while the first one holds the throttle.
+  const releaseControl = useCallback(({ pointerId }: React.PointerEvent<HTMLButtonElement>) => {
+    const held = touches.current;
+    const direction = held.get(pointerId);
+    if (!direction) return;
+    held.delete(pointerId);
+    if (![...held.values()].includes(direction)) {
+      setControls((current) => ({ ...current, [direction]: false }));
+    }
   }, []);
 
   useEffect(() => {
-    const stop = () => setControls(idleControls);
-    window.addEventListener('blur', stop);
-    document.addEventListener('visibilitychange', stop);
+    const orientation = window.matchMedia('(orientation: portrait)');
+    window.addEventListener('blur', stopControls);
+    window.addEventListener('pagehide', stopControls);
+    orientation.addEventListener('change', stopControls);
+    document.addEventListener('visibilitychange', stopControls);
     return () => {
-      window.removeEventListener('blur', stop);
-      document.removeEventListener('visibilitychange', stop);
+      window.removeEventListener('blur', stopControls);
+      window.removeEventListener('pagehide', stopControls);
+      orientation.removeEventListener('change', stopControls);
+      document.removeEventListener('visibilitychange', stopControls);
     };
-  }, []);
+  }, [stopControls]);
 
   const mapExtent = useMemo(() => {
-    const coordinates = chapters.map((chapter) => ISLAND_POSITIONS[chapter.id]).filter((value): value is { x: number; z: number } => Boolean(value));
+    const coordinates = chapters.map((chapter) => positions[chapter.id]).filter((value): value is { x: number; z: number } => Boolean(value));
     const xs = coordinates.map((position) => position.x);
     const zs = coordinates.map((position) => position.z);
     return {
@@ -143,20 +179,21 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       minZ: Math.min(...zs, boatPosition.z) - 16,
       maxZ: Math.max(...zs, boatPosition.z) + 16,
     };
-  }, [chapters, boatPosition.x, boatPosition.z]);
+  }, [chapters, positions, boatPosition.x, boatPosition.z]);
   const mapPoint = useCallback((x: number, z: number) => ({
     left: (((x - mapExtent.minX) / (mapExtent.maxX - mapExtent.minX)) * 100) + '%',
     top: (((z - mapExtent.minZ) / (mapExtent.maxZ - mapExtent.minZ)) * 100) + '%',
   }), [mapExtent]);
 
   return (
-    <div className={'career-odyssey-wrapper' + (viewMode === 'map' ? ' is-map-view' : '') + (showStory ? ' is-story-open' : '')}>
+    <div className={'career-odyssey-wrapper' + (viewMode === 'map' ? ' is-map-view' : '') + (showStory ? ' is-story-open' : '') + (prototype ? ' co-passage' : '')}>
       <div className="co-world" role="region" tabIndex={0} aria-labelledby="co-world-heading" aria-describedby="co-world-instructions">
         <span id="co-world-heading" className="sr-only">Career archipelago</span>
         <p id="co-world-instructions" className="sr-only">Steer the boat with W, A, S, D or the arrow keys while the sea is focused. Select an island to sail there and read its story.</p>
         <ErrorBoundary fallback={<WorldFallback />} onError={onSceneError}>
           <Suspense fallback={<div className="co-load-screen" role="status">Charting the archipelago…</div>}>
-            <CareerArchipelagoScene
+            {ready && <Scene
+              reading={showStory}
               destinationId={destinationId}
               activeId={activeId}
               viewMode={viewMode}
@@ -165,7 +202,7 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
               onArrive={onArrive}
               onManual={onManual}
               onPosition={onPosition}
-            />
+            />}
           </Suspense>
         </ErrorBoundary>
       </div>
@@ -173,10 +210,14 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       <header className="co-header">
         <div className="co-header__copy">
           <h1>Career Odyssey</h1>
-          <p>Seven islands. One winding passage through design, teams, and the work of making things.</p>
+          {prototype ? <p><a href="/career-odyssey" data-astro-reload>Explore all seven islands →</a></p>
+            : <p>Seven islands. One winding passage through design, teams, and the work of making things.</p>}
         </div>
         {!sceneFailed && <div className="co-header__actions">
-          <button className="co-icon-button" type="button" onClick={() => setViewMode((current) => current === 'map' ? 'follow' : 'map')} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Return to boat view' : 'View the whole archipelago'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
+          <button className="co-icon-button" type="button" onClick={() => {
+            stopControls();
+            setViewMode((current) => current === 'map' ? 'follow' : 'map');
+          }} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Switch to boat view' : 'Switch to map view'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
             {viewMode === 'map' ? <CompassIcon /> : <MapIcon />}
             <span>{viewMode === 'map' ? 'Boat view' : 'Map view'}</span>
           </button>
@@ -189,18 +230,18 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       </div>
 
       <nav className="co-map" aria-label="Choose a career island">
-        <div className="co-map__top"><span>Chart the voyage</span>{!sceneFailed && <span>{visitedCount} / {chapters.length} visited</span>}</div>
+        <div className="co-map__top"><span>{prototype ? 'First passage' : 'Chart the voyage'}</span>{!sceneFailed && <span>{visitedCount} / {chapters.length} visited</span>}</div>
         <div className="co-map__field" onMouseLeave={() => setPreviewId(activeId)}>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <polyline points={chapters.map((chapter) => {
-              const position = ISLAND_POSITIONS[chapter.id];
+              const position = positions[chapter.id];
               if (!position) return '';
               const mapped = mapPoint(position.x, position.z);
               return parseFloat(mapped.left) + ',' + parseFloat(mapped.top);
             }).join(' ')} />
           </svg>
           {chapters.map((chapter, index) => {
-            const position = ISLAND_POSITIONS[chapter.id];
+            const position = positions[chapter.id];
             if (!position) return null;
             return <button
               key={chapter.id}
@@ -208,13 +249,19 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
               className={'co-map__island' + (activeId === chapter.id ? ' is-active' : '')}
               style={mapPoint(position.x, position.z)}
               onClick={() => chooseIsland(chapter.id)}
+              onPointerUp={(event) => {
+                // A second finger doesn't generate a click while the first is steering.
+                if (event.pointerType !== 'touch' || event.isPrimary || !touches.current.size) return;
+                const hit = document.elementFromPoint(event.clientX, event.clientY);
+                if (event.currentTarget.contains(hit)) chooseIsland(chapter.id);
+              }}
               onMouseEnter={() => setPreviewId(chapter.id)}
               onFocus={() => setPreviewId(chapter.id)}
               onBlur={() => setPreviewId(activeId)}
               aria-current={activeId === chapter.id ? 'location' : undefined}
               aria-label={(sceneFailed ? 'Read about ' : 'Sail to ') + chapter.label + ', ' + chapter.dateRange}
               title={chapter.label}
-            >{String(index + 1).padStart(2, '0')}</button>;
+            >{String(index + 1).padStart(2, '0')}{prototype && <span>{chapter.label}</span>}</button>;
           })}
           {!sceneFailed && <span className="co-map__boat" style={mapPoint(boatPosition.x, boatPosition.z)} aria-hidden="true" />}
         </div>
@@ -225,7 +272,7 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       </nav>
 
       {!sceneFailed && <div className="co-pilot" aria-label="Boat controls">
-        <p className="sr-only">Steer with WASD or arrows</p>
+        <p className={prototype ? 'co-keys' : 'sr-only'}>Steer with WASD or arrows</p>
         <div className="co-pilot__buttons">
           {(['left', 'forward', 'backward', 'right'] as Direction[]).map((direction) => (
             <button
@@ -233,11 +280,18 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
               type="button"
               className={'co-pilot__button co-pilot__button--' + direction}
               aria-label={'Steer ' + direction}
-              onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); setControl(direction, true); }}
-              onPointerUp={() => setControl(direction, false)}
-              onPointerCancel={() => setControl(direction, false)}
-              onLostPointerCapture={() => setControl(direction, false)}
-              onBlur={() => setControl(direction, false)}
+              data-held={controls[direction] || undefined}
+              onPointerDown={(event) => {
+                event.preventDefault();
+                event.currentTarget.setPointerCapture(event.pointerId);
+                touches.current.set(event.pointerId, direction);
+                setControls((current) => ({ ...current, [direction]: true }));
+                onManual();
+              }}
+              onPointerUp={releaseControl}
+              onPointerCancel={releaseControl}
+              onLostPointerCapture={releaseControl}
+              onBlur={stopControls}
             >
               <ArrowIcon direction={direction} />
             </button>
@@ -246,7 +300,7 @@ export default function CareerCanvas({ careerData }: { careerData: CareerOdyssey
       </div>}
 
       {showStory && activeChapter ? (
-        <aside className="co-story" aria-labelledby="co-story-title">
+        <aside className="co-story" aria-labelledby="co-story-title" aria-live={prototype ? 'polite' : undefined}>
           <div className="co-story__topline">
             <span>Island {String(activeIndex + 1).padStart(2, '0')} / {String(chapters.length).padStart(2, '0')}</span>
             <button type="button" className="co-story__close" onClick={() => setShowStory(false)} aria-label="Close island story">×</button>
