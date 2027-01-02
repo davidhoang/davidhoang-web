@@ -70,7 +70,7 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
   const [showStory, setShowStory] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(firstId);
-  const [viewMode, setViewMode] = useState<'follow' | 'map'>('follow');
+  const [viewMode, setViewMode] = useState<'follow' | 'map'>('map');
   const [controls, setControls] = useState<Controls>(idleControls);
   const touches = useRef(new Map<number, Direction>());
   const stopControls = useCallback(() => {
@@ -217,7 +217,7 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
           <button className="co-icon-button" type="button" onClick={() => {
             stopControls();
             setViewMode((current) => current === 'map' ? 'follow' : 'map');
-          }} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Return to boat view' : 'View the whole archipelago'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
+          }} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Switch to boat view' : 'Switch to map view'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
             {viewMode === 'map' ? <CompassIcon /> : <MapIcon />}
             <span>{viewMode === 'map' ? 'Boat view' : 'Map view'}</span>
           </button>

@@ -8,6 +8,8 @@ describe('First passage', () => {
   it('exposes just two labeled destinations in the opt-in sea view', () => {
     const view = renderToStaticMarkup(createElement(CareerCanvas, { careerData, prototype: true }));
     expect(view.match(/aria-label="Sail to /g)).toHaveLength(2);
+    expect(view).toContain('class="career-odyssey-wrapper is-map-view co-passage"');
+    expect(view).toContain('aria-label="Switch to boat view"');
     expect(view).toContain('Sail to ExactTarget');
     expect(view).toContain('Sail to Xhatch');
     expect(view).toContain('href="/career-odyssey"');

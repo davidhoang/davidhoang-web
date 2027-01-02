@@ -6,7 +6,7 @@ var boat := Node3D.new()
 var camera := Camera3D.new()
 var water := ShaderMaterial.new()
 var bridge: JavaScriptObject
-var chart := false
+var chart := true
 var reduced := false
 var elapsed := 0.0
 var report_at := 0.0

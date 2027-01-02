@@ -2,7 +2,7 @@
 
 Open [First passage](http://127.0.0.1:4321/career-odyssey?sea=godot) to sail between ExactTarget and Xhatch. The ordinary [seven-island voyage](http://127.0.0.1:4321/career-odyssey) still uses Three.js. The prototype has its own coordinates and uses the same chapter IDs and stories.
 
-Choose a harbor on the chart, or click the island in the scene. Focus the sea to steer with the arrow keys or WASD. On a phone, hold the steering and throttle buttons together. Manual input takes over from the plotted route. The story opens at the wooden pier. Reduced motion uses the chart and skips travel when a port is selected. If the engine cannot start, the two buttons open the stories directly.
+Both versions open in Map view. Choose a harbor on the chart or tap an island to follow the boat there. Select Boat view to steer from the starting point. Focus the sea to steer with the arrow keys or WASD. On a phone, hold the steering and throttle buttons together. Manual input takes over from the plotted route. The story opens at the wooden pier. Reduced motion uses the chart and skips travel when a port is selected. If the engine cannot start, the two buttons open the stories directly.
 
 ## Run locally
 

@@ -61,10 +61,14 @@ async function arrived(name) {
 try {
   await page.goto(new URL('/career-odyssey?sea=godot', origin).href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#odyssey-sea') && !document.querySelector('.co-load-screen'));
+  assert.equal(await page.evaluate(() => window.careerSea.chart), true);
+  assert.equal(await page.locator('.co-pilot').isVisible(), false);
   await checkTargets();
   // Exercise the native click after touch hover on an inactive map marker.
   await page.getByRole('button', { name: /^Sail to Xhatch/ }).tap();
   await page.waitForFunction(() => window.careerSea.target === 'xhatch', undefined, { timeout: 2000 });
+  assert.equal(await page.evaluate(() => window.careerSea.chart), false);
+  assert.equal(await page.locator('.co-pilot').isVisible(), true);
   await rotate(320, 568);
   const throttle = await finger(button('Steer forward'), 1);
   const turn = await finger(button('Steer left'), 2);

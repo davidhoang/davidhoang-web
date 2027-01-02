@@ -47,8 +47,9 @@ describe('/career-odyssey navigation accessibility', () => {
     expect(canvasSource).toContain('onFocus={() => setPreviewId(chapter.id)}');
   });
 
-  it('leaves the story closed until the boat reaches an island', () => {
-    expect(markup).toContain('class="career-odyssey-wrapper"');
+  it('opens the map with stories closed until the boat reaches an island', () => {
+    expect(markup).toContain('class="career-odyssey-wrapper is-map-view"');
+    expect(markup).toContain('aria-label="Switch to boat view"');
     expect(markup).not.toContain('class="co-story"');
     expect(markup).not.toContain('co-reopen');
     expect(canvasSource).toContain("(showStory ? ' is-story-open' : '')");
