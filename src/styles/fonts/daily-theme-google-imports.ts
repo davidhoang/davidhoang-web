@@ -6,28 +6,26 @@ import raw_archivo_black_0 from './daily-theme-google/archivo-black.css?raw';
 import raw_bricolage_grotesque_1 from './daily-theme-google/bricolage-grotesque.css?raw';
 import raw_dm_sans_2 from './daily-theme-google/dm-sans.css?raw';
 import raw_eb_garamond_3 from './daily-theme-google/eb-garamond.css?raw';
-import raw_fraunces_4 from './daily-theme-google/fraunces.css?raw';
-import raw_ibm_plex_mono_5 from './daily-theme-google/ibm-plex-mono.css?raw';
-import raw_ibm_plex_sans_6 from './daily-theme-google/ibm-plex-sans.css?raw';
-import raw_karla_7 from './daily-theme-google/karla.css?raw';
-import raw_literata_8 from './daily-theme-google/literata.css?raw';
+import raw_figtree_4 from './daily-theme-google/figtree.css?raw';
+import raw_fraunces_5 from './daily-theme-google/fraunces.css?raw';
+import raw_ibm_plex_mono_6 from './daily-theme-google/ibm-plex-mono.css?raw';
+import raw_ibm_plex_sans_7 from './daily-theme-google/ibm-plex-sans.css?raw';
+import raw_karla_8 from './daily-theme-google/karla.css?raw';
 import raw_newsreader_9 from './daily-theme-google/newsreader.css?raw';
 import raw_nunito_sans_10 from './daily-theme-google/nunito-sans.css?raw';
-import raw_oswald_11 from './daily-theme-google/oswald.css?raw';
-import raw_unbounded_12 from './daily-theme-google/unbounded.css?raw';
+import raw_unbounded_11 from './daily-theme-google/unbounded.css?raw';
 
 export const dailyThemeGoogleFontCss: Record<string, string> = {
   "Archivo Black": raw_archivo_black_0,
   "Bricolage Grotesque": raw_bricolage_grotesque_1,
   "DM Sans": raw_dm_sans_2,
   "EB Garamond": raw_eb_garamond_3,
-  "Fraunces": raw_fraunces_4,
-  "IBM Plex Mono": raw_ibm_plex_mono_5,
-  "IBM Plex Sans": raw_ibm_plex_sans_6,
-  "Karla": raw_karla_7,
-  "Literata": raw_literata_8,
+  "Figtree": raw_figtree_4,
+  "Fraunces": raw_fraunces_5,
+  "IBM Plex Mono": raw_ibm_plex_mono_6,
+  "IBM Plex Sans": raw_ibm_plex_sans_7,
+  "Karla": raw_karla_8,
   "Newsreader": raw_newsreader_9,
   "Nunito Sans": raw_nunito_sans_10,
-  "Oswald": raw_oswald_11,
-  "Unbounded": raw_unbounded_12,
+  "Unbounded": raw_unbounded_11,
 };
