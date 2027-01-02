@@ -34,6 +34,41 @@ npm run dev
 
 This starts the development server at `http://localhost:4321`.
 
+### Editing the About page
+
+Edit [src/content/bio.md](src/content/bio.md). Each `#` starts a tab. The first tab opens by default.
+Use `##` for the title inside the tab. If omitted, the title matches the tab.
+
+```markdown
+# Long Form
+
+## It's a long story
+
+![David by the Bay Bridge](/images/about/img-ody-2009-san-francisco.webp "San Francisco, 2009")
+![A black and white portrait](/images/img-dh.webp "David Hoang")
+
+I studied [Drawing and Painting](/images/about/img-studied-art.webp).
+
+[Wilson](/images/about/img-wilson.jpg "Wilson as a kitten")
+
+![David at a Webflow event](/images/odyssey/img-webflow.webp "Webflow")
+
+I worked at [Webflow](https://webflow.com).
+```
+
+Use `![alt text](path "caption")` just before the passage a photo illustrates. The bracketed
+text describes the image for screen readers. The quoted caption is optional. Adjacent photos
+form a stack. Each keeps its own caption when readers spread the stack by hovering, focusing,
+or tapping. Separate stacks with prose.
+
+Omit the `!` to preview a photo from a linked word, as in the Wilson example.
+YouTube links get a play icon automatically. Page links preview on hover or keyboard focus
+and still open normally. External previews use available Open Graph metadata at build time.
+
+Save new About photos in [src/assets/images/about/](src/assets/images/about/) and link to
+them as `/images/about/filename.webp`. Photos shared with other pages can use their existing
+URLs. The dev server and build generate `public/images/` from the source folder.
+
 ### Build
 
 ```bash

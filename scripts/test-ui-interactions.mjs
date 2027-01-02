@@ -363,6 +363,65 @@ try {
     }
     check(`Seven main routes: viewport safety, fixed nav, and flush heroes at ${width}px`);
   }
+  // The opening passage can have just one photo. Scroll to an actual stack.
+  async function openBioStack(browserPage) {
+    const panel = browserPage.getByRole('tabpanel', { name: 'Long Form' });
+    const photos = await panel.evaluate(el => {
+      const starts = [...el.querySelectorAll('[data-bio-photo]:has(+ [data-bio-photo])')]
+        .filter(node => !node.previousElementSibling?.hasAttribute('data-bio-photo'));
+      const first = starts.find(node => node.hasAttribute('data-caption')) ?? starts[0];
+      first.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const items = [];
+      for (let node = first; node?.hasAttribute('data-bio-photo'); node = node.nextElementSibling) {
+        items.push({ src: node.dataset.bioPhoto, caption: node.dataset.caption ?? '' });
+      }
+      return items;
+    });
+    await browserPage.waitForFunction(src =>
+      document.querySelector('.bio-photos .current img')?.getAttribute('src') === src, photos[0].src);
+    return photos;
+  }
+  await page.goto(`${base}/about?layout=default`);
+  const bio = page.getByRole('tabpanel', { name: 'Long Form' });
+  const stackPhotos = await openBioStack(page);
+  const activePhotos = page.locator('.bio-photos .current > :is(img, figure)');
+  await activePhotos.first().waitFor();
+  assert.equal(await activePhotos.first().evaluate(img => getComputedStyle(img).transitionDuration), '0s');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const deal = await activePhotos.evaluateAll(cards => cards.map(card => {
+    const style = getComputedStyle(card);
+    const image = card.querySelector('img') ?? card;
+    return {
+      delay: parseFloat(style.transitionDelay),
+      duration: parseFloat(style.transitionDuration),
+      ready: image.complete && image.naturalWidth > 0,
+    };
+  }));
+  assert.ok(deal.length > 1 && deal.every(photo => photo.ready && photo.duration > 0));
+  assert.ok(deal[0].delay > deal.at(-1).delay, 'The back photo slides in first');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  check('About stacks load before sliding into place in order and respect reduced motion');
+  await page.getByRole('button', { name: 'Keep photos spread' }).hover();
+  await page.locator('.bio-photos[data-spread]').waitFor();
+  assert.deepEqual(await activePhotos.evaluateAll(cards => cards.map(card => ({
+    src: (card.querySelector('img') ?? card).getAttribute('src'),
+    caption: card.querySelector('figcaption')?.textContent ?? '',
+  }))), stackPhotos);
+  check('Spread photos keep their own optional Markdown captions');
+  const destination = bio.getByRole('link', { name: 'odyssey', exact: true });
+  const previewTitle = page.locator('.bio-photos .current .link-preview strong');
+  await destination.hover();
+  await previewTitle.waitFor();
+  assert.equal(await previewTitle.innerText(), 'Career Odyssey');
+  await page.mouse.move(0, 0);
+  await destination.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await previewTitle.waitFor();
+  await page.keyboard.press('Escape');
+  await previewTitle.waitFor({ state: 'hidden' });
+  assert.ok(await destination.evaluate(el => el === document.activeElement));
+  check('About links preview on hover and keyboard focus and dismiss without moving focus');
+
   const touchContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -433,6 +492,23 @@ try {
   await touchPage.setViewportSize({ width: 320, height: 740 });
   await touchPage.goto(`${base}/about?layout=default`);
   const bioTabs = touchPage.getByRole('tablist', { name: 'Bio versions' });
+  const labels = await bioTabs.getByRole('tab').allTextContents();
+  assert.deepEqual(labels.map(label => label.trim()), ['Long Form', 'Medium', 'Speaker bio', 'TLDR;', 'Social length']);
+  const stack = touchPage.getByRole('button', { name: 'Keep photos spread' });
+  await openBioStack(touchPage);
+  await stack.tap();
+  assert.equal(await stack.getAttribute('aria-pressed'), 'true');
+  await touchPage.keyboard.press('Escape');
+  assert.equal(await stack.getAttribute('aria-pressed'), 'false');
+  const word = touchPage.getByRole('tabpanel').locator('.bio-photo-link').first();
+  await word.tap();
+  const photoSrc = await word.evaluate(link => link.href);
+  await touchPage.waitForFunction(src => document.querySelector('.photo-group.current img')?.src === src, photoSrc);
+  assert.equal(new URL(touchPage.url()).pathname, '/about');
+  await word.tap();
+  await touchPage.locator('.bio-photos .current:not(.preview) img').first().waitFor();
+  check('About photo stacks open on tap and word previews return to the current passage');
+
   for (const adjusted of [false, true]) {
     if (adjusted) await touchPage.addStyleTag({ content: textSpacing });
     await touchPage.evaluate(() => document.fonts.ready);
@@ -448,9 +524,9 @@ try {
     assert.ok(allFit, `All bio tabs should fit at 320px${adjusted ? ' with custom text spacing' : ''}`);
     assert.ok(allTallEnough, 'Bio tabs should retain 44px touch targets');
   }
-  const medium = bioTabs.getByRole('tab', { name: 'Medium', selected: true });
-  await medium.press('End');
   const long = bioTabs.getByRole('tab', { name: 'Long Form', selected: true });
+  await long.press('End');
+  await bioTabs.getByRole('tab', { name: 'Social length', selected: true }).press('Home');
   assert.ok(await long.evaluate(tab => tab === document.activeElement && tab.tabIndex === 0));
   assert.ok(await long.evaluate(tab => {
     const style = getComputedStyle(tab);

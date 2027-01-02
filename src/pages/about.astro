@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import BioPhotos from '../components/BioPhotos.astro';
 import PageHeader from '../components/PageHeader.astro';
 import bioContent from '../content/bio.md?raw';
 import { siteBioMetaFirstPerson } from '../data/siteCopy';
@@ -9,7 +10,7 @@ import {
   buildProfilePageJsonLd,
   CANONICAL_SITE,
 } from '../utils/structuredData';
-import { markdownToHtml } from '../utils/aboutBioMarkdown';
+import { parseBioMarkdown } from '../utils/aboutBioMarkdown';
 
 const profilePageJsonLd = buildProfilePageJsonLd();
 const aboutCanonicalUrl = absoluteUrl('/about');
@@ -22,58 +23,17 @@ const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
 const pageDescription = siteBioMetaFirstPerson;
 const ogImage = "/images/img-david-sf.webp";
 
-// Parse bio markdown file
-function parseBioMarkdown() {
-  // Split by H2 headings (##)
-  const lines = bioContent.split('\n');
-  const bios: Array<{ title: string; content: string }> = [];
-  let currentTitle = '';
-  let currentContent: string[] = [];
-  
-  for (const line of lines) {
-    // Check if this is an H2 heading
-    if (line.startsWith('## ')) {
-      // Save previous section if it exists
-      if (currentTitle && currentContent.length > 0) {
-        bios.push({
-          title: currentTitle,
-          content: markdownToHtml(currentContent.join('\n'))
-        });
-      }
-      // Start new section
-      currentTitle = line.substring(3).trim();
-      currentContent = [];
-    } else {
-      // Add to current content
-      currentContent.push(line);
-    }
-  }
-  
-  // Don't forget the last section
-  if (currentTitle && currentContent.length > 0) {
-    bios.push({
-      title: currentTitle,
-      content: markdownToHtml(currentContent.join('\n'))
-    });
-  }
-  
-  return bios;
-}
-
-const bioSections = parseBioMarkdown();
-
-const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'medium') >= 0 
-  ? bioSections.findIndex(b => b.title.toLowerCase() === 'medium')
-  : Math.floor(bioSections.length / 2);
+const { sections: bioSections, links } = parseBioMarkdown(bioContent);
+const defaultIndex = 0;
 ---
 
-<MainLayout title="About" description={pageDescription} ogImage={ogImage} imageLedLcp>
+<MainLayout title="About" description={pageDescription} ogImage={ogImage} imageLedLcp disableContentMoodFilter>
   <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href="/bio.md" />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <PageHeader
     title="About"
-    image="/images/header-images/img-about.webp"
+    image="/images/about/img-about.webp"
     alt="David Hoang"
     priority={true}
   />
@@ -92,13 +52,14 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
                 tabindex={index === defaultIndex ? 0 : -1}
                 data-version={index}
               >
-                {bio.title}
+                {bio.type}
               </button>
             ))}
           </div>
         </div>
         
         <div class="bio-content-wrapper">
+          <BioPhotos links={links} />
           {bioSections.map((bio, index) => (
             <div
               class={`bio-content ${index === defaultIndex ? 'active' : ''}`}
@@ -111,7 +72,10 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
               inert={index !== defaultIndex}
             >
               <h2 class="bio-section-title">{bio.title}</h2>
-              <div set:html={bio.content}></div>
+              <div
+                class:list={['bio-prose', { 'bio-prose--long': bio.type.toLowerCase() === 'long form' }]}
+                set:html={bio.content}
+              ></div>
             </div>
           ))}
         </div>
@@ -192,25 +156,27 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
   .bio-pipe {
     display: flex;
     flex-wrap: wrap;
+    width: fit-content;
+    min-width: min(100%, calc(var(--container-narrow-width) * 0.6));
+    max-width: 100%;
     gap: var(--spacing-xs);
-    padding: var(--spacing-xs);
-    border-radius: var(--radius-lg);
+    padding: calc(var(--spacing-xs) / 2);
+    border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
   }
 
   .bio-pipe-segment {
     flex: 1 1 auto;
-    min-height: 44px;
     min-width: 44px;
     max-width: 100%;
     margin: 0;
-    padding: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: calc(var(--radius-md) - var(--spacing-xs) / 2);
     background: transparent;
     color: var(--color-text);
     font-family: inherit;
-    font-size: var(--text-ui-size);
+    font-size: var(--text-caption-size);
     font-weight: 500;
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -244,11 +210,17 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
   }
 
   .bio-content-wrapper {
+    --photo-height: min(24svh, 12rem);
+    --photo-top: calc(var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px));
     position: relative;
     min-height: 200px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bio-content {
+    grid-area: 1 / 1;
+    overflow-wrap: anywhere;
     opacity: 0;
     transform: translateY(10px);
     transition: opacity var(--duration-slower) var(--ease-inertia), transform var(--duration-slower) var(--ease-inertia);
@@ -272,6 +244,31 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
     margin: 0 0 var(--spacing-lg) 0;
     color: var(--color-text);
     line-height: 1.2;
+  }
+
+  .bio-content :global(a.bio-photo-link) {
+    border-bottom: 0;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-muted);
+  }
+
+  .bio-content :global(:is(.bio-photo-link, .bio-video-link) svg) {
+    display: inline-block;
+    margin-inline-start: var(--spacing-xs);
+    vertical-align: baseline;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 1024px) {
+    /* An opening photo may follow a Markdown subheading. */
+    .bio-content:has(.bio-prose > :global([data-bio-photo]:nth-child(1 of :not(h3)))) {
+      padding-top: var(--photo-height);
+    }
+
+    .bio-content :global(a) {
+      scroll-margin-top: calc(var(--photo-top) + var(--photo-height) + var(--spacing-sm));
+    }
   }
 
   /* Work History */
@@ -343,20 +340,23 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
     font-weight: 600;
   }
 
-  /* Ensure images in content stay in container */
-  .about-content img {
-    max-width: 100%;
-    height: auto;
+  .bio-prose--long :global(:is(p, li)) {
+    font-size: clamp(var(--prose-size-mobile), 4vw, var(--text-xl-size));
+    line-height: var(--body-line-height);
+  }
+
+  .bio-prose--long :global(h3) {
+    font-size: var(--prose-h3-size);
+  }
+
+  .bio-prose :global(pre) {
+    overflow-x: auto;
   }
 
   @media (max-width: 767px) {
     .about-content p {
       font-size: var(--prose-size);
       line-height: 1.75;
-    }
-
-    .bio-pipe-segment {
-      padding-inline: var(--spacing-sm);
     }
 
     .bio-section-title {
@@ -383,13 +383,18 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
 </style>
 
 <script>
+  import { initBioPhotos } from '../scripts/aboutBioPhotos';
+
   function initBioVersionPipe() {
     const pipe = document.querySelector('.bio-pipe');
     const segments = document.querySelectorAll('.bio-pipe-segment');
-    const bioContents = document.querySelectorAll('.bio-content');
+    const bioContents = document.querySelectorAll<HTMLElement>('.bio-content');
+    const photos = document.querySelector<HTMLElement>('.bio-photos');
+    const active = document.querySelector<HTMLElement>('.bio-content.active');
 
     if (!pipe || pipe.hasAttribute('data-ready') || !segments.length || !bioContents.length) return;
     pipe.setAttribute('data-ready', '');
+    const selectPhotos = photos && active ? initBioPhotos(photos, active) : undefined;
 
     function selectVersion(i: number, focusTab: boolean) {
       const max = segments.length - 1;
@@ -403,14 +408,13 @@ const defaultIndex = bioSections.findIndex(b => b.title.toLowerCase() === 'mediu
         if (on && focusTab) btn.focus();
       });
 
-      bioContents.forEach((content) => {
-        const el = content as HTMLElement;
-        const contentVersion = parseInt(el.getAttribute('data-version') || '0', 10);
-        const on = contentVersion === version;
+      bioContents.forEach((el, index) => {
+        const on = index === version;
         el.classList.toggle('active', on);
         el.setAttribute('aria-hidden', on ? 'false' : 'true');
         el.inert = !on;
       });
+      selectPhotos?.(bioContents[version]);
     }
 
     pipe.addEventListener('click', (e) => {

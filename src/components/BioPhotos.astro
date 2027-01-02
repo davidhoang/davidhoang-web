@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import { resolveBioPreviews } from '../utils/aboutLinkPreviews';
+
+interface Props {
+  links: Map<string, string>;
+}
+
+const posts = await getCollection('writing', post => !post.data.draft);
+const writing = new Map(posts.map(post => [`/writing/${post.id}`, post.data]));
+const previews = await resolveBioPreviews(Astro.props.links, writing);
+---
+
+<div class="bio-photos" data-sticky-sidebar>
+  <button type="button" class="spread" hidden aria-pressed="false" aria-label="Keep photos spread"></button>
+  {previews.map(({ href, title, description, host, image }) => (
+    <template data-link={href}>
+      <div class="photo-group" aria-hidden="true">
+        <figure class="link-preview">
+          {image && <img src={image} alt="" referrerpolicy="no-referrer" decoding="async" />}
+          <figcaption>
+            <strong>{title}</strong>
+            {description && <span>{description}</span>}
+            <small>{host}</small>
+          </figcaption>
+        </figure>
+      </div>
+    </template>
+  ))}
+</div>
+
+<style>
+  .bio-photos {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    position: sticky;
+    top: max(var(--content-top-padding), 31svh);
+    width: min(18rem, calc(50vw - 50% - var(--spacing-2xl)));
+    height: min(38svh, 20rem, 100%);
+    translate: calc(100% + var(--spacing-lg)) 0;
+    container-type: size;
+    overflow: clip;
+    overflow-clip-margin: var(--spacing-lg);
+    z-index: var(--z-content);
+    pointer-events: none;
+  }
+
+  .bio-photos:not([data-visible]) {
+    visibility: hidden;
+  }
+
+  .spread {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    pointer-events: auto;
+    border-radius: var(--radius-md);
+    z-index: var(--z-content);
+  }
+
+  .spread[aria-pressed="true"] {
+    cursor: zoom-out;
+  }
+
+  .spread:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .bio-photos :global(.photo-group) {
+    position: absolute;
+    z-index: var(--z-base);
+    inset: 0;
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  /* Deal from the same side every time. The individual properties compose
+     with the fan transform, so a spread can interrupt the slide smoothly. */
+  .bio-photos :global(.photo-group > *) {
+    --travel: var(--duration-normal);
+    --delay: 0s;
+    translate: calc(115cqw + var(--spacing-2xl)) -18cqh;
+    rotate: calc(-12deg + var(--tilt, 0) * 9deg);
+    transition:
+      translate var(--travel) var(--ease-slide-friction) var(--delay),
+      rotate var(--travel) var(--ease-inertia-smooth) var(--delay),
+      transform var(--duration-slower) var(--ease-slide-friction);
+  }
+
+  .bio-photos :global(.photo-group.current) {
+    z-index: var(--z-content);
+  }
+
+  .bio-photos :global(.photo-group.current > *) {
+    --travel: var(--duration-slowest);
+    --delay: var(--deal-delay, 0s);
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  .bio-photos :global(.photo-group.current.preview > *) {
+    --travel: var(--duration-slow);
+  }
+
+  .bio-photos :global(.photo-group > :is(img, figure)) {
+    grid-area: 1 / 1;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    padding: var(--spacing-xs);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-hover);
+    border-radius: var(--radius-sm);
+    transform: rotate(3deg);
+  }
+
+  .bio-photos :global(figure) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--spacing-xs);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .bio-photos :global(.photo-group > figure:only-child) {
+    min-width: min(100%, 8rem);
+    max-height: calc(100% - var(--spacing-md));
+  }
+
+  .bio-photos :global(figure img) {
+    max-width: 100%;
+    max-height: min(100%, calc(var(--frame-height, 100cqh) - var(--spacing-xl)));
+    object-fit: contain;
+    justify-self: center;
+  }
+
+  .bio-photos :global(figcaption) {
+    /* Wrap to the photo's width instead of widening the frame to fit the text. */
+    contain: inline-size;
+    padding: var(--spacing-xs);
+    color: var(--color-text);
+    font-size: var(--text-meta-size);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .link-preview figcaption {
+    display: grid;
+    gap: var(--spacing-xs);
+    text-wrap: pretty;
+  }
+
+  .link-preview strong,
+  .link-preview span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .link-preview strong {
+    font-weight: 500;
+    -webkit-line-clamp: 4;
+  }
+
+  .link-preview small {
+    font-size: var(--text-xs-size);
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-preview:has(img) span {
+    display: none;
+  }
+
+  /* Keep a readable caption if the page has no image or its thumbnail fails. */
+  .bio-photos .link-preview:not(:has(img)) {
+    width: min(100%, 16rem);
+    grid-template: auto / minmax(0, 1fr);
+    padding: var(--spacing-sm);
+  }
+
+  @container (height < 16rem) {
+    .link-preview {
+      --frame-height: calc(100cqh - var(--spacing-xl));
+    }
+
+    .link-preview strong {
+      -webkit-line-clamp: 2;
+    }
+
+    .link-preview span {
+      display: none;
+    }
+  }
+
+  /* The first photo in Markdown sits on top. The others peek out at different angles. */
+  .bio-photos :global(.photo-group > :not(:only-child)) {
+    max-width: 82cqw;
+    max-height: 78cqh;
+    transform: translate(calc(var(--tilt) * 5cqw), calc(var(--tilt) * 4cqh))
+      rotate(calc(var(--tilt) * -9deg));
+  }
+
+  .bio-photos[data-spread] :global(.photo-group > :not(:only-child)) {
+    transform: translate(calc(var(--tilt) * 4cqw), calc(var(--slot) * 95cqh))
+      rotate(calc(var(--tilt) * 5deg)) scale(var(--spread-scale, min(1, 1.35 / var(--count))));
+  }
+
+  @container (aspect-ratio < 2/3) {
+    .bio-photos[data-spread] :global(.photo-group > :not(:only-child)) {
+      transform: translateY(calc(var(--slot) * 94cqh))
+        rotate(calc(var(--tilt) * 4deg)) scale(var(--spread-scale, min(1, 2.2 / var(--count))));
+    }
+  }
+
+  /* Fit the cards to their slots before spreading so the captions stay readable. */
+  .bio-photos :global(.photo-group:has(figure) > :not(:only-child)) {
+    --spread-scale: 0.82;
+    --frame-height: calc(106cqh / var(--count));
+    max-height: var(--frame-height);
+  }
+
+  .bio-photos :global(figure:not(:only-child) figcaption) {
+    contain: none;
+    max-width: 10rem;
+    padding: 0;
+    font-size: var(--text-caption-size);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .bio-photos:not([data-spread]) :global(figure:not(:first-child) figcaption) {
+    opacity: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .bio-photos {
+      top: var(--photo-top);
+      width: 100%;
+      height: var(--photo-height);
+      translate: none;
+      background: var(--color-bg);
+    }
+
+    /* Short bios have no photo space. Keep previews clear of their links. */
+    .bio-photos[data-float] {
+      position: fixed;
+      inset-inline: var(--spacing-md);
+      width: auto;
+      justify-self: stretch;
+      background: transparent;
+    }
+
+    .bio-photos[data-float="bottom"] {
+      top: auto;
+      bottom: var(--daily-theme-fab-block-reserve);
+    }
+
+    .bio-photos :global(.photo-group > img) {
+      max-height: 84cqh;
+      max-width: 92cqw;
+    }
+
+    @container (height < 8rem) and (aspect-ratio > 2) {
+      .bio-photos :global(.photo-group > figure:only-child:has(img)) {
+        grid-template: auto / auto minmax(0, 1fr);
+        align-items: center;
+        width: var(--landscape-width, 14rem);
+      }
+
+      .link-preview {
+        --landscape-width: 18rem;
+      }
+
+      .bio-photos :global(figure:only-child img) {
+        max-height: calc(100cqh - var(--spacing-lg));
+      }
+    }
+
+    .bio-photos :global(.photo-group > :not(:only-child)) {
+      max-width: min(72cqw, 86cqh);
+      max-height: 74cqh;
+      transform: translateX(calc(var(--tilt) * 7cqh)) rotate(calc(var(--tilt) * -9deg));
+    }
+
+    .bio-photos :global(.photo-group:has(figure) > :not(:only-child)) {
+      --frame-height: 74cqh;
+      max-width: min(86cqh, calc(106cqw / var(--count)));
+    }
+
+    .bio-photos[data-spread] :global(.photo-group > :not(:only-child)) {
+      transform: translateX(calc(var(--slot) * min(92cqw, 280cqh)))
+        rotate(calc(var(--tilt) * 5deg)) scale(var(--spread-scale, min(1, 1.5 / var(--count))));
+    }
+
+    @container (aspect-ratio > 2) {
+      .bio-photos[data-spread] :global(.photo-group > :not(:only-child)) {
+        transform: translateX(calc(var(--slot) * min(92cqw, 280cqh)))
+          rotate(calc(var(--tilt) * 5deg)) scale(var(--spread-scale, min(1, 2.4 / var(--count))));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-photos :global(.photo-group > *),
+    .bio-photos :global(figure:not(:only-child) figcaption) {
+      transition: none;
+    }
+  }
+</style>

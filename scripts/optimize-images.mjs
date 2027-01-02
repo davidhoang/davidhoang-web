@@ -35,6 +35,8 @@ const results = {
 // Recursively get all image files
 function getImageFiles(dir, files = []) {
   if (!existsSync(dir)) return files;
+  // bio.md links directly to uploaded photos. Converting them deletes the linked originals.
+  if (dir === join(rootDir, 'src/assets/images/about')) return files;
 
   const entries = readdirSync(dir, { withFileTypes: true });
 
