@@ -105,19 +105,21 @@ async function main() {
   let godot;
   if (process.env.VERCEL === '1') {
     godot = await godotBinaryPath();
-    await ensureExportTemplates();
   } else {
     godot = tryLocalGodot();
     if (!godot) {
       if (process.platform === 'linux') {
         godot = await godotBinaryPath();
-        await ensureExportTemplates();
       } else {
         throw new Error(
           'EXPORT_ODYSSEY=1 needs Godot 4.7 on PATH or GODOT=…; run npm run export:odyssey locally. See docs/career-odyssey-godot.md.',
         );
       }
     }
+  }
+  // Headless Linux builds (Vercel or EXPORT_ODYSSEY) need Web templates even when godot is on PATH.
+  if (process.platform === 'linux') {
+    await ensureExportTemplates();
   }
 
   const env = { ...process.env, GODOT: godot };

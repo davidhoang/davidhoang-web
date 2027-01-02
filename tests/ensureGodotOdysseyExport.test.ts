@@ -24,4 +24,11 @@ describe('Career Odyssey Godot deploy export (poteto-mode)', () => {
     expect(source).toContain('tryLocalGodot');
     expect(source).toMatch(/VERCEL === '1'[\s\S]*godotBinaryPath/);
   });
+
+  it('installs Web export templates on Linux before export', () => {
+    const source = readFileSync(join(root, 'scripts/ensure-godot-odyssey-export.mjs'), 'utf8');
+    expect(source).toMatch(
+      /process\.platform === 'linux'[\s\S]*ensureExportTemplates/,
+    );
+  });
 });
