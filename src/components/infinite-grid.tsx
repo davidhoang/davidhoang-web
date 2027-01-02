@@ -306,6 +306,24 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
 
     const CLICK_DRAG_THRESHOLD = 6;
 
+    const resolveItemAtViewportCenter = useCallback(() => {
+      const container = containerRef.current;
+      if (!container) return null;
+      const rect = container.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const itemId = hit?.closest('[data-grid-item-id]')?.getAttribute('data-grid-item-id');
+      if (!itemId) return null;
+      return items.find((entry) => String(entry.id) === itemId) ?? null;
+    }, [items]);
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+      if (!onItemClick || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const item = resolveItemAtViewportCenter();
+      if (item) onItemClick(item);
+    };
+
     const assignContainerRef = useCallback((node: HTMLDivElement | null) => {
       containerRef.current = node;
       if (lazyLoadCoverImages) {
@@ -547,6 +565,7 @@ export const LiquidGlassInfiniteGrid = forwardRef<HTMLDivElement, LiquidGlassInf
         <section
           ref={assignContainerRef}
           tabIndex={0}
+          onKeyDown={handleKeyDown}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}

@@ -62,7 +62,13 @@ class BookShelf extends HTMLElement {
       const link = links[index];
       current = index;
       const template = link.parentElement!.querySelector('template')!;
+      const active = document.activeElement;
+      const refocusBookCopy =
+        active instanceof Node && detail.contains(active);
       detail.replaceChildren(template.content.cloneNode(true));
+      if (refocusBookCopy) {
+        detail.querySelector<HTMLElement>('.primary-cta')?.focus();
+      }
       detail.querySelector('.book-edge')!.append(link.querySelector('.binding')!.cloneNode(true));
       dialog.querySelector('.book-position')!.textContent = `${index + 1} / ${links.length}`;
       if (!reduced.matches) stopTurn = enableTurn(detail.querySelector<HTMLElement>('.book-stage')!, link);
@@ -119,8 +125,14 @@ class BookShelf extends HTMLElement {
     });
     dialog.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft') step(-1);
-      if (event.key === 'ArrowRight') step(1);
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      }
     }, { signal });
     dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close(), { signal });
     dialog.addEventListener('click', event => {
