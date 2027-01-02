@@ -269,10 +269,15 @@ const defaultIndex = 0;
   }
 
   .bio-content > :global(.contents-nav) {
+    --contents-width: min(15rem, calc(50vw - 50% - var(--spacing-2xl)));
     position: absolute;
     inset-block: 0;
-    right: calc(100% + var(--spacing-lg));
-    width: min(15rem, calc(50vw - 50% - var(--spacing-2xl)));
+    /* Leave a small screen inset and cap the gap on wide displays. */
+    left: max(
+      calc(50% - 50vw + var(--spacing-md)),
+      calc(-1 * var(--contents-width) - var(--spacing-3xl))
+    );
+    width: var(--contents-width);
   }
 
   .bio-content:not(.active) > :global(.contents-nav),

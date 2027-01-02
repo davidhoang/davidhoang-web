@@ -90,13 +90,13 @@ On December 4, 2011, I decided to move to Brooklyn, New York.
 
 ![](/image/about/img-2011-12-04-brooklyn.jpg){inline}
 
-### San Francisco
+### San Francisco (One Medical)
 
 ![David in San Francisco by the Bay Bridge in 2009](/images/about/img-ody-2009-san-francisco.webp)
 
 ### Santa Monica and Palm Springs
 
-### San Francisco (again)
+### San Francisco...again (Replit)
 
 
 ---
