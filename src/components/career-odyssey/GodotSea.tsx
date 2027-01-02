@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import type CareerArchipelagoScene from './CareerArchipelagoScene';
 
-type SceneProps = ComponentProps<typeof CareerArchipelagoScene>;
+type SceneProps = ComponentProps<typeof CareerArchipelagoScene> & { reading: boolean };
 type Engine = { startGame(): Promise<void>; requestQuit(): void };
 type Loader = {
   new (options: {
@@ -47,6 +47,8 @@ export default function GodotSea(props: SceneProps) {
     const surface = canvas.current!;
     const stage = surface.closest<HTMLElement>('.co-world')!;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = window.matchMedia('(max-height: 540px), (max-width: 767px) and (max-height: 700px)');
+    const sidePanel = window.matchMedia('(max-height: 540px) and (min-width: 500px)');
     const pressed = new Set<string>();
     let disposed = false;
     let engine: Engine | undefined;
@@ -65,20 +67,30 @@ export default function GodotSea(props: SceneProps) {
       get throttle() { return active('forward') - active('backward'); },
       get chart() { return callbacks.current.viewMode === 'map'; },
       get reduced() { return motion.matches; },
+      get compact() { return compact.matches; },
+      get sidePanel() { return sidePanel.matches && callbacks.current.reading; },
       ready() {
         window.clearTimeout(timeout);
         if (!disposed) setStatus('');
       },
-      select(id: string) { if (!disposed) callbacks.current.onSelect(id); },
-      arrive(id: string) { if (!disposed) callbacks.current.onArrive(id); },
+      select(id: string) {
+        pressed.clear();
+        if (!disposed) callbacks.current.onSelect(id);
+      },
+      arrive(id: string) {
+        pressed.clear();
+        if (!disposed) callbacks.current.onArrive(id);
+      },
       position(x: number, z: number) { if (!disposed) callbacks.current.onPosition?.(x, z); },
     };
     host.careerSea = bridge;
     const resize = () => {
       const { width, height } = stage.getBoundingClientRect();
       const density = Math.min(window.devicePixelRatio, 1.5, 1550 / Math.max(width, height));
-      surface.width = Math.max(1, Math.round(width * density));
-      surface.height = Math.max(1, Math.round(height * density));
+      const w = Math.max(1, Math.round(width * density));
+      const h = Math.max(1, Math.round(height * density));
+      if (surface.width !== w) surface.width = w;
+      if (surface.height !== h) surface.height = h;
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -95,6 +107,7 @@ export default function GodotSea(props: SceneProps) {
       if (!direction || e.altKey || e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       if (e.type === 'keydown') {
+        if (e.repeat) return;
         pressed.add(direction);
         callbacks.current.onManual?.();
       } else pressed.delete(direction);

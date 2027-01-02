@@ -134,7 +134,16 @@ func _frame_camera(dt: float) -> void:
 		var height := maxf(64.0,(60.0 if portrait else 70.0)/ratio)
 		eye = Vector3(0,height,height*.28)
 		focus = Vector3.ZERO
-	camera.fov = 58 if portrait else 54
+	# Make room for the toolbar and thumb controls on short phone screens.
+	var fov := 58.0 if portrait else 54.0
+	if bridge and bridge.compact and not (chart or reduced):
+		fov = 67.0 if portrait else 64.0
+	camera.fov = lerpf(camera.fov, fov, smooth)
+	# Keep the jetty and launch to the left of the landscape story panel.
+	var framing := 0.0
+	if bridge and bridge.sidePanel and not (chart or reduced):
+		framing = 4.25 * ratio
+	camera.h_offset = lerpf(camera.h_offset, framing, smooth)
 	camera.position = camera.position.lerp(eye,smooth)
 	look_point = look_point.lerp(focus,smooth)
 	camera.look_at(look_point)

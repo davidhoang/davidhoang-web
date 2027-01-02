@@ -32,6 +32,8 @@ npm run audit:ui:changed -- --check --strict
 npm run audit:design:check
 ```
 
-Verify a round trip, a manual takeover immediately after departure, keyboard focus, touch input, reduced motion, and a blocked engine request. Confirm that the default route makes no requests to `/odyssey-godot/`.
+With the dev server running, use `node scripts/test-odyssey-mobile.mjs` for the touch and rotation checks. Set `PLAYWRIGHT_CHANNEL=chrome` for an installed Chrome browser or `ODYSSEY_ORIGIN` to test a different preview server. The script exercises two simultaneous fingers, independent release, a destination change under throttle, cancellation, phone rotation, story actions and reduced motion.
+
+Verify a manual takeover immediately after departure, keyboard focus and a blocked engine request. Confirm that the default route makes no requests to `/odyssey-godot/`.
 
 A physical iPhone Safari run over the local network took 9.4 s from navigation to the ready signal and 4.9 s to reach Xhatch from the starting position. The browser delivered about 60 animation callbacks per second during that crossing. This is a single local measurement. The stock WebAssembly file was 39.5 MB uncompressed and 10.1 MB with gzip. Measure startup separately from frame cadence when evaluating a smaller export template.

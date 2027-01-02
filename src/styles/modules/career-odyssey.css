@@ -571,6 +571,15 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
 /* The two ports stay labeled while the boat travels between them. */
 .co-passage #odyssey-sea { pointer-events: none; }
 .co-passage .co-world { touch-action: none; }
+.co-passage .co-pilot__button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.co-passage .co-pilot__button[data-held] {
+  background: var(--color-link);
+  color: var(--color-bg);
+}
 .co-passage .co-map__boat { background: var(--color-link); }
 .co-passage .co-load-screen { position: absolute; inset: 0; }
 .co-passage .co-header__copy { pointer-events: auto; }
@@ -606,11 +615,44 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
 .co-passage.is-story-open .co-pilot { display: none; }
 .co-passage .co-story__close { width: 44px; height: 44px; }
 .co-passage .co-story__links button { min-height: 44px; }
+@media (pointer: coarse) {
+  .co-passage .co-keys { display: none; }
+  .co-passage .co-pilot__button { width: 48px; height: 48px; }
+}
+@media (max-width: 1024px), (max-height: 540px) {
+  .co-passage {
+    --co-safe-top: calc(var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px) + var(--spacing-md));
+    --co-left: calc(var(--spacing-md) + env(safe-area-inset-left, 0px));
+    --co-right: calc(var(--spacing-md) + env(safe-area-inset-right, 0px));
+    --co-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
+  }
+  .co-passage .co-header { left: var(--co-left); right: var(--co-right); }
+  body:has(.co-passage) .daily-theme-toggle {
+    right: calc(var(--spacing-md) + env(safe-area-inset-right, 0px));
+    top: calc(var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px) + var(--spacing-md) + var(--spacing-2xl) + var(--spacing-sm));
+  }
+  .co-passage.is-story-open:not(.is-map-view) .co-header__actions,
+  body:has(.co-passage.is-story-open:not(.is-map-view)) .daily-theme-toggle { display: none; }
+  .co-passage .co-story { overscroll-behavior: contain; }
+  .co-passage .co-story__links:empty { display: none; }
+  .co-passage .co-story__links:not(:empty) {
+    position: sticky;
+    bottom: 0;
+    margin-top: var(--spacing-sm);
+    background: var(--color-bg);
+  }
+  .co-passage .co-story__topline {
+    position: sticky;
+    top: 0;
+    background: var(--color-bg);
+    z-index: 1;
+  }
+}
 @media (max-width: 767px) {
   .co-passage .co-pilot {
-    right: var(--spacing-md);
-    bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
-    left: var(--spacing-md);
+    right: var(--co-right);
+    bottom: var(--co-bottom);
+    left: var(--co-left);
     justify-items: stretch;
   }
   .co-passage .co-keys { display: none; }
@@ -619,20 +661,76 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
   .co-passage .co-pilot__button--forward { order: 3; }
   .co-passage .co-pilot__button--backward { order: 2; }
   .co-passage .co-map {
-    bottom: calc(var(--spacing-3xl) + var(--spacing-md) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--spacing-3xl) + var(--co-bottom));
+    left: var(--co-left);
+    right: var(--co-right);
     padding: var(--spacing-sm) var(--spacing-lg);
   }
   .co-passage .co-map__field { height: 4rem; margin: var(--spacing-md) 0 0; }
   .co-passage .co-map__top, .co-passage .co-map__preview { display: none; }
   .co-passage.is-map-view .co-map { bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px)); }
-  .co-passage .co-story { max-height: 42dvh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .co-passage .co-story {
+    max-height: min(62dvh, calc(100dvh - var(--co-safe-top)));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .co-passage .co-story__topline { padding-block: var(--spacing-xs); }
+  .co-passage .co-story__body { padding-top: 0; }
 }
-@media (max-height: 540px) {
-  .co-passage .co-header__copy, .co-passage .co-voyage-status, .co-passage .co-map__preview,
-  .co-passage .co-map__top, .co-passage .co-keys { display: none; }
+@media (max-height: 540px) and (max-width: 499px) {
+  .co-passage .co-map { padding-block: var(--spacing-xs); }
+  .co-passage .co-map__field { display: flex; justify-content: space-around; height: 44px; margin: 0; }
+  .co-passage .co-map__island {
+    position: static;
+    transform: none;
+    border: 0;
+    background: var(--color-bg);
+    width: 45%;
+    color: var(--color-link);
+    font-size: 0;
+  }
+  .co-passage .co-map__island span { position: static; }
+  .co-passage .co-map__boat, .co-passage .co-map__field svg { display: none; }
+  .co-passage .co-map__island.is-active span { text-decoration: underline; }
+}
+@media (max-height: 540px) and (min-width: 500px) {
+  .co-passage .co-header__copy, .co-passage .co-map__preview, .co-passage .co-map__top,
+  .co-passage .co-keys, .co-passage .co-icon-button span { display: none; }
   .co-passage .co-header { justify-content: flex-end; }
-  .co-passage .co-map { left: var(--spacing-md); bottom: var(--spacing-md); width: 13rem; }
+  .co-passage .co-icon-button { width: 44px; padding: 0; }
+  .co-passage .co-voyage-status {
+    top: var(--co-safe-top);
+    left: var(--co-left);
+    transform: none;
+    font-size: var(--text-xs-size);
+  }
+  .co-passage .co-map {
+    left: var(--co-left);
+    bottom: var(--co-bottom);
+    width: min(13rem, 36vw);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
   .co-passage .co-map__field { height: 3.5rem; margin: var(--spacing-md) 0 0; }
-  .co-passage .co-pilot { left: auto; }
-  .co-passage .co-story { max-height: calc(100dvh - var(--co-safe-top)); }
+  .co-passage .co-pilot { left: auto; right: var(--co-right); bottom: var(--co-bottom); }
+  .co-passage .co-pilot__buttons { gap: var(--spacing-sm); }
+  .co-passage .co-pilot__button--right { order: 1; }
+  .co-passage .co-pilot__button--forward { order: 3; }
+  .co-passage .co-pilot__button--backward { order: 2; }
+  .co-passage.is-story-open:not(.is-map-view) .co-map { display: none; }
+  .co-passage .co-story {
+    left: auto;
+    right: var(--co-right);
+    bottom: var(--co-bottom);
+    width: min(23rem, 56vw);
+    border-radius: var(--radius-lg);
+    max-height: calc(100dvh - var(--co-safe-top) - var(--co-bottom));
+    padding-bottom: 0;
+  }
+  .co-passage .co-story__topline { padding-block: var(--spacing-xs); }
+  .co-passage .co-story__body { padding: 0 var(--spacing-md) var(--spacing-md); }
+  .co-passage .co-story__motif { display: none; }
+  .co-passage .co-story__role { margin-bottom: var(--spacing-sm); }
+  .co-passage .co-story__links:not(:empty) {
+    margin-top: 0;
+    border-top: 1px solid var(--color-border);
+  }
 }

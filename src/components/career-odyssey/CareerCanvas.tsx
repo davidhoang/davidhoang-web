@@ -72,6 +72,11 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
   const [previewId, setPreviewId] = useState<string | null>(firstId);
   const [viewMode, setViewMode] = useState<'follow' | 'map'>('follow');
   const [controls, setControls] = useState<Controls>(idleControls);
+  const touches = useRef(new Map<number, Direction>());
+  const stopControls = useCallback(() => {
+    touches.current.clear();
+    setControls(idleControls);
+  }, []);
   const [boatPosition, setBoatPosition] = useState(() => {
     if (prototype) return { x: -14, z: 21 };
     const first = firstId ? positions[firstId] : undefined;
@@ -91,13 +96,14 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
       : '';
 
   const chooseIsland = useCallback((id: string) => {
+    stopControls();
     setActiveId(id);
     setPreviewId(id);
     const readHere = sceneFailed || dockedId === id;
     setShowStory(readHere);
     setDestinationId(readHere ? null : id);
     setViewMode('follow');
-  }, [dockedId, sceneFailed]);
+  }, [dockedId, sceneFailed, stopControls]);
 
   const onSceneError = useCallback(() => {
     setSceneFailed(true);
@@ -109,6 +115,7 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
 
   const onArrive = useCallback((id: string) => {
     if (destinationRef.current && destinationRef.current !== id) return;
+    stopControls();
     setDockedId(id);
     setActiveId(id);
     setPreviewId(id);
@@ -118,7 +125,7 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
       visited.current.add(id);
       setVisitedCount(visited.current.size);
     }
-  }, []);
+  }, [stopControls]);
 
   const onPosition = useCallback((x: number, z: number) => {
     const now = Date.now();
@@ -137,20 +144,30 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
     if (prototype) setShowStory(false);
   }, [prototype]);
 
-  const setControl = useCallback((direction: Direction, pressed: boolean) => {
-    setControls((current) => current[direction] === pressed ? current : { ...current, [direction]: pressed });
-    if (pressed) onManual();
-  }, [onManual]);
+  // A second finger can turn while the first one holds the throttle.
+  const releaseControl = useCallback(({ pointerId }: React.PointerEvent<HTMLButtonElement>) => {
+    const held = touches.current;
+    const direction = held.get(pointerId);
+    if (!direction) return;
+    held.delete(pointerId);
+    if (![...held.values()].includes(direction)) {
+      setControls((current) => ({ ...current, [direction]: false }));
+    }
+  }, []);
 
   useEffect(() => {
-    const stop = () => setControls(idleControls);
-    window.addEventListener('blur', stop);
-    document.addEventListener('visibilitychange', stop);
+    const orientation = window.matchMedia('(orientation: portrait)');
+    window.addEventListener('blur', stopControls);
+    window.addEventListener('pagehide', stopControls);
+    orientation.addEventListener('change', stopControls);
+    document.addEventListener('visibilitychange', stopControls);
     return () => {
-      window.removeEventListener('blur', stop);
-      document.removeEventListener('visibilitychange', stop);
+      window.removeEventListener('blur', stopControls);
+      window.removeEventListener('pagehide', stopControls);
+      orientation.removeEventListener('change', stopControls);
+      document.removeEventListener('visibilitychange', stopControls);
     };
-  }, []);
+  }, [stopControls]);
 
   const mapExtent = useMemo(() => {
     const coordinates = chapters.map((chapter) => positions[chapter.id]).filter((value): value is { x: number; z: number } => Boolean(value));
@@ -176,6 +193,7 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
         <ErrorBoundary fallback={<WorldFallback />} onError={onSceneError}>
           <Suspense fallback={<div className="co-load-screen" role="status">Charting the archipelago…</div>}>
             {ready && <Scene
+              reading={showStory}
               destinationId={destinationId}
               activeId={activeId}
               viewMode={viewMode}
@@ -196,7 +214,10 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
             : <p>Seven islands. One winding passage through design, teams, and the work of making things.</p>}
         </div>
         {!sceneFailed && <div className="co-header__actions">
-          <button className="co-icon-button" type="button" onClick={() => setViewMode((current) => current === 'map' ? 'follow' : 'map')} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Return to boat view' : 'View the whole archipelago'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
+          <button className="co-icon-button" type="button" onClick={() => {
+            stopControls();
+            setViewMode((current) => current === 'map' ? 'follow' : 'map');
+          }} aria-pressed={viewMode === 'map'} aria-label={viewMode === 'map' ? 'Return to boat view' : 'View the whole archipelago'} title={viewMode === 'map' ? 'Boat view' : 'Map view'}>
             {viewMode === 'map' ? <CompassIcon /> : <MapIcon />}
             <span>{viewMode === 'map' ? 'Boat view' : 'Map view'}</span>
           </button>
@@ -253,11 +274,18 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
               type="button"
               className={'co-pilot__button co-pilot__button--' + direction}
               aria-label={'Steer ' + direction}
-              onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); setControl(direction, true); }}
-              onPointerUp={() => setControl(direction, false)}
-              onPointerCancel={() => setControl(direction, false)}
-              onLostPointerCapture={() => setControl(direction, false)}
-              onBlur={() => setControl(direction, false)}
+              data-held={controls[direction] || undefined}
+              onPointerDown={(event) => {
+                event.preventDefault();
+                event.currentTarget.setPointerCapture(event.pointerId);
+                touches.current.set(event.pointerId, direction);
+                setControls((current) => ({ ...current, [direction]: true }));
+                onManual();
+              }}
+              onPointerUp={releaseControl}
+              onPointerCancel={releaseControl}
+              onLostPointerCapture={releaseControl}
+              onBlur={stopControls}
             >
               <ArrowIcon direction={direction} />
             </button>
