@@ -249,6 +249,12 @@ export default function CareerCanvas({ careerData, prototype = false, ready = tr
               className={'co-map__island' + (activeId === chapter.id ? ' is-active' : '')}
               style={mapPoint(position.x, position.z)}
               onClick={() => chooseIsland(chapter.id)}
+              onPointerUp={(event) => {
+                // A second finger doesn't generate a click while the first is steering.
+                if (event.pointerType !== 'touch' || event.isPrimary || !touches.current.size) return;
+                const hit = document.elementFromPoint(event.clientX, event.clientY);
+                if (event.currentTarget.contains(hit)) chooseIsland(chapter.id);
+              }}
               onMouseEnter={() => setPreviewId(chapter.id)}
               onFocus={() => setPreviewId(chapter.id)}
               onBlur={() => setPreviewId(activeId)}

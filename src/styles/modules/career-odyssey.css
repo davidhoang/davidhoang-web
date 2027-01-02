@@ -286,7 +286,9 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
   z-index: 1;
   display: block;
   padding: 0;
-  transform: translate(-50%, -50%);
+  /* Touch hover resets transform between pointerup and click. Keep the
+     marker centered so the tap always lands on the same button. */
+  translate: -50% -50%;
 }
 
 .co-map__island {
@@ -304,7 +306,7 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
   cursor: pointer;
 }
 
-.co-map__island.is-active { transform: translate(-50%, -50%) scale(1.12); }
+.co-map__island.is-active { scale: 1.12; }
 .co-map__boat {
   z-index: 2;
   width: 12px;
@@ -352,7 +354,7 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
 }
 
 .co-pilot__button:active { background: var(--color-border); }
-.co-pilot__button svg { width: 1.2rem; height: 1.2rem; }
+.co-pilot__button svg { width: 1.2rem; height: 1.2rem; pointer-events: none; }
 
 .co-story {
   right: var(--spacing-lg);
@@ -681,7 +683,8 @@ body:has(.career-odyssey-wrapper) .daily-theme-toggle {
   .co-passage .co-map__field { display: flex; justify-content: space-around; height: 44px; margin: 0; }
   .co-passage .co-map__island {
     position: static;
-    transform: none;
+    translate: none;
+    scale: none;
     border: 0;
     background: var(--color-bg);
     width: 45%;

@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const origin = process.env.ODYSSEY_ORIGIN || 'http://127.0.0.1:4321';
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
 const page = await browser.newPage({
-  viewport: { width: 320, height: 568 },
+  viewport: { width: 375, height: 645 },
   hasTouch: true, isMobile: true, deviceScaleFactor: 3,
 });
 const errors = [];
@@ -42,8 +42,8 @@ async function rotate(width, height) {
   await checkTargets();
 }
 
-async function finger(name, id) {
-  const rect = await button('Steer ' + name).boundingBox();
+async function finger(locator, id) {
+  const rect = await locator.boundingBox();
   return { id, x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
 }
 
@@ -62,15 +62,23 @@ try {
   await page.goto(new URL('/career-odyssey?sea=godot', origin).href, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#odyssey-sea') && !document.querySelector('.co-load-screen'));
   await checkTargets();
-  const throttle = await finger('forward', 1);
-  const turn = await finger('left', 2);
+  // Exercise the native click after touch hover on an inactive map marker.
+  await page.getByRole('button', { name: /^Sail to Xhatch/ }).tap();
+  await page.waitForFunction(() => window.careerSea.target === 'xhatch', undefined, { timeout: 2000 });
+  await rotate(320, 568);
+  const throttle = await finger(button('Steer forward'), 1);
+  const turn = await finger(button('Steer left'), 2);
   await touch('touchStart', throttle);
+  await inputs(1, 0);
+  assert.equal(await page.evaluate(() => window.careerSea.target), '');
   await touch('touchStart', throttle, turn);
   await inputs(1, -1);
   await touch('touchEnd', turn);
   await inputs(1, 0);
   // Pick a port while the other finger is still holding the throttle.
-  await page.locator('.co-map__island').first().evaluate((el) => el.click());
+  const marker = await finger(page.locator('.co-map__island').first(), 3);
+  await touch('touchStart', throttle, marker);
+  await touch('touchEnd', marker);
   await inputs(0, 0);
   await touch('touchEnd');
   await arrived('ExactTarget');
@@ -79,7 +87,7 @@ try {
   await rotate(390, 680);
   await arrived('Xhatch');
   await button('Close island story').tap();
-  await touch('touchStart', await finger('backward', 1));
+  await touch('touchStart', await finger(button('Steer backward'), 1));
   await inputs(-1, 0);
   await touch('touchCancel');
   await inputs(0, 0);
