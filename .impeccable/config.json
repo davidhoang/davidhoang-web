@@ -11,6 +11,15 @@
         ],
         "createdAt": "2027-01-02T03:02:25.828Z",
         "reason": "Codex: the theme plugin generates this map from daily-themes.json, where Molten Vigil uses Fraunces for headings."
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/BioPhotos.astro"
+        ],
+        "createdAt": "2027-01-02T05:15:33.886Z",
+        "reason": "Codex verified in Chromium that createLinkGroup sets the thumbnail source or removes the image from the inert template clone before insertion. Failed images are removed before the preview appears."
       }
     ]
   }
