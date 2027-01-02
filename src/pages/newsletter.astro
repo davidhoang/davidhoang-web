@@ -60,6 +60,9 @@ const [newsletterHeroPreload600, newsletterHeroPreload1200, newsletterHeroPreloa
   );
 
 const paidSubscribeHref = getNewsletterPaidSubscribeHref();
+/** Visible when the coupon is set, or in dev so editors still see the placeholder copy. */
+const showNewsletterPaidOfferSection =
+  NEWSLETTER_PAID_OFFER_CONFIGURED || import.meta.env.DEV;
 ---
 
 <MainLayout
@@ -87,40 +90,45 @@ const paidSubscribeHref = getNewsletterPaidSubscribeHref();
     alt="Interface sketches spread across a table"
   />
   <div class="newsletter-page content-page content-page--compact-top">
-    <section class="container-narrow content-page__section newsletter-paid-offer" aria-labelledby="paid-offer-heading">
-      <h2 id="paid-offer-heading">Proof of Concept for paid subscribers</h2>
-      {
-        NEWSLETTER_PAID_OFFER_CONFIGURED ? (
-          <>
-            <p class="newsletter-paid-offer__lede">
-              Unlock the members site, paid-only writing, and supporter benefits on Substack.
-            </p>
-            <a
-              class="primary-cta newsletter-paid-offer__cta"
-              href={paidSubscribeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Subscribe with discount
-              <span class="sr-only"> (opens Substack in a new tab)</span>
-            </a>
-          </>
-        ) : (
-          <div class="newsletter-paid-offer__placeholder" role="status">
-            <p class="newsletter-paid-offer__placeholder-label">Paid offer placeholder</p>
-            <p>
-              A limited-time paid subscription discount will appear here once the Substack coupon URL
-              is configured. The free newsletter below is unchanged.
-            </p>
-            <p class="text-muted newsletter-paid-offer__placeholder-note">
-              Until then, paid plans are at{' '}
-              <a href={NEWSLETTER_PAID_SUBSCRIBE_BASE}>proofofconcept.pub/subscribe</a> without a
-              funnel-specific discount link.
-            </p>
-          </div>
-        )
-      }
-    </section>
+    {
+      showNewsletterPaidOfferSection ? (
+        <section
+          class="container-narrow content-page__section newsletter-paid-offer"
+          aria-labelledby="paid-offer-heading"
+        >
+          <h2 id="paid-offer-heading">Proof of Concept for paid subscribers</h2>
+          {NEWSLETTER_PAID_OFFER_CONFIGURED ? (
+            <>
+              <p class="newsletter-paid-offer__lede">
+                Unlock the members site, paid-only writing, and supporter benefits on Substack.
+              </p>
+              <a
+                class="primary-cta newsletter-paid-offer__cta"
+                href={paidSubscribeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Subscribe with discount
+                <span class="sr-only"> (opens Substack in a new tab)</span>
+              </a>
+            </>
+          ) : (
+            <div class="newsletter-paid-offer__placeholder" role="status">
+              <p class="newsletter-paid-offer__placeholder-label">Paid offer placeholder</p>
+              <p>
+                A limited-time paid subscription discount will appear here once the Substack coupon
+                URL is configured. The free newsletter below is unchanged.
+              </p>
+              <p class="text-muted newsletter-paid-offer__placeholder-note">
+                Until then, paid plans are at{' '}
+                <a href={NEWSLETTER_PAID_SUBSCRIBE_BASE}>proofofconcept.pub/subscribe</a> without a
+                funnel-specific discount link.
+              </p>
+            </div>
+          )}
+        </section>
+      ) : null
+    }
 
     <section class="container-narrow content-page__intro" aria-labelledby="newsletter-intro-heading">
       <h2 id="newsletter-intro-heading" class="sr-only">About Proof of Concept</h2>
