@@ -100,15 +100,18 @@
   --prose-size-mobile: 1.15rem;
   --prose-line-height: 1.75;
   --prose-measure: 44rem;
-  /* Article headings. Smaller than page --h2-size … --h4-size. */
-  --prose-h2-size: clamp(1.4rem, 2.5vw, 1.75rem);
-  --prose-h3-size: clamp(1.15rem, 2vw, 1.35rem);
-  --prose-h4-size: clamp(1rem, 1.5vw, 1.125rem);
+  /* Article headings stay compact within the reading measure. */
+  --prose-h2-size: clamp(1.75rem, 2.875vw, 2rem);
+  --prose-h3-size: clamp(1.375rem, 2.25vw, 1.625rem);
+  --prose-h4-size: clamp(1.25rem, 1.75vw, 1.375rem);
+  --prose-h5-size: 1.125rem;
+  --prose-h6-size: 1rem;
   /* Phone heading overrides. Shared by the global mobile rules and .prose-mobile. */
-  --h2-size-mobile: clamp(1.5rem, 5vw, 2rem);
-  --h3-size-mobile: clamp(1.25rem, 4vw, 1.75rem);
+  --h2-size-mobile: clamp(1.75rem, 5.25vw, 2.125rem);
+  --h3-size-mobile: clamp(1.375rem, 4.25vw, 1.8125rem);
   --lead-size: 1.35rem;
-  --section-heading-size: 1.25rem;
+  --section-heading-size: clamp(1.625rem, 2.5vw, 1.75rem);
+  --card-heading-size: clamp(1.1875rem, 1.75vw, 1.375rem);
   --letter-spacing-body: 0.005em;  /* Body text — canonical; --letter-spacing aliases this */
   --letter-spacing: var(--letter-spacing-body);
 
@@ -119,38 +122,38 @@
   --letter-spacing-caption: 0.01em;  /* Small text, captions */
 
   /* Display titles — hero, page headers, large marketing type */
-  --display-title-size: clamp(3rem, 8vw, 8rem);
-  --display-title-size-contained: clamp(2.5rem, 6vw, 4rem);
-  --display-title-size-page: clamp(3rem, 8vw, 6rem);
-  --display-title-size-box: clamp(5rem, 8vw, 8rem);
+  --display-title-size: clamp(3.25rem, 8.5vw, 8.5rem);
+  --display-title-size-contained: clamp(2.75rem, 6.5vw, 4.5rem);
+  --display-title-size-page: clamp(3.25rem, 8.5vw, 6.5rem);
+  --display-title-size-box: clamp(5.5rem, 8.5vw, 8.5rem);
   --display-title-weight: var(--heading-weight);
   --display-title-letter-spacing: var(--letter-spacing-heading-lg);
-  --display-title-size-mobile: clamp(3rem, 6vw, 6rem);
-  --display-title-size-page-mobile: clamp(2rem, 10vw, 3rem);
-  --display-title-size-contained-mobile: clamp(2rem, 8vw, 3rem);
+  --display-title-size-mobile: clamp(3.25rem, 6.5vw, 6.5rem);
+  --display-title-size-page-mobile: clamp(2.25rem, 11vw, 3.25rem);
+  --display-title-size-contained-mobile: clamp(2.25rem, 9vw, 3.25rem);
 
   /* Fluid Typography - Heading Sizes with Optical Sizing */
-  --h1-size: clamp(2rem, 5vw, 5rem);
+  --h1-size: clamp(2.25rem, 5.5vw, 5.5rem);
   --h1-line-height: 1.1;
   --h1-letter-spacing: -0.03em;  /* Tightest for largest display text */
 
-  --h2-size: clamp(1.75rem, 4vw, 4rem);
+  --h2-size: clamp(2rem, 4.5vw, 4.5rem);
   --h2-line-height: 1.15;
   --h2-letter-spacing: -0.02em;  /* Tight for large headings */
 
-  --h3-size: clamp(1.25rem, 3vw, 2.5rem);
+  --h3-size: clamp(1.8125rem, 3.375vw, 2.875rem);
   --h3-line-height: 1.2;
   --h3-letter-spacing: -0.01em;  /* Slightly tight for medium headings */
 
-  --h4-size: clamp(1.1rem, 2.5vw, 2rem);
+  --h4-size: clamp(1.25rem, 2.75vw, 2.25rem);
   --h4-line-height: 1.25;
   --h4-letter-spacing: -0.005em;  /* Subtle tightening */
 
-  --h5-size: clamp(1rem, 2vw, 1.75rem);
+  --h5-size: clamp(1.125rem, 2.25vw, 2rem);
   --h5-line-height: 1.3;
   --h5-letter-spacing: 0;  /* Neutral for smaller headings */
 
-  --h6-size: clamp(0.9rem, 1.5vw, 1.5rem);
+  --h6-size: clamp(1rem, 1.75vw, 1.625rem);
   --h6-line-height: 1.35;
   --h6-letter-spacing: 0.005em;  /* Slight opening for smallest headings */
 
@@ -269,6 +272,7 @@
   --text-meta-size: 0.8125rem;    /* 13px */
   --text-caption-size: 0.875rem;  /* 14px */
   --text-ui-size: 1rem;           /* 16px */
+  --text-xl-size: 1.25rem;        /* 20px */
   --text-eyebrow-tracking: 0.14em;
 
   /* Spacing scale */

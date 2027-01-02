@@ -129,19 +129,8 @@ main#main-content:focus-visible {
     letter-spacing: var(--letter-spacing-display);
   }
 
-  h2 {
-    font-size: var(--h2-size-mobile);
-    line-height: 1.2;
-    letter-spacing: var(--letter-spacing-heading-lg);
-  }
-
-  h3 {
-    font-size: var(--h3-size-mobile);
-    line-height: 1.25;
-  }
-
   blockquote {
-    font-size: var(--section-heading-size);
+    font-size: var(--text-xl-size);
     line-height: 1.65;
   }
 
@@ -235,7 +224,7 @@ main#main-content:focus-visible {
   }
 
   :is(.hero-box, .hero-title) h1 {
-    font-size: clamp(2.75rem, 10vw, 4rem);
+    font-size: clamp(3rem, 11vw, 4.5rem);
   }
 
   :is(.hero-layout, .hero-grid) {

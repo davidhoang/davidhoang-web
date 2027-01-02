@@ -49,8 +49,15 @@
   margin-bottom: 0.4em;
 }
 
+:is(.prose-content, .note-content) h5 {
+  font-size: var(--prose-h5-size);
+}
+
+:is(.prose-content, .note-content) h6 {
+  font-size: var(--prose-h6-size);
+}
+
 .prose-content h5 {
-  font-size: var(--text-caption-size);
   font-weight: var(--heading-weight);
   text-transform: uppercase;
   letter-spacing: 0.06em;
