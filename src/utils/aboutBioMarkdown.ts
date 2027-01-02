@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it';
 import type Token from 'markdown-it/lib/token.mjs';
+import { resolveAssetImage } from './assetImages';
 
 const md = new MarkdownIt({ linkify: true });
 const imageUrl = /\.(?:avif|gif|jpe?g|png|svg|webp)$/i;
@@ -58,13 +59,16 @@ md.renderer.rules.link_close = (_tokens, _index, _options, env) => env.linkHint 
 // Keep the description at its reading position. Only the active photo is requested.
 md.renderer.rules.image = (tokens, index, options, env, renderer) => {
   const image = tokens[index];
-  const src = md.utils.escapeHtml(aboutImagePath(image.attrGet('src') ?? ''));
+  const path = aboutImagePath(image.attrGet('src') ?? '');
+  const src = md.utils.escapeHtml(path);
   const alt = md.utils.escapeHtml(renderer.renderInlineAsText(image.children ?? [], options, env));
   const caption = md.utils.escapeHtml(image.attrGet('title')?.trim() ?? '');
   const label = alt || caption;
   if (image.meta?.inline) {
+    const asset = resolveAssetImage(path.split(/[?#]/)[0]);
+    const size = asset?.width && asset.height ? ` width="${asset.width}" height="${asset.height}"` : '';
     const credit = caption ? `<figcaption>${caption}</figcaption>` : '';
-    return `<figure class="bio-inline-photo"><img src="${src}" alt="${alt}" loading="lazy" decoding="async">${credit}</figure>`;
+    return `<figure class="bio-inline-photo"><img src="${src}" alt="${alt}"${size} loading="lazy" decoding="async">${credit}</figure>`;
   }
   // This sheet is an animation cue, never a photograph in the passage stack.
   const marker = src === '/images/about/img-sprite-carnage.png' ? 'data-bio-carnage' : 'data-bio-photo';

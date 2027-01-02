@@ -406,11 +406,34 @@ try {
   await page.getByRole('tab', { name: 'Long Form' }).click();
   check('About contents follow the active bio and link to its H3s below the fixed navigation');
 
-  // Settle intrinsic image sizes before jumping between consecutive scroll cues.
-  await bio.locator('.bio-inline-photo img').evaluateAll(images => Promise.all(images.map(image => {
-    image.loading = 'eager';
-    return image.decode();
-  })));
+  const originalViewport = page.viewportSize();
+  for (const width of [1056, 1323]) {
+    await page.setViewportSize({ width, height: 948 });
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await bioNav.evaluate(inner =>
+      inner.scrollHeight <= inner.clientHeight && inner.scrollWidth <= inner.clientWidth
+    ), `All About headings fit without an inner scrollbar at ${width}px`);
+  }
+  check('About contents fit when labels wrap in a narrower margin');
+
+  // Keep native lazy loading. A wide photo above the viewport used to revert
+  // to 4:3 as the browser skipped it, moving everything below it by ~195px.
+  const inlineImages = bio.locator('.bio-inline-photo img');
+  if (await inlineImages.count() > 1) {
+    const drift = await inlineImages.last().evaluate(async image => {
+      const origin = image.getBoundingClientRect().top + scrollY;
+      let max = 0;
+      for (let offset = 400; offset >= 0; offset -= 16) {
+        window.scrollTo({ top: origin - offset, behavior: 'instant' });
+        await new Promise(requestAnimationFrame);
+        max = Math.max(max, Math.abs(image.getBoundingClientRect().top + scrollY - origin));
+      }
+      return max;
+    });
+    assert.ok(drift < 1, `Inline photo moved by ${drift}px while scrolling`);
+    check('Inline images keep their reading positions as earlier photos leave the screen');
+  }
+  await page.setViewportSize(originalViewport);
   const markers = bio.locator('[data-bio-photo]:not([data-bio-photo] + [data-bio-photo])');
   const placements = new Set();
   for (const marker of await markers.all()) {
@@ -494,9 +517,10 @@ try {
     check('Comic hover and focus trigger Carnage alongside the cover and respect reduced motion');
   }
 
-  const inlinePhoto = bio.locator('.bio-inline-photo img').first();
+  const inlinePhoto = inlineImages.first();
   if (await inlinePhoto.count()) {
     await inlinePhoto.scrollIntoViewIfNeeded();
+    await inlinePhoto.evaluate(img => img.decode());
     const photoBox = await inlinePhoto.boundingBox();
     const textBox = await bio.boundingBox();
     assert.ok(Math.abs(photoBox.x - textBox.x) < 1 && Math.abs(photoBox.width - textBox.width) < 1);

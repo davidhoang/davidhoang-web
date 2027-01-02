@@ -233,6 +233,7 @@ const defaultIndex = 0;
   .bio-content-wrapper {
     --photo-height: min(24svh, 12rem);
     --photo-top: calc(var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px));
+    --bio-contents-top: clamp(var(--spacing-lg), (100svh - var(--bio-contents-height, 44svh)) / 2, 28svh);
     position: relative;
     min-height: 200px;
     display: grid;
@@ -283,11 +284,21 @@ const defaultIndex = 0;
     scroll-margin-top: calc(var(--photo-top) + var(--spacing-lg));
   }
 
-  /* Leave the two outer corners of the left margin clear for photos. */
-  @media (min-width: 1025px) and (min-height: 760px) {
+  @media (min-width: 1025px) {
+    /* A moving indicator can briefly extend past the last row on resize. */
+    .bio-content :global(.contents-nav__list) {
+      overflow: clip;
+    }
+
+    .bio-content :global(.contents-nav__link) {
+      padding-block: var(--spacing-xs);
+    }
+
+    /* Leave equal space for photos above and below the actual list, including
+       wrapped titles. Only a list taller than the viewport needs to scroll. */
     .bio-content :global(.contents-nav__inner) {
-      top: 28svh;
-      max-height: 44svh;
+      top: var(--bio-contents-top);
+      max-height: calc(100svh - 2 * var(--spacing-lg));
     }
   }
 
@@ -429,8 +440,14 @@ const defaultIndex = 0;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: auto 4 / 3;
+    /* Native lazy loading still defers the request. Keep the measured box
+       when the photo scrolls offscreen so later paragraphs don't jump. */
+    content-visibility: visible;
     border-radius: var(--radius-md);
+  }
+
+  .bio-prose :global(.bio-inline-photo img:not([width])) {
+    aspect-ratio: auto 4 / 3;
   }
 
   .bio-prose :global(.bio-inline-photo figcaption) {

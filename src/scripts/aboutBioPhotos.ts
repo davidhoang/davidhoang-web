@@ -268,9 +268,17 @@ export function initBioPhotos(stage: HTMLElement, initialPanel: HTMLElement) {
     }
   }, { signal });
   window.addEventListener('scroll', schedule, { passive: true, signal });
-  window.addEventListener('resize', schedule, { signal });
-  const observer = new ResizeObserver(schedule);
+  function fitContents() {
+    const height = panel.querySelector<HTMLElement>('.contents-nav__inner')?.offsetHeight ?? 0;
+    wrapper.style.setProperty('--bio-contents-height', `${height}px`);
+    // Leave at least a fifth of the screen for each corner, or deal to the right.
+    stage.toggleAttribute('data-left-space', height <= innerHeight * 0.6);
+    schedule();
+  }
+  window.addEventListener('resize', fitContents, { signal });
+  const observer = new ResizeObserver(fitContents);
   observer.observe(wrapper);
+  wrapper.querySelectorAll('.contents-nav__inner').forEach(inner => observer.observe(inner));
   document.addEventListener('astro:before-swap', () => {
     controller.abort();
     clearTimeout(hoverTimer);

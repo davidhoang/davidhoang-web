@@ -2,7 +2,7 @@
 
 ## It's a long story
 
-### Origins
+### Origin story
 
 ![My brother Daniel and I](/images/about/img-daniel-david.jpg “My brother Daniel and I”)
 
@@ -18,7 +18,7 @@ My mother would watch a lot of action films. Her favorite was [Arnold Schwarzene
 
 Along with my Mom, my aunt lived with us.
 
-### The love for drawing
+### Art
 
 My love for drawing was as early as I can remember.
 
@@ -28,7 +28,9 @@ Comic books
 
 ![Maximum Carnage the game](/images/about/img-sprite-carnage.png)
 
-{}
+
+### Technology
+
 
 
 Test
@@ -45,7 +47,7 @@ I attended a small college in the middle of Washington State called Central Wash
 I graduated with a BFA in Visual Art (Painting).
 
 
-### The iPhone era
+### A phone, an iPod, an Internet communicator
 
 In 2007, I was trying to figure out where to get my MFA in painting and what phone to get when I retired my Motorola RAZR.
 
@@ -61,7 +63,7 @@ One of the funnier things about studying painting is how useful it turned out to
 
 I’d been so concerned about the lack of physical buttons on the iPhone. Now I was spending my evenings drawing them.
 
-In February of 2011, I left ExactTarget to start a company called Xhatch with my friend Adam. We took on all sorts of projects. I wanted to design iPhone apps and Adam loved writing Objective-C.
+In February of 2011, I left [ExactTarget](http://exacttarget.com) to start a company called Xhatch with my friend Adam. We took on all sorts of projects. I wanted to design iPhone apps and Adam loved writing Objective-C.
 
 On October 5, I was sitting at Uptown Espresso in Seattle’s Belltown neighborhood when my friend Melissa told me Steve Jobs had died. I called Adam, still pretty emotional. We decided to go all in on the iPhone. Our way of honoring Steve would be to finally ship an app.
 
@@ -97,7 +99,7 @@ On December 4, 2011, I decided to move to Brooklyn, New York.
 ### San Francisco (again)
 
 
-
+---
 
 ### Today
 
@@ -123,6 +125,8 @@ I invest in and advise early-stage startups, especially creative tools. I've inv
 Themes I return to in writing: [an emerging MVC](/writing/a-new-mvc-is-emerging) for agentic software, [design engineering](/writing/design-engineering), [the future of software](/writing/the-four-types-of-software-in-the-future), and craft, taste, and creative tools on the internet.
 
 See what I'm up to [now](/now).
+
+---
 
 ### Roll credits
 

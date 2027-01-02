@@ -95,16 +95,17 @@
     }
   }
 
-  /* Short windows use the right margin so every contents link stays reachable. */
+  /* Leave the full left margin to the contents when its labels need the room. */
   @media (min-width: 1025px) and (min-height: 760px) {
-    .bio-photos :global(:is([data-position="top-left"], [data-position="bottom-left"])) {
+    .bio-photos[data-left-space] :global(:is([data-position="top-left"], [data-position="bottom-left"])) {
       --side: -1;
       justify-self: start;
+      --corner-height: min(16rem, var(--bio-contents-top) - 2 * var(--spacing-lg));
+      height: min(var(--corner-height), 100%);
     }
 
-    .bio-photos :global([data-position="bottom-left"]) {
-      top: calc(100svh - var(--spacing-lg) - min(24svh, 16rem));
-      height: min(24svh, 16rem, 100%);
+    .bio-photos[data-left-space] :global([data-position="bottom-left"]) {
+      top: calc(100svh - var(--spacing-lg) - var(--corner-height));
     }
   }
 
