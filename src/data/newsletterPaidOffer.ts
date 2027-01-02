@@ -2,8 +2,8 @@
  * Paid Substack subscribe URL with optional coupon query param.
  *
  * TODO(newsletter-funnel): David — set `NEWSLETTER_PAID_COUPON_CODE` to the live Substack
- * coupon slug (appears as `?coupon=` on the paid subscribe URL). Until then the funnel shows
- * a placeholder and does not claim a specific discount.
+ * coupon slug (appears as `?coupon=` on the paid subscribe URL). Until then production builds
+ * omit the paid-offer block; local dev still shows the placeholder copy on `/newsletter`.
  */
 export const NEWSLETTER_PAID_SUBSCRIBE_BASE = 'https://www.proofofconcept.pub/subscribe';
 

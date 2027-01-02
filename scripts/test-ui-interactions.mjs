@@ -194,7 +194,12 @@ try {
   assert.equal(await page.locator('body').evaluate(el => el.classList.contains('mobile-menu-open')), false);
   check('Mobile menu focus loop, inert background, Escape, reduced motion, and route cleanup');
 
-  assert.ok(await page.locator('#paid-offer-heading').isVisible());
+  const paidOfferHeading = page.locator('#paid-offer-heading');
+  if ((await paidOfferHeading.count()) > 0) {
+    assert.ok(await paidOfferHeading.isVisible());
+  } else {
+    assert.equal(await page.getByText('Paid offer placeholder').count(), 0);
+  }
   assert.ok(await page.locator('#start-here-heading').isVisible());
   assert.equal(await page.locator('.issue-pick').count(), 9);
   await page.locator('form[data-substack-signup][data-initialized=true]').waitFor();
