@@ -6,12 +6,13 @@ interface Props {
   book: Book;
   binding: Binding;
   cover: string;
+  depth: number;
 }
 
-const { book, binding, cover } = Astro.props;
+const { book, binding, cover, depth } = Astro.props;
 const { art, print, paper } = binding;
-const { slug, publisher, sizeMm } = book;
-const height = 280 * sizeMm.thickness / sizeMm.height;
+const { slug, publisher } = book;
+const height = 280 * depth;
 const middle = height / 2;
 const crop = slug === 'the-iliad' ? 'xMidYMin' : 'xMidYMid';
 // Fit lettering to thin bindings without stretching short titles across the spine.
@@ -81,7 +82,7 @@ const fitMark = (x: number, size: number) => `translate(${x} 0) scale(${Math.min
           <path d="M258 0L263 -7L268 0L263 7Z"/>
         </g>
       )}
-      {publisher.startsWith('Marvel') && (
+      {publisher?.startsWith('Marvel') && (
         <g transform={fitMark(20, 14)}>
           <rect x="5" y="-7" width="30" height="14" fill="#db1f24" />
           <text class="heavy" fill="#fff" y="4.5" x="6" font-size="12" textLength="28" lengthAdjust="spacingAndGlyphs">MARVEL</text>

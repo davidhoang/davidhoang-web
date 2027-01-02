@@ -281,6 +281,10 @@ try {
   await page.keyboard.press('Enter');
   const reader = page.getByRole('dialog', { name: 'The Iliad' });
   await reader.getByAltText('Cover of The Iliad').evaluate(image => image.decode());
+  const frame = await reader.boundingBox();
+  const viewport = page.viewportSize();
+  assert.ok(frame.height > viewport.height * .9 && frame.width > viewport.width * .9);
+  assert.ok(Math.abs(frame.x - frame.y) < 1, 'Reader has an even frame around the viewport');
   const bookCover = await reader.locator('.book-stage').boundingBox();
   const depth = await reader.locator('.book-edge').evaluate(el => parseFloat(getComputedStyle(el).height));
   assert.ok(Math.abs(bookCover.width - bookCover.height * 145 / 213) < 0.1, 'Iliad cover proportions');
@@ -301,7 +305,23 @@ try {
   check('Bookshelf mobile selection, cover, Goodreads link, keyboard, list view, and history');
 
   await page.setViewportSize({ width: 1056, height: 948 });
+  const bookCount = await page.locator('book-shelf [data-book]:visible').count();
   await page.getByRole('button', { name: 'Stack view' }).click();
+  assert.equal(await page.locator('book-shelf [data-book]:visible').count(), bookCount);
+  const stacks = page.locator('book-shelf .shelves');
+  const baseline = () => stacks.locator('.stand').evaluateAll(stands =>
+    stands.map(stand => stand.getBoundingClientRect().bottom));
+  for (const shelf of await page.locator('book-shelf .shelf').all()) {
+    assert.equal(await shelf.locator('.tower').count(), 1, 'One continuous stack per shelf');
+  }
+  const before = await baseline();
+  assert.equal(before.length, 3);
+  assert.ok(Math.max(...before) - Math.min(...before) < 1, 'Bases align before scrolling');
+  await stacks.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  const after = await baseline();
+  assert.ok(Math.max(...after) - Math.min(...after) < 1, 'Bases align at the bottom');
+  assert.ok(after[0] > 0 && after[0] < page.viewportSize().height);
+  check('All books fit into three continuous stacks on a common baseline');
   const thin = page.locator('[data-book="batman-year-one"]');
   const comic = await thin.boundingBox();
   const epic = await iliad.boundingBox();
@@ -320,8 +340,19 @@ try {
     assert.ok(Math.abs(pulled[axis] - epic[axis]) < 0.01, `Pull preserves ${axis}`);
   }
   await page.mouse.move(0, 0);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   check('Bookshelf physical scale, reduced motion, and horizontal pull without zoom');
+
+  // Reload both from the stands and partway through the first preview.
+  for (let visit = 0; visit < 2; visit++) {
+    await page.reload();
+    await page.locator('book-shelf[data-preview]').waitFor();
+    assert.equal(await page.evaluate(() => scrollY), 0, 'Preview starts at the top');
+    await page.waitForFunction(() => scrollY > 40);
+  }
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('book-shelf[data-preview]').count(), 0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  check('Bookshelf preview restarts on refresh and stops on keyboard input');
 
   for (const width of [320, 390, 639, 640, 669, 767, 768, 1024, 1025, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });

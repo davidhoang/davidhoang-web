@@ -1,19 +1,24 @@
+import type { SpineStyle } from '../components/bookshelf/bindings';
+import { fiction, nonFiction } from './goodreads';
+
 export interface Book {
   slug: string;
   title: string;
   author: string;
   translator?: string;
-  publisher: string;
+  publisher?: string;
   year: number;
-  pages: number;
-  isbn: string;
-  sizeMm: { height: number; width: number; thickness: number };
-  sizeSource: string;
+  format?: string;
+  pages?: number;
+  isbn?: string;
+  sizeMm?: { height: number; width: number; thickness: number };
+  sizeSource?: string;
+  spine?: SpineStyle;
   goodreads: string;
   summary: string;
 }
 
-// Physical print editions, rounded to the nearest millimetre. Keep the source
+// Known print dimensions are rounded to the nearest millimetre. Keep the source
 // beside the ISBN because different bindings of the same work vary in size.
 export const shelves: { name: string; books: Book[] }[] = [
   {
@@ -45,6 +50,7 @@ export const shelves: { name: string; books: Book[] }[] = [
         goodreads: 'https://www.goodreads.com/book/show/2784.Ways_of_Seeing',
         summary: 'What changes when a painting leaves the gallery and turns up in an advertisement? Berger uses pictures and essays to show how context shapes what we see.',
       },
+      ...nonFiction.slice(0, 2),
       {
         slug: 'working-in-public',
         title: 'Working in Public',
@@ -175,6 +181,7 @@ export const shelves: { name: string; books: Book[] }[] = [
         goodreads: 'https://www.goodreads.com/book/show/195367901-building-simcity',
         summary: 'Gingold takes apart Will Wright’s city simulator to reveal the assumptions about traffic, taxes, and human behavior hiding under its streets.',
       },
+      ...nonFiction.slice(2),
     ],
   },
   {
@@ -194,6 +201,7 @@ export const shelves: { name: string; books: Book[] }[] = [
         goodreads: 'https://www.goodreads.com/book/show/1371.The_Iliad',
         summary: 'In the final year of the Trojan War, Achilles withdraws from battle. His quarrel with Agamemnon sets off a chain of losses that brings two enemies together in a tent.',
       },
+      ...fiction.slice(0, 2),
       {
         slug: 'invisible-cities',
         title: 'Invisible Cities',
@@ -341,6 +349,7 @@ export const shelves: { name: string; books: Book[] }[] = [
         goodreads: 'https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again',
         summary: 'Bilbo Baggins likes a quiet breakfast. A wizard and thirteen dwarves have other plans for him, including a journey to the Lonely Mountain and a meeting with a dragon.',
       },
+      ...fiction.slice(2),
     ],
   },
   {

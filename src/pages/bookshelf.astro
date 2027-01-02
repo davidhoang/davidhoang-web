@@ -1,32 +1,39 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import BookSpine from '../components/bookshelf/BookSpine.astro';
-import { bindings, type Binding } from '../components/bookshelf/bindings';
+import { bindings, typesetSpine } from '../components/bookshelf/bindings';
 import { shelves, type Book } from '../data/bookshelf';
 import '../styles/pages/bookshelf.css';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/images/books/*.webp', { eager: true });
-const collection = shelves.flatMap(shelf => shelf.books);
-// All shelves share a scale, with a little room for the uneven ends of a stack.
-const tallest = Math.max(...collection.map(book => book.sizeMm.height));
-const shelfSpan = tallest + 10;
-
+// For editions without physical measurements, model a book from its cover
+// aspect ratio and page count. Only sourced print sizes appear in the reader.
 function bookArt(book: Book) {
   const cover = covers[`../assets/images/books/${book.slug}.webp`].default;
-  const binding: Binding = bindings[book.slug] ?? {
-    offset: 0, paper: '#ece5d8',
-    print: [[book.title, 20, 240, 16, 'roman', '#212127']],
+  const binding = bindings[book.slug] ?? typesetSpine(book.title, book.author, book.publisher, book.spine);
+  const ratio = cover.width / cover.height;
+  const height = Math.min(220, 205 / ratio);
+  const dimensions = book.sizeMm ?? {
+    height, width: height * ratio,
+    thickness: book.pages ? Math.max(13, Math.min(48, 5 + book.pages * .058)) : 18,
   };
-  return { book, binding, cover, ...book.sizeMm };
+  const edition = [book.publisher, book.year, book.format, book.pages && `${book.pages} pages`].filter(Boolean).join(' · ');
+  return { book, binding, cover, edition, ...dimensions };
 }
+
+const library = shelves.map(({ name, books }) => ({ name, volumes: books.map(bookArt) }));
+const collection = library.flatMap(shelf => shelf.volumes);
+const tallest = Math.max(...collection.map(volume => volume.height));
+const shelfSpan = tallest + 10;
 ---
 
 <MainLayout
   title="Bookshelf"
+  disableContentMoodFilter
   description="Browse David Hoang’s bookshelf of non-fiction, fiction, and comic books. Open a book to see its cover and read about the edition."
   containerClass="container container-wide bookshelf-page"
 >
-  <book-shelf class="content-page" data-view="stacks">
+  <book-shelf class="content-page" data-view="stacks" data-sticky-sidebar>
     <header class="shelf-header">
       <h1>Bookshelf<sup>{collection.length}<span class="sr-only"> books</span></sup></h1>
       <div class="shelf-controls" hidden>
@@ -59,12 +66,11 @@ function bookArt(book: Book) {
       ))}
     </div>
     <div class="shelves">
-      {shelves.map(({ name, books }, i) => (
+      {library.map(({ name, volumes }, i) => (
         <section class="shelf" id={`stack-${i}`} aria-labelledby={`shelf-${i}`} data-active={i === 0 ? '' : undefined}>
-          <h2 id={`shelf-${i}`}>{name}</h2>
-          <span class="book-label" aria-hidden="true"></span>
+          <h2 id={`shelf-${i}`}>{name}<sup>{volumes.length}<span class="sr-only"> books</span></sup></h2>
           <div class="tower">
-            {books.map(bookArt).map(({ book, cover, binding, height, width, thickness }) => (
+            {volumes.map(({ book, cover, binding, edition, height, width, thickness }) => (
               <div class="volume" style={{
                 '--length': `${100 * height / shelfSpan}%`,
                 '--thickness': `${100 * thickness / shelfSpan}cqw`,
@@ -72,7 +78,8 @@ function bookArt(book: Book) {
               }}>
                 <a class="book-link" href={book.goodreads} data-book={book.slug} data-litres={height * width * thickness / 1_000_000}>
                   <span class="sr-only spine-name">{book.title} by {book.author}</span>
-                  <BookSpine book={book} binding={binding} cover={cover.src} />
+                  <span class="book-label" aria-hidden="true">{book.title}</span>
+                  <BookSpine book={book} binding={binding} cover={cover.src} depth={thickness / height} />
                   <span class="index-row">
                     <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" />
                     <span class="index-title">{book.title}</span>
@@ -93,11 +100,13 @@ function bookArt(book: Book) {
                     <p class="byline">{book.author}</p>
                     {book.translator && <p class="translator">Translated by {book.translator}</p>}
                     <p class="synopsis">{book.summary}</p>
-                    <p class="edition">{book.publisher} · {book.year} · {book.pages} pages</p>
-                    <p class="edition" title={`ISBN ${book.isbn} · Height × width × thickness`}>
-                      <span class="sr-only">Height × width × thickness </span>
-                      {height} × {width} × {thickness} mm
-                    </p>
+                    <p class="edition">{edition}</p>
+                    {book.sizeMm && (
+                      <p class="edition" title={book.isbn && `ISBN ${book.isbn}`}>
+                        <span class="sr-only">Height × width × thickness </span>
+                        {height} × {width} × {thickness} mm
+                      </p>
+                    )}
                     <a class="primary-cta" href={book.goodreads} target="_blank" rel="noopener noreferrer">
                       View on Goodreads
                       <svg class="primary-cta__icon" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>

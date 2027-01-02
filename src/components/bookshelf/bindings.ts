@@ -3,6 +3,13 @@
 type Face = 'serif' | 'roman' | 'sans' | 'bold' | 'italic' | 'heavy' | 'mono' | 'script';
 type Lettering = [text: string, left: number, width: number, size: number, face: Face, ink: string];
 
+export interface SpineStyle {
+  paper: string;
+  ink: string;
+  face: Face;
+  art?: 'left' | 'right';
+}
+
 export interface Binding {
   offset: number;
   paper: string;
@@ -13,6 +20,27 @@ export interface Binding {
 const black = '#171715';
 const ivory = '#fff8e8';
 const gold = '#f4cf82';
+
+// Use the jacket palette and leave space for a cover detail or publisher mark.
+// Long titles get the entire spine. The reader and index always show the byline.
+export function typesetSpine(title: string, author: string, publisher?: string, style?: SpineStyle): Binding {
+  const { paper, ink, face, art } = style ?? { paper: '#ece5d8', ink: black, face: 'roman' };
+  const left = art === 'left' ? 46 : 13;
+  const right = art === 'right' ? 234 : publisher === 'Stripe Press' ? 246 : 267;
+  const width = right - left;
+  const showAuthor = author.length <= 23 && title.length < 25;
+  const authorWidth = showAuthor ? Math.min(98, Math.max(64, author.length * 6)) : 0;
+  const titleWidth = showAuthor ? width - authorWidth - 12 : width;
+  const print: Lettering[] = [
+    [face === 'heavy' ? title.toUpperCase() : title, left, titleWidth, title.length < 15 ? 21 : 16, face, ink],
+  ];
+  if (showAuthor) print.push([author, right - authorWidth, authorWidth, 12, 'sans', ink]);
+  return {
+    paper, print,
+    offset: (title.length * 7 + author.length) % 11 - 5,
+    art: art && [art === 'left' ? 0 : 242, 38],
+  };
+}
 
 export const bindings: Record<string, Binding> = {
   'the-creative-act': {

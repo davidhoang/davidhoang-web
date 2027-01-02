@@ -79,32 +79,56 @@ book-shelf .index-row {
 }
 
 book-shelf .shelves {
+  --floor-gap: var(--daily-theme-fab-block-reserve);
   display: flex;
   justify-content: space-between;
-  align-items: end;
-  padding-top: var(--spacing-3xl);
-}
-
-@media (min-width: 768px) {
-  /* Let new books fill the space above the stacks before the stands move down. */
-  book-shelf[data-view="stacks"] .shelves {
-    min-height: min(56vw, 37rem, 70vh);
-  }
+  align-items: flex-end;
+  padding-top: var(--spacing-2xl);
+  padding-bottom: var(--floor-gap);
 }
 
 book-shelf .shelf {
-  position: relative;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   align-items: center;
   width: 28%;
 }
 
-/* A full-size title above the stack keeps even the thinnest volumes legible. */
+/* Each tower rests on the same baseline, even before it enters the viewport. */
+@media (min-width: 768px) {
+  book-shelf[data-view="stacks"] .shelf {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (min-width: 1200px) {
+  book-shelf .shelves { --floor-gap: var(--spacing-2xl); }
+}
+
+book-shelf .shelf h2 {
+  font: 500 var(--body-size)/1.2 var(--font-body);
+  letter-spacing: var(--letter-spacing-heading-md);
+  margin-top: var(--spacing-lg);
+}
+
+book-shelf .shelf sup {
+  margin-inline-start: var(--spacing-sm);
+  padding-top: 0;
+  font-size: var(--text-meta-size);
+}
+
+/* Keep the full title next to the selected spine even deep in a long stack. */
 book-shelf .book-label {
   position: absolute;
-  bottom: calc(100% + var(--spacing-md));
-  width: 100%;
+  left: 50%;
+  bottom: calc(100% + var(--spacing-sm));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100cqw;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
   font: 500 var(--text-caption-size)/1.2 var(--font-body);
   text-align: center;
   text-wrap: balance;
@@ -112,14 +136,8 @@ book-shelf .book-label {
   visibility: hidden;
 }
 
-book-shelf[data-view="stacks"] .shelf:has(.book-link:is(:focus-visible, :active)) .book-label {
+book-shelf[data-view="stacks"] .book-link:is(:focus-visible, :active) .book-label {
   visibility: visible;
-}
-
-book-shelf .shelf h2 {
-  font: 500 var(--body-size)/1.2 var(--font-body);
-  letter-spacing: var(--letter-spacing-heading-md);
-  margin-top: var(--spacing-xl);
 }
 
 book-shelf .tower {
@@ -134,7 +152,7 @@ book-shelf[data-view="stacks"] .tower::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 2% 36% 2.35%;
+  inset: 2cqw 36% 3cqw;
   background: linear-gradient(90deg,
     var(--metal), color-mix(in srgb, var(--metal) 75%, var(--ink)) 3%,
     var(--metal) 68%, color-mix(in srgb, var(--metal) 80%, var(--ink)) 98%, var(--metal));
@@ -173,7 +191,7 @@ book-shelf .book-link:any-link {
   color: var(--color-text);
   text-decoration: none;
   background: none;
-  scroll-margin-top: var(--content-top-padding);
+  scroll-margin-top: calc(var(--content-top-padding) + var(--spacing-3xl));
 }
 
 book-shelf .book-link::before,
@@ -246,7 +264,7 @@ book-shelf .volume:focus-within {
     z-index: 1;
   }
 
-  book-shelf[data-view="stacks"] .shelf:has(.book-link:hover) .book-label {
+  book-shelf[data-view="stacks"]:not([data-preview]) .book-link:hover .book-label {
     visibility: visible;
   }
 
@@ -272,7 +290,7 @@ book-shelf[data-view="list"] :is(.shelves, .shelf, .tower, .volume) {
   padding: 0;
 }
 
-book-shelf[data-view="list"] :is(.stand, .spine-name, .book-link .binding) {
+book-shelf[data-view="list"] :is(.stand, .spine-name, .book-link .binding, .book-label) {
   display: none;
 }
 
@@ -293,10 +311,16 @@ book-shelf[data-view="list"] .index-row {
 book-shelf .index-row img {
   height: 3.25rem;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
   box-shadow: var(--shadow-scrolling);
 }
 
 book-shelf .index-title { font-weight: 500; }
+book-shelf :is(.index-title, .index-author, .book-copy) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 book-shelf :is(.index-author, .index-year) {
   font-size: var(--text-caption-size);
   color: var(--color-muted);
@@ -327,6 +351,10 @@ book-shelf .index-year { font-family: var(--font-mono); }
 
   book-shelf .shelf-picker {
     display: flex;
+    position: sticky;
+    top: calc(var(--nav-height) + var(--nav-offset-top) + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    background: var(--color-bg);
     justify-content: space-around;
     border-bottom: 1px solid var(--color-border);
   }
@@ -346,10 +374,11 @@ book-shelf .index-year { font-family: var(--font-mono); }
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-2xl);
-    padding-top: calc(var(--spacing-3xl) + var(--spacing-lg));
+    padding-top: var(--spacing-2xl);
   }
 
   book-shelf .shelf { width: 100%; }
+  book-shelf { scroll-margin-top: var(--content-top-padding); }
   book-shelf .tower { width: min(96%, 21rem); }
   book-shelf:has(.shelf-picker:not([hidden])) :is(.shelf:not([data-active]), .shelf h2) { display: none; }
 
@@ -367,24 +396,26 @@ book-shelf .index-year { font-family: var(--font-mono); }
 @media (max-width: 374px) {
   book-shelf h1 { font-size: 1.85rem; }
   book-shelf sup { display: none; }
-  book-shelf .shelves { padding-top: var(--spacing-2xl); }
 }
 
 @media (min-width: 768px) and (max-height: 810px) {
   book-shelf { padding-top: var(--spacing-sm); }
   book-shelf h1 { font-size: 3rem; }
   book-shelf .shelf-header { padding-bottom: var(--spacing-md); }
-  book-shelf .shelves { padding-top: var(--spacing-2xl); }
-  book-shelf .shelf h2 { margin-top: var(--spacing-lg); }
+  book-shelf .shelves { padding-top: var(--spacing-xl); }
 }
 
 /* A native modal keeps focus in the reader and above the fixed navigation. */
 html:has(book-shelf .reader[open]) { overflow: hidden; }
 
 book-shelf .reader {
-  width: min(62rem, 95vw);
+  --frame-inset: clamp(var(--spacing-lg), 3.6vmin, var(--spacing-3xl));
+  width: calc(100% - 2 * var(--frame-inset));
+  height: calc(100dvh - 2 * var(--frame-inset));
   max-width: none;
-  max-height: 94dvh;
+  max-height: none;
+  padding: 0;
+  overflow: auto;
   margin: auto;
   background: var(--color-bg);
   color: var(--color-text);
@@ -399,13 +430,20 @@ book-shelf .reader::backdrop {
   backdrop-filter: blur(12px);
 }
 
+book-shelf .reader-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
 book-shelf .reader-bar {
   position: sticky;
   top: 0;
   z-index: 1;
+  flex: none;
   flex-direction: row-reverse;
   justify-content: space-between;
-  padding: var(--spacing-md) var(--spacing-lg);
+  padding: clamp(var(--spacing-md), 2.5dvh, var(--spacing-xl)) var(--frame-inset);
   background: var(--color-bg);
 }
 
@@ -418,22 +456,28 @@ book-shelf .book-position {
 }
 
 book-shelf .book-detail {
+  flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-2xl);
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--spacing-lg), 5vw, 5rem);
+  align-content: center;
   align-items: center;
-  padding: var(--spacing-md) var(--spacing-3xl) var(--spacing-3xl);
+  padding: var(--spacing-md) 6% clamp(var(--spacing-2xl), 8dvh, 6rem);
 }
 
+book-shelf .book-copy { max-width: 32rem; }
+
 book-shelf .book-copy h2 {
-  font-size: clamp(2.2rem, 3.7vw, 3.25rem);
+  font-size: clamp(2.25rem, 4.3vw, 4rem);
   text-wrap: balance;
 }
 
 book-shelf .byline {
   margin-top: var(--spacing-sm);
   line-height: 1.35;
-  font-size: var(--section-heading-size);
+  font-size: var(--text-xl-size);
 }
 
 book-shelf :is(.translator, .edition) {
@@ -455,7 +499,7 @@ book-shelf .primary-cta {
 
 /* Hinge the spine and the opposite page block along the cover's vertical edges. */
 book-shelf .book-stage {
-  --max-height: min(45vw, 61dvh, 32rem);
+  --max-height: min(54vw, 70dvh, 50rem);
   --height: calc(var(--max-height) * var(--scale));
   height: var(--height);
   aspect-ratio: var(--ratio);
@@ -563,14 +607,15 @@ book-shelf .page-edges::after {
 }
 
 @media (max-width: 767px) {
-  book-shelf .reader { width: min(95vw, 32rem); }
-  book-shelf .reader-bar { padding: var(--spacing-xs) var(--spacing-sm); }
+  book-shelf .reader { --frame-inset: clamp(.75rem, 3.6vmin, var(--spacing-lg)); }
+  book-shelf .reader-bar { padding: var(--spacing-sm); }
   book-shelf .book-detail {
-    grid-template-columns: 1fr;
+    max-width: 34rem;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-xl);
-    padding: var(--spacing-xs) var(--spacing-lg) var(--spacing-xl);
+    padding: var(--spacing-sm) 7% var(--spacing-xl);
   }
-  book-shelf .book-stage { --max-height: clamp(13rem, 36dvh, 21rem); }
+  book-shelf .book-stage { --max-height: min(72vw, 39dvh, 22rem); }
   book-shelf .book-copy h2 { font-size: 2rem; }
   book-shelf .byline { font-size: var(--body-size); }
   book-shelf .synopsis { margin-block: var(--spacing-md); font-size: var(--text-ui-size); }
