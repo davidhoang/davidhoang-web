@@ -10,7 +10,8 @@ describe('bookshelf reader keyboard paging', () => {
     );
     expect(source).toMatch(/refocusBookCopy/);
     expect(source).toMatch(/detail\.contains\(active\)/);
-    expect(source).toMatch(/\.primary-cta'\)\?\.focus\(\)/);
+    expect(source).toMatch(/scrollIntoView\(\{ block: 'nearest' \}\)/);
+    expect(source).toMatch(/focus\(\{ preventScroll: true \}\)/);
     const showBlock = source.match(/function show\(index: number\)[\s\S]*?(?=function open)/)?.[0] ?? '';
     expect(showBlock).toMatch(/replaceChildren/);
     expect(showBlock).toMatch(/refocusBookCopy/);

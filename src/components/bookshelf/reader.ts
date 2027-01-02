@@ -66,14 +66,16 @@ class BookShelf extends HTMLElement {
       const refocusBookCopy =
         active instanceof Node && detail.contains(active);
       detail.replaceChildren(template.content.cloneNode(true));
-      if (refocusBookCopy) {
-        detail.querySelector<HTMLElement>('.primary-cta')?.focus();
-      }
       detail.querySelector('.book-edge')!.append(link.querySelector('.binding')!.cloneNode(true));
       dialog.querySelector('.book-position')!.textContent = `${index + 1} / ${links.length}`;
       if (!reduced.matches) stopTurn = enableTurn(detail.querySelector<HTMLElement>('.book-stage')!, link);
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
+      if (refocusBookCopy) {
+        const cta = detail.querySelector<HTMLElement>('.primary-cta');
+        cta?.focus({ preventScroll: true });
+        cta?.scrollIntoView({ block: 'nearest' });
+      }
     }
 
     function open(index: number) {
