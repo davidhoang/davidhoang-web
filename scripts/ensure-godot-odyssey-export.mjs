@@ -33,6 +33,15 @@ function unzipWithSystem(zipPath, destDir) {
   execFileSync('unzip', ['-qo', zipPath, '-d', destDir], { stdio: 'inherit' });
 }
 
+/** Use an installed editor on macOS/Windows; Linux download is for Vercel/CI-like hosts. */
+function tryLocalGodot() {
+  for (const cmd of [process.env.GODOT, 'godot'].filter(Boolean)) {
+    const result = spawnSync(cmd, ['--version'], { encoding: 'utf8' });
+    if (result.status === 0) return cmd;
+  }
+  return null;
+}
+
 async function godotBinaryPath() {
   const cacheRoot = resolve('.cache/godot');
   const binName = `Godot_v${GODOT_RELEASE}_linux.x86_64`;
@@ -93,8 +102,23 @@ async function main() {
     return;
   }
 
-  const godot = await godotBinaryPath();
-  await ensureExportTemplates();
+  let godot;
+  if (process.env.VERCEL === '1') {
+    godot = await godotBinaryPath();
+    await ensureExportTemplates();
+  } else {
+    godot = tryLocalGodot();
+    if (!godot) {
+      if (process.platform === 'linux') {
+        godot = await godotBinaryPath();
+        await ensureExportTemplates();
+      } else {
+        throw new Error(
+          'EXPORT_ODYSSEY=1 needs Godot 4.7 on PATH or GODOT=…; run npm run export:odyssey locally. See docs/career-odyssey-godot.md.',
+        );
+      }
+    }
+  }
 
   const env = { ...process.env, GODOT: godot };
   const result = spawnSync(process.execPath, ['scripts/export-odyssey.mjs'], {

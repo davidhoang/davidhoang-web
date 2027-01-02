@@ -18,4 +18,10 @@ describe('Career Odyssey Godot deploy export (poteto-mode)', () => {
     expect(source).toContain("process.env.VERCEL === '1'");
     expect(source).toContain("process.env.EXPORT_ODYSSEY === '1'");
   });
+
+  it('prefers local Godot on non-Vercel EXPORT_ODYSSEY builds', () => {
+    const source = readFileSync(join(root, 'scripts/ensure-godot-odyssey-export.mjs'), 'utf8');
+    expect(source).toContain('tryLocalGodot');
+    expect(source).toMatch(/VERCEL === '1'[\s\S]*godotBinaryPath/);
+  });
 });

@@ -14,7 +14,7 @@ npm run export:odyssey
 npm run dev -- --host 127.0.0.1 --port 4321
 ```
 
-After editing the Godot project, repeat the export and reload. Generated files under `public/odyssey-godot` are ignored. Vercel production builds set `VERCEL=1`, which runs `scripts/ensure-godot-odyssey-export.mjs` automatically before `astro build` (downloads Godot 4.7.1 and single-threaded Web templates). Local previews need `npm run export:odyssey` before build, or `EXPORT_ODYSSEY=1 npm run build`. Ordinary `npm run build` and CI skip the export. No other route needs Godot installed. The export script suppresses the standalone player's title and favicon changes so Astro owns both.
+After editing the Godot project, repeat the export and reload. Generated files under `public/odyssey-godot` are ignored. Vercel production builds set `VERCEL=1`, which runs `scripts/ensure-godot-odyssey-export.mjs` automatically before `astro build` (downloads Godot 4.7.1 and single-threaded Web templates). Local previews need `npm run export:odyssey` before build, or `EXPORT_ODYSSEY=1 npm run build` with Godot 4.7 already installed (macOS/Windows; Linux without Godot can use the same auto-download as Vercel). Ordinary `npm run build` and CI skip the export. No other route needs Godot installed. The export script suppresses the standalone player's title and favicon changes so Astro owns both.
 
 ## How it works
 
