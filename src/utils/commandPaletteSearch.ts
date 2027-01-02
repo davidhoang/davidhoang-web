@@ -1,3 +1,6 @@
+import type { NoteStage } from '../content/noteStages';
+import { noteStageInfo } from './noteStageInfo';
+
 export interface CommandPaletteSearchItem {
   title: string;
   description: string;
@@ -5,6 +8,14 @@ export interface CommandPaletteSearchItem {
   type: 'page' | 'writing' | 'note';
   tags?: string[];
   excerpt?: string;
+  stage?: NoteStage;
+  stageLabel?: string;
+}
+
+function resolveStageLabel(item: CommandPaletteSearchItem): string {
+  if (item.stageLabel) return item.stageLabel;
+  if (item.stage) return noteStageInfo[item.stage].label;
+  return '';
 }
 
 export interface RankedCommandPaletteItem extends CommandPaletteSearchItem {
@@ -90,8 +101,11 @@ export function scoreCommandPaletteItem(
     0,
     ...(item.tags ?? []).map((tag) => scoreField(normalizedQuery, tag) * 0.7),
   );
+  const stageLabelScore = scoreField(normalizedQuery, resolveStageLabel(item)) * 0.7;
 
-  return Math.round(Math.max(titleScore, descriptionScore, excerptScore, tagScore));
+  return Math.round(
+    Math.max(titleScore, descriptionScore, excerptScore, tagScore, stageLabelScore),
+  );
 }
 
 export function rankCommandPaletteItems(

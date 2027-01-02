@@ -17,6 +17,7 @@
  */
 
 import type { NoteStage } from '../content/noteStages';
+import { noteStageLabel } from './noteStageInfo';
 
 /** Canonical public origin (matches astro.config `site`). */
 export const SEARCH_INDEX_SITE = 'https://www.davidhoang.com';
@@ -50,6 +51,8 @@ export type SearchIndexItem = SearchIndexCompatFields & {
   tags?: string[];
   /** Digital garden stage for notes. */
   stage?: NoteStage;
+  /** Human-readable stage label (e.g. Sketching) for search. */
+  stageLabel?: string;
   /**
    * Longer blurb when available (e.g. note overview).
    * When omitted, agents should treat `description` as the excerpt.
@@ -174,6 +177,7 @@ function buildNoteItem(note: SearchIndexNoteInput, site: string): SearchIndexIte
     url: absoluteUrl(path, site),
     pubDate: toIsoDate(note.pubDate),
     stage: note.stage,
+    stageLabel: noteStageLabel(note.stage),
   };
   const updatedDate = toIsoDate(note.updatedDate);
   if (updatedDate) item.updatedDate = updatedDate;

@@ -20,3 +20,7 @@ export const noteStageInfo = {
   NoteStage,
   { icon: string; label: string; description: string }
 >;
+
+export function noteStageLabel(stage: NoteStage): string {
+  return noteStageInfo[stage].label;
+}

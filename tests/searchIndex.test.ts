@@ -126,6 +126,7 @@ describe('buildSearchIndex', () => {
       pubDate: '2025-01-04',
       updatedDate: '2025-02-01',
       stage: 'thoughts',
+      stageLabel: 'Thoughts',
       tags: ['software'],
       excerpt: 'A longer overview for agents',
       url: `${SEARCH_INDEX_SITE}/notes/seed`,

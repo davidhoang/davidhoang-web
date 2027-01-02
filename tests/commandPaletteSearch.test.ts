@@ -61,6 +61,34 @@ describe('command palette fuzzy ranking', () => {
     );
     expect(scoreCommandPaletteItem('zzzz', items[0])).toBe(0);
   });
+
+  it('matches note stage labels (e.g. Sketching)', () => {
+    const sketchingNote: CommandPaletteSearchItem = {
+      title: 'Untitled interface draft',
+      description: 'Rough layout ideas',
+      path: '/notes/interface-draft',
+      type: 'note',
+      stage: 'sketching',
+      stageLabel: 'Sketching',
+    };
+
+    expect(scoreCommandPaletteItem('sketching', sketchingNote)).toBeGreaterThan(0);
+    expect(rankCommandPaletteItems('sketching', [items[0], sketchingNote])[0]?.title).toBe(
+      'Untitled interface draft',
+    );
+  });
+
+  it('derives stage label from stage when stageLabel is omitted', () => {
+    const note: CommandPaletteSearchItem = {
+      title: 'Evergreen primer',
+      description: 'Stable reference',
+      path: '/notes/evergreen-primer',
+      type: 'note',
+      stage: 'evergreen',
+    };
+
+    expect(scoreCommandPaletteItem('evergreen', note)).toBeGreaterThan(0);
+  });
 });
 
 describe('recent command palette searches', () => {
