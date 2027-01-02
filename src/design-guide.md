@@ -73,10 +73,12 @@ These CSS custom properties are the foundation of the theme system. Daily themes
 | `--text-ui-size` | UI text. `.text-base` | `1rem` |
 | `--body-size` | Body copy | `1.1rem` |
 | `--prose-size` | Article and note copy. `.text-lg` | `1.125rem` |
-| `--section-heading-size` | Section headings. `.text-xl` | `1.25rem` |
+| `--text-xl-size` | Large text and blockquotes. `.text-xl` | `1.25rem` |
+| `--card-heading-size` | Card and writing feed titles | `clamp(1.1875rem, 1.75vw, 1.375rem)` |
+| `--section-heading-size` | Content section headings | `clamp(1.625rem, 2.5vw, 1.75rem)` |
 | `--lead-size` | Lead text | `1.35rem` |
 
-Article headings use `--prose-h2-size`, `--prose-h3-size`, and `--prose-h4-size`. Phone overrides for page headings use `--h2-size-mobile` and `--h3-size-mobile`. UI chrome sizes stay fixed when a daily theme changes `--scale-ratio`.
+Default headings use `--h1-size` through `--h6-size`. Articles and notes use `--prose-h2-size` through `--prose-h6-size` within the reading column. Phone overrides for page headings use `--h2-size-mobile` and `--h3-size-mobile`. UI chrome sizes stay fixed when a daily theme changes `--scale-ratio`.
 
 ### Spacing
 
